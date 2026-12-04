@@ -1,0 +1,44 @@
+<div class="chips"><span>Predmet: LA, MA2 (Jacobián pri substitúcii), fyzika</span><span>Predpoklad: T2, T3</span><a class="vid" href="https://youtu.be/BftJVT92Uew">VŠB video: determinanty</a></div>
+
+<h3>Prehľad</h3>
+<p>Determinant štvorcovej matice je číslo, ktoré povie, ako zobrazenie mení objem (a či prevracia orientáciu). \(\det A=0\) presne vtedy, keď \(A\) „sploští“ priestor, a teda nemá inverziu.</p>
+
+<h3>Intuícia</h3>
+<div class="idea">
+<p><b>Geometricky:</b> jednotková kocka sa zobrazí na rovnobežnosten s objemom \(|\det A|\). Znamienko mínus = zrkadlenie.</p>
+<p><b>Programátorsky:</b> Laplaceov rozvoj je rekurzia \(O(n!)\); Gaussova eliminácia \(O(n^3)\). Na skúške pri \(4\times4\) najprv vyrob nuly úpravami, potom rozvíjaj.</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> „malý determinant“ neznamená „takmer singulárna“. Mierou je číslo podmienenosti (Numerická LA).</p>
+</div>
+
+<h3>Teória</h3>
+<div class="df"><b>2×2:</b> \(ad-bc\). <b>3×3 (Sarrus):</b> súčet troch „hlavných“ diagonál mínus súčet troch „vedľajších“.</div>
+<div class="df"><b>Laplaceov rozvoj</b> podľa \(i\)-tého riadku: \(\det A=\sum_j(-1)^{i+j}a_{ij}\det M_{ij}\) (\(M_{ij}\): vynechaj riadok \(i\) a stĺpec \(j\)). Šachovnica znamienok \(+,-,+,\dots\)</div>
+<div class="thm"><h4>Vety na zapamätanie</h4><ul>
+<li>Výmena dvoch riadkov: znamienko sa zmení. Násobok riadku \(k\): \(\det\) krát \(k\). Pripočítanie násobku iného riadku: bez zmeny.</li>
+<li>\(\det(AB)=\det A\det B\), \(\det A^T=\det A\), \(\det A^{-1}=1/\det A\), \(\det(kA)=k^n\det A\).</li>
+<li>Trojuholníková matica: \(\det\) = súčin diagonály.</li>
+<li>Nulový riadok alebo dva rovnaké/úmerné riadky → \(\det=0\).</li>
+<li>Cramerovo pravidlo: \(x_i=\det A_i/\det A\) (\(A_i\): \(i\)-tý stĺpec nahradíš \(b\)).</li>
+</ul></div>
+
+<h3>Riešený príklad</h3>
+<div class="ex"><h4>\(\det\begin{pmatrix}2&0&1\\1&3&2\\1&1&4\end{pmatrix}\)</h4>
+<ol><li>Rozvoj podľa 1. riadku (je tam nula): \(2\cdot\det\begin{pmatrix}3&2\\1&4\end{pmatrix}-0+1\cdot\det\begin{pmatrix}1&3\\1&1\end{pmatrix}\).</li>
+<li>\(=2(12-2)+1(1-3)=20-2\).</li>
+<li class="res">\(\det=18\)</li></ol>
+<h4>(vzorová skúška VŠB) \(\det\begin{pmatrix}1&1&0&0\\1&0&0&0\\0&0&0&1\\0&0&1&1\end{pmatrix}\)</h4>
+<p>Bloková diagonálna: \(\det=\det\begin{pmatrix}1&1\\1&0\end{pmatrix}\cdot\det\begin{pmatrix}0&1\\1&1\end{pmatrix}=(-1)(-1)=\) <span class="res">1</span>.</p></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="t11q1" data-a="c"><p class="qt">Pre \(3\times3\) maticu: \(\det(2A)=\)</p>
+<label><input type="radio" value="a">\(2\det A\)</label><label><input type="radio" value="b">\(6\det A\)</label><label><input type="radio" value="c">\(8\det A\)</label>
+<p class="why">Každý z 3 riadkov je vynásobený 2: \(2^3\).</p></div>
+<div class="q" data-id="t11q2" data-a="a"><p class="qt">Výmena dvoch riadkov</p>
+<label><input type="radio" value="a">zmení znamienko determinantu</label><label><input type="radio" value="b">determinant nezmení</label><label><input type="radio" value="c">vynuluje ho</label></div>
+<div class="q" data-id="t11q3" data-a="b"><p class="qt">\(\det A=3\), \(\det B=-2\). \(\det(AB^{-1})=\)</p>
+<label><input type="radio" value="a">\(-6\)</label><label><input type="radio" value="b">\(-\tfrac32\)</label><label><input type="radio" value="c">\(1\)</label></div>
+<div class="q" data-id="t11q4" data-a="a"><p class="qt">Determinant hornej trojuholníkovej matice s diagonálou \((2,-1,4)\):</p>
+<label><input type="radio" value="a">\(-8\)</label><label><input type="radio" value="b">\(5\)</label><label><input type="radio" value="c">nedá sa určiť bez ďalších prvkov</label></div>
+</div>
+<details><summary>Príklad: \(\det\begin{pmatrix}1&2&0&1\\0&1&3&0\\2&0&1&1\\1&1&0&2\end{pmatrix}\)</summary><div><p>\(R_3-2R_1\), \(R_4-R_1\), potom rozvoj podľa 1. stĺpca a eliminácia 3×3. <span class="res">\(\det=16\)</span></p></div></details>

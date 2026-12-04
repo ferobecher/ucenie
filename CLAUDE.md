@@ -1,0 +1,58 @@
+# Učenie
+
+Osobný študijný zošit k programu Výpočtové technológie v materiálových vedách (FMT VŠB-TUO). Používa ho jeden človek. Next.js (App Router, TypeScript), všetko sa generuje staticky, bez databázy a prihlasovania. Hosting: Vercel, nasadzuje sa push do `main`.
+
+Texty stránky sú po slovensky, zadania z písomiek môžu zostať po česky. Kód a názvy premenných sú po anglicky.
+
+## Kde čo je
+
+- `content/plan.ts`: semestre a predmety podľa študijného plánu v Edisone.
+- `content/calendar.ts`: školský harmonogram. Každý rok doplniť nový. Dátumy výučby a skúškového sú v `content/plan.ts` (`teaching`, `exams`).
+- `content/subjects/prvy-rocnik.ts`: osnovy a hodnotenie predmetov, ktoré ešte nemajú obsah.
+- `content/subjects/<predmet>/index.ts`: osnova predmetu, ktorý už obsah má (vzor: `linearna-algebra`).
+- `content/subjects/<predmet>/<kapitola>.html`: obsah kapitoly. Keď súbor existuje, kapitola sa sama prepne z osnovy na obsah.
+- `lib/content.ts`: načíta HTML, vykreslí vzorce a skontroluje testy. Chyba v obsahu zhodí build.
+- `lib/store.ts`: všetky výsledky v localStorage pod kľúčom `ucenie`.
+- `app/globals.css`: celý vzhľad, farby sú premenné na začiatku.
+
+## Ako pridať
+
+**Kapitolu s obsahom:** vytvor `content/subjects/<predmet>/<kapitola>.html`, kde `<kapitola>` je slug z osnovy. Nadpis h1 sa doplní z osnovy, v súbore začni od `<h3>`.
+
+**Predmet:** ak je v `content/plan.ts`, stačí pridať osnovu do `content/subjects/` a zaregistrovať ju v `content/subjects/index.ts`.
+
+**Test, písomku alebo zhrnutie:** pridaj položku do `extras` a súbor s rovnakým slugom.
+
+## Formát kapitoly
+
+Obvyklé poradie: Prehľad, Intuícia, Teória, Vety na zapamätanie, Riešený príklad, Mini-test, Príklady. Vzorce: `\( ... \)` v riadku, `\[ ... \]` samostatne (KaTeX).
+
+```html
+<div class="chips"><span>Predpoklad: derivácie</span><a class="vid" href="https://...">Video</a></div>
+<div class="idea"><p>Intuícia</p><p class="warn">Kde analógia zlyháva</p></div>
+<div class="df"><b>Pojem.</b> Definícia.</div>
+<div class="thm"><h4>Vety</h4><ul><li>...</li></ul></div>
+<div class="ex"><h4>Zadanie</h4><ol><li>Krok</li><li class="res">Výsledok</li></ol></div>
+<details><summary>Príklad</summary><div><p>Postup</p><p class="res">Výsledok</p></div></details>
+
+<div class="quiz">  <!-- data-mode="batch" vyhodnotí všetko naraz a uloží pokus -->
+<div class="q" data-id="q1" data-a="b"><p class="qt">Otázka bez čísla</p>
+<label><input type="radio" value="a">možnosť</label>
+<label><input type="radio" value="b">možnosť</label>
+<p class="why">Vysvetlenie (nepovinné)</p></div>
+</div>
+```
+
+`quiz`, `variants` a `exam` musia byť na najvyššej úrovni súboru. Vzor variantov: `zapocet-2.html`, vzor skúšky s časovačom: `simulacia-skusky.html`.
+
+## Na čo si dať pozor
+
+- **Nemeň existujúce slugy, `data-id` otázok ani `id` hodnotení.** Sú to kľúče uložených výsledkov, po zmene by sa stratili.
+- Tvar dát v `lib/store.ts` meň len s prevodom starých dát vo funkcii `normalize`. Nové pole stačí pridať do `EMPTY`.
+- Výsledky príkladov pred pridaním over výpočtom. Fakty o predmetoch (body, osnova, termíny) ber z Edisonu alebo webu FMT, nevymýšľaj ich.
+- Repozitár je verejný: žiadne osobné údaje ani známky. Priečinok `resources/` sú súkromné podklady (Obsidian), zostáva len na disku. Súbory do commitu pridávaj menovite, nie cez `git add -A`.
+- Pred pushom spusti `npm run build`.
+
+## Vzhľad
+
+Štvorčekový zošit: modrá je práca a odkazy, červená definície a vety, zelená hotové. Motív je matica v hranatých zátvorkách. Text nikdy nie je kurzívou ani verzálkami, karty nemajú farebný pruh na boku. Svetlý aj tmavý režim ide cez `light-dark()`.

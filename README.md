@@ -1,9 +1,12 @@
-# Lineárna algebra: príprava na zápočet a skúšku
+# Učenie
 
-Študijná stránka k predmetu Lineárna algebra na VŠB-TUO (470-2205): 13 týždňov učiva, riešené príklady, mini-testy, veľký test a simulácia skúšky.
+Študijný zošit k programu Výpočtové technológie v materiálových vedách na FMT VŠB-TUO: kapitoly, testy, simulácia skúšky, kalendár a progres.
 
-Celá stránka je v jednom súbore `index.html`, bez buildu. Stačí ho otvoriť v prehliadači. Vzorce (MathJax) a písma sa načítavajú z internetu.
+```
+npm install
+npm run dev
+```
 
-## Nasadenie na Vercel
+Výsledky sa ukladajú len v prehliadači (localStorage). Zálohu stiahneš a nahráš na stránke Progres.
 
-Importuj repozitár, Framework Preset nechaj **Other** a Build Command prázdny.
+Ako pridať predmet alebo kapitolu je v [CLAUDE.md](CLAUDE.md). Na Verceli stačí repozitár importovať, nastavenia netreba meniť.

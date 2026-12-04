@@ -1,0 +1,55 @@
+<div class="chips"><span>Predmet: LA, MA2, Fourierova analýza</span><span>Predpoklad: M7 vektory, M1 logika (∀, ∃)</span><span>Kľúčové pre: T5–T10</span><a class="vid" href="https://youtu.be/iZBZZi2QUOs">VŠB video: vektorové priestory</a></div>
+
+<h3>Prehľad</h3>
+<p>Vektorový priestor je akákoľvek množina, v ktorej vieme prvky sčítať a násobiť číslom a platí 8 axióm. Vektormi nemusia byť šípky: môžu to byť polynómy, matice, funkcie. Podpriestor je podmnožina, ktorá je sama priestorom.</p>
+
+<h3>Intuícia</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> vektorový priestor je <b>interface</b> s metódami <code>add(u,v)</code> a <code>scale(k,u)</code> a axiómy sú jeho kontrakt (unit testy). \(\mathbb R^n\), polynómy \(P_n\) aj matice \(\mathbb R^{m\times n}\) ho implementujú.</p>
+<p><b>Podpriestor</b> je podmnožina <b>uzavretá</b> na obe operácie: nech robíš čokoľvek, z typu „nevyskočíš“. Ako filter, po ktorom <code>map</code> stále vracia prvky, čo filtrom prejdú.</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> interface v Jave stačí deklarovať. V matematike treba axiómy <b>dokázať</b>, a pri podpriestore to znamená overiť uzavretosť pre <i>všetky</i> vektory, nie na príklade.</p>
+</div>
+
+<h3>Teória</h3>
+<div class="df"><b>Podpriestor.</b> Neprázdna \(U\subseteq V\) je podpriestor, ak (1) \(o\in U\), (2) \(u,v\in U\Rightarrow u+v\in U\), (3) \(u\in U,\;\alpha\in\mathbb R\Rightarrow\alpha u\in U\).</div>
+<div class="df"><b>Lineárna kombinácia</b> vektorov \(v_1,\dots,v_k\) je \(\alpha_1v_1+\dots+\alpha_kv_k\). <b>Lineárny obal</b> \(\langle v_1,\dots,v_k\rangle\) je množina všetkých ich lineárnych kombinácií a je to vždy podpriestor.</div>
+
+<div class="thm"><h4>Vety na zapamätanie</h4><ul>
+<li>Každý podpriestor obsahuje nulový vektor. <b>Rýchly test:</b> ak \(o\notin U\), nie je to podpriestor (napr. \(x+y+z=1\)).</li>
+<li>Množina riešení <b>homogénnej</b> sústavy \(Ax=o\) je podpriestor; nehomogénnej nie je.</li>
+<li>Prienik podpriestorov je podpriestor; zjednotenie vo všeobecnosti nie.</li>
+<li>Podpriestory \(\mathbb R^3\): \(\{o\}\), priamky cez počiatok, roviny cez počiatok, \(\mathbb R^3\).</li>
+</ul></div>
+
+<h3>Riešený príklad</h3>
+<div class="ex"><h4>(zo zápočtu) Je \(U=\{(x,y,z)\in\mathbb R^3: 2x+y=0\}\) podpriestor \(\mathbb R^3\)?</h4>
+<p style="font-size:15px">Pozn.: v zadaní bolo \(\in\mathbb R^2\), čo je preklep; trojice ležia v \(\mathbb R^3\).</p>
+<ol><li>\(o=(0,0,0)\): \(2\cdot0+0=0\) ✓, teda \(o\in U\).</li>
+<li>Nech \(u=(x_1,y_1,z_1),v=(x_2,y_2,z_2)\in U\), t.j. \(2x_1+y_1=0\), \(2x_2+y_2=0\). Potom \(2(x_1+x_2)+(y_1+y_2)=0+0=0\), teda \(u+v\in U\).</li>
+<li>\(2(\alpha x_1)+\alpha y_1=\alpha(2x_1+y_1)=0\), teda \(\alpha u\in U\).</li>
+<li class="res">Áno, \(U\) je podpriestor (rovina cez počiatok, \(U=\langle(1,-2,0),(0,0,1)\rangle\)).</li></ol>
+<h4>Je \(-x^2-2x-2\) lineárnou kombináciou \(e_1=x^2-3x+1,\;e_2=x+2,\;e_3=x-1\)? (zo zápočtu)</h4>
+<ol><li>\(a e_1+b e_2+c e_3=ax^2+(-3a+b+c)x+(a+2b-c)\). Porovnaj koeficienty:</li>
+<li>\(x^2\): \(a=-1\); \(x\): \(3+b+c=-2\Rightarrow b+c=-5\); konšt.: \(-1+2b-c=-2\Rightarrow 2b-c=-1\).</li>
+<li>Sčítaním: \(3b=-6\Rightarrow b=-2,\;c=-3\).</li>
+<li class="res">Áno: \(-x^2-2x-2=-e_1-2e_2-3e_3\).</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="t4q1" data-a="a"><p class="qt">Ktorá množina je podpriestor \(\mathbb R^3\)?</p>
+<label><input type="radio" value="a">\(\{x+y+z=0\}\)</label><label><input type="radio" value="b">\(\{x+y+z=1\}\)</label><label><input type="radio" value="c">\(\{x\ge0\}\)</label><label><input type="radio" value="d">\(\{xy=0\}\)</label>
+<p class="why">(b) neobsahuje \(o\); (c) nie je uzavretá na násobenie \(-1\); (d) nie je uzavretá na súčet: \((1,0,0)+(0,1,0)\).</p></div>
+<div class="q" data-id="t4q2" data-a="b"><p class="qt">Lineárny obal jedného nenulového vektora v \(\mathbb R^3\) je</p>
+<label><input type="radio" value="a">ten jeden vektor</label><label><input type="radio" value="b">priamka cez počiatok</label><label><input type="radio" value="c">rovina</label>
+<p class="why">Všetky násobky \(\alpha v\).</p></div>
+<div class="q" data-id="t4q3" data-a="c"><p class="qt">Množina riešení sústavy \(Ax=b\), \(b\neq o\):</p>
+<label><input type="radio" value="a">je vždy podpriestor</label><label><input type="radio" value="b">je podpriestor, ak má riešenie</label><label><input type="radio" value="c">nie je podpriestor</label>
+<p class="why">\(A\cdot o=o\neq b\), takže \(o\) nie je riešenie.</p></div>
+<div class="q" data-id="t4q4" data-a="a"><p class="qt">Zjednotenie dvoch rôznych priamok cez počiatok v \(\mathbb R^2\):</p>
+<label><input type="radio" value="a">nie je podpriestor</label><label><input type="radio" value="b">je podpriestor</label>
+<p class="why">Súčet vektora z jednej a z druhej priamky leží mimo oboch.</p></div>
+</div>
+
+<h3>Príklady</h3>
+<details><summary>1. Je \(\{(x,y)\in\mathbb R^2: xy\ge0\}\) podpriestor?</summary><div><p>Obsahuje \(o\) aj násobky, ale \((1,0)+(0,-1)=(1,-1)\) a \(1\cdot(-1)<0\). <span class="res">Nie, nie je uzavretá na súčet.</span></p></div></details>
+<details><summary>2. Je \(\{p\in P_2: p(1)=0\}\) podpriestor \(P_2\)?</summary><div><p>Nulový polynóm: \(0(1)=0\) ✓; \((p+q)(1)=0+0\) ✓; \((\alpha p)(1)=\alpha\cdot0\) ✓. <span class="res">Áno.</span></p></div></details>

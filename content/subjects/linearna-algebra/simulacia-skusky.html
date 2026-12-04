@@ -1,0 +1,25 @@
+<p class="lead">Postavené presne podľa skutočnej skúšky z 13. 6. 2024 (nájdeš ju v časti Písomky z VŠB), s novými číslami. 6 výpočtových príkladov po 10 b + teoretická otázka (5 tvrdení, práve 2 pravdivé). Spusti čas, rieš na papier, potom rozbaľ riešenie a obodúj sa.</p>
+
+<ol class="exam" data-minutes="105" data-pass="21">
+<li data-points="10">Pomocí Gaussovy eliminační metody naleznete všechna řešení soustavy: \(x_1+x_2+x_3+x_4=4\), \(x_1+2x_2-x_3+x_4=3\), \(2x_1+x_2+x_3-x_4=3\), \(x_1-x_2+2x_3+x_4=3\).
+<details><summary>Riešenie</summary><div><p>Eliminácia vedie na plnú hodnosť (\(\det A=-9\neq0\)), riešenie je jediné.</p><p class="res">\(x=(1,1,1,1)\)</p></div></details></li>
+<li data-points="10">Lineární zobrazení \(A:\mathbb R^3\to\mathbb R^3\) je zadáno rovnostmi \(A(1,0,0)=(1,2,1)\), \(A(1,1,0)=(2,3,1)\), \(A(1,1,1)=(1,1,0)\). Určete všechny vektory, které se zobrazí na \(v=(2,3,1)\), a bázi jádra a oboru hodnot.
+<details><summary>Riešenie</summary><div><p>\(A(e_1)=(1,2,1)\); \(A(e_2)=A(1,1,0)-A(1,0,0)=(1,1,0)\); \(A(e_3)=A(1,1,1)-A(1,1,0)=(-1,-2,-1)\). \(A=\begin{pmatrix}1&1&-1\\2&1&-2\\1&0&-1\end{pmatrix}\), \(h=2\).</p><p class="res">Vzory \(v\): \((1,1,0)+t(1,0,1)\); \(\ker A=\langle(1,0,1)\rangle\); \(\operatorname{Im}A=\langle(1,2,1),(1,1,0)\rangle\)</p></div></details></li>
+<li data-points="10">Bilineární forma \(B(x,y)=2x_1y_1+x_1y_2+x_2y_1+3x_2y_2\). Určete její matici vzhledem k bázi \(e_1=(1,1),\;e_2=(1,-1)\), ukažte, že je symetrická, napište indukovanou kvadratickou formu \(K\) a určete její definitnost.
+<details><summary>Riešenie</summary><div><p>\(b_{ij}=B(e_i,e_j)\): \(B(e_1,e_1)=7\), \(B(e_1,e_2)=2-1+1-3=-1\), \(B(e_2,e_1)=2+1-1-3=-1\), \(B(e_2,e_2)=2-1-1+3=3\).</p><p class="res">\(\begin{pmatrix}7&-1\\-1&3\end{pmatrix}\), symetrická lebo \(B(e_1,e_2)=B(e_2,e_1)\); \(K(x)=2x_1^2+2x_1x_2+3x_2^2\); PD (\(D_1=2,\;D_2=5\))</p></div></details></li>
+<li data-points="10">Určete hodnotu determinantu matice \(\begin{pmatrix}1&1&1&1\\1&2&2&2\\1&2&3&3\\1&2&3&4\end{pmatrix}\).
+<details><summary>Riešenie</summary><div><p>Od každého riadku odčítaj predchádzajúci (odspodu): vznikne horná trojuholníková matica s jednotkami na diagonále.</p><p class="res">\(\det=1\)</p></div></details></li>
+<li data-points="10">Naleznete všechny vektory kolmé k vektorům \(a=(1,1,1,0)\) a \(b=(0,1,1,1)\) a ortogonalizujte \(a,b\) Gram-Schmidtovým procesem.
+<details><summary>Riešenie</summary><div><p>Rieš \(x_1+x_2+x_3=0,\;x_2+x_3+x_4=0\). GS: \(u_2=b-\tfrac23a\).</p><p class="res">\(s(0,-1,1,0)+t(1,-1,0,1)\); ortogonálne: \((1,1,1,0),\;(-2,1,1,3)\)</p></div></details></li>
+<li data-points="10">Ukažte, že \(\lambda=3\) je vlastním číslem matice \(\begin{pmatrix}1&2&0\\2&1&0\\0&0&3\end{pmatrix}\), a určete všechny jemu odpovídající vlastní vektory.
+<details><summary>Riešenie</summary><div><p>\(A-3I=\begin{pmatrix}-2&2&0\\2&-2&0\\0&0&0\end{pmatrix}\), \(\det=0\) → \(\lambda=3\) je vlastné číslo. Hodnosť 1, teda 2 parametre.</p><p class="res">\(s(1,1,0)+t(0,0,1)\), \((s,t)\neq(0,0)\)</p></div></details></li>
+<li data-points="10">Z následujících tvrzení jsou právě dvě pravdivá. Vyberte je (10 b za obe správne, 6 b za jedno správne samotné, 4 b za jedno správne + jedno nesprávne).
+<div class="theory" data-correct="b,d">
+<label><input type="checkbox" value="a">a) Každá množina \(n\) vektorů v \(\mathbb R^n\) je bází \(\mathbb R^n\).</label>
+<label><input type="checkbox" value="b">b) Je-li soustava vektorů lineárně nezávislá, je lineárně nezávislá i každá její část.</label>
+<label><input type="checkbox" value="c">c) Hodnost matice je rovna počtu jejích nenulových řádků.</label>
+<label><input type="checkbox" value="d">d) Pro lineární zobrazení \(A:U\to V\) platí \(\dim\ker A+\dim\operatorname{Im}A=\dim U\).</label>
+<label><input type="checkbox" value="e">e) Lineární zobrazení může zobrazit nulový vektor na nenulový.</label>
+</div>
+<details><summary>Vysvetlenie</summary><div><p>Pravdivé: <b>b, d</b>. (a) musia byť LN; (c) platí len v stupňovitom tvare; (e) \(A(o)=A(0\cdot u)=0\cdot A(u)=o\).</p></div></details></li>
+</ol>

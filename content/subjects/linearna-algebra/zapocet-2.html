@@ -1,0 +1,49 @@
+<p class="lead">1. zápočet mal 6 príkladov: Gauss, LU, podpriestor, lineárna kombinácia, súčin matíc, inverzná matica. 2. zápočet bude rovnako formulovaný, ale z neskoršieho učiva (T5–T10, prípadne determinanty a vlastné čísla). Nižšie sú tri varianty v rovnakom štýle, s riešeniami na rozbalenie. Rieš na papier, potom porovnaj.</p>
+<div class="idea" style="margin-top:12px"><p><b>Čo pravdepodobne príde:</b> lineárna (ne)závislosť a báza, súradnice v báze (aj polynómy), lineárne zobrazenie (matica, jadro, obraz, vzor), matica BF/KF a klasifikácia, Gram-Schmidt alebo kolmé vektory a projekcia, determinant 4×4. Typy z 1. zápočtu sa vrátia na skúške, ich riešenia sú v T1–T4.</p></div>
+
+<div class="variants">
+<div class="sheet" data-name="Variant A"><ol>
+<li>Rozhodněte, zda jsou vektory \(u=(1,2,1),\;v=(2,1,0),\;w=(1,-1,-1)\) lineárně nezávislé. Pokud ne, vyjádřete jeden z nich jako lineární kombinaci ostatních.
+<details><summary>Riešenie</summary><div><p>\(\det\begin{pmatrix}1&2&1\\2&1&0\\1&-1&-1\end{pmatrix}=0\) → LZ. Hľadáme \(\alpha u+\beta v+\gamma w=o\): riešenie \((1,-1,1)\).</p><p class="res">LZ: \(u-v+w=o\), teda \(w=v-u\).</p></div></details></li>
+<li>Najděte souřadnice polynomu \(p=3x^2+x+2\) vzhledem k bázi \(B=(x^2+1,\;x+1,\;x^2+x)\).
+<details><summary>Riešenie</summary><div><p>\(a(x^2+1)+b(x+1)+c(x^2+x)=(a+c)x^2+(b+c)x+(a+b)\). Teda \(a+c=3,\;b+c=1,\;a+b=2\). Súčet: \(a+b+c=3\Rightarrow a=2,b=0,c=1\).</p><p class="res">\([p]_B=(2,0,1)\)</p></div></details></li>
+<li>Lineární zobrazení \(A:\mathbb R^3\to\mathbb R^2\) je dáno předpisem \(A(x,y,z)=(x+2y-z,\;2x+4y-2z)\). Určete matici zobrazení, bázi a dimenzi jádra a oboru hodnot.
+<details><summary>Riešenie</summary><div><p>\(A=\begin{pmatrix}1&2&-1\\2&4&-2\end{pmatrix}\), 2. riadok = 2× prvý, \(h=1\). Jadro: \(x+2y-z=0\).</p><p class="res">\(\ker A=\langle(-2,1,0),(1,0,1)\rangle\), dim 2; \(\operatorname{Im}A=\langle(1,2)\rangle\), dim 1. Kontrola \(2+1=3\) ✓</p></div></details></li>
+<li>Určete hodnotu determinantu matice \(\begin{pmatrix}1&0&2&1\\2&1&0&3\\0&1&1&1\\1&2&0&1\end{pmatrix}\).
+<details><summary>Riešenie</summary><div><p>\(R_2-2R_1\), \(R_4-R_1\), rozvoj podľa 1. stĺpca, potom 3×3 Sarrusom.</p><p class="res">\(\det=-10\)</p></div></details></li>
+<li>Napište matici kvadratické formy \(Q(x)=x_1^2+4x_1x_2+2x_2^2+2x_2x_3+x_3^2\) a určete její typ (definitnost).
+<details><summary>Riešenie</summary><div><p>\(\begin{pmatrix}1&2&0\\2&2&1\\0&1&1\end{pmatrix}\); \(D_1=1\), \(D_2=2-4=-2<0\).</p><p class="res">Indefinitná.</p></div></details></li>
+<li>Pomocí Gram-Schmidtova procesu ortogonalizujte vektory \((1,0,1),(1,1,0),(0,1,1)\).
+<details><summary>Riešenie</summary><div><p>\(u_1=(1,0,1)\); \(u_2=(1,1,0)-\tfrac12(1,0,1)=(\tfrac12,1,-\tfrac12)\); \(u_3=(0,1,1)-\tfrac12u_1-\tfrac{1/2}{3/2}u_2=(-\tfrac23,\tfrac23,\tfrac23)\).</p><p class="res">\((1,0,1),\;(1,2,-1),\;(-1,1,1)\) (po vynásobení konštantami)</p></div></details></li>
+</ol></div>
+
+<div class="sheet" data-name="Variant B"><ol>
+<li>Najděte bázi a dimenzi podprostoru \(U=\{(x_1,x_2,x_3,x_4)\in\mathbb R^4\mid x_1+x_2-x_3=0,\;x_2+x_4=0\}\).
+<details><summary>Riešenie</summary><div><p>Voľné \(x_3=s,\;x_4=t\): \(x_2=-t\), \(x_1=s+t\).</p><p class="res">Báza \((1,0,1,0),(1,-1,0,1)\); \(\dim U=2\)</p></div></details></li>
+<li>Určete souřadnice vektoru \(v=(1,2,3)\) vzhledem k bázi \(F=((1,1,0),(0,1,1),(1,0,1))\).
+<details><summary>Riešenie</summary><div><p>\(a+c=1,\;a+b=2,\;b+c=3\Rightarrow a+b+c=3\).</p><p class="res">\([v]_F=(0,2,1)\)</p></div></details></li>
+<li>Lineární zobrazení \(A:\mathbb R^3\to\mathbb R^2\) je zadáno pomocí rovností \(A(1,0,1)=(1,2)\), \(A(0,1,1)=(0,1)\), \(A(1,1,0)=(1,1)\). Určete matici \(A\), \(A(1,2,3)\) a všechny vektory, které se zobrazí na \((2,3)\).
+<details><summary>Riešenie</summary><div><p>\(A=CB^{-1}=\begin{pmatrix}1&0&0\\1&0&1\end{pmatrix}\) (skontroluj na zadaných vektoroch). \(A(1,2,3)=(1,4)\). Vzor: \(x=2,\;x+z=3\), \(y\) voľné.</p><p class="res">\(A(1,2,3)=(1,4)\); vzory \((2,t,1),\;t\in\mathbb R\); \(\ker A=\langle(0,1,0)\rangle\)</p></div></details></li>
+<li>Bilineární forma je dána předpisem \(f(x,y)=x_1y_1+2x_1y_2-x_2y_1+3x_2y_3+2x_3y_1+x_3y_2+x_3y_3\). Určete její matici a rozložte ji na symetrickou a antisymetrickou část.
+<details><summary>Riešenie</summary><div><p>\(A=\begin{pmatrix}1&2&0\\-1&0&3\\2&1&1\end{pmatrix}\)</p><p class="res">\(A_s=\begin{pmatrix}1&\tfrac12&1\\\tfrac12&0&2\\1&2&1\end{pmatrix},\;A_a=\begin{pmatrix}0&\tfrac32&-1\\-\tfrac32&0&1\\1&-1&0\end{pmatrix}\)</p></div></details></li>
+<li>Rozhodněte o definitnosti kvadratické formy \(Q(x)=2x_1^2+x_2^2+3x_3^2+2x_1x_2+2x_2x_3\).
+<details><summary>Riešenie</summary><div><p>\(\begin{pmatrix}2&1&0\\1&1&1\\0&1&3\end{pmatrix}\): \(D_1=2,\;D_2=1,\;D_3=1\).</p><p class="res">Pozitívne definitná.</p></div></details></li>
+<li>Určete ortogonální projekci vektoru \(b=(1,2,3)\) do podprostoru \(W=\langle(1,1,0),(0,1,1)\rangle\).
+<details><summary>Riešenie</summary><div><p>Normálne rovnice \(\begin{pmatrix}2&1\\1&2\end{pmatrix}c=\begin{pmatrix}3\\5\end{pmatrix}\Rightarrow c=(\tfrac13,\tfrac73)\).</p><p class="res">\(p=(\tfrac13,\tfrac83,\tfrac73)\); \(b-p=(\tfrac23,-\tfrac23,\tfrac23)\perp W\) ✓</p></div></details></li>
+</ol></div>
+
+<div class="sheet" data-name="Variant C"><ol>
+<li>Rozhodněte, zda jsou polynomy \(p_1=1+x,\;p_2=x+x^2,\;p_3=1+2x+x^2\) lineárně nezávislé.
+<details><summary>Riešenie</summary><div><p class="res">LZ: \(p_3=p_1+p_2\) (determinant súradníc je 0).</p></div></details></li>
+<li>V závislosti na parametru \(a\in\mathbb R\) určete hodnost matice \(\begin{pmatrix}1&2&1\\2&a&2\\1&2&a\end{pmatrix}\).
+<details><summary>Riešenie</summary><div><p>\(\det=(a-1)(a-4)\).</p><p class="res">\(a\in\{1,4\}\): \(h=2\); inak \(h=3\).</p></div></details></li>
+<li>Určete matici zobrazení \(D:P_2\to P_2,\;D(p)=p'\) vzhledem k bázi \((1,x,x^2)\), jeho jádro a obor hodnot.
+<details><summary>Riešenie</summary><div><p class="res">\(\begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix}\); \(\ker D\) = konštanty (dim 1); \(\operatorname{Im}D=P_1\) (dim 2)</p></div></details></li>
+<li>Určete hodnotu determinantu \(\begin{pmatrix}2&1&0&0\\1&2&1&0\\0&1&2&1\\0&0&1&2\end{pmatrix}\).
+<details><summary>Riešenie</summary><div><p>Rekurencia pre trojdiagonálne matice: \(d_1=2,\;d_2=3,\;d_k=2d_{k-1}-d_{k-2}\Rightarrow d_3=4,\;d_4=5\).</p><p class="res">\(\det=5\)</p></div></details></li>
+<li>Určete definitnost kvadratické formy \(Q(x)=x_1^2+x_3^2+2x_1x_2+4x_1x_3+2x_2x_3\).
+<details><summary>Riešenie</summary><div><p>\(D_1=1,\;D_2=-1\).</p><p class="res">Indefinitná.</p></div></details></li>
+<li>(ak už boli vlastné čísla) Určete vlastní čísla a vlastní vektory matice \(\begin{pmatrix}3&0&0\\0&1&2\\0&2&1\end{pmatrix}\).
+<details><summary>Riešenie</summary><div><p class="res">\(\lambda=3\) (dvojnásobné): \(s(1,0,0)+t(0,1,1)\); \(\lambda=-1\): \(t(0,-1,1)\). Kontrola: \(3+3-1=5=\operatorname{tr}\) ✓</p></div></details></li>
+</ol></div>
+</div>

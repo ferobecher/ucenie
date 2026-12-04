@@ -1,0 +1,14 @@
+<div class="chips"><span>Predmet: NOM, Numerická LA, Spracovanie exp. dát, Strojové učenie</span><span>Predpoklad: všetko</span></div>
+<div class="idea">
+<p><b>Materiály (tvoj odbor):</b> mriežkové vektory kryštálu tvoria bázu, Millerove indexy sú súradnice. Tenzor napätia a deformácie sú symetrické matice, hlavné napätia sú ich vlastné čísla. Hookov zákon pre anizotropný materiál je lineárne zobrazenie (matica tuhosti \(6\times6\)).</p>
+<p><b>Výpočty:</b> metóda konečných prvkov končí obrovskou sústavou \(Kx=f\) (LU / iteračné metódy). Fit nameraných dát = najmenšie štvorce. PCA = vlastné vektory kovariančnej matice.</p>
+<p><b>Kód:</b> NumPy <code>A @ B</code> je maticový súčin, <code>A * B</code> po prvkoch; <code>np.linalg.solve(A,b)</code>, <code>np.linalg.det</code>, <code>np.linalg.eig</code>; MATLAB <code>A\b</code>.</p>
+</div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="t13q1" data-a="b"><p class="qt">V NumPy je <code>A * B</code> pre dve 2D polia</p>
+<label><input type="radio" value="a">maticový súčin</label><label><input type="radio" value="b">súčin po prvkoch</label></div>
+<div class="q" data-id="t13q2" data-a="a"><p class="qt">Hlavné napätia v bode telesa sú</p>
+<label><input type="radio" value="a">vlastné čísla tenzora napätia</label><label><input type="radio" value="b">jeho diagonálne prvky v ľubovoľnej sústave</label><label><input type="radio" value="c">jeho determinant</label>
+<p class="why">Diagonála sa mení s otočením súradníc, vlastné čísla nie.</p></div>
+</div>

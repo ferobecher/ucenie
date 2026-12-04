@@ -1,0 +1,49 @@
+<div class="chips"><span>Predmet: LA, Spracovanie exp. dát</span><span>Predpoklad: T2, T5</span><a class="vid" href="https://youtu.be/eh6RswbhUqY">VŠB video: báza a riešiteľnosť</a></div>
+
+<h3>Prehľad</h3>
+<p>Dimenzia je počet vektorov v (ľubovoľnej) báze. Hodnosť matice je počet LN riadkov (= LN stĺpcov). Spolu dávajú úplný obraz o tom, ako vyzerá množina riešení sústavy.</p>
+
+<h3>Intuícia</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> dimenzia = <b>stupne voľnosti</b>, koľko nezávislých parametrov potrebuješ na opis prvku. Hodnosť = koľko „skutočnej informácie“ je v matici po odstránení duplicitných riadkov.</p>
+<p><b>Riešenie sústavy = offset + všetky no-op zmeny:</b> \(x=x_p+x_h\), kde \(x_p\) je jedno riešenie a \(x_h\) beží cez riešenia homogénnej sústavy (zmeny vstupu, ktoré výstup nezmenia).</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> „počet riadkov“ nie je hodnosť. Hodnosť je až po eliminácii, keď vypadnú závislé riadky.</p>
+</div>
+
+<h3>Teória</h3>
+<div class="df"><b>Dimenzia:</b> \(\dim\mathbb R^n=n\), \(\dim P_n=n+1\), \(\dim\mathbb R^{m\times n}=mn\), \(\dim\{o\}=0\).</div>
+<div class="df"><b>Hodnosť</b> \(h(A)\) = max. počet LN riadkov = max. počet LN stĺpcov = počet pivotov.</div>
+<div class="thm"><h4>Vety na zapamätanie</h4><ul>
+<li>\(h(A)=h(A^T)\); elementárne úpravy hodnosť nemenia; \(h(A)\le\min(m,n)\).</li>
+<li>Pre \(Ax=o\) s \(n\) neznámymi: \(\dim\{\text{riešení}\}=n-h(A)\).</li>
+<li>Všetky riešenia \(Ax=b\): \(x=x_p+t_1u_1+\dots+t_ku_k\), kde \(u_i\) je báza riešení \(Ax=o\), \(k=n-h(A)\).</li>
+<li>V \(n\)-rozmernom priestore: \(n\) LN vektorov je automaticky báza.</li>
+</ul></div>
+
+<h3>Riešený príklad</h3>
+<div class="ex"><h4>Všetky riešenia: \(x_1+2x_2-x_3+x_4=2,\;2x_1+4x_2+x_3+5x_4=7,\;x_1+2x_2+2x_3+4x_4=5\)</h4>
+<ol><li>\(R_2-2R_1\): \((0,0,3,3\,|\,3)\); \(R_3-R_1\): \((0,0,3,3\,|\,3)\). Tretí riadok vypadne.</li>
+<li>Redukovane: \(x_1+2x_2+2x_4=3\), \(x_3+x_4=1\). \(h=2\), \(n=4\) → 2 parametre: \(x_2=s,\;x_4=t\).</li>
+<li>\(x_3=1-t\), \(x_1=3-2s-2t\).</li>
+<li class="res">\(x=(3,0,1,0)+s(-2,1,0,0)+t(-2,0,-1,1)\)</li>
+<li>\(x_p=(3,0,1,0)\) je partikulárne riešenie, zvyšok je báza jadra (2D podpriestor).</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="t6q1" data-a="c"><p class="qt">\(\dim P_2\) (polynómy stupňa najviac 2) je</p>
+<label><input type="radio" value="a">2</label><label><input type="radio" value="b">∞</label><label><input type="radio" value="c">3</label>
+<p class="why">Báza \((1,x,x^2)\).</p></div>
+<div class="q" data-id="t6q2" data-a="a"><p class="qt">Matica typu \(3\times5\) má hodnosť najviac</p>
+<label><input type="radio" value="a">3</label><label><input type="radio" value="b">5</label><label><input type="radio" value="c">15</label>
+<p class="why">\(h\le\min(m,n)\).</p></div>
+<div class="q" data-id="t6q3" data-a="b"><p class="qt">\(Ax=o\) má 6 neznámych a \(h(A)=4\). Dimenzia priestoru riešení:</p>
+<label><input type="radio" value="a">4</label><label><input type="radio" value="b">2</label><label><input type="radio" value="c">6</label>
+<p class="why">\(n-h=6-4\).</p></div>
+<div class="q" data-id="t6q4" data-a="b"><p class="qt">Hodnosť \(\begin{pmatrix}1&2&3\\2&4&6\\1&0&1\end{pmatrix}\) je</p>
+<label><input type="radio" value="a">1</label><label><input type="radio" value="b">2</label><label><input type="radio" value="c">3</label>
+<p class="why">2. riadok = 2× prvý, tretí nie je násobkom prvého.</p></div>
+</div>
+
+<h3>Príklady</h3>
+<details><summary>1. Báza a dimenzia \(U=\{x\in\mathbb R^4: x_1+x_2+x_3+x_4=0\}\)</summary><div><p>Jedna rovnica, \(h=1\), \(\dim=4-1=3\). Voľné \(x_2,x_3,x_4\). <span class="res">Báza: \((-1,1,0,0),(-1,0,1,0),(-1,0,0,1)\); \(\dim U=3\).</span></p></div></details>
+<details><summary>2. Pre aké \(a\) má \(\begin{pmatrix}1&2&1\\2&a&2\\1&2&a\end{pmatrix}\) hodnosť menšiu než 3?</summary><div><p>\(\det=(a-1)(a-4)\). <span class="res">Pre \(a=1\) alebo \(a=4\) je \(h=2\), inak \(h=3\).</span></p></div></details>

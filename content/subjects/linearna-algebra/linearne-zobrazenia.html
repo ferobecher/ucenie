@@ -1,0 +1,53 @@
+<div class="chips"><span>Predmet: LA, počítačová grafika, mechanika (deformácie)</span><span>Predpoklad: T5, T6, M3 funkcia</span><a class="vid" href="https://youtu.be/N85FLL8NoMg">VŠB video: lineárne zobrazenia</a></div>
+
+<h3>Prehľad</h3>
+<p>Lineárne zobrazenie zachováva sčítanie a násobenie číslom. Je celé určené tým, kam pošle bázové vektory, a preto sa dá zapísať maticou. Jadro (nulový priestor) a obraz (obor hodnôt) sú dva podpriestory, ktoré o ňom povedia všetko podstatné.</p>
+
+<h3>Intuícia</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> čistá funkcia s vlastnosťou <code>f(a+b)==f(a)+f(b)</code> a <code>f(k*a)==k*f(a)</code>. Matica je jej kompletná <b>lookup tabuľka</b> na bázových vektoroch: \(j\)-tý stĺpec = \(f(e_j)\). Pre ostatné vstupy si výstup dopočítaš z linearity.</p>
+<p><b>Jadro</b> = vstupy, ktoré skončia v nule (informácia, ktorá sa stratí). <b>Obraz</b> = všetky výstupy, ktoré funkcia vie vrátiť.</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> \(x\mapsto x+1\) je v programovaní „jednoduchá“ funkcia, ale lineárna nie je: posúva nulu. Lineárne zobrazenie musí poslať \(o\mapsto o\).</p>
+</div>
+
+<h3>Teória</h3>
+<div class="df"><b>Lineárne zobrazenie</b> \(A:U\to V\): \(A(u+v)=Au+Av\) a \(A(\alpha u)=\alpha Au\) (princíp superpozície).</div>
+<div class="df"><b>Jadro</b> \(\ker A=\{u: Au=o\}\), <b>obraz</b> \(\operatorname{Im}A=\{Au: u\in U\}\) = lineárny obal stĺpcov matice.</div>
+<div class="df"><b>Zobrazenie zadané na báze:</b> ak \(A(b_i)=c_i\), tak matica \(A=C\,B^{-1}\), kde \(B\) má v stĺpcoch \(b_i\) a \(C\) má v stĺpcoch \(c_i\).</div>
+<div class="thm"><h4>Vety na zapamätanie</h4><ul>
+<li><b>Veta o dimenzii:</b> \(\dim\ker A+\dim\operatorname{Im}A=\dim U\).</li>
+<li>\(\dim\operatorname{Im}A=h(A)\). Báza obrazu = LN stĺpce matice.</li>
+<li>\(A\) je prosté \(\iff\ker A=\{o\}\).</li>
+<li>Vzor vektora \(w\): rieš sústavu \(Ax=w\) (riešenie = jeden vzor + jadro).</li>
+<li>Skladanie zobrazení = násobenie matíc.</li>
+</ul></div>
+
+<h3>Riešený príklad</h3>
+<div class="ex"><h4>\(A(x,y,z)=(x+y,\;y-z)\), \(A:\mathbb R^3\to\mathbb R^2\). Matica, jadro, obraz.</h4>
+<ol><li>Stĺpce = obrazy \(e_1,e_2,e_3\): \(A(1,0,0)=(1,0)\), \(A(0,1,0)=(1,1)\), \(A(0,0,1)=(0,-1)\). \(A=\begin{pmatrix}1&1&0\\0&1&-1\end{pmatrix}\).</li>
+<li>Jadro: \(x+y=0,\;y-z=0\Rightarrow y=t,z=t,x=-t\). \(\ker A=\langle(-1,1,1)\rangle\), dimenzia 1.</li>
+<li>Veta o dimenzii: \(\dim\operatorname{Im}A=3-1=2\), teda \(\operatorname{Im}A=\mathbb R^2\), báza napr. \((1,0),(1,1)\).</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="t7q1" data-a="b"><p class="qt">\(A:\mathbb R^3\to\mathbb R^2\), \(\dim\ker A=1\). Potom \(\dim\operatorname{Im}A=\)</p>
+<label><input type="radio" value="a">1</label><label><input type="radio" value="b">2</label><label><input type="radio" value="c">3</label>
+<p class="why">\(3-1=2\). Odčítavaš od dimenzie <b>definičného</b> priestoru.</p></div>
+<div class="q" data-id="t7q2" data-a="a"><p class="qt">Ktoré zobrazenie \(\mathbb R^2\to\mathbb R^2\) je lineárne?</p>
+<label><input type="radio" value="a">\((x,y)\mapsto(x+y,2x)\)</label><label><input type="radio" value="b">\((x,y)\mapsto(x+1,y)\)</label><label><input type="radio" value="c">\((x,y)\mapsto(x^2,y)\)</label><label><input type="radio" value="d">\((x,y)\mapsto(xy,0)\)</label>
+<p class="why">Lineárne sú len výrazy typu „konštanta × premenná“ bez absolútneho člena.</p></div>
+<div class="q" data-id="t7q3" data-a="c"><p class="qt">Stĺpce matice zobrazenia (v štandardných bázach) sú</p>
+<label><input type="radio" value="a">vektory jadra</label><label><input type="radio" value="b">vzory bázových vektorov</label><label><input type="radio" value="c">obrazy bázových vektorov</label></div>
+<div class="q" data-id="t7q4" data-a="a"><p class="qt">Matica otočenia roviny o 90° proti smeru hodín:</p>
+<label><input type="radio" value="a">\(\begin{pmatrix}0&-1\\1&0\end{pmatrix}\)</label><label><input type="radio" value="b">\(\begin{pmatrix}0&1\\-1&0\end{pmatrix}\)</label><label><input type="radio" value="c">\(\begin{pmatrix}1&0\\0&-1\end{pmatrix}\)</label>
+<p class="why">\(e_1=(1,0)\mapsto(0,1)\) je prvý stĺpec, \(e_2\mapsto(-1,0)\) druhý.</p></div>
+</div>
+
+<h3>Príklady</h3>
+<details><summary>1. (vzorová skúška VŠB) \(A(1,1,0)=(2,1,1),\;A(1,1,1)=(1,-1,1),\;A(0,1,0)=(1,2,0)\). Jadro a obraz.</summary><div>
+<p>\(A=CB^{-1}=\begin{pmatrix}1&1&-1\\-1&2&-2\\1&0&0\end{pmatrix}\), \(h=2\).</p>
+<p class="res">\(\ker A=\langle(0,1,1)\rangle\), dim 1; \(\operatorname{Im}A=\langle(2,1,1),(0,-3,1)\rangle\), dim 2 (\(1+2=3\) ✓)</p>
+<p>Rovnaký obraz dostaneš aj ako \(\langle(1,-1,1),(1,2,0)\rangle\); báza nie je jednoznačná.</p></div></details>
+<details><summary>2. Derivácia \(D:P_2\to P_2\). Matica v báze \((1,x,x^2)\), jadro, obraz.</summary><div>
+<p>\(D(1)=0,\;D(x)=1,\;D(x^2)=2x\) → stĺpce \((0,0,0),(1,0,0),(0,2,0)\).</p>
+<p class="res">\(D=\begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix}\); \(\ker D\) = konštanty (dim 1), \(\operatorname{Im}D=P_1\) (dim 2).</p></div></details>

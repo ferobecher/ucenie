@@ -1,0 +1,60 @@
+<div class="chips"><span>Predmet: LA, Numerická LA</span><span>Predpoklad: T1, T2</span><span>NumPy: <code>np.linalg.inv</code>, <code>scipy.linalg.lu</code></span><a class="vid" href="https://youtu.be/F1mBjgR_6vQ">VŠB video: inverzná matica</a></div>
+
+<h3>Prehľad</h3>
+<p>Inverzná matica \(A^{-1}\) „vráti“ účinok \(A\): \(A^{-1}A=AA^{-1}=I\). Počíta sa Gaussovou-Jordanovou elimináciou na \((A\,|\,I)\to(I\,|\,A^{-1})\). LU rozklad zapíše Gaussovu elimináciu ako súčin \(A=LU\).</p>
+
+<h3>Intuícia</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> \(A\) je <code>encode</code>, \(A^{-1}\) je <code>decode</code>. Existuje len vtedy, keď \(A\) nič nestráca (je prosté). Ak dva rôzne vstupy dávajú rovnaký výstup, decode nevie, ktorý vrátiť.</p>
+<p><b>LU rozklad</b> je cache: elimináciu urobíš raz (\(O(n^3)\)) a pre každú novú pravú stranu \(b\) už len dvakrát spätne dosádzaš (\(O(n^2)\)): \(Ly=b\), potom \(Ux=y\).</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> v praxi sa \(A^{-1}\) takmer nikdy nepočíta explicitne; rieši sa sústava (MATLAB <code>A\b</code>). Na skúške ju však počítať musíš.</p>
+</div>
+
+<h3>Teória</h3>
+<div class="df"><b>Regulárna matica</b> je štvorcová matica, ktorá má inverznú. Inak je <b>singulárna</b>.</div>
+<div class="df"><b>LU rozklad:</b> \(A=LU\), \(L\) dolná trojuholníková s jednotkami na diagonále (obsahuje multiplikátory eliminácie), \(U\) horná trojuholníková (výsledok eliminácie). Ak treba vymeniť riadky (nulový pivot), píšeme \(PA=LU\) s permutačnou maticou \(P\).</div>
+
+<div class="thm"><h4>Vety na zapamätanie</h4><ul>
+<li>Pre štvorcovú \(A\) typu \(n\times n\) sú ekvivalentné: \(A\) je regulárna \(\iff \det A\neq0 \iff h(A)=n \iff Ax=o\) má len triviálne riešenie.</li>
+<li>\((AB)^{-1}=B^{-1}A^{-1}\), \((A^T)^{-1}=(A^{-1})^T\), \((A^{-1})^{-1}=A\).</li>
+<li>\(\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\dfrac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\)</li>
+<li>Vždy urob skúšku \(A^{-1}A=I\) (aspoň jeden riadok).</li>
+</ul></div>
+
+<h3>Riešený príklad</h3>
+<div class="ex"><h4>Inverzia \(A=\begin{pmatrix}1&0&2\\2&1&0\\0&1&1\end{pmatrix}\)</h4>
+<ol><li>\(\left(\begin{array}{ccc|ccc}1&0&2&1&0&0\\2&1&0&0&1&0\\0&1&1&0&0&1\end{array}\right)\); \(R_2-2R_1\): \((0,1,-4\,|\,-2,1,0)\).</li>
+<li>\(R_3-R_2\): \((0,0,5\,|\,2,-1,1)\); \(R_3/5\): \((0,0,1\,|\,\tfrac25,-\tfrac15,\tfrac15)\).</li>
+<li>Nahor: \(R_2+4R_3\): \((0,1,0\,|\,-\tfrac25,\tfrac15,\tfrac45)\); \(R_1-2R_3\): \((1,0,0\,|\,\tfrac15,\tfrac25,-\tfrac25)\).</li>
+<li class="res">\(A^{-1}=\frac15\begin{pmatrix}1&2&-2\\-2&1&4\\2&-1&1\end{pmatrix}\)</li></ol>
+<h4>LU rozklad \(A=\begin{pmatrix}2&1&1\\4&3&3\\8&7&9\end{pmatrix}\)</h4>
+<ol><li>\(R_2-\mathbf{2}R_1\), \(R_3-\mathbf{4}R_1\): \(\begin{pmatrix}2&1&1\\0&1&1\\0&3&5\end{pmatrix}\); potom \(R_3-\mathbf{3}R_2\): \(U=\begin{pmatrix}2&1&1\\0&1&1\\0&0&2\end{pmatrix}\).</li>
+<li>Multiplikátory (tučné) zapíšeš pod diagonálu: \(L=\begin{pmatrix}1&0&0\\2&1&0\\4&3&1\end{pmatrix}\). Skúška: \(LU=A\) ✓.</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="t3q1" data-a="c"><p class="qt">\((AB)^{-1}=\)</p>
+<label><input type="radio" value="a">\(A^{-1}B^{-1}\)</label><label><input type="radio" value="b">\(AB\)</label><label><input type="radio" value="c">\(B^{-1}A^{-1}\)</label>
+<p class="why">Undo robíš v opačnom poradí: posledná operácia sa vracia prvá.</p></div>
+<div class="q" data-id="t3q2" data-a="a"><p class="qt">Štvorcová matica \(A\) má inverznú práve vtedy, keď</p>
+<label><input type="radio" value="a">\(\det A\neq0\)</label><label><input type="radio" value="b">všetky prvky sú nenulové</label><label><input type="radio" value="c">je symetrická</label>
+<p class="why">Napr. \(\begin{pmatrix}0&1\\1&0\end{pmatrix}\) má nuly a inverziu má; \(\begin{pmatrix}1&1\\1&1\end{pmatrix}\) je symetrická a nemá.</p></div>
+<div class="q" data-id="t3q3" data-a="b"><p class="qt">Pri LU rozklade je na pozícii (1,1) nula. Čo spravíš?</p>
+<label><input type="radio" value="a">rozklad neexistuje, koniec</label><label><input type="radio" value="b">vymením riadky a hľadám \(PA=LU\)</label><label><input type="radio" value="c">delím nulou a pokračujem</label>
+<p class="why">Presne to bolo na 1. zápočte (matica s \(a_{11}=0\)).</p></div>
+<div class="q" data-id="t3q4" data-a="b"><p class="qt">V matici \(L\) z LU rozkladu sú pod diagonálou</p>
+<label><input type="radio" value="a">prvky pôvodnej \(A\)</label><label><input type="radio" value="b">multiplikátory, ktorými sa odčítavali riadky</label><label><input type="radio" value="c">nuly</label>
+<p class="why">Ak si robil \(R_i-m\cdot R_j\), na pozíciu \((i,j)\) v \(L\) píšeš \(m\).</p></div>
+</div>
+
+<h3>Príklady</h3>
+<details><summary>1. (zo zápočtu) LU rozklad \(A=\begin{pmatrix}0&3&1\\-1&6&2\\2&-5&-2\end{pmatrix}\)</summary><div>
+<p>\(a_{11}=0\), preto vymeníme 1. a 2. riadok: \(P=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}\), \(PA=\begin{pmatrix}-1&6&2\\0&3&1\\2&-5&-2\end{pmatrix}\).</p>
+<p>\(R_3-(-2)R_1\): \((0,7,2)\). \(R_3-\tfrac73R_2\): \((0,0,2-\tfrac73)=(0,0,-\tfrac13)\).</p>
+<p class="res">\(PA=LU,\quad L=\begin{pmatrix}1&0&0\\0&1&0\\-2&\tfrac73&1\end{pmatrix},\;U=\begin{pmatrix}-1&6&2\\0&3&1\\0&0&-\tfrac13\end{pmatrix}\)</p>
+<p>Skúška 3. riadku: \(-2(-1,6,2)+\tfrac73(0,3,1)+(0,0,-\tfrac13)=(2,-5,-2)\) ✓.</p></div></details>
+<details><summary>2. (zo zápočtu) Inverzia tej istej \(A=\begin{pmatrix}0&3&1\\-1&6&2\\2&-5&-2\end{pmatrix}\)</summary><div>
+<p>\((A|I)\), najprv výmena \(R_1\leftrightarrow R_2\), potom eliminácia. \(\det A=-1\), takže výsledok má celé čísla.</p>
+<p class="res">\(A^{-1}=\begin{pmatrix}2&-1&0\\-2&2&1\\7&-6&-3\end{pmatrix}\)</p>
+<p>Skúška prvého riadku \(A\cdot A^{-1}\): \((0\cdot2+3\cdot(-2)+1\cdot7,\;\dots)=(1,0,0)\) ✓.</p></div></details>
+<details><summary>3. Inverzia \(\begin{pmatrix}2&1\\5&3\end{pmatrix}\) vzorcom</summary><div><p>\(ad-bc=6-5=1\). <span class="res">\(\begin{pmatrix}3&-1\\-5&2\end{pmatrix}\)</span></p></div></details>

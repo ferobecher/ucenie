@@ -1,0 +1,60 @@
+/** Časť hodnotenia, ktorej sa kapitola týka. */
+export type Tag = "z1" | "z2" | "sk";
+
+export type Chapter = {
+  /** URL a názov súboru s obsahom: content/subjects/<predmet>/<slug>.html */
+  slug: string;
+  title: string;
+  /** Body osnovy. Kým kapitola nemá obsah, zobrazia sa ako zoznam na odškrtávanie. */
+  topics: string[];
+  note?: string;
+  tag?: Tag;
+};
+
+/** Testy, písomky, zhrnutia. Nepočítajú sa do progresu kapitol. */
+export type Extra = { slug: string; title: string; about: string };
+
+export type Assessment = { id: string; name: string; max: number; min?: number; part: "zápočet" | "skúška" };
+
+export type SubjectContent = {
+  about: string;
+  /** Kapitola č. N sa učí v N-tom týždni semestra. */
+  weekly?: boolean;
+  chapters: Chapter[];
+  extras?: Extra[];
+  assessments?: Assessment[];
+  /** Minimum za celý zápočet a celú skúšku. */
+  min?: { zápočet?: number; skúška?: number };
+};
+
+export type Subject = {
+  slug: string;
+  code: string;
+  abbr: string;
+  name: string;
+  credits: number;
+  finish: "zápočet" | "klasifikovaný zápočet" | "zápočet a skúška";
+  hours: string;
+  optional?: boolean;
+};
+
+export type Semester = {
+  n: number;
+  subjects: Subject[];
+  /** Výučba a skúškové, ak je známy harmonogram. */
+  teaching?: [from: string, to: string];
+  exams?: [from: string, to: string];
+};
+
+export type EventKind = "skuska" | "zapocet" | "odovzdanie" | "ucenie" | "ine";
+
+export type CalendarEvent = {
+  id: string;
+  title: string;
+  date: string;
+  end?: string;
+  time?: string;
+  kind: EventKind;
+  subject?: string;
+  note?: string;
+};

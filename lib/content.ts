@@ -1,0 +1,126 @@
+import "server-only";
+import fs from "node:fs";
+import path from "node:path";
+import katex from "katex";
+import { type HTMLElement, NodeType, parse } from "node-html-parser";
+import { subjectContent } from "@/content/subjects";
+
+/**
+ * Číta kapitoly z content/subjects/<predmet>/<kapitola>.html.
+ * Formát je opísaný v CLAUDE.md. Chyba v obsahu zhodí build, takže sa rozbitá kapitola nenasadí.
+ */
+export type Question = { id: string; correct: string; text: string; options: { value: string; html: string }[]; why?: string };
+export type ExamItem = { html: string; max: number; after?: string; theory?: { correct: string[]; options: { value: string; html: string }[] } };
+export type Block =
+  | { type: "html"; html: string }
+  | { type: "quiz"; batch: boolean; questions: Question[] }
+  | { type: "variants"; variants: { name: string; html: string }[] }
+  | { type: "exam"; minutes: number; pass: number; items: ExamItem[] };
+
+const file = (subject: string, chapter: string) => path.join(process.cwd(), "content/subjects", subject, `${chapter}.html`);
+export const hasBody = (subject: string, chapter: string) => fs.existsSync(file(subject, chapter));
+
+const unescape = (s: string) => s.replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&");
+
+const cache = new Map<string, Block[]>();
+
+export function chapterBlocks(subject: string, chapter: string): Block[] | null {
+  const where = `${subject}/${chapter}`;
+  if (cache.has(where)) return cache.get(where)!;
+  if (!hasBody(subject, chapter)) return null;
+
+  // Vzorce najprv vybrať: obsahujú < a &, ktoré by HTML parser pokazil.
+  const math: string[] = [];
+  const raw = fs.readFileSync(file(subject, chapter), "utf8").replace(/\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]/g, (_, inline, display) => {
+    const tex = unescape(inline ?? display);
+    let html: string;
+    try {
+      html = katex.renderToString(tex, { displayMode: display !== undefined, throwOnError: true, strict: "ignore" });
+    } catch (e) {
+      throw new Error(`${where}: chybný vzorec ${tex}\n${(e as Error).message}`);
+    }
+    if (inline !== undefined && tex.includes("\\begin")) html = `<span class="mx-scroll">${html}</span>`;
+    math.push(html);
+    return `@@M${math.length - 1}@@`;
+  });
+  const fill = (s: string) => s.replace(/@@M(\d+)@@/g, (_, i) => math[+i]).trim();
+
+  const options = (el: HTMLElement) =>
+    el.querySelectorAll("label").map((l) => {
+      const input = l.querySelector("input");
+      const value = input?.getAttribute("value");
+      if (!input || !value) throw new Error(`${where}: odpoveď bez <input value>`);
+      input.remove();
+      return { value, html: fill(l.innerHTML) };
+    });
+
+  const question = (el: HTMLElement): Question => {
+    const id = el.getAttribute("data-id"), correct = el.getAttribute("data-a"), text = el.querySelector(".qt");
+    if (!id || !correct || !text) throw new Error(`${where}: otázke chýba data-id, data-a alebo .qt`);
+    const why = el.querySelector(".why");
+    const q = { id, correct, text: fill(text.innerHTML), options: options(el), why: why ? fill(why.innerHTML) : undefined };
+    if (!q.options.some((o) => o.value === correct)) throw new Error(`${where}: otázka ${id} nemá správnu odpoveď medzi možnosťami`);
+    return q;
+  };
+
+  const examItem = (li: HTMLElement): ExamItem => {
+    const max = Number(li.getAttribute("data-points"));
+    if (!max) throw new Error(`${where}: príkladu v simulácii chýba data-points`);
+    const th = li.querySelector(".theory");
+    if (!th) return { html: fill(li.innerHTML), max };
+    const theory = { correct: (th.getAttribute("data-correct") ?? "").split(","), options: options(th) };
+    const [html, after] = li.innerHTML.split(th.outerHTML);
+    return { html: fill(html), after: fill(after ?? ""), max, theory };
+  };
+
+  const blocks: Block[] = [];
+  let buffer = "";
+  const flush = () => {
+    if (buffer.trim()) blocks.push({ type: "html", html: fill(buffer) });
+    buffer = "";
+  };
+  for (const node of parse(raw).childNodes) {
+    const el = node.nodeType === NodeType.ELEMENT_NODE ? (node as HTMLElement) : null;
+    if (el?.classList.contains("quiz")) {
+      flush();
+      blocks.push({ type: "quiz", batch: el.getAttribute("data-mode") === "batch", questions: el.querySelectorAll(".q").map(question) });
+    } else if (el?.classList.contains("variants")) {
+      flush();
+      blocks.push({ type: "variants", variants: el.querySelectorAll(".sheet").map((s) => ({ name: s.getAttribute("data-name") ?? "", html: fill(s.innerHTML) })) });
+    } else if (el?.classList.contains("exam")) {
+      flush();
+      blocks.push({
+        type: "exam", minutes: Number(el.getAttribute("data-minutes")), pass: Number(el.getAttribute("data-pass")),
+        items: el.childNodes.filter((n): n is HTMLElement => n.nodeType === NodeType.ELEMENT_NODE).map(examItem),
+      });
+    } else buffer += node.toString();
+  }
+  flush();
+
+  const ids = blocks.flatMap((b) => (b.type === "quiz" ? b.questions.map((q) => q.id) : []));
+  if (new Set(ids).size !== ids.length) throw new Error(`${where}: dve otázky majú rovnaké data-id`);
+  cache.set(where, blocks);
+  return blocks;
+}
+
+export const questionIds = (subject: string, chapter: string) =>
+  (chapterBlocks(subject, chapter) ?? []).flatMap((b) => (b.type === "quiz" ? b.questions.map((q) => q.id) : []));
+
+/** Ľahký prehľad kapitol pre klientské komponenty. */
+export type ChapterInfo = { slug: string; n: number; title: string; ready: boolean; questions: string[]; topics: number; tag?: "z1" | "z2" | "sk" };
+export type SubjectInfo = { weekly: boolean; chapters: ChapterInfo[]; extras: { slug: string; title: string; about: string }[] };
+
+export function subjectInfo(slug: string): SubjectInfo | null {
+  const c = subjectContent[slug];
+  if (!c) return null;
+  return {
+    weekly: !!c.weekly,
+    chapters: c.chapters.map((x, i) => ({
+      slug: x.slug, n: i + 1, title: x.title, ready: hasBody(slug, x.slug), questions: questionIds(slug, x.slug), topics: x.topics.length, tag: x.tag,
+    })),
+    extras: c.extras ?? [],
+  };
+}
+
+export const allInfo = () =>
+  Object.fromEntries(Object.keys(subjectContent).map((slug) => [slug, subjectInfo(slug)!])) as Record<string, SubjectInfo>;
