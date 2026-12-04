@@ -1,10 +1,10 @@
-<p class="lead">Built exactly like the real exam from 13 June 2024 (you will find it in VŠB exam papers), with new numbers. 6 computational problems for 10 points each + a theory question (5 statements, exactly 2 true). Start the timer, solve on paper, then expand the solutions and mark yourself.</p>
+<p class="lead">Built exactly like the real exam from 13 June 2024 (you will find it in VŠB exam papers), with new numbers. 6 computational problems for 10 points each + a theory question (5 statements, exactly 2 true). Start the timer, solve on paper, then expand the solutions and mark yourself. The sample papers of this subject have another format (5 problems, 100 minutes and an oral part), you will find them in <a href="/predmet/linearna-algebra/vzorove-skusky">Sample exams</a>.</p>
 
 <ol class="exam" data-minutes="105" data-pass="21">
 <li data-points="10">Use Gaussian elimination to find all solutions of the system: \(x_1+x_2+x_3+x_4=4\), \(x_1+2x_2-x_3+x_4=3\), \(2x_1+x_2+x_3-x_4=3\), \(x_1-x_2+2x_3+x_4=3\).
 <details><summary>Solution</summary><div><p>Elimination leads to full rank (\(\det A=-9\neq0\)), the solution is unique.</p><p class="res">\(x=(1,1,1,1)\)</p></div></details></li>
 <li data-points="10">A linear mapping \(A:\mathbb R^3\to\mathbb R^3\) is given by the equalities \(A(1,0,0)=(1,2,1)\), \(A(1,1,0)=(2,3,1)\), \(A(1,1,1)=(1,1,0)\). Find all vectors that map to \(v=(2,3,1)\), and a basis of the kernel and of the range.
-<details><summary>Solution</summary><div><p>\(A(e_1)=(1,2,1)\); \(A(e_2)=A(1,1,0)-A(1,0,0)=(1,1,0)\); \(A(e_3)=A(1,1,1)-A(1,1,0)=(-1,-2,-1)\). \(A=\begin{pmatrix}1&1&-1\\2&1&-2\\1&0&-1\end{pmatrix}\), \(h=2\).</p><p class="res">Preimages of \(v\): \((1,1,0)+t(1,0,1)\); \(\ker A=\langle(1,0,1)\rangle\); \(\operatorname{Im}A=\langle(1,2,1),(1,1,0)\rangle\)</p></div></details></li>
+<details><summary>Solution</summary><div><p>\(A(e_1)=(1,2,1)\); \(A(e_2)=A(1,1,0)-A(1,0,0)=(1,1,0)\); \(A(e_3)=A(1,1,1)-A(1,1,0)=(-1,-2,-1)\). \(A=\begin{pmatrix}1&1&-1\\2&1&-2\\1&0&-1\end{pmatrix}\), \(h=2\).</p><p class="res">Preimages of \(v\): \((1,1,0)+t(1,0,1)\); \(N(A)=\langle(1,0,1)\rangle\); \(H(A)=\langle(1,2,1),(1,1,0)\rangle\)</p></div></details></li>
 <li data-points="10">A bilinear form \(B(x,y)=2x_1y_1+x_1y_2+x_2y_1+3x_2y_2\). Find its matrix with respect to the basis \(e_1=(1,1),\;e_2=(1,-1)\), show that it is symmetric, write down the induced quadratic form \(K\) and determine its definiteness.
 <details><summary>Solution</summary><div><p>\(b_{ij}=B(e_i,e_j)\): \(B(e_1,e_1)=7\), \(B(e_1,e_2)=2-1+1-3=-1\), \(B(e_2,e_1)=2+1-1-3=-1\), \(B(e_2,e_2)=2-1-1+3=3\).</p><p class="res">\(\begin{pmatrix}7&-1\\-1&3\end{pmatrix}\), symmetric, because \(B(e_1,e_2)=B(e_2,e_1)\); \(K(x)=2x_1^2+2x_1x_2+3x_2^2\); PD (\(D_1=2,\;D_2=5\))</p></div></details></li>
 <li data-points="10">Find the determinant of the matrix \(\begin{pmatrix}1&1&1&1\\1&2&2&2\\1&2&3&3\\1&2&3&4\end{pmatrix}\).
@@ -18,7 +18,7 @@
 <label><input type="checkbox" value="a">a) Every set of \(n\) vectors in \(\mathbb R^n\) is a basis of \(\mathbb R^n\).</label>
 <label><input type="checkbox" value="b">b) If a system of vectors is linearly independent, every part of it is linearly independent too.</label>
 <label><input type="checkbox" value="c">c) The rank of a matrix equals the number of its nonzero rows.</label>
-<label><input type="checkbox" value="d">d) For a linear mapping \(A:U\to V\), \(\dim\ker A+\dim\operatorname{Im}A=\dim U\) holds.</label>
+<label><input type="checkbox" value="d">d) For a linear mapping \(A:U\to V\), \(\dim N(A)+\dim H(A)=\dim U\) holds.</label>
 <label><input type="checkbox" value="e">e) A linear mapping can map the zero vector to a nonzero one.</label>
 </div>
 <details><summary>Explanation</summary><div><p>True: <b>b, d</b>. (a) they must be LI; (c) holds only in echelon form; (e) \(A(o)=A(0\cdot u)=0\cdot A(u)=o\).</p></div></details></li>

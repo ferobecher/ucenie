@@ -108,6 +108,20 @@ export const cs: Dict = {
     kinds: { eutectic: "eutektická", peritectic: "peritektická", eutectoid: "eutektoidní", peritectoid: "peritektoidní", modification: "změna modifikace" },
   },
 
+  la: {
+    own: "vlastní", size: "Velikost", hint: "Celá čísla, zlomky jako 1/2 nebo jedno desetinné místo.", next: "Další krok", result: "Výsledek", all: "Celý postup", again: "Od začátku",
+    second: "Druhá část: [L̃|I] na [I|L]", unknowns: "počet neznámých", none: "Soustava nemá řešení.", one: "Jedno řešení", many: (n: number) => `Nekonečně mnoho řešení, parametry: ${n}`,
+    singular: "Matice je singulární, vznikl nulový řádek a postup končí.", signs: (p: number, m: number, z: number) => `Na diagonále D jsou kladná čísla: ${p}, záporná: ${m}, nuly: ${z}.`,
+    kinds: { pd: "Pozitivně definitní", nd: "Negativně definitní", psd: "Pozitivně semidefinitní", nsd: "Negativně semidefinitní", ind: "Indefinitní", zero: "Nulová forma" },
+    map: "Zobrazení", matrix: "Matice", form: "Forma", maps: ["obecné", "souměrnost podle osy x", "souměrnost podle osy y", "souměrnost podle přímky y = x", "středová souměrnost", "otočení o 30°", "stejnolehlost 1,5", "zkosení", "projekce na osu x", "singulární matice"],
+    planeAlt: "Rovina, mřížka a jednotkový čtverec po zobrazení maticí", flat: "Rovina se zploštila na přímku nebo bod. Matice nemá inverzní.", flipped: "Záporný determinant: obrázek je převrácený.", area: (x: string) => `Obsahy se násobí číslem ${x}.`,
+    eigenAlt: "Vektor na jednotkové kružnici a jeho obraz", angle: "Úhel", eigenHit: (x: string) => `Ax leží na přímce x: vlastní vektor, λ = ${x}`, eigenMiss: "Ax má jiný směr než x. Otáčej dál.", eigenNone: "Reálná vlastní čísla neexistují, každý směr se otočí.",
+    coordsAlt: "Dva bázové vektory a vektor rozložený do jejich směrů", dependent: "Vektory jsou závislé, netvoří bázi.", gramAlt: "Projekce druhého vektoru na první a kolmý zbytek", gramCheck: "kontrola",
+    surfaceAlt: "Graf kvadratické formy dvou proměnných", view: "Pohled",
+    gershAlt: "Geršgorinovy kruhy v komplexní rovině", center: "střed", radius: "poloměr", gershNote: "Oranžové body jsou skutečná vlastní čísla:", gershIn: "Nula leží v některém kruhu, proto kruhy o regularitě nerozhodnou.", gershOut: "Nula neleží v žádném kruhu, matice je regulární.", gershSym: "Matice je symetrická, stačí intervaly na reálné ose.",
+    fernAlt: "Kapradina z bodů, kterou vytvořila čtyři jednoduchá zobrazení", points: "Počet bodů", fern: ["85 %: malé otočení a zmenšení", "7 %: levý lístek", "7 %: pravý lístek", "1 %: stonek"],
+    wireAlt: "Průhyb vodiče mezi dvěma sloupy", parts: "Počet dílků", equations: (n: number) => `počet rovnic: ${n}`, wireLength: "Délka vodiče",
+  },
   tasks: {
     version: "Zadání", elongation: "prodloužení", parallel: "Rovnoběžka", hit: "Prochází bodem lomu.", miss: "Posuň ji do bodu lomu.",
     tensileAlt: (n) => `Tahový diagram ${n}, síla podle prodloužení`, tensileNote: "Křivka je odměřená z obrázku v zadání, ΔL se proto může od tvého odečtu lišit o několik setin milimetru.",

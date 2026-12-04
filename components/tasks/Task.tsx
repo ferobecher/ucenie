@@ -10,6 +10,19 @@ const views = {
   program3: dynamic(() => import("./Program3")),
   ira: dynamic(() => import("./Ira")),
   pearlite: dynamic(() => import("./Pearlite")),
+  system: dynamic(() => import("./Elimination").then((m) => m.System)),
+  inverse: dynamic(() => import("./Elimination").then((m) => m.Inverse)),
+  lu: dynamic(() => import("./Elimination").then((m) => m.Lu)),
+  det: dynamic(() => import("./Elimination").then((m) => m.Det)),
+  congruence: dynamic(() => import("./Elimination").then((m) => m.Congruence)),
+  plane: dynamic(() => import("./Plane").then((m) => m.Plane)),
+  eigen: dynamic(() => import("./Plane").then((m) => m.Eigen)),
+  coords: dynamic(() => import("./Plane").then((m) => m.Coords)),
+  gram: dynamic(() => import("./Plane").then((m) => m.Gram)),
+  surface: dynamic(() => import("./Surface").then((m) => m.Surface)),
+  gershgorin: dynamic(() => import("./Gershgorin").then((m) => m.Gershgorin)),
+  fern: dynamic(() => import("./Applied").then((m) => m.Fern)),
+  wire: dynamic(() => import("./Applied").then((m) => m.Wire)),
 } satisfies Record<TaskName, unknown>;
 
 export function Task({ name, caption }: { name: TaskName; caption?: string }) {

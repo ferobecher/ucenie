@@ -4,6 +4,14 @@
 <p><b>Computation:</b> the finite element method ends in a huge system \(Kx=f\) (LU / iterative methods). Fitting measured data = least squares. PCA = eigenvectors of the covariance matrix.</p>
 <p><b>Code:</b> in NumPy <code>A @ B</code> is the matrix product, <code>A * B</code> is element-wise; <code>np.linalg.solve(A,b)</code>, <code>np.linalg.det</code>, <code>np.linalg.eig</code>; MATLAB <code>A\b</code>.</p>
 </div>
+<h3>Examples from the opening lecture</h3>
+<p><b>Geometry.</b> The fern appears when one point is shrunk, turned and shifted again and again. Chance decides which of the four maps is used. Try switching some off.</p>
+<figure class="task" data-n="fern"><figcaption>Three maps are a scaling matrix times a rotation matrix plus a shift, the stem is made by the matrix \(\begin{pmatrix}0&0\\0&0.15\end{pmatrix}\).</figcaption></figure>
+<p><b>Sag of a wire.</b> We split a wire between poles 12 m apart into parts of length \(h\). The balance of forces at every point gives one linear equation. The system has non-zero entries only on three diagonals, just like in the finite element method.</p>
+<figure class="task" data-n="wire"><figcaption>For 6 parts and \(G/P=0.0278\) you get the same as in the lecture: length 12.054 m.</figcaption></figure>
+<p><b>Transport.</b> Three suppliers (100, 300 and 50 tonnes) serve four customers (100, 170, 100 and 80 tonnes) along eight routes. Seven equations have rank 6, so the solution has two parameters and the cheapest one can be chosen.</p>
+<p><b>Search.</b> A recipe is a vector, its entries are the counts of keywords. The query is a vector too and the best recipe is the one at the smallest angle to it, with the largest cosine.</p>
+
 <h3>Mini-test</h3>
 <div class="quiz">
 <div class="q" data-id="t13q1" data-a="b"><p class="qt">In NumPy, for two 2D arrays, <code>A * B</code> is</p>

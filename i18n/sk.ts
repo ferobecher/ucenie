@@ -107,6 +107,20 @@ export const sk = {
     kinds: { eutectic: "eutektická", peritectic: "peritektická", eutectoid: "eutektoidná", peritectoid: "peritektoidná", modification: "zmena modifikácie" },
   },
 
+  la: {
+    own: "vlastné", size: "Veľkosť", hint: "Celé čísla, zlomky ako 1/2 alebo jedno desatinné miesto.", next: "Ďalší krok", result: "Výsledok", all: "Celý postup", again: "Od začiatku",
+    second: "Druhá časť: [L̃|I] na [I|L]", unknowns: "počet neznámych", none: "Sústava nemá riešenie.", one: "Jedno riešenie", many: (n: number) => `Nekonečne veľa riešení, parametre: ${n}`,
+    singular: "Matica je singulárna, vznikol nulový riadok a postup sa končí.", signs: (p: number, m: number, z: number) => `Na diagonále D sú kladné čísla: ${p}, záporné: ${m}, nuly: ${z}.`,
+    kinds: { pd: "Pozitívne definitná", nd: "Negatívne definitná", psd: "Pozitívne semidefinitná", nsd: "Negatívne semidefinitná", ind: "Indefinitná", zero: "Nulová forma" },
+    map: "Zobrazenie", matrix: "Matica", form: "Forma", maps: ["všeobecné", "súmernosť podľa osi x", "súmernosť podľa osi y", "súmernosť podľa priamky y = x", "stredová súmernosť", "otočenie o 30°", "rovnoľahlosť 1,5", "skosenie", "projekcia na os x", "singulárna matica"],
+    planeAlt: "Rovina, mriežka a jednotkový štvorec po zobrazení maticou", flat: "Rovina sa splasla na priamku alebo bod. Matica nemá inverznú.", flipped: "Záporný determinant: obrázok je prevrátený.", area: (x: string) => `Obsahy sa násobia číslom ${x}.`,
+    eigenAlt: "Vektor na jednotkovej kružnici a jeho obraz", angle: "Uhol", eigenHit: (x: string) => `Ax leží na priamke x: vlastný vektor, λ = ${x}`, eigenMiss: "Ax má iný smer ako x. Otáčaj ďalej.", eigenNone: "Reálne vlastné čísla neexistujú, každý smer sa otočí.",
+    coordsAlt: "Dva bázové vektory a vektor rozložený do ich smerov", dependent: "Vektory sú závislé, netvoria bázu.", gramAlt: "Projekcia druhého vektora na prvý a kolmý zvyšok", gramCheck: "kontrola",
+    surfaceAlt: "Graf kvadratickej formy dvoch premenných", view: "Pohľad",
+    gershAlt: "Geršgorinove kruhy v komplexnej rovine", center: "stred", radius: "polomer", gershNote: "Oranžové body sú skutočné vlastné čísla:", gershIn: "Nula leží v niektorom kruhu, preto kruhy o regularite nerozhodnú.", gershOut: "Nula neleží v žiadnom kruhu, matica je regulárna.", gershSym: "Matica je symetrická, stačia intervaly na reálnej osi.",
+    fernAlt: "Papraď z bodov, ktorú vytvorili štyri jednoduché zobrazenia", points: "Počet bodov", fern: ["85 %: malé otočenie a zmenšenie", "7 %: ľavý lístok", "7 %: pravý lístok", "1 %: stonka"],
+    wireAlt: "Priehyb drôtu medzi dvoma stĺpmi", parts: "Počet dielikov", equations: (n: number) => `počet rovníc: ${n}`, wireLength: "Dĺžka drôtu",
+  },
   tasks: {
     version: "Zadanie", elongation: "predĺženie", parallel: "Rovnobežka", hit: "Prechádza bodom lomu.", miss: "Posuň ju do bodu lomu.",
     tensileAlt: (n: number) => `Ťahový diagram ${n}, sila podľa predĺženia`, tensileNote: "Krivka je odmeraná z obrázka v zadaní, ΔL sa preto môže od tvojho odčítania líšiť o niekoľko stotín milimetra.",

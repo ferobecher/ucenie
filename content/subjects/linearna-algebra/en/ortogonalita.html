@@ -12,8 +12,12 @@
 </div>
 
 <h3>Theory</h3>
+<div class="df"><b>An inner product in general</b> is a symmetric bilinear form \((u,v)\) whose quadratic form \((u,u)\) is positive definite. In \(\mathbb R^n\) every symmetric positive definite matrix gives one: \((x,y)_A=x^TAy\). For \(A=I\) it is the usual (Euclidean) product. This whole chapter holds for every inner product, just use the given one everywhere.</div>
 <div class="df"><b>The dot product in \(\mathbb R^n\):</b> \(u\cdot v=\sum u_iv_i\). <b>Norm</b> \(\|u\|=\sqrt{u\cdot u}\). \(u\perp v\iff u\cdot v=0\).</div>
 <div class="df"><b>Projection</b> of \(u\) onto \(v\): \(\dfrac{u\cdot v}{v\cdot v}\,v\).</div>
+<div class="df"><b>Angle and other norms:</b> \(\cos\varphi=\dfrac{(u,v)}{\|u\|\|v\|}\). Length can be measured in other ways too: \(\|x\|_1=|x_1|+\dots+|x_n|\), \(\|x\|_\infty=\max|x_i|\).</div>
+<div class="df"><b>Coordinates in an orthogonal basis</b> need no system: \(x=\sum x_ie_i\), where \(x_i=\dfrac{(x,e_i)}{(e_i,e_i)}\). In an orthonormal basis it is just \((x,e_i)\).</div>
+<div class="df"><b>The orthogonal complement</b> \(U^\perp\) consists of all vectors perpendicular to the whole of \(U\). We have \(\mathbb R^n=U\oplus U^\perp\), so every vector splits in exactly one way into its projection and a perpendicular rest.</div>
 <div class="df"><b>Gram-Schmidt:</b> \(u_1=v_1\); \(u_k=v_k-\sum_{j\lt k}\dfrac{v_k\cdot u_j}{u_j\cdot u_j}u_j\). Normalisation: \(e_k=u_k/\|u_k\|\).</div>
 <div class="df"><b>Orthogonal projection</b> of \(b\) onto \(W=\langle w_1,\dots,w_k\rangle\): \(p=W c\), where \(W^TWc=W^Tb\) (normal equations). The difference \(b-p\perp W\).</div>
 <div class="thm"><h4>Theorems to remember</h4><ul>
@@ -23,6 +27,8 @@
 <li>Vectors perpendicular to \(a,b,\dots\) = solutions of the homogeneous system with rows \(a,b,\dots\)</li>
 <li>Least squares for \(Ax\approx b\): \(A^TA\hat x=A^Tb\).</li>
 </ul></div>
+
+<figure class="task" data-n="gram"><figcaption>One step of the Schmidt process. Drag the vectors: the red projection is the part of \(f_2\) already in the direction of \(e_1\), the green rest is perpendicular to it.</figcaption></figure>
 
 <h3>Worked example</h3>
 <div class="ex"><h4>Gram-Schmidt on \(v_1=(1,1,0),\;v_2=(1,0,1),\;v_3=(0,1,1)\)</h4>
@@ -46,3 +52,7 @@
 <p class="why">The basis is already orthogonal: \(\tfrac{4}{2}(1,0,1)+\tfrac21(0,1,0)=(2,2,2)\). The difference \((-1,0,1)\) is perpendicular to both ✓.</p></div>
 </div>
 <details><summary>Example (VŠB sample exam): all vectors in \(\mathbb R^4\) perpendicular to \((1,2,3,4),(4,3,2,1),(1,1,1,1)\)</summary><div><p>Solve \(Ax=o\) with these rows. <span class="res">\(s(1,-2,1,0)+t(2,-3,0,1)\)</span>, a two-dimensional subspace.</p></div></details>
+<details><summary>(from class) Is \((u,v)=4u_1v_1+2u_1v_2+2u_2v_1+3u_2v_2\) an inner product in \(\mathbb R^2\)?</summary><div><p>The matrix \(\begin{pmatrix}4&2\\2&3\end{pmatrix}\) is symmetric. \(4u_1^2+4u_1u_2+3u_2^2=(2u_1+u_2)^2+2u_2^2\) is positive for \(u\neq o\).</p><p class="res">Yes</p></div></details>
+<details><summary>(from class) Orthogonalise \(f_1=(0,0,1)\), \(f_2=(0,1,1)\), \(f_3=(1,2,1)\) in the product \((x,y)=3x_1y_1+4x_2y_2+x_3y_3\)</summary><div><p>\(e_1=f_1\), \((e_1,e_1)=1\). \((f_2,e_1)=1\), \(e_2=f_2-e_1=(0,1,0)\), \((e_2,e_2)=4\). \((f_3,e_1)=1\), \((f_3,e_2)=4\cdot2=8\), \(e_3=f_3-e_1-\tfrac84e_2\).</p><p class="res">\((0,0,1),\,(0,1,0),\,(1,0,0)\)</p></div></details>
+<details><summary>(from class) Coordinates of \(x=(3,4,5)\) in the orthogonal basis \((1,-1,1)\), \((1,1,0)\), \((-\tfrac12,\tfrac12,1)\)</summary><div><p>\(x_1=\tfrac{3-4+5}{3}\), \(x_2=\tfrac{3+4}{2}\), \(x_3=\tfrac{-3/2+2+5}{3/2}\).</p><p class="res">\([x]_E=\left(\tfrac43,\tfrac72,\tfrac{11}3\right)\)</p></div></details>
+<details><summary>(problem book) Projection of \(u=(1,2,1)\) onto the plane \(\langle v,w\rangle\), \(v=(-1,2,1)\), \(w=(1,0,-1)\)</summary><div><p>We look for \(x=k_1v+k_2w\) with \((u-x)\perp v,w\): \(6k_1-2k_2=4\), \(-2k_1+2k_2=0\), so \(k_1=k_2=1\).</p><p class="res">\(x=(0,2,0)\), the rest \((1,0,1)\) is perpendicular to the plane</p></div></details>

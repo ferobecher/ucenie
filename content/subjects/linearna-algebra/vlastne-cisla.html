@@ -13,6 +13,9 @@
 <h3>Teória</h3>
 <div class="df"><b>Postup:</b> (1) \(\det(A-\lambda I)=0\) → \(\lambda\); (2) pre každé \(\lambda\) rieš \((A-\lambda I)v=o\); vlastné vektory = nenulové riešenia.</div>
 <div class="df"><b>Diagonalizácia:</b> ak má \(A\) \(n\) LN vlastných vektorov (stĺpce \(P\)), tak \(A=PDP^{-1}\), \(D\) = diagonála vlastných čísel.</div>
+<div class="df"><b>Spektrum</b> \(\sigma(A)\) je množina všetkých vlastných čísel, aj komplexných. Podobné matice majú rovnaké spektrum.</div>
+<div class="df"><b>Geršgorinova veta</b> odhadne vlastné čísla bez počítania (býva na skúške). Ku každému riadku nakresli kruh so stredom \(a_{ii}\) a polomerom \(r_i=\sum_{j\neq i}|a_{ij}|\). Všetky vlastné čísla ležia v zjednotení kruhov. Pre reálnu symetrickú maticu stačia intervaly \(\langle a_{ii}-r_i,\,a_{ii}+r_i\rangle\). Keď 0 neleží v žiadnom kruhu, matica je regulárna.</div>
+<div class="df"><b>Spektrálny rozklad</b> symetrickej matice: \(A=UDU^T\), v stĺpcoch \(U\) sú ortonormálne vlastné vektory. Potom \(A^k=UD^kU^T\) a pre pozitívne definitnú aj \(\sqrt A=U\sqrt D\,U^T\). Znamienka vlastných čísel klasifikujú kvadratickú formu.</div>
 <div class="thm"><h4>Vety na zapamätanie</h4><ul>
 <li>\(\sum\lambda_i=\operatorname{tr}A\) (súčet diagonály), \(\prod\lambda_i=\det A\). Skvelá kontrola!</li>
 <li>\(0\) je vlastné číslo \(\iff A\) je singulárna.</li>
@@ -20,7 +23,11 @@
 <li>Vlastné vektory k rôznym \(\lambda\) sú LN; \(n\) rôznych \(\lambda\) → diagonalizovateľná.</li>
 <li>Reálna symetrická matica: všetky \(\lambda\) reálne, vlastné vektory sa dajú zvoliť ortonormálne (\(A=QDQ^T\)).</li>
 <li>Vlastný vektor je určený až na nenulový násobok: píš \(t\,v,\;t\neq0\).</li>
+<li>Rovnaké vlastné vektory má aj \(A^{-1}\) (čísla \(1/\lambda\)), \(A^k\) (čísla \(\lambda^k\)) a \(A-cI\) (čísla \(\lambda-c\)).</li>
+<li>Pri násobení symetrickou maticou sa jednotková kružnica zmení na elipsu s polosami \(|\lambda_1|,|\lambda_2|\) a obsahy sa násobia \(|\det A|\).</li>
 </ul></div>
+
+<figure class="task" data-n="eigen"><figcaption>Otáčaj modrý vektor, kým jeho obraz nepadne na tú istú priamku. Pri symetrickej matici sú to osi elipsy.</figcaption></figure>
 
 <h3>Riešený príklad</h3>
 <div class="ex"><h4>\(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\)</h4>
@@ -28,6 +35,10 @@
 <li>Kontrola: \(1+3=4=\operatorname{tr}A\), \(1\cdot3=3=\det A\) ✓.</li>
 <li>\(\lambda=1\): \(\begin{pmatrix}1&1\\1&1\end{pmatrix}v=o\Rightarrow v=t(-1,1)\). \(\lambda=3\): \(\begin{pmatrix}-1&1\\1&-1\end{pmatrix}v=o\Rightarrow v=t(1,1)\).</li>
 <li class="res">\(\lambda_1=1,\;v_1=t(-1,1)\); \(\lambda_2=3,\;v_2=t(1,1)\), \(t\neq0\). Sú kolmé (symetrická matica).</li></ol></div>
+
+<h3>Skús si to: Geršgorinove kruhy</h3>
+<p>Nakresli kruhy na papier, potom porovnaj. Zadanie 1 je zo vzorovej skúšky, 2 z prednášky, ostatné zo zbierky.</p>
+<figure class="task" data-n="gershgorin"><figcaption>Do polomeru sa počítajú absolútne hodnoty prvkov riadka okrem diagonály, pri komplexnom čísle jeho vzdialenosť od nuly.</figcaption></figure>
 
 <h3>Mini-test</h3>
 <div class="quiz">
@@ -43,3 +54,7 @@
 </div>
 <details><summary>Príklad: \(A=\begin{pmatrix}2&0&0\\1&3&0\\0&1&4\end{pmatrix}\)</summary><div><p>Trojuholníková → \(\lambda=2,3,4\). <span class="res">\(\lambda=2: t(2,-2,1)\); \(\lambda=3: t(0,-1,1)\); \(\lambda=4: t(0,0,1)\)</span></p></div></details>
 <details><summary>Príklad (vzorová skúška VŠB): \(A=\begin{pmatrix}0&0&0\\0&0&1\\0&1&0\end{pmatrix}\)</summary><div><p>Char. polynóm \(-\lambda^3+\lambda\). <span class="res">\(\lambda=1: t(0,1,1)\); \(\lambda=0: t(1,0,0)\); \(\lambda=-1: t(0,-1,1)\)</span></p></div></details>
+<details><summary>(vzorová skúška) \(M=\begin{pmatrix}2&8\\2&2\end{pmatrix}\)</summary><div><p>\((2-\lambda)^2-16=0\Rightarrow2-\lambda=\pm4\). Kontrola: \(6-2=4=\operatorname{tr}M\).</p><p class="res">\(\lambda=6: t(2,1)\); \(\lambda=-2: t(-2,1)\), \(t\neq0\)</p></div></details>
+<details><summary>(vzorová skúška) Vlastné čísla \(M=\begin{pmatrix}1&-2&0\\-4&-1&-4\\2&2&3\end{pmatrix}\)</summary><div><p>Rozvoj \(|M-\lambda I|\) podľa 1. riadka: \((1-\lambda)\big[(-1-\lambda)(3-\lambda)+8\big]+2\big[-4(3-\lambda)+8\big]\) \(=(1-\lambda)(\lambda^2-2\lambda+5)+8\lambda-8\) \(=(1-\lambda)(\lambda^2-2\lambda-3)\). Spoločný činiteľ \((1-\lambda)\) neroznásobuj.</p><p class="res">\(\sigma(M)=\{-1,1,3\}\)</p></div></details>
+<details><summary>(zo zbierky) Je \(v_1=(1,1,2)\) alebo \(v_3=(2,0,1)\) vlastným vektorom \(A=\begin{pmatrix}1&0&1\\0&1&1\\2&2&1\end{pmatrix}\)?</summary><div><p>Netreba hľadať vlastné čísla, stačí násobiť: \(Av_1=(3,3,6)=3v_1\), \(Av_3=(3,1,5)\), to nie je násobok \(v_3\).</p><p class="res">\(v_1\) áno (\(\lambda=3\)), \(v_3\) nie</p></div></details>
+<details><summary>Nájdi \(\sqrt A\) pre \(A=\begin{pmatrix}5&4\\4&5\end{pmatrix}\)</summary><div><p>\(\lambda=9\) so smerom \((1,1)\), \(\lambda=1\) so smerom \((1,-1)\), \(U=\tfrac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}\). \(\sqrt A=U\begin{pmatrix}3&0\\0&1\end{pmatrix}U^T\).</p><p class="res">\(\sqrt A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\), skúška umocnením ✓</p></div></details>

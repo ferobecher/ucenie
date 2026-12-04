@@ -1,5 +1,8 @@
-/** Zadania z cvičení Náuky o materiáloch. Kreslia a počítajú ich komponenty v components/tasks. */
-export const taskNames = ["tensile", "miller", "program3", "ira", "pearlite"] as const;
+/** Interaktívne úlohy v kapitolách, kreslia ich komponenty v components/tasks. Zadania Náuky o materiáloch sú nižšie, Lineárna algebra počíta v lib/la.ts. */
+export const taskNames = [
+  "tensile", "miller", "program3", "ira", "pearlite",
+  "system", "inverse", "lu", "det", "congruence", "plane", "eigen", "coords", "gram", "surface", "gershgorin", "fern", "wire",
+] as const;
 export type TaskName = (typeof taskNames)[number];
 
 /** Program 1: d0 = 4 mm, L0 = 20 mm. Sily v N, k je sklon pružnej časti v N/mm, p sú body krivky [predĺženie, sila] odmerané zo zadania. */

@@ -18,6 +18,7 @@ Stránka je v troch jazykoch: `/sk`, `/cs`, `/en`. Originál je slovenský, osta
 - `content/GRAFY.md`: ako napísať graf do kapitoly. Kreslí ich `components/PlotView.tsx` (Mafs), sťahuje sa až pri grafe.
 - `lib/phase.ts` a `components/Phase.tsx`: fázové diagramy s pákovým pravidlom. `components/Cell.tsx`: roviny a smery v kubickej bunke. `lib/drawings.ts`: nehybné kresby (SVG), ich texty sú v `i18n/drawings.ts`. Použitie je v `content/GRAFY.md`.
 - `components/tasks/`: interaktívne úlohy z cvičení (Programy 1 až 3, IRA diagram, podiel perlitu). Zadania sú v `lib/tasks.ts` a `lib/program3.ts`, riešenia sa počítajú.
+- `lib/la.ts`: presné počítanie so zlomkami a školské postupy Lineárnej algebry po krokoch (sústava, inverzia, AP = LU, determinant, kongruencie). Kreslí ich `components/tasks/Elimination.tsx`, obrázky v rovine stoja na `components/tasks/Board.tsx`. V predmete platí školské značenie: `P_n` je stupeň menší než n, `N(A)` a `H(A)` sú jadro a obraz.
 - `content/videos.ts`: videá ku kapitolám, prvé je hlavné.
 - `content/sources.ts`: z akých školských a nahratých materiálov vznikol predmet a každá kapitola, s odhadom percent. Prehľad je na strane predmetu, riadok hore v kapitole.
 - `i18n/sk.ts`, `cs.ts`, `en.ts`: texty stránky. `names.ts`: názvy predmetov, termínov a hodnotení. `outlines-cs.ts`, `outlines-en.ts`: preložené osnovy.

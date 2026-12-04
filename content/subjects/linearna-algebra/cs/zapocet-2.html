@@ -8,7 +8,7 @@
 <li>Najděte souřadnice polynomu \(p=3x^2+x+2\) vzhledem k bázi \(B=(x^2+1,\;x+1,\;x^2+x)\).
 <details><summary>Řešení</summary><div><p>\(a(x^2+1)+b(x+1)+c(x^2+x)=(a+c)x^2+(b+c)x+(a+b)\). Tedy \(a+c=3,\;b+c=1,\;a+b=2\). Součet: \(a+b+c=3\Rightarrow a=2,b=0,c=1\).</p><p class="res">\([p]_B=(2,0,1)\)</p></div></details></li>
 <li>Lineární zobrazení \(A:\mathbb R^3\to\mathbb R^2\) je dáno předpisem \(A(x,y,z)=(x+2y-z,\;2x+4y-2z)\). Určete matici zobrazení, bázi a dimenzi jádra a oboru hodnot.
-<details><summary>Řešení</summary><div><p>\(A=\begin{pmatrix}1&2&-1\\2&4&-2\end{pmatrix}\), 2. řádek = 2× první, \(h=1\). Jádro: \(x+2y-z=0\).</p><p class="res">\(\ker A=\langle(-2,1,0),(1,0,1)\rangle\), dim 2; \(\operatorname{Im}A=\langle(1,2)\rangle\), dim 1. Kontrola \(2+1=3\) ✓</p></div></details></li>
+<details><summary>Řešení</summary><div><p>\(A=\begin{pmatrix}1&2&-1\\2&4&-2\end{pmatrix}\), 2. řádek = 2× první, \(h=1\). Jádro: \(x+2y-z=0\).</p><p class="res">\(N(A)=\langle(-2,1,0),(1,0,1)\rangle\), dim 2; \(H(A)=\langle(1,2)\rangle\), dim 1. Kontrola \(2+1=3\) ✓</p></div></details></li>
 <li>Určete hodnotu determinantu matice \(\begin{pmatrix}1&0&2&1\\2&1&0&3\\0&1&1&1\\1&2&0&1\end{pmatrix}\).
 <details><summary>Řešení</summary><div><p>\(R_2-2R_1\), \(R_4-R_1\), rozvoj podle 1. sloupce, potom 3×3 Sarrusem.</p><p class="res">\(\det=-10\)</p></div></details></li>
 <li>Napište matici kvadratické formy \(Q(x)=x_1^2+4x_1x_2+2x_2^2+2x_2x_3+x_3^2\) a určete její typ (definitnost).
@@ -23,7 +23,7 @@
 <li>Určete souřadnice vektoru \(v=(1,2,3)\) vzhledem k bázi \(F=((1,1,0),(0,1,1),(1,0,1))\).
 <details><summary>Řešení</summary><div><p>\(a+c=1,\;a+b=2,\;b+c=3\Rightarrow a+b+c=3\).</p><p class="res">\([v]_F=(0,2,1)\)</p></div></details></li>
 <li>Lineární zobrazení \(A:\mathbb R^3\to\mathbb R^2\) je zadáno pomocí rovností \(A(1,0,1)=(1,2)\), \(A(0,1,1)=(0,1)\), \(A(1,1,0)=(1,1)\). Určete matici \(A\), \(A(1,2,3)\) a všechny vektory, které se zobrazí na \((2,3)\).
-<details><summary>Řešení</summary><div><p>\(A=CB^{-1}=\begin{pmatrix}1&0&0\\1&0&1\end{pmatrix}\) (zkontroluj na zadaných vektorech). \(A(1,2,3)=(1,4)\). Vzor: \(x=2,\;x+z=3\), \(y\) volné.</p><p class="res">\(A(1,2,3)=(1,4)\); vzory \((2,t,1),\;t\in\mathbb R\); \(\ker A=\langle(0,1,0)\rangle\)</p></div></details></li>
+<details><summary>Řešení</summary><div><p>\(A=CB^{-1}=\begin{pmatrix}1&0&0\\1&0&1\end{pmatrix}\) (zkontroluj na zadaných vektorech). \(A(1,2,3)=(1,4)\). Vzor: \(x=2,\;x+z=3\), \(y\) volné.</p><p class="res">\(A(1,2,3)=(1,4)\); vzory \((2,t,1),\;t\in\mathbb R\); \(N(A)=\langle(0,1,0)\rangle\)</p></div></details></li>
 <li>Bilineární forma je dána předpisem \(f(x,y)=x_1y_1+2x_1y_2-x_2y_1+3x_2y_3+2x_3y_1+x_3y_2+x_3y_3\). Určete její matici a rozložte ji na symetrickou a antisymetrickou část.
 <details><summary>Řešení</summary><div><p>\(A=\begin{pmatrix}1&2&0\\-1&0&3\\2&1&1\end{pmatrix}\)</p><p class="res">\(A_s=\begin{pmatrix}1&\tfrac12&1\\\tfrac12&0&2\\1&2&1\end{pmatrix},\;A_a=\begin{pmatrix}0&\tfrac32&-1\\-\tfrac32&0&1\\1&-1&0\end{pmatrix}\)</p></div></details></li>
 <li>Rozhodněte o definitnosti kvadratické formy \(Q(x)=2x_1^2+x_2^2+3x_3^2+2x_1x_2+2x_2x_3\).
@@ -37,8 +37,8 @@
 <details><summary>Řešení</summary><div><p class="res">LZ: \(p_3=p_1+p_2\) (determinant souřadnic je 0).</p></div></details></li>
 <li>V závislosti na parametru \(a\in\mathbb R\) určete hodnost matice \(\begin{pmatrix}1&2&1\\2&a&2\\1&2&a\end{pmatrix}\).
 <details><summary>Řešení</summary><div><p>\(\det=(a-1)(a-4)\).</p><p class="res">\(a\in\{1,4\}\): \(h=2\); jinak \(h=3\).</p></div></details></li>
-<li>Určete matici zobrazení \(D:P_2\to P_2,\;D(p)=p'\) vzhledem k bázi \((1,x,x^2)\), jeho jádro a obor hodnot.
-<details><summary>Řešení</summary><div><p class="res">\(\begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix}\); \(\ker D\) = konstanty (dim 1); \(\operatorname{Im}D=P_1\) (dim 2)</p></div></details></li>
+<li>Určete matici zobrazení \(D:P_3\to P_3,\;D(p)=p'\) vzhledem k bázi \((1,x,x^2)\), jeho jádro a obor hodnot.
+<details><summary>Řešení</summary><div><p class="res">\(\begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix}\); \(N(D)\) = konstanty (dim 1); \(H(D)=P_2\) (dim 2)</p></div></details></li>
 <li>Určete hodnotu determinantu \(\begin{pmatrix}2&1&0&0\\1&2&1&0\\0&1&2&1\\0&0&1&2\end{pmatrix}\).
 <details><summary>Řešení</summary><div><p>Rekurence pro třídiagonální matice: \(d_1=2,\;d_2=3,\;d_k=2d_{k-1}-d_{k-2}\Rightarrow d_3=4,\;d_4=5\).</p><p class="res">\(\det=5\)</p></div></details></li>
 <li>Určete definitnost kvadratické formy \(Q(x)=x_1^2+x_3^2+2x_1x_2+4x_1x_3+2x_2x_3\).

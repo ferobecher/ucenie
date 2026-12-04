@@ -14,6 +14,9 @@
 <div class="df"><b>Lineárna nezávislosť.</b> \(v_1,\dots,v_k\) sú LN, ak z \(\alpha_1v_1+\dots+\alpha_kv_k=o\) vyplýva \(\alpha_1=\dots=\alpha_k=0\). Inak sú LZ.</div>
 <div class="df"><b>Báza</b> priestoru \(V\) je usporiadaná LN množina, ktorej lineárny obal je \(V\). <b>Súradnice</b> \([v]_B=(\alpha_1,\dots,\alpha_n)\), ak \(v=\alpha_1b_1+\dots+\alpha_nb_n\).</div>
 <div class="df"><b>Postup (test LN):</b> vektory daj do riadkov (alebo stĺpcov) matice a elimináciou zisti hodnosť. Hodnosť = počet vektorov \(\iff\) LN. Pre \(n\) vektorov v \(\mathbb R^n\) stačí \(\det\neq0\).</div>
+<div class="df"><b>Polynómy a iné vektory:</b> zapíš súradnice v nejakej báze a počítaj s \(n\)-ticami. Závislosť, báza aj lineárna kombinácia sa tým nezmenia. Pri funkciách dosaď do \(\alpha_1f_1(x)+\dots+\alpha_kf_k(x)=0\) toľko čísel \(x\), koľko je funkcií. Ak má sústava len nulové riešenie, funkcie sú nezávislé.</div>
+<p>Ťahaj červené vektory a sleduj, ako sa menia súradnice modrého. Potom polož oba červené na jednu priamku.</p>
+<figure class="task" data-n="coords"><figcaption>Zelená mriežka je mriežka bázy. Súradnice hovoria, koľko krokov treba urobiť v smere \(e_1\) a koľko v smere \(e_2\).</figcaption></figure>
 
 <div class="thm"><h4>Vety na zapamätanie</h4><ul>
 <li>Súradnice v danej báze sú <b>jednoznačné</b>.</li>
@@ -21,6 +24,8 @@
 <li>Vektory sú LZ \(\iff\) aspoň jeden z nich je lineárnou kombináciou ostatných.</li>
 <li>Podmnožina LN množiny je LN; nadmnožina LZ množiny je LZ.</li>
 <li>Polynómy porovnávaj cez koeficienty: \(p=a+bx+cx^2\leftrightarrow(a,b,c)\) v báze \((1,x,x^2)\).</li>
+<li>Z každej množiny, ktorá generuje priestor, sa dá vybrať báza. Každá LN množina sa dá na bázu doplniť.</li>
+<li>Riadky matice v schodovom tvare: nenulové riadky sú LN.</li>
 </ul></div>
 
 <h3>Riešený príklad</h3>
@@ -47,5 +52,8 @@
 </div>
 
 <h3>Príklady</h3>
-<details><summary>1. Sú \(1+x,\;x+x^2,\;1+2x+x^2\) LN v \(P_2\)?</summary><div><p>Súradnice v \((1,x,x^2)\): \((1,1,0),(0,1,1),(1,2,1)\). Tretí = súčet prvých dvoch. <span class="res">LZ: \(p_3=p_1+p_2\).</span></p></div></details>
+<details><summary>1. Sú \(1+x,\;x+x^2,\;1+2x+x^2\) LN v \(P_3\)?</summary><div><p>Súradnice v \((1,x,x^2)\): \((1,1,0),(0,1,1),(1,2,1)\). Tretí = súčet prvých dvoch. <span class="res">LZ: \(p_3=p_1+p_2\).</span></p></div></details>
 <details><summary>2. Doplň \((1,1,0)\) a \((0,1,1)\) na bázu \(\mathbb R^3\)</summary><div><p>Skús \((0,0,1)\): \(\det\begin{pmatrix}1&1&0\\0&1&1\\0&0&1\end{pmatrix}=1\neq0\). <span class="res">\(((1,1,0),(0,1,1),(0,0,1))\) je báza.</span></p></div></details>
+<details><summary>3. (vzorová skúška) Je \(p=x^2-3x+2\) lineárnou kombináciou \(q=2x^2+x\), \(r=-2x^2-2x+1\), \(s=x^2+x-1\)?</summary><div><p>Hľadáme \(aq+br+cs=p\). Porovnaj koeficienty: \(2a-2b+c=1\), \(a-2b+c=-3\), \(b-c=2\). Z prvých dvoch \(a=4\), potom \(-2b+c=-7\) a \(b-c=2\), teda \(b=5\), \(c=3\).</p><p class="res">Áno: \(p=4q+5r+3s\)</p></div></details>
+<details><summary>4. (vzorová skúška) Je \(v=(-3,-8,6)\) lineárnou kombináciou \(u_1=(2,-1,0)\), \(u_2=(0,-2,1)\), \(u_3=(-1,-1,1)\)?</summary><div><p>\(2a-c=-3\), \(-a-2b-c=-8\), \(b+c=6\). Z prvej \(c=2a+3\), z tretej \(b=3-2a\). Druhá: \(-a-6+4a-2a-3=-8\), teda \(a=1\).</p><p class="res">Áno: \(v=u_1+u_2+5u_3\)</p></div></details>
+<details><summary>5. Sú funkcie \(1,\;\sin x,\;\cos x\) lineárne nezávislé?</summary><div><p>\(\alpha+\beta\sin x+\gamma\cos x=0\) pre všetky \(x\). Dosaď \(x=0\): \(\alpha+\gamma=0\); \(x=\pi\): \(\alpha-\gamma=0\); \(x=\tfrac\pi2\): \(\alpha+\beta=0\).</p><p class="res">\(\alpha=\beta=\gamma=0\), sú LN</p></div></details>

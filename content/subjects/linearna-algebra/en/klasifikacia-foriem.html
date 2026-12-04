@@ -1,7 +1,7 @@
 <div class="chips"><span>Courses: LA, MA2 (extrema of functions of several variables), optimisation</span><span>Prerequisite: T8, T11 (determinants of minors)</span></div>
 
 <h3>Overview</h3>
-<p>Classifying a QF means finding the sign of \(Q(x)\) for all \(x\neq o\). Two methods: <b>Sylvester's criterion</b> (leading principal minors) and <b>diagonalisation by congruence</b> (completing the square / symmetric elimination).</p>
+<p>To classify a quadratic form means to find the sign of \(Q(x)\) for all \(x\neq o\). The school does it by <b>elementary congruences</b>: symmetric elimination to a diagonal matrix. Completing the square and the signs of eigenvalues do the same. <b>Sylvester's criterion</b> is a quick check, it is not in the school materials.</p>
 
 <h3>Intuition</h3>
 <div class="idea">
@@ -12,13 +12,20 @@
 
 <h3>Theory</h3>
 <div class="df"><b>Types:</b> positive definite (PD): \(Q(x)>0\); positive semidefinite (PSD): \(Q(x)\ge0\) and not PD; negative (semi)definite analogously; indefinite: takes both positive and negative values.</div>
+<div class="df"><b>Elementary congruences:</b> do a row operation and <b>right away the same one with columns</b>. The matrix stays symmetric and \(A\) turns into \(TAT^T=D\). If you write \(I\) beside it and do only the row operations on it, you get \(T\): \([A|I]\to[D|T]\).</div>
+<div class="df"><b>When there is a zero on the diagonal:</b> swap the row and the column with another one whose diagonal entry is not zero. If all are zero, add the row and the column with a non-zero entry, twice that entry appears on the diagonal.</div>
+<div class="df"><b>The basis in which \(Q\) is diagonal</b> is formed by the rows of \(T\). For a positive definite matrix this also gives the decomposition \(A=LDL^T\) or the Cholesky decomposition \(A=LL^T\).</div>
 <div class="df"><b>Sylvester's criterion</b> (\(D_k\) = the determinant of the upper left \(k\times k\) submatrix of the symmetric matrix):<br>PD \(\iff D_1>0,D_2>0,\dots,D_n>0\).<br>ND \(\iff D_1<0,D_2>0,D_3<0,\dots\) (signs alternate, starting with minus).</div>
 <div class="thm"><h4>Theorems to remember</h4><ul>
 <li>If all \(D_k\neq0\) and it is neither the PD nor the ND pattern → <b>indefinite</b>. E.g. \(D_2<0\) always means indefinite.</li>
 <li>After diagonalisation by congruence \(Q=d_1y_1^2+\dots+d_ny_n^2\): all \(d_i>0\) PD; \(\ge0\) with a zero PSD; different signs indefinite.</li>
 <li><b>Sylvester's law of inertia:</b> the number of positive, negative and zero \(d_i\) does not depend on how you diagonalise.</li>
 <li>Shortcut: the signs of the eigenvalues of the symmetric matrix tell you the same (T12).</li>
+<li><b>At a glance:</b> a positive and a negative number on the diagonal mean indefinite, because \(Q(e_i)=a_{ii}\). So does a zero on the diagonal with a non-zero entry in its row.</li>
 </ul></div>
+
+<p>This is what the types look like for two variables. Change the numbers and watch the eigenvalues.</p>
+<figure class="task" data-n="surface"><figcaption>The blue part of the surface is above zero, the red part below. A semidefinite form has a whole direction in which it is zero.</figcaption></figure>
 
 <h3>Worked example</h3>
 <div class="ex"><h4>\(Q=2x_1^2+2x_2^2+2x_3^2+2x_1x_2+2x_2x_3\)</h4>
@@ -27,6 +34,9 @@
 <li class="res">Positive definite.</li></ol>
 <h4>Completing the square: \(Q=x^2+4xy+5y^2\)</h4>
 <p>\(=(x+2y)^2-4y^2+5y^2=(x+2y)^2+y^2\). The substitution \(u=x+2y,\;v=y\) is regular: \(Q=u^2+v^2\). <span class="res">PD</span> (agrees with Sylvester: \(D_1=1\), \(D_2=5-4=1\)).</p></div>
+
+<h3>Try it: congruences step by step</h3>
+<figure class="task" data-n="congruence"><figcaption>Problems 1 and 2 come from the sample exams, the others from the lecture, classes and the problem book. \(r\) is a row operation, \(s\) the same operation on columns.</figcaption></figure>
 
 <h3>Mini-test</h3>
 <div class="quiz">
@@ -43,3 +53,6 @@
 <p class="why">\(Q(1,0)=1>0\), \(Q(0,1)=-1<0\).</p></div>
 </div>
 <details><summary>Example: \(Q=x_1^2+x_3^2+2x_1x_2+4x_1x_3+2x_2x_3\)</summary><div><p>Matrix \(\begin{pmatrix}1&1&2\\1&0&1\\2&1&1\end{pmatrix}\), \(D_1=1\), \(D_2=0-1=-1<0\). <span class="res">Indefinite.</span></p></div></details>
+<details><summary>(from class) Find a basis in which \(Q=3x_1^2+2x_1x_2\) has a diagonal matrix</summary><div><p>\(\left(\begin{array}{cc|cc}3&1&1&0\\1&0&0&1\end{array}\right)\), \(3r_2-r_1\) and right away \(3s_2-s_1\): \(\left(\begin{array}{cc|cc}3&0&1&0\\0&-3&-1&3\end{array}\right)\).</p><p class="res">Basis \(((1,0),(-1,3))\), \(D=\begin{pmatrix}3&0\\0&-3\end{pmatrix}\), indefinite</p></div></details>
+<details><summary>(from class) The same for \(Q=2x_1^2+4x_2^2+29x_3^2+4x_1x_2-12x_1x_3-4x_2x_3\)</summary><div><p>The matrix \(\begin{pmatrix}2&2&-6\\2&4&-2\\-6&-2&29\end{pmatrix}\). \(r_2-r_1\), \(r_3+3r_1\) and the columns: \(\begin{pmatrix}2&0&0\\0&2&4\\0&4&11\end{pmatrix}\). \(r_3-2r_2\) and the columns: \(\operatorname{diag}(2,2,3)\).</p><p class="res">Basis \((1,0,0),(-1,1,0),(5,-2,1)\), positive definite</p></div></details>
+<details><summary>(problem book) Classify \(Q=x_1^2+4x_1x_2+5x_2^2+2x_2x_3+x_3^2\)</summary><div><p>Completing the square: \((x_1+2x_2)^2+x_2^2+2x_2x_3+x_3^2=(x_1+2x_2)^2+(x_2+x_3)^2\). These are only two squares for three variables, e.g. \((2,-1,1)\) gives zero.</p><p class="res">Positive semidefinite</p></div></details>

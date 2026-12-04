@@ -12,9 +12,14 @@
 
 <h3>Theory</h3>
 <div class="df"><b>Elementary row operations:</b> (1) swapping two rows, (2) multiplying a row by a <i>nonzero</i> number, (3) adding a multiple of another row.</div>
+<div class="df"><b>Why they keep the solutions.</b> Every operation can be undone by another elementary operation. Be careful with several at once: you may change more rows in one step, but only with the help of a row that does not change in that step. Doing \(r_1+r_2\) and \(r_2+r_1\) at the same time would give two equal rows and one equation would be lost.</div>
 <div class="df"><b>Echelon form:</b> each row starts with more zeros than the previous one; the first nonzero entry of a row is the <i>pivot</i>. Columns without a pivot belong to free variables.</div>
+<div class="df"><b>The school procedure:</b> (1) forward reduction to echelon form, (2) give parameters to the free unknowns, (3) back substitution from the bottom. If you go on until there are zeros above the pivots as well and the pivots are 1, it is the <b>Gauss-Jordan method</b> and you just read the solution.</div>
+<div class="df"><b>Cost:</b> the forward reduction of an \(n\times n\) system takes about \(\tfrac{n^3}{3}\) multiplications, back substitution only \(\tfrac{n^2}{2}\).</div>
+<p>Two equations are two lines. Move \(a\) in the equation \(y=ax+1\) and find the value for which the system has no solution.</p>
 <div class="df"><b>Rank</b> \(h(A)\) = the number of nonzero rows in echelon form (details in T6).</div>
 
+<figure class="plot" data-x="-4..6" data-y="-3..5" data-param="a: -2..2 = 1" data-f="2-x | blue | \(x+y=2\); a*x+1 | red | \(y=ax+1\)"><figcaption>The intersection is the only solution. For \(a=-1\) the lines are parallel and there is no solution. If the second equation were \(y=-x+2\), the lines would coincide and there would be infinitely many.</figcaption></figure>
 <div class="thm"><h4>Frobenius theorem (solvability)</h4><ul>
 <li>The system \(Ax=b\) has a solution \(\iff h(A)=h(A|b)\).</li>
 <li>If \(h(A)=h(A|b)=n\) (the number of unknowns), there is <b>exactly one</b> solution.</li>
@@ -29,6 +34,10 @@
 <li>\(3R_3+R_2\): third row \((0\;0\;-7\,|\,-21)\). Echelon form, \(h(A)=h(A|b)=3=n\), the solution is unique.</li>
 <li>Back substitution: \(z=3\); \(-3y-3=-9\Rightarrow y=2\); \(x=6-2-3=1\).</li>
 <li class="res">\(x=(1,2,3)\). Check by substituting into all three equations: \(2-2+3=3\) ✓, \(1+4-3=2\) ✓.</li></ol></div>
+
+<h3>Try it: a system step by step</h3>
+<p>Five problems from the sample exams and the option to enter your own system. Try every step on paper first.</p>
+<figure class="task" data-n="system"><figcaption>To the right of the matrix is the operation that leads to the next step. Another route is fine, the solution must agree (the parameters may be chosen differently).</figcaption></figure>
 
 <h3>Mini-test</h3>
 <div class="quiz">
@@ -54,3 +63,5 @@
 <details><summary>2. (VŠB sample exam) \(x_1-x_2-x_3-x_4=0,\;-x_1+2x_2+2x_3+x_4=1,\;2x_1-3x_3+x_4=1,\;3x_1-4x_2-x_3=0\)</summary><div>
 <p>Elimination gives full rank 4, the solution is unique.</p>
 <p class="res">\(x=(1,\;2/3,\;1/3,\;0)\)</p></div></details>
+<details><summary>3. (from class) \(2x_1+3x_2-x_3+x_4=1\), \(8x_1+12x_2-9x_3+8x_4=3\), \(4x_1+6x_2+3x_3-2x_4=3\), \(2x_1+3x_2+9x_3-7x_4=3\)</summary><div><p>\(r_2-4r_1=(0,0,-5,4\,|\,-1)\), \(r_3-2r_1=(0,0,5,-4\,|\,1)\), \(r_4-r_1=(0,0,10,-8\,|\,2)\). Two rows remain, the pivots are in columns 1 and 3, \(x_2=s\) and \(x_4=t\) are free.</p><p class="res">\(x=\left(\tfrac35-\tfrac32s-\tfrac1{10}t,\;s,\;\tfrac15+\tfrac45t,\;t\right)\)</p></div></details>
+<details><summary>4. (from class) How many solutions does the system \(px_1+x_2+x_3=1\), \(x_1+px_2+x_3=1\), \(x_1+x_2+px_3=1\) have depending on \(p\)?</summary><div><p>The determinant of the matrix is \((p-1)^2(p+2)\). For \(p=1\) all equations are the same. For \(p=-2\) the left-hand sides add up to 0, the right-hand sides to 3.</p><p class="res">\(p=1\): infinitely many, 2 parameters; \(p=-2\): none; otherwise one, \(x_1=x_2=x_3=\tfrac1{p+2}\)</p></div></details>

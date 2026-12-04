@@ -12,13 +12,18 @@
 
 <h3>Theory</h3>
 <div class="df"><b>A regular matrix</b> is a square matrix that has an inverse. Otherwise it is <b>singular</b>.</div>
-<div class="df"><b>LU decomposition:</b> \(A=LU\), \(L\) is lower triangular with ones on the diagonal (it holds the elimination multipliers), \(U\) is upper triangular (the result of elimination). If rows must be swapped (zero pivot), we write \(PA=LU\) with a permutation matrix \(P\).</div>
+<div class="df"><b>Elementary matrices.</b> Every row operation is a multiplication <b>from the left</b> by the matrix you get by doing the same operation on the identity matrix: the swap \(P_{ij}\), multiplying a row \(M_i(\alpha)\), adding a multiple \(G_{ij}(\alpha)\). All of them are regular. So \([A|I]\to[I|A^{-1}]\) looks for the matrix \(T\) of all operations with \(TA=I\). The same multiplication from the right changes columns.</div>
+<div class="df"><b>LU decomposition with column swaps</b> (as taught in the lectures): for every regular \(A\), \(AP=LU\). \(P\) is a permutation matrix, \(L\) is lower and \(U\) upper triangular. None of \(P\), \(L\), \(U\) is unique.</div>
+<div class="df"><b>Procedure:</b><br>(1) \([A|I]\to[U|\tilde L]\). You may only multiply a row and add a multiple of a <b>higher</b> row to a lower one. Rows are not swapped. If there is a zero in the pivot position, swap <b>columns</b> in the left part and do the same swap in the matrix \(P\), which starts as \(I\).<br>(2) We have \(\tilde LAP=U\), so \(L=\tilde L^{-1}\): \([\tilde L|I]\to[I|L]\).</div>
+<div class="df"><b>Shortcut:</b> if in step (1) you only subtracted multiples \(r_i-m\,r_j\) and multiplied nothing, \(L\) has ones on the diagonal and the number \(m\) itself at position \((i,j)\). Step (2) is not needed. Other books swap rows and write \(PA=LU\).</div>
+<div class="df"><b>What LU is for.</b> The system \(Ax=b\): solve \(Lz=b\) from the top, \(Uy=z\) from the bottom and \(x=Py\). The decomposition costs about \(\tfrac{n^3}3\), every further right-hand side only \(n^2\) multiplications. The inverse matrix is \(A^{-1}=PU^{-1}\tilde L\).</div>
 
 <div class="thm"><h4>Theorems to remember</h4><ul>
 <li>For a square \(A\) of size \(n\times n\) these are equivalent: \(A\) is regular \(\iff \det A\neq0 \iff h(A)=n \iff Ax=o\) has only the trivial solution.</li>
 <li>\((AB)^{-1}=B^{-1}A^{-1}\), \((A^T)^{-1}=(A^{-1})^T\), \((A^{-1})^{-1}=A\).</li>
 <li>\(\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\dfrac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\)</li>
 <li>Always check \(A^{-1}A=I\) (at least one row).</li>
+<li>Permutation matrix: \(P^{-1}=P^T\). A product of regular matrices is regular.</li>
 </ul></div>
 
 <h3>Worked example</h3>
@@ -31,6 +36,10 @@
 <ol><li>\(R_2-\mathbf{2}R_1\), \(R_3-\mathbf{4}R_1\): \(\begin{pmatrix}2&1&1\\0&1&1\\0&3&5\end{pmatrix}\); then \(R_3-\mathbf{3}R_2\): \(U=\begin{pmatrix}2&1&1\\0&1&1\\0&0&2\end{pmatrix}\).</li>
 <li>Write the multipliers (bold) below the diagonal: \(L=\begin{pmatrix}1&0&0\\2&1&0\\4&3&1\end{pmatrix}\). Check: \(LU=A\) ✓.</li></ol></div>
 
+<h3>Try it: LU and the inverse step by step</h3>
+<figure class="task" data-n="lu"><figcaption>LU decomposition by the school procedure. Problems 1 and 2 come from the sample exams, 2 and 3 need a column swap.</figcaption></figure>
+<figure class="task" data-n="inverse"><figcaption>The inverse matrix from \([A|I]\). Problem 1 comes from a sample exam, problem 4 shows what happens with a singular matrix.</figcaption></figure>
+
 <h3>Mini-test</h3>
 <div class="quiz">
 <div class="q" data-id="t3q1" data-a="c"><p class="qt">\((AB)^{-1}=\)</p>
@@ -40,21 +49,23 @@
 <label><input type="radio" value="a">\(\det A\neq0\)</label><label><input type="radio" value="b">all its entries are nonzero</label><label><input type="radio" value="c">it is symmetric</label>
 <p class="why">E.g. \(\begin{pmatrix}0&1\\1&0\end{pmatrix}\) has zeros and does have an inverse; \(\begin{pmatrix}1&1\\1&1\end{pmatrix}\) is symmetric and does not.</p></div>
 <div class="q" data-id="t3q3" data-a="b"><p class="qt">In an LU decomposition there is a zero at position (1,1). What do you do?</p>
-<label><input type="radio" value="a">the decomposition does not exist, the end</label><label><input type="radio" value="b">swap rows and look for \(PA=LU\)</label><label><input type="radio" value="c">divide by zero and carry on</label>
+<label><input type="radio" value="a">the decomposition does not exist, the end</label><label><input type="radio" value="b">swap columns and look for \(AP=LU\) (or rows and \(PA=LU\))</label><label><input type="radio" value="c">divide by zero and carry on</label>
 <p class="why">Exactly this was in credit test 1 (the matrix with \(a_{11}=0\)).</p></div>
 <div class="q" data-id="t3q4" data-a="b"><p class="qt">In the matrix \(L\) of an LU decomposition, below the diagonal there are</p>
 <label><input type="radio" value="a">entries of the original \(A\)</label><label><input type="radio" value="b">the multipliers used to subtract the rows</label><label><input type="radio" value="c">zeros</label>
-<p class="why">If you did \(R_i-m\cdot R_j\), then at position \((i,j)\) in \(L\) you write \(m\).</p></div>
+<p class="why">If you did \(R_i-m\cdot R_j\), then at position \((i,j)\) in \(L\) you write \(m\). This holds if you did not multiply any rows.</p></div>
 </div>
 
 <h3>Examples</h3>
 <details><summary>1. (from the credit test) LU decomposition of \(A=\begin{pmatrix}0&3&1\\-1&6&2\\2&-5&-2\end{pmatrix}\)</summary><div>
-<p>\(a_{11}=0\), so we swap rows 1 and 2: \(P=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}\), \(PA=\begin{pmatrix}-1&6&2\\0&3&1\\2&-5&-2\end{pmatrix}\).</p>
-<p>\(R_3-(-2)R_1\): \((0,7,2)\). \(R_3-\tfrac73R_2\): \((0,0,2-\tfrac73)=(0,0,-\tfrac13)\).</p>
-<p class="res">\(PA=LU,\quad L=\begin{pmatrix}1&0&0\\0&1&0\\-2&\tfrac73&1\end{pmatrix},\;U=\begin{pmatrix}-1&6&2\\0&3&1\\0&0&-\tfrac13\end{pmatrix}\)</p>
-<p>Check of row 3: \(-2(-1,6,2)+\tfrac73(0,3,1)+(0,0,-\tfrac13)=(2,-5,-2)\) ✓.</p></div></details>
+<p>\(a_{11}=0\), so we swap columns 1 and 2: \(P=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}\), \(AP=\begin{pmatrix}3&0&1\\6&-1&2\\-5&2&-2\end{pmatrix}\).</p>
+<p>\(r_2-2r_1\): \((0,-1,0)\). \(r_3-(-\tfrac53)r_1\): \((0,2,-\tfrac13)\). \(r_3-(-2)r_2\): \((0,0,-\tfrac13)\).</p>
+<p class="res">\(AP=LU,\quad L=\begin{pmatrix}1&0&0\\2&1&0\\-\tfrac53&-2&1\end{pmatrix},\;U=\begin{pmatrix}3&0&1\\0&-1&0\\0&0&-\tfrac13\end{pmatrix}\)</p>
+<p>Check of row 3: \(-\tfrac53(3,0,1)-2(0,-1,0)+(0,0,-\tfrac13)=(-5,2,-2)\) ✓. With row swaps you would get \(PA=LU\) with other numbers, which is also correct.</p></div></details>
 <details><summary>2. (from the credit test) Inverse of the same \(A=\begin{pmatrix}0&3&1\\-1&6&2\\2&-5&-2\end{pmatrix}\)</summary><div>
 <p>\((A|I)\), first the swap \(R_1\leftrightarrow R_2\), then elimination. \(\det A=-1\), so the result has integer entries.</p>
 <p class="res">\(A^{-1}=\begin{pmatrix}2&-1&0\\-2&2&1\\7&-6&-3\end{pmatrix}\)</p>
 <p>Check of the first row \(A\cdot A^{-1}\): \((0\cdot2+3\cdot(-2)+1\cdot7,\;\dots)=(1,0,0)\) ✓.</p></div></details>
 <details><summary>3. Inverse of \(\begin{pmatrix}2&1\\5&3\end{pmatrix}\) by the formula</summary><div><p>\(ad-bc=6-5=1\). <span class="res">\(\begin{pmatrix}3&-1\\-5&2\end{pmatrix}\)</span></p></div></details>
+<details><summary>4. (from class) Solve by LU decomposition \(-x_1+3x_2=2\), \(3x_1-8x_2+3x_3=4\), \(3x_2+x_3=14\)</summary><div><p>\(L=\begin{pmatrix}1&0&0\\-3&1&0\\0&3&1\end{pmatrix}\), \(U=\begin{pmatrix}-1&3&0\\0&1&3\\0&0&-8\end{pmatrix}\). \(Lz=b\): \(z=(2,10,-16)\). \(Ux=z\): \(x_3=2\), \(x_2=10-6=4\), \(x_1=3\cdot4-2=10\).</p><p class="res">\(x=(10,4,2)\)</p></div></details>
+<details><summary>5. (from class) Compute \(C^{-1}Av+C^{-1}Bv\) economically for \(A=\begin{pmatrix}1&1&1\\0&1&0\\1&1&1\end{pmatrix}\), \(B=\begin{pmatrix}1&0&1\\2&1&1\\-1&1&0\end{pmatrix}\), \(C=\begin{pmatrix}1&2&0\\2&0&2\\-1&1&1\end{pmatrix}\), \(v=\begin{pmatrix}-1\\1\\0\end{pmatrix}\)</summary><div><p>The expression is \(C^{-1}(A+B)v\). First the vector \((A+B)v=(-1,0,2)^T\), then solve the system \(Cx=(-1,0,2)^T\) instead of inverting.</p><p class="res">\(x=(-1,0,1)^T\)</p></div></details>

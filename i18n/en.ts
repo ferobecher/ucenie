@@ -106,6 +106,20 @@ export const en: Dict = {
     kinds: { eutectic: "eutectic", peritectic: "peritectic", eutectoid: "eutectoid", peritectoid: "peritectoid", modification: "change of modification" },
   },
 
+  la: {
+    own: "your own", size: "Size", hint: "Whole numbers, fractions such as 1/2, or one decimal place.", next: "Next step", result: "Result", all: "All steps", again: "Start over",
+    second: "Second part: [L̃|I] to [I|L]", unknowns: "number of unknowns", none: "The system has no solution.", one: "One solution", many: (n: number) => `Infinitely many solutions, parameters: ${n}`,
+    singular: "The matrix is singular, a zero row appeared and the procedure stops.", signs: (p: number, m: number, z: number) => `On the diagonal of D there are ${p} positive, ${m} negative and ${z} zero entries.`,
+    kinds: { pd: "Positive definite", nd: "Negative definite", psd: "Positive semidefinite", nsd: "Negative semidefinite", ind: "Indefinite", zero: "Zero form" },
+    map: "Map", matrix: "Matrix", form: "Form", maps: ["general", "reflection in the x-axis", "reflection in the y-axis", "reflection in the line y = x", "point reflection", "rotation by 30°", "scaling by 1.5", "shear", "projection onto the x-axis", "singular matrix"],
+    planeAlt: "The plane, its grid and the unit square after the matrix is applied", flat: "The plane has collapsed to a line or a point. The matrix has no inverse.", flipped: "Negative determinant: the picture is flipped.", area: (x: string) => `Areas are multiplied by ${x}.`,
+    eigenAlt: "A vector on the unit circle and its image", angle: "Angle", eigenHit: (x: string) => `Ax lies on the line of x: an eigenvector, λ = ${x}`, eigenMiss: "Ax points elsewhere than x. Keep turning.", eigenNone: "There are no real eigenvalues, every direction turns.",
+    coordsAlt: "Two basis vectors and a vector split into their directions", dependent: "The vectors are dependent, they are not a basis.", gramAlt: "Projection of the second vector onto the first and the perpendicular rest", gramCheck: "check",
+    surfaceAlt: "Graph of a quadratic form in two variables", view: "View",
+    gershAlt: "Gershgorin discs in the complex plane", center: "centre", radius: "radius", gershNote: "The orange points are the actual eigenvalues:", gershIn: "Zero lies in one of the discs, so they cannot decide whether the matrix is regular.", gershOut: "Zero lies in no disc, so the matrix is regular.", gershSym: "The matrix is symmetric, intervals on the real axis are enough.",
+    fernAlt: "A fern made of points by four simple maps", points: "Number of points", fern: ["85%: small turn and shrink", "7%: left leaf", "7%: right leaf", "1%: stem"],
+    wireAlt: "Sag of a wire between two poles", parts: "Number of parts", equations: (n: number) => `number of equations: ${n}`, wireLength: "Wire length",
+  },
   tasks: {
     version: "Assignment", elongation: "elongation", parallel: "Parallel line", hit: "It passes through the fracture point.", miss: "Move it to the fracture point.",
     tensileAlt: (n) => `Tensile diagram ${n}, force against elongation`, tensileNote: "The curve was measured from the picture in the assignment, so ΔL may differ from your reading by a few hundredths of a millimetre.",

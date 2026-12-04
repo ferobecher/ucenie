@@ -12,9 +12,14 @@
 
 <h3>Teorie</h3>
 <div class="df"><b>Elementární řádkové úpravy:</b> (1) výměna dvou řádků, (2) vynásobení řádku <i>nenulovým</i> číslem, (3) přičtení násobku jiného řádku.</div>
+<div class="df"><b>Proč nemění řešení.</b> Každou úpravu lze vrátit jinou elementární úpravou. Pozor na úpravy najednou: v jednom kroku můžeš změnit více řádků, ale všechny jen pomocí řádku, který se v tom kroku nemění. Současné \(r_1+r_2\) a \(r_2+r_1\) by daly dva stejné řádky a jedna rovnice by se ztratila.</div>
 <div class="df"><b>Stupňovitý tvar:</b> každý další řádek začíná více nulami než předchozí; první nenulový prvek řádku je <i>pivot</i>. Sloupce bez pivotu patří volným proměnným.</div>
+<div class="df"><b>Postup ze školy:</b> (1) dopředná redukce na schodový tvar, (2) volným neznámým dej parametry, (3) zpětná substituce odspodu. Když pokračuješ, dokud nejsou nuly i nad pivoty a pivoty jsou 1, je to <b>Gaussova-Jordanova metoda</b> a řešení už jen přečteš.</div>
+<div class="df"><b>Cena:</b> dopředná redukce soustavy \(n\times n\) stojí přibližně \(\tfrac{n^3}{3}\) násobení, zpětná substituce jen \(\tfrac{n^2}{2}\).</div>
+<p>Dvě rovnice jsou dvě přímky. Posouvej \(a\) v rovnici \(y=ax+1\) a najdi hodnotu, při které soustava řešení nemá.</p>
 <div class="df"><b>Hodnost</b> \(h(A)\) = počet nenulových řádků ve stupňovitém tvaru (podrobně v T6).</div>
 
+<figure class="plot" data-x="-4..6" data-y="-3..5" data-param="a: -2..2 = 1" data-f="2-x | blue | \(x+y=2\); a*x+1 | red | \(y=ax+1\)"><figcaption>Průsečík je jediné řešení. Při \(a=-1\) jsou přímky rovnoběžné a řešení neexistuje. Kdyby druhá rovnice byla \(y=-x+2\), přímky by splynuly a řešení by bylo nekonečně mnoho.</figcaption></figure>
 <div class="thm"><h4>Frobeniova věta (řešitelnost)</h4><ul>
 <li>Soustava \(Ax=b\) má řešení \(\iff h(A)=h(A|b)\).</li>
 <li>Pokud \(h(A)=h(A|b)=n\) (počet neznámých), řešení je <b>právě jedno</b>.</li>
@@ -29,6 +34,10 @@
 <li>\(3R_3+R_2\): třetí řádek \((0\;0\;-7\,|\,-21)\). Stupňovitý tvar, \(h(A)=h(A|b)=3=n\), řešení je jediné.</li>
 <li>Zpětný chod: \(z=3\); \(-3y-3=-9\Rightarrow y=2\); \(x=6-2-3=1\).</li>
 <li class="res">\(x=(1,2,3)\). Zkouška dosazením do všech tří rovnic: \(2-2+3=3\) ✓, \(1+4-3=2\) ✓.</li></ol></div>
+
+<h3>Zkus si to: soustava krok za krokem</h3>
+<p>Pět zadání ze vzorových zkoušek a možnost zapsat vlastní soustavu. Každý krok si nejprve zkus na papíře.</p>
+<figure class="task" data-n="system"><figcaption>Vpravo od matice je úprava, která vede k dalšímu kroku. Jiný postup je v pořádku, řešení musí vyjít stejné (parametry mohou být zvoleny jinak).</figcaption></figure>
 
 <h3>Mini-test</h3>
 <div class="quiz">
@@ -54,3 +63,5 @@
 <details><summary>2. (vzorová zkouška VŠB) \(x_1-x_2-x_3-x_4=0,\;-x_1+2x_2+2x_3+x_4=1,\;2x_1-3x_3+x_4=1,\;3x_1-4x_2-x_3=0\)</summary><div>
 <p>Eliminací dostaneš plnou hodnost 4, řešení je jediné.</p>
 <p class="res">\(x=(1,\;2/3,\;1/3,\;0)\)</p></div></details>
+<details><summary>3. (ze cvičení) \(2x_1+3x_2-x_3+x_4=1\), \(8x_1+12x_2-9x_3+8x_4=3\), \(4x_1+6x_2+3x_3-2x_4=3\), \(2x_1+3x_2+9x_3-7x_4=3\)</summary><div><p>\(r_2-4r_1=(0,0,-5,4\,|\,-1)\), \(r_3-2r_1=(0,0,5,-4\,|\,1)\), \(r_4-r_1=(0,0,10,-8\,|\,2)\). Zůstanou dva řádky, pivoty jsou ve sloupcích 1 a 3, volné jsou \(x_2=s\) a \(x_4=t\).</p><p class="res">\(x=\left(\tfrac35-\tfrac32s-\tfrac1{10}t,\;s,\;\tfrac15+\tfrac45t,\;t\right)\)</p></div></details>
+<details><summary>4. (ze cvičení) Kolik řešení má soustava \(px_1+x_2+x_3=1\), \(x_1+px_2+x_3=1\), \(x_1+x_2+px_3=1\) podle parametru \(p\)?</summary><div><p>Determinant matice je \((p-1)^2(p+2)\). Pro \(p=1\) jsou všechny rovnice stejné. Pro \(p=-2\) je součet levých stran 0, ale pravých 3.</p><p class="res">\(p=1\): nekonečně mnoho, 2 parametry; \(p=-2\): žádné; jinak jedno, \(x_1=x_2=x_3=\tfrac1{p+2}\)</p></div></details>

@@ -4,6 +4,14 @@
 <p><b>Výpočty:</b> metóda konečných prvkov končí obrovskou sústavou \(Kx=f\) (LU / iteračné metódy). Fit nameraných dát = najmenšie štvorce. PCA = vlastné vektory kovariančnej matice.</p>
 <p><b>Kód:</b> NumPy <code>A @ B</code> je maticový súčin, <code>A * B</code> po prvkoch; <code>np.linalg.solve(A,b)</code>, <code>np.linalg.det</code>, <code>np.linalg.eig</code>; MATLAB <code>A\b</code>.</p>
 </div>
+<h3>Príklady z úvodnej prednášky</h3>
+<p><b>Geometria.</b> Papraď vznikne tak, že sa jeden bod stále dokola zmenšuje, otáča a posúva. O tom, ktoré zo štyroch zobrazení sa použije, rozhoduje náhoda. Skús niektoré vypnúť.</p>
+<figure class="task" data-n="fern"><figcaption>Tri zobrazenia sú matica rovnoľahlosti krát matica otočenia plus posunutie, stonku robí matica \(\begin{pmatrix}0&0\\0&0{,}15\end{pmatrix}\).</figcaption></figure>
+<p><b>Priehyb drôtu.</b> Drôt medzi stĺpmi vzdialenými 12 m rozdelíme na dieliky dĺžky \(h\). Rovnováha síl v každom bode dá jednu lineárnu rovnicu. Sústava má nenulové prvky len na troch diagonálach, rovnako ako v metóde konečných prvkov.</p>
+<figure class="task" data-n="wire"><figcaption>Pre 6 dielikov a \(G/P=0{,}0278\) vyjde to isté ako na prednáške: dĺžka 12,054 m.</figcaption></figure>
+<p><b>Doprava.</b> Traja dodávatelia (100, 300 a 50 ton) zásobujú štyroch odberateľov (100, 170, 100 a 80 ton) po ôsmich cestách. Sedem rovníc má hodnosť 6, riešenie má teda dva parametre a možno si vybrať najlacnejšie.</p>
+<p><b>Vyhľadávanie.</b> Recept je vektor, zložky sú počty kľúčových slov. Otázka je tiež vektor a najlepší je recept, ktorý s ňou zviera najmenší uhol, teda má najväčší kosínus.</p>
+
 <h3>Mini-test</h3>
 <div class="quiz">
 <div class="q" data-id="t13q1" data-a="b"><p class="qt">V NumPy je <code>A * B</code> pre dve 2D polia</p>

@@ -4,6 +4,14 @@
 <p><b>Výpočty:</b> metoda konečných prvků končí obrovskou soustavou \(Kx=f\) (LU / iterační metody). Fit naměřených dat = nejmenší čtverce. PCA = vlastní vektory kovarianční matice.</p>
 <p><b>Kód:</b> NumPy <code>A @ B</code> je maticový součin, <code>A * B</code> po prvcích; <code>np.linalg.solve(A,b)</code>, <code>np.linalg.det</code>, <code>np.linalg.eig</code>; MATLAB <code>A\b</code>.</p>
 </div>
+<h3>Příklady z úvodní přednášky</h3>
+<p><b>Geometrie.</b> Kapradina vznikne tak, že se jeden bod stále dokola zmenšuje, otáčí a posouvá. O tom, které ze čtyř zobrazení se použije, rozhoduje náhoda. Zkus některá vypnout.</p>
+<figure class="task" data-n="fern"><figcaption>Tři zobrazení jsou matice stejnolehlosti krát matice otočení plus posunutí, stonek dělá matice \(\begin{pmatrix}0&0\\0&0{,}15\end{pmatrix}\).</figcaption></figure>
+<p><b>Průhyb vodiče.</b> Vodič mezi sloupy vzdálenými 12 m rozdělíme na dílky délky \(h\). Rovnováha sil v každém bodě dá jednu lineární rovnici. Soustava má nenulové prvky jen na třech diagonálách, stejně jako v metodě konečných prvků.</p>
+<figure class="task" data-n="wire"><figcaption>Pro 6 dílků a \(G/P=0{,}0278\) vyjde totéž co na přednášce: délka 12,054 m.</figcaption></figure>
+<p><b>Doprava.</b> Tři dodavatelé (100, 300 a 50 tun) zásobují čtyři odběratele (100, 170, 100 a 80 tun) po osmi cestách. Sedm rovnic má hodnost 6, řešení má tedy dva parametry a lze si vybrat nejlevnější.</p>
+<p><b>Vyhledávání.</b> Recept je vektor, složky jsou počty klíčových slov. Dotaz je také vektor a nejlepší je recept, který s ním svírá nejmenší úhel, tedy má největší kosinus.</p>
+
 <h3>Mini-test</h3>
 <div class="quiz">
 <div class="q" data-id="t13q1" data-a="b"><p class="qt">V NumPy je <code>A * B</code> pro dvě 2D pole</p>

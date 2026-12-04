@@ -13,6 +13,9 @@
 <h3>Theory</h3>
 <div class="df"><b>Procedure:</b> (1) \(\det(A-\lambda I)=0\) → \(\lambda\); (2) for each \(\lambda\) solve \((A-\lambda I)v=o\); eigenvectors = the nonzero solutions.</div>
 <div class="df"><b>Diagonalisation:</b> if \(A\) has \(n\) LI eigenvectors (the columns of \(P\)), then \(A=PDP^{-1}\), \(D\) = the diagonal of eigenvalues.</div>
+<div class="df"><b>The spectrum</b> \(\sigma(A)\) is the set of all eigenvalues, including complex ones. Similar matrices have the same spectrum.</div>
+<div class="df"><b>Gershgorin's theorem</b> estimates eigenvalues without computing them (it appears in exams). For every row draw a disc with centre \(a_{ii}\) and radius \(r_i=\sum_{j\neq i}|a_{ij}|\). All eigenvalues lie in the union of the discs. For a real symmetric matrix the intervals \(\langle a_{ii}-r_i,\,a_{ii}+r_i\rangle\) are enough. If 0 lies in no disc, the matrix is regular.</div>
+<div class="df"><b>The spectral decomposition</b> of a symmetric matrix: \(A=UDU^T\), the columns of \(U\) are orthonormal eigenvectors. Then \(A^k=UD^kU^T\) and for a positive definite one also \(\sqrt A=U\sqrt D\,U^T\). The signs of the eigenvalues classify the quadratic form.</div>
 <div class="thm"><h4>Theorems to remember</h4><ul>
 <li>\(\sum\lambda_i=\operatorname{tr}A\) (the sum of the diagonal), \(\prod\lambda_i=\det A\). A great check!</li>
 <li>\(0\) is an eigenvalue \(\iff A\) is singular.</li>
@@ -20,7 +23,11 @@
 <li>Eigenvectors for different \(\lambda\) are LI; \(n\) different \(\lambda\) → diagonalisable.</li>
 <li>A real symmetric matrix: all \(\lambda\) are real and the eigenvectors can be chosen orthonormal (\(A=QDQ^T\)).</li>
 <li>An eigenvector is determined up to a nonzero multiple: write \(t\,v,\;t\neq0\).</li>
+<li>\(A^{-1}\) (values \(1/\lambda\)), \(A^k\) (values \(\lambda^k\)) and \(A-cI\) (values \(\lambda-c\)) have the same eigenvectors.</li>
+<li>A symmetric matrix turns the unit circle into an ellipse with semi-axes \(|\lambda_1|,|\lambda_2|\) and multiplies areas by \(|\det A|\).</li>
 </ul></div>
+
+<figure class="task" data-n="eigen"><figcaption>Turn the blue vector until its image falls on the same line. For a symmetric matrix these are the axes of the ellipse.</figcaption></figure>
 
 <h3>Worked example</h3>
 <div class="ex"><h4>\(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\)</h4>
@@ -28,6 +35,10 @@
 <li>Check: \(1+3=4=\operatorname{tr}A\), \(1\cdot3=3=\det A\) ✓.</li>
 <li>\(\lambda=1\): \(\begin{pmatrix}1&1\\1&1\end{pmatrix}v=o\Rightarrow v=t(-1,1)\). \(\lambda=3\): \(\begin{pmatrix}-1&1\\1&-1\end{pmatrix}v=o\Rightarrow v=t(1,1)\).</li>
 <li class="res">\(\lambda_1=1,\;v_1=t(-1,1)\); \(\lambda_2=3,\;v_2=t(1,1)\), \(t\neq0\). They are perpendicular (symmetric matrix).</li></ol></div>
+
+<h3>Try it: Gershgorin discs</h3>
+<p>Draw the discs on paper, then compare. Problem 1 comes from a sample exam, 2 from the lecture, the others from the problem book.</p>
+<figure class="task" data-n="gershgorin"><figcaption>The radius adds the absolute values of the row entries except the diagonal one, for a complex number its distance from zero.</figcaption></figure>
 
 <h3>Mini-test</h3>
 <div class="quiz">
@@ -43,3 +54,7 @@
 </div>
 <details><summary>Example: \(A=\begin{pmatrix}2&0&0\\1&3&0\\0&1&4\end{pmatrix}\)</summary><div><p>Triangular → \(\lambda=2,3,4\). <span class="res">\(\lambda=2: t(2,-2,1)\); \(\lambda=3: t(0,-1,1)\); \(\lambda=4: t(0,0,1)\)</span></p></div></details>
 <details><summary>Example (VŠB sample exam): \(A=\begin{pmatrix}0&0&0\\0&0&1\\0&1&0\end{pmatrix}\)</summary><div><p>Characteristic polynomial \(-\lambda^3+\lambda\). <span class="res">\(\lambda=1: t(0,1,1)\); \(\lambda=0: t(1,0,0)\); \(\lambda=-1: t(0,-1,1)\)</span></p></div></details>
+<details><summary>(sample exam) \(M=\begin{pmatrix}2&8\\2&2\end{pmatrix}\)</summary><div><p>\((2-\lambda)^2-16=0\Rightarrow2-\lambda=\pm4\). Check: \(6-2=4=\operatorname{tr}M\).</p><p class="res">\(\lambda=6: t(2,1)\); \(\lambda=-2: t(-2,1)\), \(t\neq0\)</p></div></details>
+<details><summary>(sample exam) The eigenvalues of \(M=\begin{pmatrix}1&-2&0\\-4&-1&-4\\2&2&3\end{pmatrix}\)</summary><div><p>Expand \(|M-\lambda I|\) along row 1: \((1-\lambda)\big[(-1-\lambda)(3-\lambda)+8\big]+2\big[-4(3-\lambda)+8\big]\) \(=(1-\lambda)(\lambda^2-2\lambda+5)+8\lambda-8\) \(=(1-\lambda)(\lambda^2-2\lambda-3)\). Do not multiply out the common factor \((1-\lambda)\).</p><p class="res">\(\sigma(M)=\{-1,1,3\}\)</p></div></details>
+<details><summary>(problem book) Is \(v_1=(1,1,2)\) or \(v_3=(2,0,1)\) an eigenvector of \(A=\begin{pmatrix}1&0&1\\0&1&1\\2&2&1\end{pmatrix}\)?</summary><div><p>No need to look for eigenvalues, just multiply: \(Av_1=(3,3,6)=3v_1\), \(Av_3=(3,1,5)\), which is not a multiple of \(v_3\).</p><p class="res">\(v_1\) yes (\(\lambda=3\)), \(v_3\) no</p></div></details>
+<details><summary>Find \(\sqrt A\) for \(A=\begin{pmatrix}5&4\\4&5\end{pmatrix}\)</summary><div><p>\(\lambda=9\) with direction \((1,1)\), \(\lambda=1\) with direction \((1,-1)\), \(U=\tfrac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}\). \(\sqrt A=U\begin{pmatrix}3&0\\0&1\end{pmatrix}U^T\).</p><p class="res">\(\sqrt A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\), squaring confirms it ✓</p></div></details>

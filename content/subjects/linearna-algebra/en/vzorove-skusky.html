@@ -1,0 +1,69 @@
+<p class="lead">Five sample papers for this subject, all solved and checked by computation. The written part has 5 problems worth 10 points each and takes 100 minutes, the oral part is worth 20 points and you need at least 5 of them.</p>
+<div class="idea"><p><b>What repeats:</b> no. 1 is always a 4×4 system, with one, infinitely many or no solutions. No. 2 is an LU decomposition, an inverse matrix or a linear combination. No. 3 is always a linear map given on a basis. No. 4 is a determinant or the matrix of a bilinear form. No. 5 is about eigenvalues, the classification of a quadratic form or Gershgorin's theorem.</p><p>The working is graded too, so write the operations next to the rows. Crossed-out notes do not count.</p></div>
+
+<div class="variants">
+<div class="sheet" data-name="Paper 1"><ol>
+<li>Solve the system \(2x_1+6x_3+x_4=7\), \(x_1+2x_2+7x_3-x_4=5\), \(3x_2+6x_3+x_4=6\), \(2x_2+4x_3=3\).
+<details><summary>Solution</summary><div><p>Equation 4 gives \(x_2+2x_3=\tfrac32\), equation 3 then \(x_4=6-\tfrac92=\tfrac32\). The first gives \(x_1+3x_3=\tfrac{11}4\), the second \(x_1+3x_3+2(x_2+2x_3)=\tfrac{13}2\), so \(x_1+3x_3=\tfrac72\). That is a contradiction.</p><p class="res">The system has no solution, \(h(A)=3\), \(h(A|b)=4\)</p></div></details></li>
+<li>Find the \(LU\) decomposition of \(A=\begin{pmatrix}2&-1&1\\2&-2&2\\-10&7&-8\end{pmatrix}\).
+<details><summary>Solution</summary><div><p>\(r_2-r_1\), \(r_3-(-5)r_1\): \(\begin{pmatrix}2&-1&1\\0&-1&1\\0&2&-3\end{pmatrix}\). \(r_3-(-2)r_2\). The pivots are non-zero, no column swap is needed, \(P=I\).</p><p class="res">\(L=\begin{pmatrix}1&0&0\\1&1&0\\-5&-2&1\end{pmatrix},\;U=\begin{pmatrix}2&-1&1\\0&-1&1\\0&0&-1\end{pmatrix}\)</p></div></details></li>
+<li>A linear map \(A:\mathbb R^3\to\mathbb R^2\): \(A(0,-2,-1)=(1,-1)\), \(A(1,1,1)=(1,-2)\), \(A(3,2,2)=(3,-5)\). Find the null space (kernel).
+<details><summary>Solution</summary><div><p>\(k_1(1,-1)+k_2(1,-2)+k_3(3,-5)=(0,0)\) gives \(k=t(-1,-2,1)\). The vector: \(-(0,-2,-1)-2(1,1,1)+(3,2,2)=(1,2,1)\).</p><p class="res">\(N(A)=\langle(1,2,1)\rangle\), \(d(A)=1\)</p></div></details></li>
+<li>Compute the determinant \(\begin{vmatrix}0&3&1&1\\0&1&-1&0\\-1&-1&3&0\\3&2&-1&3\end{vmatrix}\).
+<details><summary>Solution</summary><div><p>\(r_4+3r_3=(0,-1,8,3)\), then expand along column 1: \((-1)\begin{vmatrix}3&1&1\\1&-1&0\\-1&8&3\end{vmatrix}=-(-9-3+7)\).</p><p class="res">5</p></div></details></li>
+<li>Find the eigenvalues and eigenvectors of \(M=\begin{pmatrix}2&8\\2&2\end{pmatrix}\).
+<details><summary>Solution</summary><div><p>\((2-\lambda)^2-16=0\), so \(\lambda=2\pm4\). For 6: \(-4x+8y=0\), for \(-2\): \(4x+8y=0\).</p><p class="res">\(\lambda=6:\;t(2,1)\); \(\lambda=-2:\;t(-2,1)\), \(t\neq0\)</p></div></details></li>
+</ol></div>
+
+<div class="sheet" data-name="Paper 2"><ol>
+<li>Solve the system \(x_1+2x_4=0\), \(-3x_1+2x_2-4x_4=-2\), \(2x_1-3x_2+2x_3+9x_4=-1\), \(2x_1-2x_2+x_3+6x_4=0\).
+<details><summary>Solution</summary><div><p>Reduced form: \(x_1+2x_4=0\), \(x_2+x_4=-1\), \(x_3+4x_4=-2\), the last row is zero.</p><p class="res">\(x=(0,-1,-2,0)+t(-2,-1,-4,1)\)</p></div></details></li>
+<li>Find the inverse of \(A=\begin{pmatrix}1&1&2\\-1&0&-1\\-2&0&-3\end{pmatrix}\).
+<details><summary>Solution</summary><div><p>\([A|I]\to[I|A^{-1}]\). Check of the first row of \(AA^{-1}\): \((0+1+0,\,-3-1+4,\,1+1-2)=(1,0,0)\).</p><p class="res">\(A^{-1}=\begin{pmatrix}0&-3&1\\1&-1&1\\0&2&-1\end{pmatrix}\)</p></div></details></li>
+<li>\(A:\mathbb R^3\to P_3\), \(P_3=\{a_2x^2+a_1x+a_0\}\): \(A(0,2,-1)=2x^2+x+2\), \(A(-1,1,1)=2x^2+1\), \(A(1,-2,0)=-x^2-x-1\). Find the set of preimages of \(2x^2-3x-1\).
+<details><summary>Solution</summary><div><p>Coefficients: \(2k_1+2k_2-k_3=2\), \(k_1-k_3=-3\), \(2k_1+k_2-k_3=-1\), the solution is \(k=(-1,3,2)\). The preimage \(-(0,2,-1)+3(-1,1,1)+2(1,-2,0)\).</p><p class="res">\(\{(-1,-3,4)\}\)</p></div></details></li>
+<li>Find the matrix of the bilinear form \(B(x,y)=x_1y_1-x_2y_1+x_2y_3+2x_3y_2+x_3y_3\) in the standard basis.
+<details><summary>Solution</summary><div><p>The coefficient of \(x_iy_j\) belongs to position \((i,j)\).</p><p class="res">\(\begin{pmatrix}1&0&0\\-1&0&1\\0&2&1\end{pmatrix}\)</p></div></details></li>
+<li>Find all eigenvalues of \(M=\begin{pmatrix}1&-2&0\\-4&-1&-4\\2&2&3\end{pmatrix}\).
+<details><summary>Solution</summary><div><p>Expansion along row 1: \((1-\lambda)(\lambda^2-2\lambda+5)+8\lambda-8=(1-\lambda)(\lambda^2-2\lambda-3)\). Check: the sum \(3=\operatorname{tr}M\).</p><p class="res">\(-1,\;1,\;3\)</p></div></details></li>
+</ol></div>
+
+<div class="sheet" data-name="Paper 3"><ol>
+<li>Solve the system \(-2x_1+6x_2+x_3-5x_4=-8\), \(2x_2+x_3=3\), \(x_1-2x_2-x_3+2x_4=0\), \(x_2+x_3=4\).
+<details><summary>Solution</summary><div><p>The second minus the fourth: \(x_2=-1\), then \(x_3=5\). What remains is \(-2x_1-5x_4=-7\), \(x_1+2x_4=3\).</p><p class="res">\(x=(1,-1,5,1)\)</p></div></details></li>
+<li>Decide whether \(p=x^2-3x+2\) is a linear combination of \(q=2x^2+x\), \(r=-2x^2-2x+1\), \(s=x^2+x-1\). If so, find the coefficients.
+<details><summary>Solution</summary><div><p>\(2a-2b+c=1\), \(a-2b+c=-3\), \(b-c=2\).</p><p class="res">Yes, \(p=4q+5r+3s\)</p></div></details></li>
+<li>\(A:P_3\to\mathbb R^2\): \(A(2x^2+x)=(1,-1)\), \(A(-2x^2-1)=(-1,2)\), \(A(x^2-x+1)=(2,-1)\). Find the set of preimages of \((5,-4)\).
+<details><summary>Solution</summary><div><p>\(k_1-k_2+2k_3=5\), \(-k_1+2k_2-k_3=-4\): \(k=(6,1,0)+t(-3,-1,1)\). Put it into \(k_1(2x^2+x)+k_2(-2x^2-1)+k_3(x^2-x+1)\).</p><p class="res">\(10x^2+6x-1+t(-3x^2-4x+2),\;t\in\mathbb R\)</p></div></details></li>
+<li>\(B(x,y)=-x_1y_1-x_1y_2+2x_2y_1\). Find the symmetric and antisymmetric parts and the matrix in the basis \(e_1=(1,0)\), \(e_2=(-1,1)\).
+<details><summary>Solution</summary><div><p>\(B_S=-x_1y_1+\tfrac12x_1y_2+\tfrac12x_2y_1\), \(B_A=-\tfrac32x_1y_2+\tfrac32x_2y_1\). \(B(e_1,e_1)=-1\), \(B(e_1,e_2)=0\), \(B(e_2,e_1)=3\), \(B(e_2,e_2)=-2\).</p><p class="res">\([B]_E=\begin{pmatrix}-1&0\\3&-2\end{pmatrix}\)</p></div></details></li>
+<li>Classify the quadratic form with the matrix \(Q=\begin{pmatrix}4&-3&4\\-3&-3&3\\4&3&-2\end{pmatrix}\).
+<details><summary>Solution</summary><div><p>The diagonal has \(Q(e_1)=4>0\) and \(Q(e_3)=-2<0\), which is enough. Congruences give \(\operatorname{diag}(4,-\tfrac{21}4,\tfrac67)\).</p><p class="res">Indefinite</p></div></details></li>
+</ol></div>
+
+<div class="sheet" data-name="Paper 4"><ol>
+<li>Solve the system \(-2x_1+x_2-5x_3-11x_4=8\), \(x_2+x_3+x_4=0\), \(-x_1+2x_2-x_3-4x_4=4\), \(-x_1+x_2-2x_3-5x_4=4\).
+<details><summary>Solution</summary><div><p>\(h(A)=h(A|b)=2\): \(x_1+3x_3+6x_4=-4\), \(x_2+x_3+x_4=0\). \(x_3=s\), \(x_4=t\) are free.</p><p class="res">\(x=(-4,0,0,0)+s(-3,-1,1,0)+t(-6,-1,0,1)\)</p></div></details></li>
+<li>Find the \(LU\) decomposition of \(A=\begin{pmatrix}1&1&1\\1&1&0\\1&2&0\end{pmatrix}\).
+<details><summary>Solution</summary><div><p>After \(r_2-r_1\), \(r_3-r_1\) the second row is \((0,0,-1)\), there is a zero in the pivot position. Swap columns 2 and 3, then \(r_3-r_2\).</p><p class="res">\(AP=LU\), \(P=\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix},\;L=\begin{pmatrix}1&0&0\\1&1&0\\1&1&1\end{pmatrix},\;U=\begin{pmatrix}1&1&1\\0&-1&0\\0&0&1\end{pmatrix}\)</p></div></details></li>
+<li>\(A:\mathbb R^3\to P_2\), \(P_2=\{a_1x+a_0\}\): \(A(2,2,-1)=x+1\), \(A(-1,-1,1)=3x+2\), \(A(-5,-4,2)=4x+3\). Find \(A(11,8,-3)\).
+<details><summary>Solution</summary><div><p>\((11,8,-3)=-(2,2,-1)+2(-1,-1,1)-3(-5,-4,2)\), hence \(-(x+1)+2(3x+2)-3(4x+3)\).</p><p class="res">\(-7x-6\)</p></div></details></li>
+<li>Compute the determinant \(\begin{vmatrix}0&0&2\\3&2&0\\2&2&3\end{vmatrix}\).
+<details><summary>Solution</summary><div><p>Expansion along row 1: \(2\begin{vmatrix}3&2\\2&2\end{vmatrix}\).</p><p class="res">4</p></div></details></li>
+<li>Use Gershgorin's theorem to find as small a part of the complex plane as possible containing all eigenvalues of \(A=\begin{pmatrix}2&3&2&5\\3&0&-3&2\\2&-3&2&3\\5&2&3&0\end{pmatrix}\). Draw it.
+<details><summary>Solution</summary><div><p>Centres 2, 0, 2, 0 and radii 10, 8, 8, 10. The matrix is real and symmetric, so the eigenvalues are real and the intervals \(\langle-8,12\rangle\), \(\langle-8,8\rangle\), \(\langle-6,10\rangle\), \(\langle-10,10\rangle\) are enough. See the discs in the chapter <a href="/predmet/linearna-algebra/vlastne-cisla">Eigenvalues</a>.</p><p class="res">\(\sigma(A)\subset\langle-10,12\rangle\) on the real axis</p></div></details></li>
+</ol></div>
+
+<div class="sheet" data-name="Paper 5"><ol>
+<li>Solve the system \(-2x_1+2x_2-x_3+5x_4=7\), \(-3x_1+x_2-2x_3-x_4=2\), \(-3x_1+4x_2-3x_3+10x_4=13\), \(-2x_1+x_2-x_3+x_4=3\).
+<details><summary>Solution</summary><div><p>Reduced form: \(x_1+x_4=0\), \(x_2+4x_4=4\), \(x_3+x_4=1\).</p><p class="res">\(x=(0,4,1,0)+t(-1,-4,-1,1)\)</p></div></details></li>
+<li>Decide whether \(v=(-3,-8,6)\) is a linear combination of \(u_1=(2,-1,0)\), \(u_2=(0,-2,1)\), \(u_3=(-1,-1,1)\). If so, find the coefficients.
+<details><summary>Solution</summary><div><p>\(2a-c=-3\), \(-a-2b-c=-8\), \(b+c=6\).</p><p class="res">Yes, \(v=u_1+u_2+5u_3\)</p></div></details></li>
+<li>\(A:P_3\to P_3\): \(A(2x^2-x-2)=-2x^2+2x-1\), \(A(2x^2-1)=x^2-3x+1\), \(A(-x^2+x+1)=3x^2-4x+2\). Find \(A(4x^2-x-2)\).
+<details><summary>Solution</summary><div><p>\(2k_1+2k_2-k_3=4\), \(-k_1+k_3=-1\), \(-2k_1-k_2+k_3=-2\): \(k=(-1,2,-2)\).</p><p class="res">\(-(-2x^2+2x-1)+2(x^2-3x+1)-2(3x^2-4x+2)=-2x^2-1\)</p></div></details></li>
+<li>Compute the determinant \(\begin{vmatrix}1&0&2&1\\-1&0&0&3\\-1&3&0&1\\0&1&2&0\end{vmatrix}\).
+<details><summary>Solution</summary><div><p>\(r_2+r_1\), \(r_3+r_1\) and expansion along column 1: \(\begin{vmatrix}0&2&4\\3&2&2\\1&2&0\end{vmatrix}=4+16\).</p><p class="res">20</p></div></details></li>
+<li>Classify the quadratic form with the matrix \(Q=\begin{pmatrix}0&3&5\\3&-5&-5\\5&-5&-3\end{pmatrix}\).
+<details><summary>Solution</summary><div><p>\(Q(x_1,1,0)=6x_1-5\) is negative for \(x_1=0\) and positive for \(x_1=1\). Congruences (first swap rows and columns 1 and 2) give \(\operatorname{diag}(-5,\tfrac95,-\tfrac29)\).</p><p class="res">Indefinite</p></div></details></li>
+</ol></div>
+</div>

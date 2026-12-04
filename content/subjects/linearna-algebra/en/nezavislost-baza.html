@@ -14,6 +14,9 @@
 <div class="df"><b>Linear independence.</b> \(v_1,\dots,v_k\) are LI if \(\alpha_1v_1+\dots+\alpha_kv_k=o\) implies \(\alpha_1=\dots=\alpha_k=0\). Otherwise they are LD.</div>
 <div class="df"><b>A basis</b> of a space \(V\) is an ordered LI set whose linear span is \(V\). <b>Coordinates</b> \([v]_B=(\alpha_1,\dots,\alpha_n)\), if \(v=\alpha_1b_1+\dots+\alpha_nb_n\).</div>
 <div class="df"><b>Procedure (LI test):</b> put the vectors into the rows (or columns) of a matrix and find the rank by elimination. Rank = number of vectors \(\iff\) LI. For \(n\) vectors in \(\mathbb R^n\), \(\det\neq0\) is enough.</div>
+<div class="df"><b>Polynomials and other vectors:</b> write the coordinates in some basis and compute with \(n\)-tuples. Dependence, bases and linear combinations stay the same. For functions put as many numbers \(x\) into \(\alpha_1f_1(x)+\dots+\alpha_kf_k(x)=0\) as there are functions. If the system has only the zero solution, the functions are independent.</div>
+<p>Drag the red vectors and watch the coordinates of the blue one change. Then put both red ones on one line.</p>
+<figure class="task" data-n="coords"><figcaption>The green grid is the grid of the basis. The coordinates say how many steps to take along \(e_1\) and how many along \(e_2\).</figcaption></figure>
 
 <div class="thm"><h4>Theorems to remember</h4><ul>
 <li>Coordinates in a given basis are <b>unique</b>.</li>
@@ -21,6 +24,8 @@
 <li>Vectors are LD \(\iff\) at least one of them is a linear combination of the others.</li>
 <li>A subset of an LI set is LI; a superset of an LD set is LD.</li>
 <li>Compare polynomials by their coefficients: \(p=a+bx+cx^2\leftrightarrow(a,b,c)\) in the basis \((1,x,x^2)\).</li>
+<li>A basis can be chosen from every set that generates the space. Every independent set can be extended to a basis.</li>
+<li>Rows of a matrix in echelon form: the non-zero rows are independent.</li>
 </ul></div>
 
 <h3>Worked example</h3>
@@ -47,5 +52,8 @@
 </div>
 
 <h3>Examples</h3>
-<details><summary>1. Are \(1+x,\;x+x^2,\;1+2x+x^2\) LI in \(P_2\)?</summary><div><p>Coordinates in \((1,x,x^2)\): \((1,1,0),(0,1,1),(1,2,1)\). The third = the sum of the first two. <span class="res">LD: \(p_3=p_1+p_2\).</span></p></div></details>
+<details><summary>1. Are \(1+x,\;x+x^2,\;1+2x+x^2\) LI in \(P_3\)?</summary><div><p>Coordinates in \((1,x,x^2)\): \((1,1,0),(0,1,1),(1,2,1)\). The third = the sum of the first two. <span class="res">LD: \(p_3=p_1+p_2\).</span></p></div></details>
 <details><summary>2. Extend \((1,1,0)\) and \((0,1,1)\) to a basis of \(\mathbb R^3\)</summary><div><p>Try \((0,0,1)\): \(\det\begin{pmatrix}1&1&0\\0&1&1\\0&0&1\end{pmatrix}=1\neq0\). <span class="res">\(((1,1,0),(0,1,1),(0,0,1))\) is a basis.</span></p></div></details>
+<details><summary>3. (sample exam) Is \(p=x^2-3x+2\) a linear combination of \(q=2x^2+x\), \(r=-2x^2-2x+1\), \(s=x^2+x-1\)?</summary><div><p>We look for \(aq+br+cs=p\). Compare the coefficients: \(2a-2b+c=1\), \(a-2b+c=-3\), \(b-c=2\). The first two give \(a=4\), then \(-2b+c=-7\) and \(b-c=2\), so \(b=5\), \(c=3\).</p><p class="res">Yes: \(p=4q+5r+3s\)</p></div></details>
+<details><summary>4. (sample exam) Is \(v=(-3,-8,6)\) a linear combination of \(u_1=(2,-1,0)\), \(u_2=(0,-2,1)\), \(u_3=(-1,-1,1)\)?</summary><div><p>\(2a-c=-3\), \(-a-2b-c=-8\), \(b+c=6\). The first gives \(c=2a+3\), the third \(b=3-2a\). The second: \(-a-6+4a-2a-3=-8\), so \(a=1\).</p><p class="res">Yes: \(v=u_1+u_2+5u_3\)</p></div></details>
+<details><summary>5. Are the functions \(1,\;\sin x,\;\cos x\) linearly independent?</summary><div><p>\(\alpha+\beta\sin x+\gamma\cos x=0\) for all \(x\). Put \(x=0\): \(\alpha+\gamma=0\); \(x=\pi\): \(\alpha-\gamma=0\); \(x=\tfrac\pi2\): \(\alpha+\beta=0\).</p><p class="res">\(\alpha=\beta=\gamma=0\), they are independent</p></div></details>

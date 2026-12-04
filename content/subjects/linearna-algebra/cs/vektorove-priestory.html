@@ -11,8 +11,12 @@
 </div>
 
 <h3>Teorie</h3>
+<div class="df"><b>Vektorový prostor</b> nad \(\mathbb R\) je množina \(V\) se sčítáním a násobením číslem, kde pro všechna \(u,v,w\in V\) a čísla \(\alpha,\beta\) platí:<br>(1) \(u+v=v+u\), (2) \(u+(v+w)=(u+v)+w\), (3) existuje \(o\) s \(u+o=u\), (4) ke každému \(u\) existuje \(-u\) s \(u+(-u)=o\),<br>(5) \(\alpha(\beta u)=(\alpha\beta)u\), (6) \(1u=u\), (7) \((\alpha+\beta)u=\alpha u+\beta u\), (8) \(\alpha(u+v)=\alpha u+\alpha v\).</div>
+<div class="df"><b>Z axiomů hned plyne:</b> nulový i opačný vektor jsou jen jeden, \(0u=o\), \(\alpha o=o\), \((-1)u=-u\). A pokud \(\alpha u=o\), pak \(\alpha=0\) nebo \(u=o\).</div>
+<div class="df"><b>Příklady prostorů:</b> \(\mathbb R^n\), matice \(\mathbb R^{m\times n}\), všechny funkce \(\mathbb R\to\mathbb R\) (nulový vektor je funkce, která je všude 0) a polynomy. Ve škole je \(P_n\) množina polynomů stupně <b>menšího než</b> \(n\), takže \(P_3=\{ax^2+bx+c\}\). Starší listy úloh píšou \(P_2\) pro totéž, vždy si přečti definici v zadání.</div>
 <div class="df"><b>Podprostor.</b> Neprázdná \(U\subseteq V\) je podprostor, pokud (1) \(o\in U\), (2) \(u,v\in U\Rightarrow u+v\in U\), (3) \(u\in U,\;\alpha\in\mathbb R\Rightarrow\alpha u\in U\).</div>
 <div class="df"><b>Lineární kombinace</b> vektorů \(v_1,\dots,v_k\) je \(\alpha_1v_1+\dots+\alpha_kv_k\). <b>Lineární obal</b> \(\langle v_1,\dots,v_k\rangle\) je množina všech jejich lineárních kombinací a je to vždy podprostor.</div>
+<div class="df"><b>Průnik a součet.</b> \(U\cap V\) jsou vektory, které splňují podmínky obou, tedy všechny rovnice najednou. \(U+V=\{u+v: u\in U,\,v\in V\}\) je obal spojených generátorů. Pokud je \(U\cap V=\{o\}\), součet je <b>přímý</b>, píše se \(U\oplus V\) a rozklad \(w=u+v\) je jediný.</div>
 
 <div class="thm"><h4>Věty k zapamatování</h4><ul>
 <li>Každý podprostor obsahuje nulový vektor. <b>Rychlý test:</b> pokud \(o\notin U\), není to podprostor (např. \(x+y+z=1\)).</li>
@@ -52,4 +56,8 @@
 
 <h3>Příklady</h3>
 <details><summary>1. Je \(\{(x,y)\in\mathbb R^2: xy\ge0\}\) podprostor?</summary><div><p>Obsahuje \(o\) i násobky, ale \((1,0)+(0,-1)=(1,-1)\) a \(1\cdot(-1)<0\). <span class="res">Ne, není uzavřená na součet.</span></p></div></details>
-<details><summary>2. Je \(\{p\in P_2: p(1)=0\}\) podprostor \(P_2\)?</summary><div><p>Nulový polynom: \(0(1)=0\) ✓; \((p+q)(1)=0+0\) ✓; \((\alpha p)(1)=\alpha\cdot0\) ✓. <span class="res">Ano.</span></p></div></details>
+<details><summary>2. Je \(\{p\in P_3: p(1)=0\}\) podprostor \(P_3\)?</summary><div><p>Nulový polynom: \(0(1)=0\) ✓; \((p+q)(1)=0+0\) ✓; \((\alpha p)(1)=\alpha\cdot0\) ✓. <span class="res">Ano.</span></p></div></details>
+<details><summary>3. (ze cvičení) Které množiny funkcí jsou podprostory? (a) \(f(0)=1\), (b) \(f(0)=0\), (c) \(2f(x)-f(0)=0\) pro všechna \(x\), (d) \(f(1)=0\) a zároveň \(f(-1)=0\)</summary><div><p>(a) neobsahuje nulovou funkci. Ostatní podmínky jsou lineární s nulou na pravé straně, součet i násobek je splňují.</p><p class="res">(a) ne, (b), (c), (d) ano</p></div></details>
+<details><summary>4. (ze cvičení) Je podprostorem \(W_1=\{p\in P_n: p(x)=p(-x)\}\), \(W_2=\{x^2+ax+b\}\) a \(W_3=\{x\in\mathbb R^n:\) složky jsou celá čísla\(\}\)?</summary><div><p>\(W_1\): sudé polynomy, součet i násobek jsou sudé. \(W_2\): nulový polynom má u \(x^2\) nulu, ne jedničku. \(W_3\): \(\tfrac12(1,0,\dots,0)\) už celé složky nemá.</p><p class="res">\(W_1\) ano, \(W_2\) ne, \(W_3\) ne</p></div></details>
+<details><summary>5. (ze cvičení) Najdi \(U\cap V\), pokud \(U=\{u_1+u_2+u_3-u_4=0\}\), \(V=\{u_3+u_4=0\}\) jsou v \(\mathbb R^4\)</summary><div><p>Obě rovnice najednou: \(u_4=t\), \(u_3=-t\), \(u_2=s\), \(u_1=-s+2t\).</p><p class="res">\(U\cap V=\langle(-1,1,0,0),(2,0,-1,1)\rangle\)</p></div></details>
+<details><summary>6. (ze cvičení) Najdi \(U+V\), pokud \(U=\{u_1+u_2-u_3=0,\,u_1-2u_2=0\}\), \(V=\{u_1-u_2-u_3=0\}\) jsou v \(\mathbb R^3\)</summary><div><p>\(U=\langle(2,1,3)\rangle\), \(V=\langle(1,1,0),(1,0,1)\rangle\). Vektor \((2,1,3)\) rovnici \(V\) nesplňuje (\(2-1-3\neq0\)), takže k rovině přidá nový směr.</p><p class="res">\(U+V=\langle(2,1,3),(1,1,0),(1,0,1)\rangle=\mathbb R^3\), součet je přímý</p></div></details>

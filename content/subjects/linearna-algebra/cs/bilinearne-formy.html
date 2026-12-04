@@ -11,13 +11,15 @@
 </div>
 
 <h3>Teorie</h3>
-<div class="df"><b>Matice BF:</b> koeficient u \(x_iy_j\) jde na pozici \((i,j)\).</div>
+<div class="df"><b>Bilineární forma</b> \(B:V\times V\to\mathbb R\) je lineární v prvním i ve druhém argumentu, když druhý držíš pevný. Zkouška linearity je stejná jako u zobrazení. Např. \(p(0)q(1)\) bilineární je, \(p(0)\,q(1)^2\) není.</div>
+<div class="df"><b>Matice v bázi</b> \(E=(e_1,\dots,e_n)\): \([B]_E=[B(e_i,e_j)]\) a \(B(x,y)=[x]_E^T\,[B]_E\,[y]_E\). Ve standardní bázi jde koeficient u \(x_iy_j\) na pozici \((i,j)\).</div>
+<div class="df"><b>Z kvadratické formy zpět.</b> K téže \(Q\) patří mnoho bilineárních forem, ale jen jedna symetrická: \(B_S(x,y)=\tfrac12\big(Q(x+y)-Q(x)-Q(y)\big)\).</div>
 <div class="df"><b>Matice KF (symetrická):</b> koeficient u \(x_i^2\) jde na diagonálu \((i,i)\); koeficient u \(x_ix_j\) (\(i\neq j\)) se <b>rozpůlí</b> na pozice \((i,j)\) a \((j,i)\).</div>
 <div class="df"><b>Rozklad:</b> \(A=A_s+A_a\), \(A_s=\tfrac12(A+A^T)\) symetrická, \(A_a=\tfrac12(A-A^T)\) antisymetrická.</div>
 <div class="thm"><h4>Věty k zapamatování</h4><ul>
 <li>Každou čtvercovou matici lze jednoznačně rozložit na symetrickou + antisymetrickou část.</li>
 <li>\(x^TA_ax=0\) pro antisymetrickou \(A_a\), takže \(Q\) závisí jen na \(A_s\).</li>
-<li>Při změně báze (matice přechodu \(P\)) se matice formy mění <b>kongruencí</b>: \(A'=P^TAP\) (ne \(P^{-1}AP\) jako u zobrazení).</li>
+<li>Při změně báze (matice přechodu \(P\)) se matice formy mění <b>kongruencí</b>: \(A'=P^TAP\) (ne \(P^{-1}AP\) jako u zobrazení). V přednáškách se matice přechodu značí \(S\): \([B]_F=S^T[B]_E\,S\), takové matice jsou <b>kongruentní</b>.</li>
 </ul></div>
 
 <h3>Řešený příklad</h3>
@@ -41,3 +43,10 @@
 <div class="q" data-id="t8q4" data-a="b"><p class="qt">Prvek \(a_{ij}\) matice BF je</p>
 <label><input type="radio" value="a">\(f(e_j,e_i)\)</label><label><input type="radio" value="b">\(f(e_i,e_j)\)</label><label><input type="radio" value="c">\(Q(e_i)\)</label></div>
 </div>
+
+<h3>Příklady</h3>
+<details><summary>1. (vzorová zkouška) \(B(x,y)=-x_1y_1-x_1y_2+2x_2y_1\). Symetrická a antisymetrická část, matice v bázi \(e_1=(1,0)\), \(e_2=(-1,1)\).</summary><div><p>\([B]=\begin{pmatrix}-1&-1\\2&0\end{pmatrix}\), části jsou \(\tfrac12([B]\pm[B]^T)\). V nové bázi dosaď dvojice: \(B(e_1,e_1)=-1\), \(B(e_1,e_2)=1-1=0\), \(B(e_2,e_1)=1+2=3\), \(B(e_2,e_2)=-1+1-2=-2\).</p><p class="res">\(\begin{pmatrix}-1&\tfrac12\\\tfrac12&0\end{pmatrix}+\begin{pmatrix}0&-\tfrac32\\\tfrac32&0\end{pmatrix}\); \([B]_E=\begin{pmatrix}-1&0\\3&-2\end{pmatrix}\)</p><p>Kontrola: \(S^T[B]S\) s \(S=\begin{pmatrix}1&-1\\0&1\end{pmatrix}\) dá totéž.</p></div></details>
+<details><summary>2. (vzorová zkouška) Matice \(B(x,y)=x_1y_1-x_2y_1+x_2y_3+2x_3y_2+x_3y_3\) ve standardní bázi</summary><div><p>Index u \(x\) je řádek, index u \(y\) sloupec.</p><p class="res">\(\begin{pmatrix}1&0&0\\-1&0&1\\0&2&1\end{pmatrix}\)</p></div></details>
+<details><summary>3. (ze cvičení) \(B(p,q)=p(0)q(0)+p(1)q(1)\) na polynomech stupně nejvýše 2. Matice v bázi \((1,x,x^2)\).</summary><div><p>Hodnoty v 0: \(1,0,0\). Hodnoty v 1: \(1,1,1\). Prvek \((i,j)\) je součin hodnot v nule plus součin hodnot v jedničce.</p><p class="res">\(\begin{pmatrix}2&1&1\\1&1&1\\1&1&1\end{pmatrix}\)</p></div></details>
+<details><summary>4. (ze cvičení) Která kvadratická forma patří k \(B(x,y)=x_1y_1+3x_1y_2+5x_2y_1-3x_2y_2\)?</summary><div><p>Dosaď \(y=x\): \(3x_1x_2+5x_2x_1=8x_1x_2\).</p><p class="res">\(Q(x)=x_1^2+8x_1x_2-3x_2^2\), \([Q]=\begin{pmatrix}1&4\\4&-3\end{pmatrix}\)</p></div></details>
+<details><summary>5. (podobné jako na zkoušce 2024) Najdi symetrickou bilineární formu ke \(Q(x)=x_1^2-2x_1x_2-x_2^2\)</summary><div><p>Smíšený člen rozpůl: \(-2x_1x_2\to-x_1y_2-x_2y_1\).</p><p class="res">\(B(x,y)=x_1y_1-x_1y_2-x_2y_1-x_2y_2\)</p></div></details>

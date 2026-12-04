@@ -11,8 +11,11 @@
 </div>
 
 <h3>Teorie</h3>
+<div class="df"><b>Definice z přednášky</b> jde postupně: determinant matice \([a]\) je \(a\) a pro větší matici je to rozvoj podle prvního řádku, \(|A|=a_{11}A_{11}+a_{12}A_{12}+\dots+a_{1n}A_{1n}\). <b>Minor</b> \(M_{ij}\) je matice bez \(i\)-tého řádku a \(j\)-tého sloupce, <b>algebraický doplněk</b> je \(A_{ij}=(-1)^{i+j}|M_{ij}|\).</div>
 <div class="df"><b>2×2:</b> \(ad-bc\). <b>3×3 (Sarrus):</b> součet tří „hlavních“ diagonál minus součet tří „vedlejších“.</div>
 <div class="df"><b>Laplaceův rozvoj</b> podle \(i\)-tého řádku: \(\det A=\sum_j(-1)^{i+j}a_{ij}\det M_{ij}\) (\(M_{ij}\): vynech řádek \(i\) a sloupec \(j\)). Šachovnice znamének \(+,-,+,\dots\)</div>
+<div class="df"><b>Adjungovaná matice</b> \(\tilde A\) má na místě \((i,j)\) doplněk \(A_{ji}\) (pozor na prohozené indexy). Platí \(A\tilde A=|A|\,I\), tedy \(A^{-1}=\tfrac1{|A|}\tilde A\). Hodí se pro \(2\times2\) a \(3\times3\), u větších je levnější eliminace.</div>
+<div class="df"><b>Cena:</b> samotný rozvoj potřebuje řádově \(n!\) násobení. Pro \(n=20\) je to víc než \(10^{18}\), eliminace si vystačí s \(n^3/3\approx2700\).</div>
 <div class="thm"><h4>Věty k zapamatování</h4><ul>
 <li>Výměna dvou řádků: znaménko se změní. Násobek řádku \(k\): \(\det\) krát \(k\). Přičtení násobku jiného řádku: beze změny.</li>
 <li>\(\det(AB)=\det A\det B\), \(\det A^T=\det A\), \(\det A^{-1}=1/\det A\), \(\det(kA)=k^n\det A\).</li>
@@ -29,6 +32,11 @@
 <h4>(vzorová zkouška VŠB) \(\det\begin{pmatrix}1&1&0&0\\1&0&0&0\\0&0&0&1\\0&0&1&1\end{pmatrix}\)</h4>
 <p>Blokově diagonální: \(\det=\det\begin{pmatrix}1&1\\1&0\end{pmatrix}\cdot\det\begin{pmatrix}0&1\\1&1\end{pmatrix}=(-1)(-1)=\) <span class="res">1</span>.</p></div>
 
+<h3>Zkus si to: determinant eliminací</h3>
+<figure class="task" data-n="det"><figcaption>Zadání 1 až 3 jsou ze vzorových zkoušek, 4 ze sbírky. Povoleny jsou jen výměny řádků (mění znaménko) a přičtení násobku jiného řádku (nemění nic).</figcaption></figure>
+<p>Co determinant znamená, je vidět v rovině: je to obsah zeleného rovnoběžníku, se znaménkem minus, když se obrázek převrátí.</p>
+<figure class="task" data-n="plane"><figcaption>Nastav matici s nulovým determinantem a sleduj, co se stane se čtvercem.</figcaption></figure>
+
 <h3>Mini-test</h3>
 <div class="quiz">
 <div class="q" data-id="t11q1" data-a="c"><p class="qt">Pro matici \(3\times3\): \(\det(2A)=\)</p>
@@ -42,3 +50,6 @@
 <label><input type="radio" value="a">\(-8\)</label><label><input type="radio" value="b">\(5\)</label><label><input type="radio" value="c">nelze určit bez dalších prvků</label></div>
 </div>
 <details><summary>Příklad: \(\det\begin{pmatrix}1&2&0&1\\0&1&3&0\\2&0&1&1\\1&1&0&2\end{pmatrix}\)</summary><div><p>\(R_3-2R_1\), \(R_4-R_1\), potom rozvoj podle 1. sloupce a eliminace 3×3. <span class="res">\(\det=16\)</span></p></div></details>
+<details><summary>(ze cvičení) Cramerovým pravidlem vypočítej \(x_3\): \(3x_1-x_2+2x_3=7\), \(4x_1-3x_2+2x_3=4\), \(2x_1+x_2+3x_3=13\)</summary><div><p>\(|A|=-5\). Třetí sloupec nahraď pravou stranou: \(\begin{vmatrix}3&-1&7\\4&-3&4\\2&1&13\end{vmatrix}=-15\).</p><p class="res">\(x_3=\tfrac{-15}{-5}=3\)</p></div></details>
+<details><summary>(ze cvičení) Pomocí determinantů najdi inverzní matici k \(A=\begin{pmatrix}0&1&1\\-1&2&-1\\1&-2&0\end{pmatrix}\)</summary><div><p>\(|A|=-1\). Doplňky: \(A_{11}=-2\), \(A_{12}=-1\), \(A_{13}=0\); \(A_{21}=-2\), \(A_{22}=-1\), \(A_{23}=1\); \(A_{31}=-3\), \(A_{32}=-1\), \(A_{33}=1\). Do \(\tilde A\) jdou do sloupců.</p><p class="res">\(A^{-1}=-\tilde A=\begin{pmatrix}2&2&3\\1&1&1\\0&-1&-1\end{pmatrix}\)</p></div></details>
+<details><summary>(vzorová zkouška) \(\begin{vmatrix}0&0&2\\3&2&0\\2&2&3\end{vmatrix}\)</summary><div><p>V prvním řádku je jediný nenulový prvek: \(2\cdot(-1)^{1+3}\begin{vmatrix}3&2\\2&2\end{vmatrix}=2\cdot2\).</p><p class="res">4</p></div></details>

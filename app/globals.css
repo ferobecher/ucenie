@@ -688,6 +688,65 @@ tbody th { padding-top: 20px; font: 700 1.05rem var(--head) }
 .task-out .row { display: block }
 .task-out ol, .task-list { padding-left: 22px }
 .task-out li, .task-list li { margin: 6px 0 }
+/* Lineárna algebra: matice po krokoch a obrázky v rovine */
+.mx { display: inline-table; width: auto; border-collapse: collapse; margin: 4px 2px; vertical-align: middle; font-variant-numeric: tabular-nums; position: relative }
+.mx::before, .mx::after { content: ""; position: absolute; inset-block: 0; width: 7px; border: 2px solid currentColor; pointer-events: none }
+.mx::before { left: 0; border-right: 0 }
+.mx::after { right: 0; border-left: 0 }
+.mx td { padding: 3px 9px; border: 0; background: none; text-align: center; height: 34px; white-space: nowrap }
+.mx td.split { border-left: 1.5px solid var(--edge) }
+.mx td.pivot { background: var(--tint); color: var(--blue); font-weight: 700 }
+.mxs, .mxs > span { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px }
+.mxs { gap: 6px 24px; margin: 8px 0 }
+.fr { display: inline-grid; vertical-align: middle; text-align: center; font-size: .82em; line-height: 1.15 }
+.fr span:first-child { border-bottom: 1.5px solid currentColor; padding-inline: 2px }
+.nowrap { white-space: nowrap }
+.steps { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 8px }
+.steps li { margin: 0 }
+.steps-row { display: flex; align-items: center; gap: 4px 18px; overflow-x: auto }
+.steps-row .mx { flex: none }
+.steps-note { font-weight: 600 }
+.ops { display: grid; gap: 2px; margin: 0; color: var(--blue); font-weight: 600; white-space: nowrap }
+.mx-edit { margin: 12px 0 }
+.mx-cells { display: grid; gap: 6px; margin: 10px 0 }
+.mx-cells input { width: 100%; min-height: 44px; padding: 4px; text-align: center; border: 1px solid var(--edge); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit }
+.mx-cells input.rhs { border-color: var(--blue) }
+.mx-cells input:read-only { color: var(--mut); border-color: var(--line) }
+.mx-cells input[aria-invalid=true] { border-color: var(--red) }
+.la-cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr); gap: 12px 24px; align-items: center; margin-top: 12px }
+.la-side p { margin: .5em 0 }
+.la-side .plot-range { margin: 8px 0 }
+.mx-sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px }
+.mx-sliders input { display: block; width: 100%; margin: 0; min-height: 32px }
+.res.bad { color: var(--red) }
+.check { display: flex; align-items: center; gap: 8px; min-height: 40px }
+.fern { display: block; color: var(--green); margin-inline: auto }
+.board { margin-inline: auto }
+.task-map .axis { stroke: var(--edge); stroke-width: 1.4 }
+.task-map .net2 { stroke: color-mix(in oklab, var(--green), transparent 62%) }
+.task-map .unit { fill: none; stroke: var(--edge); stroke-width: 1.5; stroke-dasharray: 4 4 }
+.task-map .area { fill: color-mix(in oklab, var(--green), transparent 74%); stroke: var(--green); stroke-width: 2 }
+.task-map .area.flip { fill: color-mix(in oklab, var(--red), transparent 76%); stroke: var(--red) }
+.task-map .letter { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round }
+.task-map .arrow { stroke: var(--blue); stroke-width: 2.8 }
+.task-map .arrow.green { stroke: var(--green) }
+.task-map .arrow.red { stroke: var(--red) }
+.task-map .arrow.mut { stroke: var(--mut); stroke-width: 1.8 }
+.tip-blue { fill: var(--blue) }
+.tip-green { fill: var(--green) }
+.tip-red { fill: var(--red) }
+.tip-mut { fill: var(--mut) }
+.pull { cursor: grab; touch-action: none; outline: none }
+.pull:active { cursor: grabbing }
+.knob { fill: var(--bg); stroke: var(--blue); stroke-width: 3 }
+.knob.red { stroke: var(--red) }
+.pull:focus-visible .knob { stroke-width: 6 }
+.task-map .tile { fill: color-mix(in oklab, var(--mut), var(--bg) 80%); stroke: var(--edge); stroke-width: .7 }
+.task-map .tile.up { fill: color-mix(in oklab, var(--blue), var(--bg) 70%); stroke: var(--blue) }
+.task-map .tile.down { fill: color-mix(in oklab, var(--red), var(--bg) 70%); stroke: var(--red) }
+.task-map .disc { fill: color-mix(in oklab, var(--blue), transparent 86%); stroke: var(--blue); stroke-width: 1.8 }
+.task-map .pole { stroke: var(--edge); stroke-width: 5 }
+@media (max-width: 680px) { .la-cols { grid-template-columns: minmax(0, 1fr) } .mx td { padding-inline: 6px } }
 .drawing { margin: 22px 0 }
 .drawing svg { margin-inline: auto }
 .drawing svg.wide { min-width: 560px }

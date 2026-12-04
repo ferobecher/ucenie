@@ -50,6 +50,6 @@ Okrem grafov sú v kapitolách ešte štyri druhy obrázkov. Aj tie musia byť n
 | `phase` | rovnovážny diagram s ťahateľným bodom, pákou a krivkou chladnutia | `data-d` diagram z `lib/phase.ts`, `data-c` zloženie v %, `data-t` teplota, `data-parts` začne štruktúrnym opisom, `data-bare` skryje popisy a krivku za tlačidlo Ukázať riešenie, `data-fill="phases"` alebo `"parts"` je slepý diagram na doplnenie (body sú v `fill` pri diagrame) |
 | `cell` | kubická bunka s rovinou a smerom | `data-h` indexy roviny, `data-u` indexy smeru |
 | `drawing` | nehybná kresba z `lib/drawings.ts`, texty sú v `i18n/drawings.ts` | `data-n` názov kresby |
-| `task` | úloha z cvičenia s výberom zadania a riešením, komponent v `components/tasks/`, zadania v `lib/tasks.ts` a `lib/program3.ts` | `data-n`: `tensile` (Program 1), `miller` (Program 2), `program3`, `ira`, `pearlite` |
+| `task` | úloha z cvičenia s výberom zadania a riešením, komponent v `components/tasks/`, zadania v `lib/tasks.ts`, `lib/program3.ts` a `lib/la.ts` | `data-n`: `tensile` (Program 1), `miller` (Program 2), `program3`, `ira`, `pearlite`; Lineárna algebra krok za krokom: `system`, `inverse`, `lu`, `det`, `congruence`; v rovine: `plane`, `eigen`, `coords`, `gram`; `surface`, `gershgorin`, `fern`, `wire` |
 
 Nový diagram pridaj do `diagrams` v `lib/phase.ts`: hranice fáz sú body `[teplota, zloženie]`, podiely aj krivku chladnutia z nich dopočíta kód. Pri vymyslených hodnotách nastav, že ide o model, stránka to potom pod diagramom napíše.

@@ -11,8 +11,12 @@
 </div>
 
 <h3>Theory</h3>
+<div class="df"><b>A vector space</b> over \(\mathbb R\) is a set \(V\) with addition and multiplication by a number such that for all \(u,v,w\in V\) and numbers \(\alpha,\beta\):<br>(1) \(u+v=v+u\), (2) \(u+(v+w)=(u+v)+w\), (3) there is \(o\) with \(u+o=u\), (4) for every \(u\) there is \(-u\) with \(u+(-u)=o\),<br>(5) \(\alpha(\beta u)=(\alpha\beta)u\), (6) \(1u=u\), (7) \((\alpha+\beta)u=\alpha u+\beta u\), (8) \(\alpha(u+v)=\alpha u+\alpha v\).</div>
+<div class="df"><b>The axioms give at once:</b> the zero vector and the opposite vector are unique, \(0u=o\), \(\alpha o=o\), \((-1)u=-u\). And if \(\alpha u=o\), then \(\alpha=0\) or \(u=o\).</div>
+<div class="df"><b>Examples of spaces:</b> \(\mathbb R^n\), matrices \(\mathbb R^{m\times n}\), all functions \(\mathbb R\to\mathbb R\) (the zero vector is the function equal to 0 everywhere) and polynomials. At the school \(P_n\) is the set of polynomials of degree <b>less than</b> \(n\), so \(P_3=\{ax^2+bx+c\}\). Older problem sheets write \(P_2\) for the same set, always read the definition in the problem.</div>
 <div class="df"><b>Subspace.</b> A nonempty \(U\subseteq V\) is a subspace if (1) \(o\in U\), (2) \(u,v\in U\Rightarrow u+v\in U\), (3) \(u\in U,\;\alpha\in\mathbb R\Rightarrow\alpha u\in U\).</div>
 <div class="df"><b>A linear combination</b> of the vectors \(v_1,\dots,v_k\) is \(\alpha_1v_1+\dots+\alpha_kv_k\). <b>The linear span</b> \(\langle v_1,\dots,v_k\rangle\) is the set of all their linear combinations, and it is always a subspace.</div>
+<div class="df"><b>Intersection and sum.</b> \(U\cap V\) are the vectors that satisfy the conditions of both, so all equations at once. \(U+V=\{u+v: u\in U,\,v\in V\}\) is the span of the generators put together. If \(U\cap V=\{o\}\), the sum is <b>direct</b>, written \(U\oplus V\), and the splitting \(w=u+v\) is unique.</div>
 
 <div class="thm"><h4>Theorems to remember</h4><ul>
 <li>Every subspace contains the zero vector. <b>Quick test:</b> if \(o\notin U\), it is not a subspace (e.g. \(x+y+z=1\)).</li>
@@ -52,4 +56,8 @@
 
 <h3>Examples</h3>
 <details><summary>1. Is \(\{(x,y)\in\mathbb R^2: xy\ge0\}\) a subspace?</summary><div><p>It contains \(o\) and all multiples, but \((1,0)+(0,-1)=(1,-1)\) and \(1\cdot(-1)<0\). <span class="res">No, it is not closed under addition.</span></p></div></details>
-<details><summary>2. Is \(\{p\in P_2: p(1)=0\}\) a subspace of \(P_2\)?</summary><div><p>Zero polynomial: \(0(1)=0\) ✓; \((p+q)(1)=0+0\) ✓; \((\alpha p)(1)=\alpha\cdot0\) ✓. <span class="res">Yes.</span></p></div></details>
+<details><summary>2. Is \(\{p\in P_3: p(1)=0\}\) a subspace of \(P_3\)?</summary><div><p>Zero polynomial: \(0(1)=0\) ✓; \((p+q)(1)=0+0\) ✓; \((\alpha p)(1)=\alpha\cdot0\) ✓. <span class="res">Yes.</span></p></div></details>
+<details><summary>3. (from class) Which sets of functions are subspaces? (a) \(f(0)=1\), (b) \(f(0)=0\), (c) \(2f(x)-f(0)=0\) for all \(x\), (d) \(f(1)=0\) and \(f(-1)=0\)</summary><div><p>(a) does not contain the zero function. The other conditions are linear with zero on the right, sums and multiples satisfy them.</p><p class="res">(a) no, (b), (c), (d) yes</p></div></details>
+<details><summary>4. (from class) Are these subspaces: \(W_1=\{p\in P_n: p(x)=p(-x)\}\), \(W_2=\{x^2+ax+b\}\) and \(W_3=\{x\in\mathbb R^n:\) the entries are integers\(\}\)?</summary><div><p>\(W_1\): even polynomials, sums and multiples are even. \(W_2\): the zero polynomial has zero at \(x^2\), not one. \(W_3\): \(\tfrac12(1,0,\dots,0)\) no longer has integer entries.</p><p class="res">\(W_1\) yes, \(W_2\) no, \(W_3\) no</p></div></details>
+<details><summary>5. (from class) Find \(U\cap V\) if \(U=\{u_1+u_2+u_3-u_4=0\}\), \(V=\{u_3+u_4=0\}\) lie in \(\mathbb R^4\)</summary><div><p>Both equations at once: \(u_4=t\), \(u_3=-t\), \(u_2=s\), \(u_1=-s+2t\).</p><p class="res">\(U\cap V=\langle(-1,1,0,0),(2,0,-1,1)\rangle\)</p></div></details>
+<details><summary>6. (from class) Find \(U+V\) if \(U=\{u_1+u_2-u_3=0,\,u_1-2u_2=0\}\), \(V=\{u_1-u_2-u_3=0\}\) lie in \(\mathbb R^3\)</summary><div><p>\(U=\langle(2,1,3)\rangle\), \(V=\langle(1,1,0),(1,0,1)\rangle\). The vector \((2,1,3)\) does not satisfy the equation of \(V\) (\(2-1-3\neq0\)), so it adds a new direction to the plane.</p><p class="res">\(U+V=\langle(2,1,3),(1,1,0),(1,0,1)\rangle=\mathbb R^3\), the sum is direct</p></div></details>

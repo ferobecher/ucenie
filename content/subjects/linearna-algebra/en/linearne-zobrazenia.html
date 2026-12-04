@@ -12,25 +12,33 @@
 
 <h3>Theory</h3>
 <div class="df"><b>Linear mapping</b> \(A:U\to V\): \(A(u+v)=Au+Av\) and \(A(\alpha u)=\alpha Au\) (the superposition principle).</div>
-<div class="df"><b>Kernel</b> \(\ker A=\{u: Au=o\}\), <b>image</b> \(\operatorname{Im}A=\{Au: u\in U\}\) = the linear span of the columns of the matrix.</div>
+<div class="df"><b>The null space</b> or kernel \(N(A)=\{u: Au=o\}\), <b>the range</b> or image \(H(A)=\{Au: u\in U\}\) is the span of the columns of the matrix. Their dimensions are the <b>defect</b> \(d(A)\) and the <b>rank</b> \(h(A)\). Other books write \(\ker A\) and \(\operatorname{Im}A\).</div>
 <div class="df"><b>A mapping given on a basis:</b> if \(A(b_i)=c_i\), then the matrix is \(A=C\,B^{-1}\), where \(B\) has \(b_i\) in its columns and \(C\) has \(c_i\) in its columns.</div>
+<div class="df"><b>The same without an inverse</b> (the usual way at the exam): write the vector \(x\) as \(k_1b_1+k_2b_2+k_3b_3\), then \(A(x)=k_1c_1+k_2c_2+k_3c_3\). For preimages go backwards: first \(k_1c_1+k_2c_2+k_3c_3=w\), then put \(k_i\) into \(k_1b_1+k_2b_2+k_3b_3\).</div>
+<div class="df"><b>The matrix in bases</b> \(E\) (of \(U\)) and \(F\) (of \(V\)): the \(j\)-th column of \([A]_{E,F}\) are the coordinates of \(A(e_j)\) in the basis \(F\). We have \([A(x)]_F=[A]_{E,F}\,[x]_E\).</div>
+<div class="df"><b>Change of basis.</b> \(S\) has the new basis vectors in old coordinates as its columns, \(T=S^{-1}\). Then \([x]_F=T[x]_E\) and for a transformation \([A]_F=T[A]_E\,S=S^{-1}[A]_E\,S\). Matrices related in this way are <b>similar</b>: they describe the same map in another basis.</div>
 <div class="thm"><h4>Theorems to remember</h4><ul>
-<li><b>Dimension theorem:</b> \(\dim\ker A+\dim\operatorname{Im}A=\dim U\).</li>
-<li>\(\dim\operatorname{Im}A=h(A)\). Basis of the image = the LI columns of the matrix.</li>
-<li>\(A\) is injective \(\iff\ker A=\{o\}\).</li>
+<li><b>Dimension theorem:</b> \(\dim N(A)+\dim H(A)=\dim U\).</li>
+<li>\(\dim H(A)=h(A)\). Basis of the image = the LI columns of the matrix.</li>
+<li>\(A\) is injective \(\iff N(A)=\{o\}\).</li>
 <li>Preimage of a vector \(w\): solve the system \(Ax=w\) (solution = one preimage + kernel).</li>
 <li>Composing mappings = multiplying matrices.</li>
+<li>Similar matrices have the same rank, trace and determinant.</li>
 </ul></div>
 
 <h3>Worked example</h3>
 <div class="ex"><h4>\(A(x,y,z)=(x+y,\;y-z)\), \(A:\mathbb R^3\to\mathbb R^2\). Matrix, kernel, image.</h4>
 <ol><li>Columns = images of \(e_1,e_2,e_3\): \(A(1,0,0)=(1,0)\), \(A(0,1,0)=(1,1)\), \(A(0,0,1)=(0,-1)\). \(A=\begin{pmatrix}1&1&0\\0&1&-1\end{pmatrix}\).</li>
-<li>Kernel: \(x+y=0,\;y-z=0\Rightarrow y=t,z=t,x=-t\). \(\ker A=\langle(-1,1,1)\rangle\), dimension 1.</li>
-<li>Dimension theorem: \(\dim\operatorname{Im}A=3-1=2\), so \(\operatorname{Im}A=\mathbb R^2\), basis e.g. \((1,0),(1,1)\).</li></ol></div>
+<li>Kernel: \(x+y=0,\;y-z=0\Rightarrow y=t,z=t,x=-t\). \(N(A)=\langle(-1,1,1)\rangle\), dimension 1.</li>
+<li>Dimension theorem: \(\dim H(A)=3-1=2\), so \(H(A)=\mathbb R^2\), basis e.g. \((1,0),(1,1)\).</li></ol></div>
+
+<h3>Try it: what a matrix does to the plane</h3>
+<p>Pick a map from the opening lecture or set your own matrix. The columns of the matrix are the images of \((1,0)\) and \((0,1)\), the sides of the green parallelogram.</p>
+<figure class="task" data-n="plane"><figcaption>For the projection and the singular matrix the whole plane collapses to a line: the rank drops to 1 and the defect grows to 1.</figcaption></figure>
 
 <h3>Mini-test</h3>
 <div class="quiz">
-<div class="q" data-id="t7q1" data-a="b"><p class="qt">\(A:\mathbb R^3\to\mathbb R^2\), \(\dim\ker A=1\). Then \(\dim\operatorname{Im}A=\)</p>
+<div class="q" data-id="t7q1" data-a="b"><p class="qt">\(A:\mathbb R^3\to\mathbb R^2\), \(\dim N(A)=1\). Then \(\dim H(A)=\)</p>
 <label><input type="radio" value="a">1</label><label><input type="radio" value="b">2</label><label><input type="radio" value="c">3</label>
 <p class="why">\(3-1=2\). You subtract from the dimension of the <b>domain</b>.</p></div>
 <div class="q" data-id="t7q2" data-a="a"><p class="qt">Which mapping \(\mathbb R^2\to\mathbb R^2\) is linear?</p>
@@ -46,8 +54,12 @@
 <h3>Examples</h3>
 <details><summary>1. (VŠB sample exam) \(A(1,1,0)=(2,1,1),\;A(1,1,1)=(1,-1,1),\;A(0,1,0)=(1,2,0)\). Kernel and image.</summary><div>
 <p>\(A=CB^{-1}=\begin{pmatrix}1&1&-1\\-1&2&-2\\1&0&0\end{pmatrix}\), \(h=2\).</p>
-<p class="res">\(\ker A=\langle(0,1,1)\rangle\), dim 1; \(\operatorname{Im}A=\langle(2,1,1),(0,-3,1)\rangle\), dim 2 (\(1+2=3\) ✓)</p>
+<p class="res">\(N(A)=\langle(0,1,1)\rangle\), dim 1; \(H(A)=\langle(2,1,1),(0,-3,1)\rangle\), dim 2 (\(1+2=3\) ✓)</p>
 <p>You also get the same image as \(\langle(1,-1,1),(1,2,0)\rangle\); a basis is not unique.</p></div></details>
-<details><summary>2. The derivative \(D:P_2\to P_2\). Matrix in the basis \((1,x,x^2)\), kernel, image.</summary><div>
+<details><summary>2. The derivative \(D:P_3\to P_3\). Matrix in the basis \((1,x,x^2)\), kernel, image.</summary><div>
 <p>\(D(1)=0,\;D(x)=1,\;D(x^2)=2x\) → columns \((0,0,0),(1,0,0),(0,2,0)\).</p>
-<p class="res">\(D=\begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix}\); \(\ker D\) = constants (dim 1), \(\operatorname{Im}D=P_1\) (dim 2).</p></div></details>
+<p class="res">\(D=\begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix}\); \(N(D)\) = constants (dim 1), \(H(D)=P_2\) (dim 2).</p></div></details>
+<details><summary>3. (sample exam) \(A:\mathbb R^3\to P_3\), \(A(0,2,-1)=2x^2+x+2\), \(A(-1,1,1)=2x^2+1\), \(A(1,-2,0)=-x^2-x-1\). Find the set of preimages of \(2x^2-3x-1\).</summary><div><p>We look for \(k_1(2x^2+x+2)+k_2(2x^2+1)+k_3(-x^2-x-1)=2x^2-3x-1\): \(2k_1+2k_2-k_3=2\), \(k_1-k_3=-3\), \(2k_1+k_2-k_3=-1\). The solution is unique: \(k=(-1,3,2)\).</p><p>The preimage: \(-(0,2,-1)+3(-1,1,1)+2(1,-2,0)\).</p><p class="res">\(\{(-1,-3,4)\}\)</p></div></details>
+<details><summary>4. (from class) \(A(x_1,x_2,x_3)=(x_1+2x_2,\,3x_2+4x_3)\). The matrix in the standard basis \(E\) and the basis \(F=((1,2),(2,2))\).</summary><div><p>\(A(e_1)=(1,0)\), \(A(e_2)=(2,3)\), \(A(e_3)=(0,4)\). Coordinates in \(F\): e.g. \((1,0)=-1(1,2)+1(2,2)\).</p><p class="res">\([A]_{E,F}=\begin{pmatrix}-1&1&4\\1&\tfrac12&-2\end{pmatrix}\)</p></div></details>
+<details><summary>5. (from class) \(A(p)=p(-x)+p(x+1)\) on polynomials of degree at most 2. Is it linear? Find \(A(2-5x+6x^2)\).</summary><div><p>Substitution and addition keep sums and multiples, so yes. \(p(-x)=2+5x+6x^2\), \(p(x+1)=3+7x+6x^2\).</p><p class="res">\(5+12x+12x^2\)</p></div></details>
+<details><summary>6. Write \(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\) in the basis \(F=((1,1),(1,-1))\)</summary><div><p>\(S=\begin{pmatrix}1&1\\1&-1\end{pmatrix}\), \(T=S^{-1}=\tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}\). Without computing: \(A(1,1)=(3,3)\), \(A(1,-1)=(1,-1)\).</p><p class="res">\([A]_F=TAS=\begin{pmatrix}3&0\\0&1\end{pmatrix}\). In a suitable basis the matrix is diagonal, <a href="/predmet/linearna-algebra/vlastne-cisla">eigenvectors</a> find it.</p></div></details>

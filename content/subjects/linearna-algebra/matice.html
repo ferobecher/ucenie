@@ -11,14 +11,21 @@
 </div>
 
 <h3>Teória</h3>
-<div class="df"><b>Súčin matíc.</b> Pre \(A\) typu \(m\times k\) a \(B\) typu \(k\times n\) je \(C=AB\) typu \(m\times n\), kde \(c_{ij}=\sum_{l=1}^{k}a_{il}b_{lj}\) (skalárny súčin \(i\)-tého riadku \(A\) a \(j\)-tého stĺpca \(B\)).</div>
+<div class="df"><b>Aritmetický vektor</b> je usporiadaná \(n\)-tica čísel, množina všetkých je \(\mathbb R^n\). Vektory sa sčítajú po zložkách a po zložkách sa aj násobia číslom: \(2(1,-1,0)+(0,3,1)=(2,1,1)\). Rovnajú sa, len keď majú rovnaký počet zložiek a všetky sú rovnaké.</div>
+<div class="df"><b>Matica</b> \(A=[a_{ij}]\) typu \(m\times n\): \(i\) je riadok, \(j\) stĺpec. Sčítanie a násobenie číslom ide tiež po prvkoch a matice musia byť rovnakého typu. Prvky \(a_{ii}\) tvoria diagonálu.</div>
+<div class="df"><b>Matica krát vektor</b> je kombinácia stĺpcov: \(Ax=x_1s_1+x_2s_2+\dots+x_ns_n\). Preto \(Ae_j\) je \(j\)-tý stĺpec matice. Ľavá strana každej sústavy rovníc je práve toto.</div>
+<div class="df"><b>Súčin matíc.</b> Pre \(A\) typu \(m\times k\) a \(B\) typu \(k\times n\) je \(C=AB\) typu \(m\times n\), kde \(c_{ij}=\sum_{l=1}^{k}a_{il}b_{lj}\), teda \(i\)-tý riadok \(A\) krát \(j\)-tý stĺpec \(B\). Stĺpce súčinu sú \(A\) krát stĺpce \(B\).</div>
 <div class="df"><b>Transpozícia.</b> \((A^T)_{ij}=a_{ji}\), riadky sa stanú stĺpcami. Matica je <i>symetrická</i>, ak \(A^T=A\), <i>antisymetrická</i>, ak \(A^T=-A\).</div>
 <div class="df"><b>Jednotková matica</b> \(I\) má na diagonále 1, inde 0; \(AI=IA=A\). Je to neutrálny prvok ako <code>x =&gt; x</code>.</div>
+<div class="df"><b>Blokové matice.</b> Maticu možno rozrezať na bloky a násobiť, akoby to boli čísla, ak typy blokov sedia: \(\begin{pmatrix}A&B\\C&D\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}Ax+By\\Cx+Dy\end{pmatrix}\). Poradie súčinov sa nesmie meniť.</div>
+<div class="df"><b>Koľko to stojí.</b> Súčin dvoch matíc \(n\times n\) potrebuje \(n^3\) násobení a \(n^3-n^2\) sčítaní, spolu \(2n^3-n^2\) operácií. Dvojnásobná matica je asi osemkrát drahšia. Preto \(ABx\) počítaj ako \(A(Bx)\): dve násobenia vektora namiesto súčinu matíc.</div>
 
 <div class="thm"><h4>Vety na zapamätanie</h4><ul>
 <li>\((AB)C=A(BC)\), \(A(B+C)=AB+AC\), ale vo všeobecnosti \(AB\neq BA\).</li>
 <li>\((AB)^T=B^TA^T\) (poradie sa otočí, rovnako ako pri inverzii).</li>
 <li>\((A+B)^2=A^2+AB+BA+B^2\), nie \(A^2+2AB+B^2\).</li>
+<li>\(\alpha(AB)=(\alpha A)B=A(\alpha B)\): číslo sa dá vyňať, matica nie.</li>
+<li>Z \(AC=BC\) nevyplýva \(A=B\). Krátiť sa smie len regulárnou maticou.</li>
 <li>Súčin riadok·stĺpec je číslo, stĺpec·riadok je matica.</li>
 </ul></div>
 
@@ -49,4 +56,8 @@
 <p>Riadok 1 · stĺpce: \((1+1+0,\;1+2+0,\;1-2+0)=(2,3,-1)\). Riadok 2: \((1+0+0,\;1+0-2,\;1+0-2)=(1,-1,-1)\). Riadok 3: \((1+1+0,\;1+2+1,\;1-2+1)=(2,4,0)\).</p>
 <p class="res">\(\begin{pmatrix}2&3&-1\\1&-1&-1\\2&4&0\end{pmatrix}\)</p></div></details>
 <details><summary>2. Vypočítaj \((1\;2\;3)\begin{pmatrix}1\\0\\-1\end{pmatrix}\) a \(\begin{pmatrix}1\\2\end{pmatrix}(3\;4)\)</summary><div>
+<details><summary>3. (z cvičení) Nájdi \(C=2A-3B\) pre \(A=\begin{pmatrix}1&2&2\\2&1&-2\\2&-2&1\end{pmatrix}\), \(B=\begin{pmatrix}0&1&1\\-1&2&-1\\1&-2&0\end{pmatrix}\)</summary><div><p>Po prvkoch, napr. \(c_{12}=2\cdot2-3\cdot1=1\), \(c_{21}=2\cdot2-3\cdot(-1)=7\).</p><p class="res">\(C=\begin{pmatrix}2&1&1\\7&-4&-1\\1&2&2\end{pmatrix}\)</p></div></details>
+<details><summary>4. (z cvičení) Vynásob \(\begin{pmatrix}1&1&0\\-1&1&2\\2&0&-1\end{pmatrix}\begin{pmatrix}1&0\\-2&2\\0&1\end{pmatrix}\)</summary><div><p>Typ \((3\times3)(3\times2)=3\times2\).</p><p class="res">\(\begin{pmatrix}-1&2\\-3&4\\2&-1\end{pmatrix}\)</p></div></details>
+<details><summary>5. (z cvičení) Ktorou maticou treba vynásobiť maticu \(3\times3\), aby si vymenila 2. a 3. stĺpec?</summary><div><p>Rovnakú výmenu urob na jednotkovej matici a násob ňou <b>sprava</b>. Zľava by vymenila riadky.</p><p class="res">\(P=\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix}\), výsledok je \(AP\)</p></div></details>
+<details><summary>6. (z cvičení) Nájdi \(X\), ak \(X\begin{pmatrix}1&1&4\\2&2&2\\3&3&3\end{pmatrix}=\begin{pmatrix}3&3&3\\1&1&4\\2&2&2\end{pmatrix}\)</summary><div><p>Vpravo sú tie isté riadky v inom poradí: prvý je pôvodný tretí, druhý je prvý, tretí je druhý. Netreba nič počítať.</p><p class="res">\(X=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}\)</p></div></details>
 <p>Riadok · stĺpec = číslo: \(1-3=\) <span class="res">\(-2\)</span>. Stĺpec · riadok = matica \(2\times2\): <span class="res">\(\begin{pmatrix}3&4\\6&8\end{pmatrix}\)</span>.</p></div></details>

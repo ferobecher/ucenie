@@ -12,25 +12,33 @@
 
 <h3>Teorie</h3>
 <div class="df"><b>Lineární zobrazení</b> \(A:U\to V\): \(A(u+v)=Au+Av\) a \(A(\alpha u)=\alpha Au\) (princip superpozice).</div>
-<div class="df"><b>Jádro</b> \(\ker A=\{u: Au=o\}\), <b>obraz</b> \(\operatorname{Im}A=\{Au: u\in U\}\) = lineární obal sloupců matice.</div>
+<div class="df"><b>Nulový prostor</b> neboli jádro \(N(A)=\{u: Au=o\}\), <b>obor hodnot</b> neboli obraz \(H(A)=\{Au: u\in U\}\) je obal sloupců matice. Jejich dimenze jsou <b>defekt</b> \(d(A)\) a <b>hodnost</b> \(h(A)\). V jiných knihách \(\ker A\) a \(\operatorname{Im}A\).</div>
 <div class="df"><b>Zobrazení zadané na bázi:</b> pokud \(A(b_i)=c_i\), pak matice \(A=C\,B^{-1}\), kde \(B\) má ve sloupcích \(b_i\) a \(C\) má ve sloupcích \(c_i\).</div>
+<div class="df"><b>Totéž bez inverze</b> (běžný postup na zkoušce): vektor \(x\) zapiš jako \(k_1b_1+k_2b_2+k_3b_3\), potom \(A(x)=k_1c_1+k_2c_2+k_3c_3\). U vzorů jde postup naopak: nejdřív \(k_1c_1+k_2c_2+k_3c_3=w\), potom dosaď \(k_i\) do \(k_1b_1+k_2b_2+k_3b_3\).</div>
+<div class="df"><b>Matice v bázích</b> \(E\) (v \(U\)) a \(F\) (ve \(V\)): \(j\)-tý sloupec \([A]_{E,F}\) jsou souřadnice \(A(e_j)\) v bázi \(F\). Platí \([A(x)]_F=[A]_{E,F}\,[x]_E\).</div>
+<div class="df"><b>Změna báze.</b> \(S\) má ve sloupcích nové bázové vektory ve starých souřadnicích, \(T=S^{-1}\). Potom \([x]_F=T[x]_E\) a pro transformaci \([A]_F=T[A]_E\,S=S^{-1}[A]_E\,S\). Matice svázané tímto vztahem jsou <b>podobné</b>: popisují totéž zobrazení v jiné bázi.</div>
 <div class="thm"><h4>Věty k zapamatování</h4><ul>
-<li><b>Věta o dimenzi:</b> \(\dim\ker A+\dim\operatorname{Im}A=\dim U\).</li>
-<li>\(\dim\operatorname{Im}A=h(A)\). Báze obrazu = LN sloupce matice.</li>
-<li>\(A\) je prosté \(\iff\ker A=\{o\}\).</li>
+<li><b>Věta o dimenzi:</b> \(\dim N(A)+\dim H(A)=\dim U\).</li>
+<li>\(\dim H(A)=h(A)\). Báze obrazu = LN sloupce matice.</li>
+<li>\(A\) je prosté \(\iff N(A)=\{o\}\).</li>
 <li>Vzor vektoru \(w\): řeš soustavu \(Ax=w\) (řešení = jeden vzor + jádro).</li>
 <li>Skládání zobrazení = násobení matic.</li>
+<li>Podobné matice mají stejnou hodnost, stopu i determinant.</li>
 </ul></div>
 
 <h3>Řešený příklad</h3>
 <div class="ex"><h4>\(A(x,y,z)=(x+y,\;y-z)\), \(A:\mathbb R^3\to\mathbb R^2\). Matice, jádro, obraz.</h4>
 <ol><li>Sloupce = obrazy \(e_1,e_2,e_3\): \(A(1,0,0)=(1,0)\), \(A(0,1,0)=(1,1)\), \(A(0,0,1)=(0,-1)\). \(A=\begin{pmatrix}1&1&0\\0&1&-1\end{pmatrix}\).</li>
-<li>Jádro: \(x+y=0,\;y-z=0\Rightarrow y=t,z=t,x=-t\). \(\ker A=\langle(-1,1,1)\rangle\), dimenze 1.</li>
-<li>Věta o dimenzi: \(\dim\operatorname{Im}A=3-1=2\), tedy \(\operatorname{Im}A=\mathbb R^2\), báze např. \((1,0),(1,1)\).</li></ol></div>
+<li>Jádro: \(x+y=0,\;y-z=0\Rightarrow y=t,z=t,x=-t\). \(N(A)=\langle(-1,1,1)\rangle\), dimenze 1.</li>
+<li>Věta o dimenzi: \(\dim H(A)=3-1=2\), tedy \(H(A)=\mathbb R^2\), báze např. \((1,0),(1,1)\).</li></ol></div>
+
+<h3>Zkus si to: co dělá matice s rovinou</h3>
+<p>Vyber zobrazení z úvodní přednášky nebo si nastav vlastní matici. Sloupce matice jsou obrazy vektorů \((1,0)\) a \((0,1)\), tedy strany zeleného rovnoběžníku.</p>
+<figure class="task" data-n="plane"><figcaption>U projekce a singulární matice se celá rovina zploští na přímku: hodnost klesne na 1 a defekt stoupne na 1.</figcaption></figure>
 
 <h3>Mini-test</h3>
 <div class="quiz">
-<div class="q" data-id="t7q1" data-a="b"><p class="qt">\(A:\mathbb R^3\to\mathbb R^2\), \(\dim\ker A=1\). Potom \(\dim\operatorname{Im}A=\)</p>
+<div class="q" data-id="t7q1" data-a="b"><p class="qt">\(A:\mathbb R^3\to\mathbb R^2\), \(\dim N(A)=1\). Potom \(\dim H(A)=\)</p>
 <label><input type="radio" value="a">1</label><label><input type="radio" value="b">2</label><label><input type="radio" value="c">3</label>
 <p class="why">\(3-1=2\). Odčítáš od dimenze <b>definičního</b> prostoru.</p></div>
 <div class="q" data-id="t7q2" data-a="a"><p class="qt">Které zobrazení \(\mathbb R^2\to\mathbb R^2\) je lineární?</p>
@@ -46,8 +54,12 @@
 <h3>Příklady</h3>
 <details><summary>1. (vzorová zkouška VŠB) \(A(1,1,0)=(2,1,1),\;A(1,1,1)=(1,-1,1),\;A(0,1,0)=(1,2,0)\). Jádro a obraz.</summary><div>
 <p>\(A=CB^{-1}=\begin{pmatrix}1&1&-1\\-1&2&-2\\1&0&0\end{pmatrix}\), \(h=2\).</p>
-<p class="res">\(\ker A=\langle(0,1,1)\rangle\), dim 1; \(\operatorname{Im}A=\langle(2,1,1),(0,-3,1)\rangle\), dim 2 (\(1+2=3\) ✓)</p>
+<p class="res">\(N(A)=\langle(0,1,1)\rangle\), dim 1; \(H(A)=\langle(2,1,1),(0,-3,1)\rangle\), dim 2 (\(1+2=3\) ✓)</p>
 <p>Stejný obraz dostaneš i jako \(\langle(1,-1,1),(1,2,0)\rangle\); báze není jednoznačná.</p></div></details>
-<details><summary>2. Derivace \(D:P_2\to P_2\). Matice v bázi \((1,x,x^2)\), jádro, obraz.</summary><div>
+<details><summary>2. Derivace \(D:P_3\to P_3\). Matice v bázi \((1,x,x^2)\), jádro, obraz.</summary><div>
 <p>\(D(1)=0,\;D(x)=1,\;D(x^2)=2x\) → sloupce \((0,0,0),(1,0,0),(0,2,0)\).</p>
-<p class="res">\(D=\begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix}\); \(\ker D\) = konstanty (dim 1), \(\operatorname{Im}D=P_1\) (dim 2).</p></div></details>
+<p class="res">\(D=\begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix}\); \(N(D)\) = konstanty (dim 1), \(H(D)=P_2\) (dim 2).</p></div></details>
+<details><summary>3. (vzorová zkouška) \(A:\mathbb R^3\to P_3\), \(A(0,2,-1)=2x^2+x+2\), \(A(-1,1,1)=2x^2+1\), \(A(1,-2,0)=-x^2-x-1\). Urči množinu vzorů \(2x^2-3x-1\).</summary><div><p>Hledáme \(k_1(2x^2+x+2)+k_2(2x^2+1)+k_3(-x^2-x-1)=2x^2-3x-1\): \(2k_1+2k_2-k_3=2\), \(k_1-k_3=-3\), \(2k_1+k_2-k_3=-1\). Řešení je jediné: \(k=(-1,3,2)\).</p><p>Vzor: \(-(0,2,-1)+3(-1,1,1)+2(1,-2,0)\).</p><p class="res">\(\{(-1,-3,4)\}\)</p></div></details>
+<details><summary>4. (ze cvičení) \(A(x_1,x_2,x_3)=(x_1+2x_2,\,3x_2+4x_3)\). Matice ve standardní bázi \(E\) a bázi \(F=((1,2),(2,2))\).</summary><div><p>\(A(e_1)=(1,0)\), \(A(e_2)=(2,3)\), \(A(e_3)=(0,4)\). Souřadnice v \(F\): např. \((1,0)=-1(1,2)+1(2,2)\).</p><p class="res">\([A]_{E,F}=\begin{pmatrix}-1&1&4\\1&\tfrac12&-2\end{pmatrix}\)</p></div></details>
+<details><summary>5. (ze cvičení) \(A(p)=p(-x)+p(x+1)\) na polynomech stupně nejvýše 2. Je lineární? Urči \(A(2-5x+6x^2)\).</summary><div><p>Dosazení i sčítání zachovají součet a násobek, takže ano. \(p(-x)=2+5x+6x^2\), \(p(x+1)=3+7x+6x^2\).</p><p class="res">\(5+12x+12x^2\)</p></div></details>
+<details><summary>6. Zapiš \(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\) v bázi \(F=((1,1),(1,-1))\)</summary><div><p>\(S=\begin{pmatrix}1&1\\1&-1\end{pmatrix}\), \(T=S^{-1}=\tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}\). Bez výpočtu: \(A(1,1)=(3,3)\), \(A(1,-1)=(1,-1)\).</p><p class="res">\([A]_F=TAS=\begin{pmatrix}3&0\\0&1\end{pmatrix}\). Ve vhodné bázi je matice diagonální, hledají ji <a href="/predmet/linearna-algebra/vlastne-cisla">vlastní vektory</a>.</p></div></details>
