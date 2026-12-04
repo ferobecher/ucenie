@@ -1,6 +1,6 @@
 # Učenie
 
-Osobný študijný zošit k programu Výpočtové technológie v materiálových vedách (FMT VŠB-TUO). Používa ho krúžok spolužiakov. Next.js (App Router, TypeScript), všetko sa generuje staticky, s databázou Supabase hovorí priamo prehliadač. Hosting: Vercel, nasadzuje sa push do `main`.
+Osobný študijný zošit k programu Výpočtové technológie v materiálových vedách (FMT VŠB-TUO). Používajú ho aj spolužiaci. Next.js (App Router, TypeScript), všetko sa generuje staticky, s databázou Supabase hovorí priamo prehliadač. Hosting: Vercel, nasadzuje sa push do `main`.
 
 Účty sú nepovinné: bez premenných z `.env.example` alebo bez prihlásenia všetko funguje len v prehliadači. Každú novú vec skontroluj v oboch stavoch.
 
@@ -19,7 +19,7 @@ Stránka je v troch jazykoch: `/sk`, `/cs`, `/en`. Originál je slovenský, osta
 - `next.config.ts`: adresy bez jazyka presmeruje podľa cookie `lang`, potom podľa jazyka prehliadača.
 - `lib/content.ts`: načíta HTML, vykreslí vzorce a skontroluje testy. Chyba v obsahu zhodí build.
 - `lib/store.ts`: všetky výsledky v localStorage pod kľúčom `ucenie`. Stránka číta a píše vždy sem.
-- `lib/account.ts`: prihlásenie, registrácia, kto je v krúžku. `lib/supabase.ts`: pripojenie, `cloud` hovorí, či je databáza nastavená.
+- `lib/account.ts`: prihlásenie, registrácia (stačí meno a heslo, aj jednoznakové), zoznam účtov. `lib/supabase.ts`: pripojenie, `cloud` hovorí, či je databáza nastavená.
 - `lib/sync.ts`: na pozadí zosúlaďuje localStorage s účtom. Nové pole v `State` treba pridať do `flatten` a `merge`, inak ostane len v prehliadači.
 - `lib/notes/`: poznámky. `model.ts` tvar strany, `draw.ts` kreslenie, `engine.ts` pero, myš a prsty (bez Reactu), `idb.ts` a `store.ts` uloženie v IndexedDB, `cloud.ts` účet, zdieľanie a konflikty.
 - `components/notes/`: okno editora, riadok v kapitole, zoznamy a zdieľanie. Editor sa sťahuje až po otvorení.
@@ -74,7 +74,7 @@ Obvyklé poradie: Prehľad, Intuícia, Teória, Vety na zapamätanie, Riešený 
 - Práva strážia pravidlá v databáze, nie stránka. Nová tabuľka musí mať `enable row level security`, pravidlá, `grant` a kontrolu v `supabase/tests/access.mjs`.
 - Súkromné je predvolené: udalosť aj poznámky vidí len autor, kým ich sám nezazdieľa.
 - Tvar strany poznámok (`lib/notes/model.ts`) meň len tak, aby sa staré strany dali otvoriť.
-- Repozitár je verejný: žiadne osobné údaje, známky, kód krúžku ani tajné kľúče. Priečinok `resources/` sú súkromné podklady (Obsidian), zostáva len na disku. Súbory do commitu pridávaj menovite, nie cez `git add -A`.
+- Repozitár je verejný: žiadne osobné údaje, známky ani tajné kľúče. Priečinok `resources/` sú súkromné podklady (Obsidian), zostáva len na disku. Súbory do commitu pridávaj menovite, nie cez `git add -A`.
 - Pred pushom spusti `npm run build`.
 
 ## Vzhľad

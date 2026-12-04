@@ -1,8 +1,9 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+// Supabase ukazuje adresu aj s koncovkou /rest/v1/, knižnica ju chce bez nej
+export const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim().replace(/\/(rest\/v1\/?)?$/, "");
 // nový názov kľúča v Supabase, alebo starší
-const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+export const key = (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)?.trim();
 
 /** Bez adresy a kľúča stránka funguje ako doteraz: bez účtov a len v tomto prehliadači. */
 export const cloud = !!(url && key);

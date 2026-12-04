@@ -19,8 +19,7 @@ const ok = (name, cond, info) => { if (!cond) failed++; console.log(cond ? "ok  
 const sql = (q) => execSync(`docker exec -i supabase_db_${process.env.DB_CONTAINER ?? "Ucenie"} psql -U postgres -At`, { input: q, encoding: "utf8" }).trim();
 
 sql("delete from auth.users;");
-const code = sql("select class_code from public.settings;");
-const reg = async (name, password, c = code) => (await anon.rpc("register", { p_name: name, p_password: password, p_code: c })).data;
+const reg = async (name, password) => (await anon.rpc("register", { p_name: name, p_password: password })).data;
 const login = async (name, password) => {
   const { data: email } = await anon.rpc("login_email", { p_name: name });
   const c = createClient(url, key, opts);
@@ -29,24 +28,22 @@ const login = async (name, password) => {
 };
 
 // účty
-ok("zlý kód neprejde", (await reg("Ema", "heslo12345", "nic")) === "code");
-ok("krátke heslo neprejde", (await reg("Ema", "kratke")) === "password");
+ok("prázdne heslo neprejde", (await reg("Ema", "")) === "password");
+ok("priveľmi dlhé heslo neprejde", (await reg("Ema", "x".repeat(73))) === "password");
 ok("krátke meno neprejde", (await reg("E", "heslo12345")) === "name");
 ok("účet vznikne", (await reg("Ema", "heslo12345")) === "ok");
 ok("meno bez dĺžňov a veľkosti písmen je to isté", (await reg(" éMA ", "heslo12345")) === "taken");
-await reg("Tomáš K", "heslo12345"); await reg("Lucia", "heslo12345");
-const ema = await login("ema", "heslo12345"), tom = await login("tomas k", "heslo12345"), luc = await login("LUCIA", "heslo12345");
+await reg("Tomáš K", "heslo12345"); await reg("Lucia", "7");
+const ema = await login("ema", "heslo12345"), tom = await login("tomas k", "heslo12345"), luc = await login("LUCIA", "7");
 ok("prihlásenie menom", ema && tom && luc);
-ok("zlé heslo neprejde", !(await login("Ema", "ine-heslo-1")));
+ok("zlé heslo neprejde", !(await login("Ema", "ine-heslo-1")) && !(await login("Lucia", "8")));
 ok("bežná registrácia Supabase je zavretá", !!(await anon.auth.signUp({ email: "niekto@gmail.com", password: "heslo12345" })).error);
 const people = (await tom.from("profiles").select("name, role").order("name")).data;
 ok("prvý účet je správca, ostatní nie", people.length === 3 && people.filter((p) => p.role === "admin").map((p) => p.name).join() === "Ema", people);
-for (const t of ["profiles", "settings", "events", "progress", "notes", "note_pages", "note_access"]) {
+for (const t of ["profiles", "events", "progress", "notes", "note_pages", "note_access"]) {
   const r = await anon.from(t).select("*");
   ok(`bez prihlásenia sa nedá čítať ${t}`, r.error || r.data.length === 0, r.data);
 }
-ok("kód vidí správca", (await ema.from("settings").select("class_code")).data[0].class_code === code);
-ok("kód nevidí člen", (await tom.from("settings").select("class_code")).data.length === 0);
 await tom.from("profiles").update({ role: "admin" }).eq("id", tom.id);
 ok("člen sa nepovýši sám", (await tom.from("profiles").select("role").eq("id", tom.id)).data[0].role === "member");
 ok("člen nezmení cudzie heslo", !!(await tom.rpc("admin_set_password", { p_member: ema.id, p_password: "hacknute123" })).error);
@@ -113,9 +110,11 @@ await tom.from("note_access").delete().eq("id", acc.id);
 ok("po odobratí prístupu je koniec", (await pages(luc)).length === 0);
 
 // správca
-ok("správca zmení zabudnuté heslo", (await ema.rpc("admin_set_password", { p_member: luc.id, p_password: "nove-heslo-1" })).data === "ok" && !!(await login("Lucia", "nove-heslo-1")) && !(await login("Lucia", "heslo12345")));
-const own = await tom.auth.updateUser({ password: "moje-nove-1" });
-ok("heslo si zmení aj sám", !own.error && !!(await login("Tomáš K", "moje-nove-1")), own.error?.message);
+ok("správca zmení zabudnuté heslo", (await ema.rpc("admin_set_password", { p_member: luc.id, p_password: "n" })).data === "ok" && !!(await login("Lucia", "n")) && !(await login("Lucia", "7")));
+const tom2 = await login("Tomáš K", "heslo12345"), own = await tom.rpc("change_password", { p_password: "m" });
+ok("heslo si zmení aj sám", own.data === "ok" && !!(await login("Tomáš K", "m")) && !(await login("Tomáš K", "heslo12345")), own.error?.message);
+ok("ostatné zariadenia sa tým odhlásia, toto nie", !!(await tom2.auth.refreshSession()).error && !(await tom.auth.refreshSession()).error);
+ok("bez prihlásenia sa heslo nezmení", !!(await anon.rpc("change_password", { p_password: "x" })).error);
 ok("jediný správca sa nedá zmazať", (await ema.rpc("remove_member", { p_member: ema.id })).data === "last_admin");
 ok("jediný správca sa nevzdá roly", (await ema.rpc("admin_set_role", { p_member: ema.id, p_role: "member" })).data === "last_admin");
 ok("správca odstráni člena aj s údajmi", (await ema.rpc("remove_member", { p_member: tom.id })).data === "ok" && (await seen(ema)) === "" && (await root.from("notes").select("id")).data?.length === 0);

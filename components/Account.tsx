@@ -77,7 +77,7 @@ function NewPassword({ label, done, save }: { label: string; done: string; save:
   const [open, setOpen] = useState(false), [value, setValue] = useState("");
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (value.length < 8) return a.fail(all.auth.err.password);
+    if (!value) return a.fail(all.auth.err.password);
     if (await a.run(() => save(value), done)) { setOpen(false); setValue(""); }
   };
   if (!open) return <div><button type="button" className="btn ghost" onClick={() => setOpen(true)}>{label}</button>{a.done && <Said a={a} />}</div>;
@@ -116,11 +116,7 @@ function Settings({ account }: { account: Account | null }) {
         </fieldset>
         {account && (
           <>
-            <NewPassword label={t.changePassword} done={t.passwordSaved} save={async (password) => {
-              const { error } = await (await db()).auth.updateUser({ password });
-              if (error && error.code !== "same_password") throw error;
-              return "ok";
-            }} />
+            <NewPassword label={t.changePassword} done={t.passwordSaved} save={async (password) => ok((await db()).rpc("change_password", { p_password: password })) as Promise<string>} />
             <div><button type="button" className="link danger" onClick={remove} disabled={a.wait}>{t.remove}</button><Said a={a} /></div>
           </>
         )}
@@ -154,31 +150,12 @@ function Member({ p, me }: { p: Person; me: string }) {
   );
 }
 
-function Group({ account }: { account: Account }) {
-  const { t: all } = useT(), t = all.acc, a = useAction(), [code, setCode] = useState<string | null>(null), [saved, setSaved] = useState("");
-  useEffect(() => {
-    void (async () => {
-      try { const [r] = await ok((await db()).from("settings").select("class_code")); setCode(r.class_code); setSaved(r.class_code); } catch { /* bez internetu sa kód neukáže */ }
-    })();
-  }, []);
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const next = (code ?? "").trim();
-    if (next.length < 6 || next.length > 40) return a.fail(t.codeBad);
-    if (await a.run(async () => { await ok((await db()).from("settings").update({ class_code: next }).eq("id", true).select("id")); return "ok"; }, t.codeSaved)) setSaved(next);
-  };
+function Accounts({ account }: { account: Account }) {
+  const { t } = useT();
   return (
     <section>
-      <h2>{t.group}</h2>
+      <h2>{t.acc.accounts} <span className="mut num">{account.people.length}</span></h2>
       <div className="card settings">
-        {code !== null && (
-          <form onSubmit={submit} noValidate>
-            <Field id="kod-kruzku" label={t.code} value={code} onChange={(e) => setCode(e.target.value)} autoComplete="off" spellCheck={false} hint={t.codeAbout} error={a.error} />
-            {code.trim() !== saved && <button className="btn" disabled={a.wait}>{t.save}</button>}
-            {a.done && <Said a={a} />}
-          </form>
-        )}
-        <h3>{t.members(account.people.length)}</h3>
         <ul className="members">{account.people.map((p) => <Member key={p.id} p={p} me={account.id} />)}</ul>
       </div>
     </section>
@@ -214,7 +191,7 @@ export function AccountPage({ info }: { info: Info }) {
             <p><Link href="/poznamky">{t.allNotes}</Link></p>
           </section>
           <SharedNotes info={info} title={all.notes.withMe} limit={6} />
-          {account?.role === "admin" && <Group account={account} />}
+          {account?.role === "admin" && <Accounts account={account} />}
         </div>
         <div className="home-side">
           <Progress info={info} />

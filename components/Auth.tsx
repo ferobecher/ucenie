@@ -69,12 +69,12 @@ export function Login() {
 
 export function Register() {
   const { t: all } = useT(), t = all.auth;
-  const [name, setName] = useState(""), [password, setPassword] = useState(""), [code, setCode] = useState(""), [error, setError] = useState<Err | "">(""), [wait, setWait] = useState(false);
+  const [name, setName] = useState(""), [password, setPassword] = useState(""), [error, setError] = useState<Err | "">(""), [wait, setWait] = useState(false);
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setWait(true); setError("");
     const len = name.trim().length;
-    const r = len < 2 || len > 24 ? "name" : password.length < 8 ? "password" : !code.trim() ? "code" : await register(name, password, code);
+    const r = len < 2 || len > 24 ? "name" : !password ? "password" : await register(name, password);
     if (r !== "ok") { setError(r); setWait(false); }
   };
   const at = (...k: Err[]) => (error && k.includes(error) ? t.err[error] : undefined);
@@ -82,8 +82,7 @@ export function Register() {
     <Frame title={t.registerH1} about={t.registerAbout}>
       <form className="auth-form" onSubmit={submit} noValidate>
         <Field id="meno" label={t.publicName} value={name} onChange={(e) => setName(e.target.value)} autoComplete="username" maxLength={40} error={at("name", "taken")} />
-        <Password id="heslo" label={t.password} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" hint={t.passwordHint} error={at("password")} />
-        <Field id="kod" label={t.code} value={code} onChange={(e) => setCode(e.target.value)} autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} error={at("code", "offline", "bad")} />
+        <Password id="heslo" label={t.password} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" hint={t.passwordHint} error={at("password", "offline", "bad")} />
         <button className="btn" disabled={wait}>{wait ? t.wait : t.register}</button>
         <p className="auth-links"><Link href="/prihlasenie">{t.have}</Link><Link href="/">{t.without}</Link></p>
       </form>

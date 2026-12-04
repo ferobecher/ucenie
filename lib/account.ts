@@ -6,7 +6,7 @@ import { resetState, SYNC_KEY } from "./store";
 import { cloud, db, ok } from "./supabase";
 
 /**
- * Kto je prihlásený a kto je v krúžku. Kópia je v localStorage, aby sa hlavička
+ * Kto je prihlásený a kto ďalší má účet. Kópia je v localStorage, aby sa hlavička
  * vykreslila hneď a poznámky fungovali aj bez internetu.
  */
 export type Person = { id: string; name: string; role: "member" | "admin" };
@@ -54,7 +54,7 @@ async function wipe() {
   try { localStorage.removeItem(SYNC_KEY); } catch { /* nie je čo mazať */ }
 }
 
-/** Načíta krúžok. Keď účet medzitým zanikol, odhlási ho. */
+/** Načíta účty. Keď účet medzitým zanikol, odhlási ho. */
 export async function refreshAccount() {
   const sb = await db();
   const { data, error } = await sb.auth.getSession();
@@ -90,10 +90,10 @@ export async function login(name: string, password: string): Promise<"ok" | "bad
   }
 }
 
-export type RegisterResult = "ok" | "name" | "taken" | "password" | "code" | "offline";
-export async function register(name: string, password: string, code: string): Promise<RegisterResult> {
+export type RegisterResult = "ok" | "name" | "taken" | "password" | "offline";
+export async function register(name: string, password: string): Promise<RegisterResult> {
   try {
-    const r = await ok((await db()).rpc("register", { p_name: name, p_password: password, p_code: code })) as RegisterResult;
+    const r = await ok((await db()).rpc("register", { p_name: name, p_password: password })) as RegisterResult;
     return r === "ok" ? ((await login(name, password)) === "ok" ? "ok" : "offline") : r;
   } catch {
     return "offline";

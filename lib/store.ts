@@ -203,7 +203,7 @@ export function importState(text: string, me?: string): boolean {
   if (!valid) return false;
   update((s) => {
     const mine = new Set(s.events.filter((e) => !e.owner || e.owner === me).map((e) => e.id));
-    // Udalosť zo zálohy dostane nové id, aby sa nebila s cudzou v kalendári krúžku.
+    // Udalosť zo zálohy dostane nové id, aby sa nebila s cudzou v spoločnom kalendári.
     const events = valid.events.filter((e) => !e.owner || !foreign(s, me).some((x) => x.id === e.id)).map((e) => ({ ...e, owner: me, shared: me ? e.shared : undefined, id: mine.has(e.id) ? e.id : crypto.randomUUID() }));
     return { ...valid, events: [...foreign(s, me), ...events] };
   });

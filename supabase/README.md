@@ -1,6 +1,6 @@
 # Databáza
 
-Účty, výsledky, spoločný kalendár a poznámky sú v Supabase. Celá databáza je v jednom súbore: `migrations/20261204120000_init.sql`. Bez nej stránka funguje ďalej, len bez účtov.
+Účty, výsledky, spoločný kalendár a poznámky sú v Supabase. Celá databáza je v priečinku `migrations/`. Bez nej stránka funguje ďalej, len bez účtov.
 
 ## Zapnutie (asi 10 minút)
 
@@ -13,30 +13,29 @@
      npx supabase db push --remote
      ```
      `link` sa opýta na projekt a heslo databázy.
-   - **Na webe:** SQL Editor > New query, vlož celý obsah súboru `migrations/20261204120000_init.sql` a klikni Run. Spusti ho len raz.
-3. V Supabase otvor Table Editor > `settings` a skopíruj `class_code`. To je kód krúžku, vygeneroval sa náhodne.
-4. Z Project Settings > API Keys skopíruj **Publishable key** a z Project Settings > Data API **adresu projektu** (`https://....supabase.co`).
-5. Vo Verceli otvor Settings > Environment Variables, pridaj obe hodnoty pre Production a Preview a nasaď stránku znova:
+   - **Na webe:** SQL Editor > New query, vlož obsah súborov z `migrations/` postupne podľa názvu a pri každom klikni Run. Každý spusti len raz.
+3. Z Project Settings > API Keys skopíruj **Publishable key** (začína `sb_publishable_`) a z Project Settings > Data API **adresu projektu** (`https://....supabase.co`).
+4. Vo Verceli otvor Settings > Environment Variables, pridaj obe hodnoty pre Production a Preview a nasaď stránku znova:
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
-6. Na stránke klikni Prihlásiť sa > Vytvoriť účet. **Prvý účet je správca**, založ ho preto skôr, než kód pošleš ostatným.
+5. Otvor `/api/ping` na svojej stránke. `{"database":"ok"}` znamená, že je všetko nastavené správne.
+6. Na stránke klikni Prihlásiť sa > Vytvoriť účet. **Prvý účet je správca**, založ ho preto hneď.
 
 Na vývoj daj tie isté hodnoty do `.env.local` (vzor je `.env.example`).
 
 Tajný kľúč (secret, service_role) stránka nepotrebuje, nikam ho nedávaj. Publishable key je verejný, prístup strážia pravidlá v databáze.
 
-V Supabase netreba nič prepínať. E-maily sa nepoužívajú, registrácia ide len cez kód krúžku.
+V Supabase netreba nič prepínať. E-maily sa nepoužívajú. Účet si založí ktokoľvek, kto otvorí stránku, stačí meno a heslo s aspoň jedným znakom. Nežiaduci účet odstráni správca na stránke Účet.
 
 ## Kto čo vidí
 
 | Údaj | Vidí | Mení |
 | --- | --- | --- |
-| Mená v krúžku | členovia | každý svoje |
+| Mená | každý s účtom | každý svoje |
 | Výsledky, body, progres | len vlastník | vlastník |
 | Súkromná udalosť | len autor | autor |
-| Spoločná udalosť | krúžok | autor a správca |
+| Spoločná udalosť | každý s účtom | autor a správca |
 | Poznámky a obrázky | vlastník a ľudia, ktorým ich zazdieľal | vlastník a ľudia s právom písať |
-| Kód krúžku | správca | správca |
 
 Cez stránku sa k cudzím výsledkom ani poznámkam nedostane ani správca. Majiteľ projektu v Supabase však vidí celú databázu.
 
@@ -71,7 +70,6 @@ Obnova do nového prázdneho projektu: nahraj databázu podľa bodu 2 a potom (a
 
 ```
 (echo "set session_replication_role = replica;"; gpg -d zaloha.sql.gz.gpg | gunzip) > zaloha.sql
-psql "ADRESA" -c "delete from public.settings"
 psql "ADRESA" -v ON_ERROR_STOP=1 --single-transaction -f zaloha.sql
 ```
 

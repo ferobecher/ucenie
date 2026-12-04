@@ -56,6 +56,6 @@ export type CalendarEvent = {
   note?: string;
   /** Účet, ktorý udalosť pridal. Bez účtu chýba. */
   owner?: string;
-  /** Vidí ju celý krúžok. */
+  /** Vidí ju každý, kto má účet. */
   shared?: boolean;
 };
