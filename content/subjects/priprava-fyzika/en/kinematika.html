@@ -1,0 +1,64 @@
+<div class="chips"><span>Prerequisite: vectors, an idea of the derivative</span><span>Used in: Basic Concepts, Physics I, Forces and Motion</span><span>Time: 4 to 6 hours</span></div>
+<h3>Why you need it</h3>
+<p>Kinematics describes motion and does not ask about its cause. It is also the best place for the derivative and the integral to get a tangible meaning.</p>
+<h3>1. Position, velocity, acceleration</h3>
+<div class="idea">
+<p><b>As a programmer:</b> position is the state, velocity says how it changes, acceleration how the velocity changes. The game loop below is a numerical integration of the equations of motion.</p>
+<p class="warn"><b>Where the analogy fails:</b> a loop with a finite <code>dt</code> gradually accumulates error. The exact solution is the limit for <code>dt</code> going to zero.</p>
+</div>
+<pre><code>vel += acc * dt;
+pos += vel * dt;</code></pre>
+<div class="df"><b>Velocity and acceleration.</b> \(v(t)=s'(t)\), \(a(t)=v'(t)=s''(t)\). Conversely, distance is the area under the velocity graph.</div>
+<div class="df"><b>Average speed.</b> The whole distance divided by the whole time, not the average of the speeds.</div>
+<figure class="plot" data-x="0..5" data-y="0..11" data-f="2*x | blue | \(v(t)=2t\)" data-mode="upto" data-at="0"><figcaption>Drag the point. The area under the velocity is the distance travelled, for \(v=2t\) it gives \(t^2\). The slope of the line is the acceleration.</figcaption></figure>
+<h3>2. Uniformly accelerated motion</h3>
+\[v=v_0+at,\qquad s=v_0t+\tfrac12at^2,\qquad v^2=v_0^2+2as\]
+<p>You get the first two relations by integrating a constant \(a\), the third from them by eliminating time. The formulas hold only for constant acceleration.</p>
+<div class="ex"><h4>A car moves at 20 m/s and brakes with a deceleration of 5 m/s²</h4>
+<ol><li>It stops when \(0=20-5t\), so \(t=4\) s.</li>
+<li>From \(0=20^2-2\cdot5\cdot s\).</li>
+<li class="res">4 s, 40 m. At twice the speed the distance is four times as long.</li></ol></div>
+<div class="ex"><h4>Free fall from 20 m</h4>
+<ol><li>\(20=\frac12\cdot9.81\cdot t^2\), \(t=2.02\) s.</li>
+<li>\(v=gt\).</li>
+<li class="res">2.0 s, 19.8 m/s. The mass does not appear in the calculation.</li></ol></div>
+<h3>3. Projectiles</h3>
+<div class="df"><b>Independence of motions.</b> Horizontally the body moves uniformly, vertically with the acceleration \(g\) downwards. The only thing they share is time.</div>
+\[x=v_0t\cos\alpha,\qquad y=v_0t\sin\alpha-\tfrac12gt^2,\qquad\text{range }d=\frac{v_0^2\sin2\alpha}g\]
+<figure class="plot" data-x="0..45" data-y="0..22" data-param="a: 0.2..1.4 = 0.78" data-f="x*tg(a)-9.81*x^2/(800*cos(a)^2) | blue | path for \(v_0=20\) m/s"><figcaption>The angle is in radians. The body flies farthest for \(\frac\pi4\approx0.785\), that is, at \(45^\circ\). Air resistance is neglected.</figcaption></figure>
+<div class="ex"><h4>A horizontal throw from a height of 5 m at 10 m/s</h4>
+<ol><li>The time is given by the fall alone: \(5=\frac12\cdot9.81\cdot t^2\), \(t=1.01\) s.</li>
+<li class="res">It lands 10.1 m away.</li></ol></div>
+<h3>4. Circular motion</h3>
+\[\omega=\frac{2\pi}T=2\pi f,\qquad v=\omega r,\qquad a_d=\frac{v^2}r=\omega^2r\]
+<p>Even at a constant speed the body has an acceleration, because the direction changes. It points to the centre, so it is called centripetal.</p>
+<figure class="drawing" data-n="kruhovy-pohyb"><figcaption>The velocity lies along the tangent, the acceleration points to the centre.</figcaption></figure>
+<div class="ex"><h4>A wheel of radius 0.3 m makes 10 revolutions per second</h4>
+<ol><li>\(\omega=2\pi\cdot10=62.8\) rad/s.</li>
+<li>\(v=62.8\cdot0.3\).</li>
+<li class="res">18.8 m/s, acceleration at the rim about 1180 m/s²</li></ol></div>
+<div class="thm"><h4>To remember</h4><ul><li>The slope of the graph of \(s(t)\) is the velocity, the slope of \(v(t)\) the acceleration, the area under \(v(t)\) the distance.</li>
+<li>Without air resistance all bodies fall in the same way.</li>
+<li>At the highest point of a throw the vertical velocity is zero, the acceleration is still \(g\).</li></ul></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">You travel the first half of the distance at 60 km/h, the second at 30 km/h. The average speed is</p>
+<label><input type="radio" value="a">45 km/h</label><label><input type="radio" value="b">40 km/h</label><label><input type="radio" value="c">50 km/h</label>
+<p class="why">You spend more time at the slower speed. 60 km takes \(0.5+1=1.5\) h.</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">At the highest point of a vertical throw the acceleration is</p>
+<label><input type="radio" value="a">zero</label><label><input type="radio" value="b">\(g\) upwards</label><label><input type="radio" value="c">\(g\) downwards</label>
+<p class="why">The velocity is zero, not the acceleration.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">The area under the graph of \(v(t)\) is</p>
+<label><input type="radio" value="a">distance</label><label><input type="radio" value="b">acceleration</label><label><input type="radio" value="c">time</label>
+<p class="why">The integral of velocity over time.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">The braking distance at twice the speed is</p>
+<label><input type="radio" value="a">twice as large</label><label><input type="radio" value="b">four times as large</label><label><input type="radio" value="c">the same</label>
+<p class="why">\(s=\frac{v_0^2}{2a}\).</p></div>
+<div class="q" data-id="q5" data-a="c"><p class="qt">You drop one ball and throw another horizontally from the same height. The first to land is</p>
+<label><input type="radio" value="a">the dropped one</label><label><input type="radio" value="b">the thrown one</label><label><input type="radio" value="c">both at once</label>
+<p class="why">Their vertical motion is the same.</p></div>
+</div>
+<h3>Exercises</h3>
+<details><summary>A car accelerates from 0 to 100 km/h in 8 s. What are the acceleration and the distance?</summary><div><p>100 km/h = 27.8 m/s</p><p class="res">3.5 m/s², 111 m</p></div></details>
+<details><summary>\(s(t)=t^3-6t^2+9t\) in metres. When is the body at rest?</summary><div><p>\(v=3t^2-12t+9=3(t-1)(t-3)\)</p><p class="res">At 1 s and 3 s</p></div></details>
+<details><summary>The range and height of a throw at 20 m/s and \(45^\circ\)</summary><div><p>\(\frac{400}{9.81}\), \(\frac{(20\sin45^\circ)^2}{2\cdot9.81}\)</p><p class="res">40.8 m and 10.2 m</p></div></details>

@@ -1,0 +1,58 @@
+<div class="chips"><span>Prerequisite: mean, standard deviation</span><span>Used in: Basic Concepts, NOM lab reports, data processing</span><span>Time: 2 to 3 hours</span></div>
+<h3>Why you need it</h3>
+<p>A measured number without an uncertainty is half a result. Basic Concepts have a separate lecture on measurement, and in materials science you will use it in every mechanical test.</p>
+<h3>1. Kinds of errors</h3>
+<div class="df"><b>Random error.</b> On repetition it fluctuates to both sides. More measurements make it smaller.</div>
+<div class="df"><b>Systematic error.</b> It shifts everything in the same direction, for example a scale that was not zeroed. Repetition does not help, you have to find it.</div>
+<div class="df"><b>Precision and accuracy.</b> Precise measurements are close to each other, accurate ones are close to the true value. You can have one without the other.</div>
+<figure class="drawing" data-n="presnost"><figcaption>The centre of the target is the true value.</figcaption></figure>
+<div class="idea">
+<p><b>As a programmer:</b> a random error is noise, a systematic one is a bug. Noise can be averaged out, a bug has to be fixed.</p>
+</div>
+<h3>2. Repeated measurement</h3>
+\[\bar x=\frac1n\sum x_i,\qquad s=\sqrt{\frac{\sum(x_i-\bar x)^2}{n-1}},\qquad s_{\bar x}=\frac s{\sqrt n}\]
+<p>\(s\) describes the spread of a single measurement, \(s_{\bar x}\) the uncertainty of the mean. Half the uncertainty takes four times as many measurements.</p>
+<div class="ex"><h4>The diameter of a rod in mm: 10.1; 10.3; 9.9; 10.2; 10.0</h4>
+<ol><li>\(\bar x=10.1\). The sum of squared deviations is \(0.10\), \(s=\sqrt{\frac{0.10}4}=0.158\).</li>
+<li>\(s_{\bar x}=\frac{0.158}{\sqrt5}=0.07\).</li>
+<li class="res">\(d=(10.10\pm0.07)\) mm</li></ol></div>
+<h3>3. Writing down the result</h3>
+<ol><li>Round the uncertainty to one, at most two significant figures.</li>
+<li>Round the value to the same decimal place.</li>
+<li>Add the unit.</li></ol>
+<div class="ex"><h4>Write down 12.3456 with an uncertainty of 0.2</h4>
+<ol><li>The uncertainty is in tenths, so the value will be in tenths too.</li>
+<li class="res">\(12.3\pm0.2\)</li></ol></div>
+<div class="df"><b>Relative uncertainty.</b> \(\delta=\frac{\Delta x}{x}\), without a unit or in percent. It tells you which measurement is the weakest link.</div>
+<h3>4. Propagation of uncertainty</h3>
+<div class="scroll"><table><thead><tr><th>Calculation</th><th>Uncertainty for independent errors</th></tr></thead><tbody>
+<tr><td>\(z=x\pm y\)</td><td>\(\Delta z=\sqrt{\Delta x^2+\Delta y^2}\)</td></tr>
+<tr><td>\(z=xy\) or \(z=\frac xy\)</td><td>\(\delta z=\sqrt{\delta x^2+\delta y^2}\)</td></tr>
+<tr><td>\(z=x^n\)</td><td>\(\delta z=|n|\,\delta x\)</td></tr>
+</tbody></table></div>
+<div class="ex"><h4>The stress for a force of \(F=40\) kN (±1 %) and a diameter of \(d=10.0\) mm (±1 %)</h4>
+<ol><li>The area is \(\frac{\pi d^2}4=78.5\) mm², its relative uncertainty 2 %, because \(d\) is squared.</li>
+<li>\(\sigma=\frac{40\,000}{78.5}=509\) MPa, \(\delta\sigma=\sqrt{1^2+2^2}=2.2\) %.</li>
+<li class="res">\(\sigma=(509\pm11)\) MPa. Measuring the diameter more precisely helps more than the force.</li></ol></div>
+<div class="thm"><h4>To remember</h4><ul><li>For a sum you combine absolute uncertainties, for a product relative ones.</li>
+<li>The difference of two close numbers has a huge relative uncertainty.</li>
+<li>Extra decimal places from a calculator are not precision.</li></ul></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">A scale always shows 2 g more. This error is</p>
+<label><input type="radio" value="a">random</label><label><input type="radio" value="b">systematic</label><label><input type="radio" value="c">gross, it is enough to measure more times</label>
+<p class="why">The shift is always the same, repetition will not reveal it.</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">The correct notation for 7.8534 with an uncertainty of 0.16 is</p>
+<label><input type="radio" value="a">\(7.8534\pm0.16\)</label><label><input type="radio" value="b">\(8\pm0.16\)</label><label><input type="radio" value="c">\(7.85\pm0.16\)</label>
+<p class="why">The same number of decimal places.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">A radius has an uncertainty of 1 %. The volume of the sphere has an uncertainty of</p>
+<label><input type="radio" value="a">3 %</label><label><input type="radio" value="b">1 %</label><label><input type="radio" value="c">2 %</label>
+<p class="why">\(r^3\), so three times as much.</p></div>
+<div class="q" data-id="q4" data-a="c"><p class="qt">You want to reduce the uncertainty of the mean to one third. You need</p>
+<label><input type="radio" value="a">3 times as many measurements</label><label><input type="radio" value="b">6 times as many measurements</label><label><input type="radio" value="c">9 times as many measurements</label>
+<p class="why">It falls with \(\sqrt n\).</p></div>
+</div>
+<h3>Exercises</h3>
+<details><summary>Density from \(m=(78.5\pm0.1)\) g and \(V=(10.0\pm0.2)\) cm³</summary><div><p>Relatively 0.13 % and 2 %, together 2 %</p><p class="res">\((7.85\pm0.16)\) g/cm³</p></div></details>
+<details><summary>The difference of the lengths \((50.0\pm0.1)\) mm and \((49.6\pm0.1)\) mm</summary><div><p>\(\sqrt{0.1^2+0.1^2}=0.14\)</p><p class="res">\((0.40\pm0.14)\) mm, relatively 35 %</p></div></details>
+<details><summary>Hardness from five indentations: 198, 202, 205, 195, 200 HV</summary><div><p>Sum of squares 58, \(s=3.8\), \(s_{\bar x}=1.7\)</p><p class="res">\((200\pm2)\) HV</p></div></details>

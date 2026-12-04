@@ -1,0 +1,65 @@
+<div class="chips"><span>Prerequisite: resolving forces, kinematics</span><span>Used in: Basic Concepts, Physics I, Forces and Motion</span><span>Time: 4 to 6 hours</span></div>
+<h3>Why you need it</h3>
+<p>Dynamics says why motion changes. Eighty percent of solving any problem is drawing all the forces that act on the body. The rest is algebra.</p>
+<h3>1. Newton's laws</h3>
+<div class="df"><b>Inertia.</b> When the net force is zero, a body stays at rest or moves uniformly in a straight line. A force does not maintain motion, a force changes it.</div>
+<div class="df"><b>The law of force.</b> \(\vec F=m\vec a\), where \(\vec F\) is the sum of all the forces.</div>
+<div class="df"><b>Action and reaction.</b> Two bodies act on each other with equal and opposite forces. Each of them acts on a different body, so they do not cancel out.</div>
+<div class="idea">
+<p><b>As a programmer:</b> \(F=ma\) is not a formula to plug numbers into but a rule for computing the next state from the current one. More precisely \(m\,s''(t)=F(s,s',t)\), that is, a differential equation. Every physics simulation works this way.</p>
+<p class="warn">Weight and the normal force are not action and reaction, both act on the same body. The reaction to the weight acts on the Earth.</p>
+</div>
+<h3>2. Kinds of forces</h3>
+<div class="scroll"><table><thead><tr><th>Force</th><th>Magnitude</th><th>Direction</th></tr></thead><tbody>
+<tr><td>weight</td><td>\(mg\)</td><td>vertically down</td></tr>
+<tr><td>normal</td><td>follows from equilibrium</td><td>perpendicular, away from the surface</td></tr>
+<tr><td>kinetic friction</td><td>\(\mu N\)</td><td>against the motion</td></tr>
+<tr><td>static friction</td><td>at most \(\mu_sN\)</td><td>against the impending motion</td></tr>
+<tr><td>spring</td><td>\(kx\)</td><td>back to equilibrium</td></tr>
+<tr><td>drag</td><td>grows with speed</td><td>against the motion</td></tr>
+</tbody></table></div>
+<p>You will meet Hooke's law \(F=kx\) in materials science as \(\sigma=E\varepsilon\). It is the same thing, only recalculated per area and length, so that the dimensions of the specimen do not matter.</p>
+<h3>3. Procedure</h3>
+<ol><li>Pick a body and draw only the forces that act on it.</li>
+<li>Choose the axes, one in the direction of the acceleration.</li>
+<li>Write \(\sum F_x=ma\) and \(\sum F_y=0\).</li>
+<li>Finish the calculation and check the extreme cases.</li></ol>
+<figure class="drawing" data-n="naklonena-rovina"><figcaption>Three forces act on a body on an inclined plane: weight, the normal force and friction.</figcaption></figure>
+<div class="ex"><h4>Acceleration on a plane inclined at \(30^\circ\), \(\mu=0.3\)</h4>
+<ol><li>Perpendicular: \(N=mg\cos\alpha\).</li>
+<li>Along the plane: \(ma=mg\sin\alpha-\mu mg\cos\alpha\).</li>
+<li>\(a=9.81\cdot(0.5-0.3\cdot0.866)\).</li>
+<li class="res">2.36 m/s², it does not depend on the mass</li></ol></div>
+<div class="ex"><h4>A pulley with bodies of 3 kg and 2 kg</h4>
+<ol><li>The rope connects them, so they have the same acceleration: \((3+2)a=(3-2)g\).</li>
+<li>The lighter body: \(F-2g=2a\).</li>
+<li class="res">\(a=1.96\) m/s², the force in the rope is 23.5 N</li></ol></div>
+<div class="ex"><h4>The highest speed in a bend of radius 50 m, \(\mu_s=0.8\)</h4>
+<ol><li>Friction provides the centripetal force: \(\frac{mv^2}r=\mu_smg\).</li>
+<li class="res">\(v=\sqrt{0.8\cdot9.81\cdot50}=19.8\) m/s, about 71 km/h</li></ol></div>
+<div class="df"><b>Centripetal force.</b> It is not another kind of force. It is a name for the net force pointing to the centre, and it is caused by friction, a rope or gravity.</div>
+<div class="thm"><h4>To remember</h4><ul><li>A body starts to slide when \(\operatorname{tan}\alpha=\mu_s\).</li>
+<li>The normal force equals the weight only on a horizontal surface without other vertical forces.</li>
+<li>A constant velocity means a zero net force.</li></ul></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">A car drives at a constant speed on a straight flat road. The net force is</p>
+<label><input type="radio" value="a">in the direction of travel</label><label><input type="radio" value="b">zero</label><label><input type="radio" value="c">against the direction of travel</label>
+<p class="why">The engine only balances the drag.</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">A lorry hits a passenger car. The larger force acts on</p>
+<label><input type="radio" value="a">the lorry</label><label><input type="radio" value="b">the passenger car</label><label><input type="radio" value="c">both equally</label>
+<p class="why">Action and reaction. The passenger car has a smaller mass, so a larger acceleration.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">You are standing on a scale in a lift that accelerates upwards. The scale shows</p>
+<label><input type="radio" value="a">more</label><label><input type="radio" value="b">less</label><label><input type="radio" value="c">the same</label>
+<p class="why">\(N-mg=ma\), so \(N=m(g+a)\).</p></div>
+<div class="q" data-id="q4" data-a="c"><p class="qt">The normal force keeps a book at rest on a table. The reaction to the weight of the book acts on</p>
+<label><input type="radio" value="a">the book</label><label><input type="radio" value="b">the table</label><label><input type="radio" value="c">the Earth</label>
+<p class="why">The Earth attracts the book, the book attracts the Earth.</p></div>
+<div class="q" data-id="q5" data-a="b"><p class="qt">A block lies on a plane and friction is no longer enough when the incline exceeds \(31^\circ\). The coefficient \(\mu_s\) is about</p>
+<label><input type="radio" value="a">0.31</label><label><input type="radio" value="b">0.60</label><label><input type="radio" value="c">0.52</label>
+<p class="why">\(\operatorname{tan}31^\circ\approx0.60\).</p></div>
+</div>
+<h3>Exercises</h3>
+<details><summary>A person with a mass of 70 kg in a lift accelerating upwards at 2 m/s²</summary><div><p>\(70\cdot(9.81+2)\)</p><p class="res">827 N</p></div></details>
+<details><summary>A 1 kg body hanging on a spring with \(k=200\) N/m</summary><div><p>\(x=\frac{mg}k\)</p><p class="res">4.9 cm</p></div></details>
+<details><summary>What force stops a 1200 kg car from 20 m/s within 40 m?</summary><div><p>\(a=\frac{v^2}{2s}=5\) m/s²</p><p class="res">6000 N</p></div></details>

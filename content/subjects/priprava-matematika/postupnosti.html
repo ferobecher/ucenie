@@ -1,0 +1,70 @@
+<div class="chips"><span>Predpoklad: funkcia, matematická indukcia</span><span>Použiješ v: MA1 (limita postupnosti, Riemannov integrál)</span><span>Čas: 4 až 6 hodín</span></div>
+<h3>Prečo to potrebuješ</h3>
+<p>Limita postupnosti je jednoduchší vstup do limít než limita funkcie, lebo index skáče po celých číslach. Sumy zasa potrebuješ pri integráli, ten je limitou súčtov.</p>
+<h3>1. Postupnosť</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> nekonečné pole s lenivým výpočtom. Explicitný predpis je funkcia <code>n =&gt; 1 / n</code>, rekurentný počíta ďalší člen z predchádzajúceho ako generátor.</p>
+</div>
+<div class="df"><b>Postupnosť.</b> Funkcia s definičným oborom \(\mathbb N\). Môže byť rastúca, klesajúca, ohraničená. Konvergentná sa blíži k jednému číslu, inak je divergentná.</div>
+<figure class="plot" data-x="0..12" data-y="-1.5..3" data-seq="(1+1/n)^n"><figcaption>Postupnosť \(\left(1+\frac1n\right)^n\) rastie a blíži sa k číslu \(e\). Grafom sú izolované body.</figcaption></figure>
+<div class="scroll"><table><thead><tr><th>\(a_n\)</th><th>Prvé členy</th><th>Správanie</th></tr></thead><tbody>
+<tr><td>\(\frac1n\)</td><td>\(1,\frac12,\frac13\)</td><td>konverguje k 0</td></tr>
+<tr><td>\((-1)^n\)</td><td>\(-1,1,-1\)</td><td>osciluje, diverguje</td></tr>
+<tr><td>\(n^2\)</td><td>\(1,4,9\)</td><td>diverguje k \(+\infty\)</td></tr>
+<tr><td>\(q^n\), \(|q|&lt;1\)</td><td>\(q,q^2,q^3\)</td><td>konverguje k 0</td></tr>
+</tbody></table></div>
+<h3>2. Aritmetická a geometrická</h3>
+<div class="df"><b>Aritmetická.</b> Stály rozdiel \(d\): \(a_n=a_1+(n-1)d\), \(s_n=\frac{n(a_1+a_n)}2\).</div>
+<div class="df"><b>Geometrická.</b> Stály podiel \(q\): \(a_n=a_1q^{n-1}\), \(s_n=a_1\frac{q^n-1}{q-1}\) pre \(q\neq1\).</div>
+<div class="df"><b>Nekonečný geometrický rad.</b> Len pre \(|q|&lt;1\) má súčet \(\frac{a_1}{1-q}\).</div>
+<div class="idea">
+<p class="warn">Vzorec použitý mimo podmienky dá číslo bez významu. Pre \(q=2\) by vyšlo \(-a_1\), hoci rad rastie do nekonečna. Je to ako čítať za koncom poľa.</p>
+</div>
+<div class="ex"><h4>Sčítaj \(3+7+11+\dots+99\)</h4>
+<ol><li>\(d=4\), \(99=3+(n-1)\cdot4\), teda \(n=25\).</li>
+<li>\(\frac{25\cdot(3+99)}2\).</li>
+<li class="res">1275</li></ol></div>
+<div class="ex"><h4>Prečo je \(0{,}\overline9=1\)?</h4>
+<ol><li>\(0{,}9+0{,}09+\dots\) je geometrický rad s \(a_1=0{,}9\) a \(q=0{,}1\).</li>
+<li class="res">\(\frac{0{,}9}{1-0{,}1}=1\), presne</li></ol></div>
+<h3>3. Suma</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> \(\sum_{i=1}^nf(i)\) je cyklus <code>for</code> s akumulátorom. Konštantu môžeš vyňať pred cyklus, súčet rozdeliť na dva cykly, index posunúť.</p>
+</div>
+\[\sum_{i=1}^nc=nc,\qquad\sum_{i=1}^ni=\frac{n(n+1)}2,\qquad\sum_{i=1}^ni^2=\frac{n(n+1)(2n+1)}6\]
+<div class="ex"><h4>Vypočítaj \(\sum_{i=1}^{10}(2i+3)\)</h4>
+<ol><li>\(2\sum i+\sum3=2\cdot55+10\cdot3\).</li>
+<li class="res">140</li></ol></div>
+<h3>4. Binomická veta</h3>
+\[n!=1\cdot2\cdots n,\quad0!=1,\qquad\binom nk=\frac{n!}{k!\,(n-k)!},\qquad(a+b)^n=\sum_{k=0}^n\binom nka^{n-k}b^k\]
+<p>Koeficienty sú riadky Pascalovho trojuholníka: \(1\); \(1,1\); \(1,2,1\); \(1,3,3,1\); \(1,4,6,4,1\). Každé číslo je súčtom dvoch nad ním.</p>
+<div class="ex"><h4>Rozviň \((x-2)^4\)</h4>
+<ol><li>Koeficienty \(1,4,6,4,1\), mocniny \(-2\) sú \(1,-2,4,-8,16\).</li>
+<li class="res">\(x^4-8x^3+24x^2-32x+16\)</li></ol></div>
+<p>V MA1 z binomickej vety odvodíš \((x^n)'=nx^{n-1}\): v rozvoji \((x+h)^n\) všetky členy s \(h^2\) a vyššie zmiznú.</p>
+<div class="thm"><h4>Vety na zapamätanie</h4><ul><li>Geometrický rad sčítaš len pre \(|q|&lt;1\).</li>
+<li>\(\binom nk=\binom n{n-k}\) a \(\binom n0=\binom nn=1\).</li>
+<li>Zložené úročenie je geometrická postupnosť: \(K_n=K_0\left(1+\frac p{100}\right)^n\).</li></ul></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">Aritmetická postupnosť má \(a_1=3\), \(d=4\). Čo je \(a_{10}\)?</p>
+<label><input type="radio" value="a">43</label><label><input type="radio" value="b">39</label><label><input type="radio" value="c">40</label>
+<p class="why">\(3+9\cdot4\). Krokov je o jeden menej než členov.</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">Súčet radu \(2+4+8+\dots\) je podľa vzorca \(-2\). Čo to znamená?</p>
+<label><input type="radio" value="a">súčet je \(-2\)</label><label><input type="radio" value="b">chyba v znamienku</label><label><input type="radio" value="c">vzorec sa nesmel použiť</label>
+<p class="why">Platí len pre \(|q|&lt;1\), tu je \(q=2\).</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Koeficient pri \(x^2\) v \((x+1)^4\) je</p>
+<label><input type="radio" value="a">6</label><label><input type="radio" value="b">4</label><label><input type="radio" value="c">12</label>
+<p class="why">Riadok \(1,4,6,4,1\).</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">\(\sum_{i=1}^{5}3\) je</p>
+<label><input type="radio" value="a">3</label><label><input type="radio" value="b">15</label><label><input type="radio" value="c">45</label>
+<p class="why">Konštanta sa pripočíta päťkrát.</p></div>
+<div class="q" data-id="q5" data-a="c"><p class="qt">Postupnosť \((-1)^n\) je</p>
+<label><input type="radio" value="a">konvergentná</label><label><input type="radio" value="b">rastúca</label><label><input type="radio" value="c">ohraničená a divergentná</label>
+<p class="why">Hodnoty sú len \(\pm1\), k jednému číslu sa neblížia.</p></div>
+</div>
+<h3>Príklady</h3>
+<details><summary>Vypočítaj \(\sum_{k=1}^\infty\frac2{3^k}\)</summary><div><p>\(a_1=\frac23\), \(q=\frac13\)</p><p class="res">\(\frac{2/3}{2/3}=1\)</p></div></details>
+<details><summary>Koeficient pri \(x^3\) v \((2x+1)^5\)</summary><div><p>\(\binom52(2x)^3=10\cdot8x^3\)</p><p class="res">80</p></div></details>
+<details><summary>Vklad 10 000 € pri 4 % ročne, 5 rokov</summary><div><p>\(10\,000\cdot1{,}04^5\)</p><p class="res">Približne 12 166,53 €</p></div></details>
+<details><summary>Dokáž indukciou vzorec pre \(\sum i^2\)</summary><div><p>Báza: \(1=\frac{1\cdot2\cdot3}6\).</p><p>Krok: \(\frac{n(n+1)(2n+1)}6+(n+1)^2=\frac{(n+1)(2n^2+7n+6)}6\)</p><p class="res">\(\frac{(n+1)(n+2)(2n+3)}6\), vzorec pre \(n+1\)</p></div></details>

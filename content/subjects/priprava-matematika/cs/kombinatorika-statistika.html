@@ -1,0 +1,49 @@
+<div class="chips"><span>Předpoklad: množiny, faktoriál, suma</span><span>Využiješ v: laboratoře NOM, statistika ve 3. semestru</span><span>Čas: 3 až 4 hodiny</span></div>
+<h3>Co si zkontrolovat</h3>
+<p>V 1. semestru stačí průměr a směrodatná odchylka, ty přijdou při vyhodnocení měření. Zbytek se vrátí v základech aplikované statistiky.</p>
+<h3>1. Kombinatorika</h3>
+<p>Rozhodují dvě otázky: záleží na pořadí a mohou se prvky opakovat?</p>
+<div class="scroll"><table><thead><tr><th>Výběr</th><th>Vzorec</th><th>Příklad</th></tr></thead><tbody>
+<tr><td>permutace</td><td>\(n!\)</td><td>pořadí všech prvků pole</td></tr>
+<tr><td>variace</td><td>\(\frac{n!}{(n-k)!}\)</td><td>stupně vítězů, na pořadí záleží</td></tr>
+<tr><td>kombinace</td><td>\(\binom nk\)</td><td>komise, na pořadí nezáleží</td></tr>
+<tr><td>variace s opakováním</td><td>\(n^k\)</td><td>řetězce délky \(k\), PIN</td></tr>
+</tbody></table></div>
+<div class="ex"><h4>PIN, komise a funkce</h4>
+<ol><li>PIN ze čtyř číslic: \(10^4=10\,000\).</li>
+<li>Tříčlenná komise z 10 lidí: \(\binom{10}3=120\).</li>
+<li>Předseda, místopředseda a tajemník z 10 lidí: \(10\cdot9\cdot8=720\).</li>
+<li class="res">\(720=120\cdot3!\), každou komisi lze do funkcí rozdělit šesti způsoby.</li></ol></div>
+<h3>2. Pravděpodobnost</h3>
+\[P(A)=\frac{\text{příznivé}}{\text{všechny}},\qquad P(A')=1-P(A),\qquad P(A\cup B)=P(A)+P(B)-P(A\cap B)\]
+<div class="df"><b>Nezávislé jevy.</b> \(P(A\cap B)=P(A)P(B)\). Není to totéž co jevy, které se vylučují. Ty jsou naopak silně závislé.</div>
+<div class="ex"><h4>Aspoň jedna šestka při čtyřech hodech</h4>
+<ol><li>Přes doplněk: žádná šestka má pravděpodobnost \(\left(\frac56\right)^4\).</li>
+<li class="res">\(1-\left(\frac56\right)^4\approx0{,}518\)</li></ol></div>
+<h3>3. Statistika</h3>
+<div class="df"><b>Poloha.</b> Průměr \(\bar x=\frac1n\sum x_i\), medián je prostřední hodnota po seřazení, modus nejčastější.</div>
+<div class="df"><b>Rozptyl a směrodatná odchylka.</b> \(s^2=\frac1n\sum(x_i-\bar x)^2\), \(s=\sqrt{s^2}\). Při odhadu z naměřeného vzorku se dělí \(n-1\).</div>
+<div class="ex"><h4>Měření 2, 4, 4, 4, 5, 5, 7, 9</h4>
+<ol><li>\(\bar x=\frac{40}8=5\).</li>
+<li>Čtverce odchylek 9, 1, 1, 1, 0, 0, 4, 16, součet 32, \(s^2=4\).</li>
+<li class="res">\(\bar x=5\), \(s=2\), medián \(4{,}5\), modus 4</li></ol></div>
+<figure class="plot" data-x="-4..4" data-y="-0.05..0.5" data-f="exp(-x^2/2)/sqrt(2*pi) | blue | \(\frac1{\sqrt{2\pi}}e^{-x^2/2}\)" data-area="exp(-x^2/2)/sqrt(2*pi) | 0 | -1..1 | blue" data-v="-1; 1"><figcaption>Normální rozdělení, takto se rozloží náhodné chyby měření. Do jedné směrodatné odchylky od průměru padne přibližně 68 % hodnot.</figcaption></figure>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">Kolika způsoby vybereš dva lidi ze šesti?</p>
+<label><input type="radio" value="a">12</label><label><input type="radio" value="b">15</label><label><input type="radio" value="c">30</label>
+<p class="why">\(\binom62=\frac{6\cdot5}2\).</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">\(P(A\cup B)=P(A)+P(B)\) platí</p>
+<label><input type="radio" value="a">vždy</label><label><input type="radio" value="b">pro nezávislé jevy</label><label><input type="radio" value="c">jen když se jevy vylučují</label>
+<p class="why">Jinak by se průnik započítal dvakrát.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Dvě kostky, součet 7 má pravděpodobnost</p>
+<label><input type="radio" value="a">\(\frac16\)</label><label><input type="radio" value="b">\(\frac1{12}\)</label><label><input type="radio" value="c">\(\frac7{36}\)</label>
+<p class="why">Šest příznivých dvojic z 36.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Data 2, 4, 4, 5, 10. Co jedna vysoká hodnota posunula víc?</p>
+<label><input type="radio" value="a">medián</label><label><input type="radio" value="b">průměr</label><label><input type="radio" value="c">obojí stejně</label>
+<p class="why">Průměr je 5, medián 4.</p></div>
+</div>
+<h3>Příklady</h3>
+<details><summary>Kolik je pětimístných kódů z 26 písmen bez opakování?</summary><div><p>\(26\cdot25\cdot24\cdot23\cdot22\)</p><p class="res">7 893 600</p></div></details>
+<details><summary>Průměr, medián a odchylka pro 2, 4, 4, 5, 10</summary><div><p>Čtverce odchylek 9, 1, 1, 0, 25, součet 36, \(s^2=7{,}2\)</p><p class="res">\(5\), \(4\), \(s\approx2{,}68\)</p></div></details>
+<details><summary>Dvakrát hodíš mincí. Pravděpodobnost aspoň jednoho orla?</summary><div><p>\(1-\frac14\)</p><p class="res">\(\frac34\)</p></div></details>

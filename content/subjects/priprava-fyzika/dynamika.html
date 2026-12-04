@@ -1,0 +1,65 @@
+<div class="chips"><span>Predpoklad: rozklad síl, kinematika</span><span>Použiješ v: Základné koncepty, Fyzika I, Sily a pohyb</span><span>Čas: 4 až 6 hodín</span></div>
+<h3>Prečo to potrebuješ</h3>
+<p>Dynamika hovorí, prečo sa pohyb mení. Osemdesiat percent riešenia každej úlohy je nakresliť všetky sily, ktoré na teleso pôsobia. Zvyšok je algebra.</p>
+<h3>1. Newtonove zákony</h3>
+<div class="df"><b>Zotrvačnosť.</b> Keď je výslednica síl nula, teleso stojí alebo ide rovnomerne priamo. Sila pohyb neudržiava, sila ho mení.</div>
+<div class="df"><b>Zákon sily.</b> \(\vec F=m\vec a\), kde \(\vec F\) je súčet všetkých síl.</div>
+<div class="df"><b>Akcia a reakcia.</b> Dve telesá na seba pôsobia rovnako veľkými opačnými silami. Každá z nich pôsobí na iné teleso, preto sa nevyrušia.</div>
+<div class="idea">
+<p><b>Programátorsky:</b> \(F=ma\) nie je vzorec na dosadenie, ale pravidlo, ako z aktuálneho stavu spočítať ďalší. Presnejšie \(m\,s''(t)=F(s,s',t)\), teda diferenciálna rovnica. Tak funguje každá fyzikálna simulácia.</p>
+<p class="warn">Tiaž a normálová sila nie sú akcia a reakcia, obe pôsobia na to isté teleso. Reakcia na tiaž pôsobí na Zem.</p>
+</div>
+<h3>2. Druhy síl</h3>
+<div class="scroll"><table><thead><tr><th>Sila</th><th>Veľkosť</th><th>Smer</th></tr></thead><tbody>
+<tr><td>tiažová</td><td>\(mg\)</td><td>zvisle dole</td></tr>
+<tr><td>normálová</td><td>vyjde z rovnováhy</td><td>kolmo od podložky</td></tr>
+<tr><td>trecia v pohybe</td><td>\(\mu N\)</td><td>proti pohybu</td></tr>
+<tr><td>statická trecia</td><td>najviac \(\mu_sN\)</td><td>proti hroziacemu pohybu</td></tr>
+<tr><td>pružná</td><td>\(kx\)</td><td>späť do rovnováhy</td></tr>
+<tr><td>odporová</td><td>rastie s rýchlosťou</td><td>proti pohybu</td></tr>
+</tbody></table></div>
+<p>Hookov zákon \(F=kx\) stretneš v náuke o materiáloch ako \(\sigma=E\varepsilon\). Je to to isté, len prepočítané na plochu a dĺžku, aby nezáležalo na rozmeroch vzorky.</p>
+<h3>3. Postup</h3>
+<ol><li>Vyber teleso a nakresli len sily, ktoré pôsobia na neho.</li>
+<li>Zvoľ osi, jednu v smere zrýchlenia.</li>
+<li>Napíš \(\sum F_x=ma\) a \(\sum F_y=0\).</li>
+<li>Dopočítaj a skontroluj krajné prípady.</li></ol>
+<figure class="drawing" data-n="naklonena-rovina"><figcaption>Na teleso na naklonenej rovine pôsobia tri sily: tiaž, normálová sila a trenie.</figcaption></figure>
+<div class="ex"><h4>Zrýchlenie na rovine so sklonom \(30^\circ\), \(\mu=0{,}3\)</h4>
+<ol><li>Kolmo: \(N=mg\cos\alpha\).</li>
+<li>Pozdĺž: \(ma=mg\sin\alpha-\mu mg\cos\alpha\).</li>
+<li>\(a=9{,}81\cdot(0{,}5-0{,}3\cdot0{,}866)\).</li>
+<li class="res">2,36 m/s², od hmotnosti nezávisí</li></ol></div>
+<div class="ex"><h4>Kladka s telesami 3 kg a 2 kg</h4>
+<ol><li>Lano ich spája, zrýchlenie majú rovnaké: \((3+2)a=(3-2)g\).</li>
+<li>Ľahšie teleso: \(F-2g=2a\).</li>
+<li class="res">\(a=1{,}96\) m/s², sila v lane 23,5 N</li></ol></div>
+<div class="ex"><h4>Najväčšia rýchlosť v zákrute s polomerom 50 m, \(\mu_s=0{,}8\)</h4>
+<ol><li>Dostredivú silu dáva trenie: \(\frac{mv^2}r=\mu_smg\).</li>
+<li class="res">\(v=\sqrt{0{,}8\cdot9{,}81\cdot50}=19{,}8\) m/s, asi 71 km/h</li></ol></div>
+<div class="df"><b>Dostredivá sila.</b> Nie je to ďalší druh sily. Je to meno pre výslednicu, ktorá mieri do stredu, a spôsobí ju trenie, lano alebo gravitácia.</div>
+<div class="thm"><h4>Na zapamätanie</h4><ul><li>Teleso začne kĺzať, keď \(\operatorname{tg}\alpha=\mu_s\).</li>
+<li>Normálová sila sa rovná tiaži len na vodorovnej ploche bez ďalších zvislých síl.</li>
+<li>Stála rýchlosť znamená nulovú výslednicu.</li></ul></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">Auto ide stálou rýchlosťou po rovnej ceste. Výslednica síl je</p>
+<label><input type="radio" value="a">v smere jazdy</label><label><input type="radio" value="b">nulová</label><label><input type="radio" value="c">proti jazde</label>
+<p class="why">Motor len vyrovnáva odpor.</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">Nákladiak narazí do osobného auta. Väčšia sila pôsobí na</p>
+<label><input type="radio" value="a">nákladiak</label><label><input type="radio" value="b">osobné auto</label><label><input type="radio" value="c">obe rovnako</label>
+<p class="why">Akcia a reakcia. Osobné auto má menšiu hmotnosť, preto väčšie zrýchlenie.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Stojíš na váhe vo výťahu, ktorý zrýchľuje nahor. Váha ukáže</p>
+<label><input type="radio" value="a">viac</label><label><input type="radio" value="b">menej</label><label><input type="radio" value="c">rovnako</label>
+<p class="why">\(N-mg=ma\), teda \(N=m(g+a)\).</p></div>
+<div class="q" data-id="q4" data-a="c"><p class="qt">Knihu na stole drží v pokoji normálová sila. Reakcia na tiaž knihy pôsobí na</p>
+<label><input type="radio" value="a">knihu</label><label><input type="radio" value="b">stôl</label><label><input type="radio" value="c">Zem</label>
+<p class="why">Zem priťahuje knihu, kniha priťahuje Zem.</p></div>
+<div class="q" data-id="q5" data-a="b"><p class="qt">Kocka leží na rovine a trenie nevystačí pri sklone nad \(31^\circ\). Koeficient \(\mu_s\) je asi</p>
+<label><input type="radio" value="a">0,31</label><label><input type="radio" value="b">0,60</label><label><input type="radio" value="c">0,52</label>
+<p class="why">\(\operatorname{tg}31^\circ\approx0{,}60\).</p></div>
+</div>
+<h3>Príklady</h3>
+<details><summary>Človek s hmotnosťou 70 kg vo výťahu so zrýchlením 2 m/s² nahor</summary><div><p>\(70\cdot(9{,}81+2)\)</p><p class="res">827 N</p></div></details>
+<details><summary>Teleso 1 kg zavesené na pružine s \(k=200\) N/m</summary><div><p>\(x=\frac{mg}k\)</p><p class="res">4,9 cm</p></div></details>
+<details><summary>Akou silou zastavíš auto 1200 kg z 20 m/s na 40 m?</summary><div><p>\(a=\frac{v^2}{2s}=5\) m/s²</p><p class="res">6000 N</p></div></details>

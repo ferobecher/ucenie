@@ -20,7 +20,7 @@ export const en: Dict = {
   footer: "Without an account, results and notes stay in this browser only. Download a backup of your results on the Progress page.",
   notFound: { title: "This page does not exist", text: "The chapter may have been renamed. You will find it in the list of subjects.", open: "Open subjects" },
 
-  semester: (n) => `Semester ${n}`,
+  semester: (n) => (n ? `Semester ${n}` : "Before you start"),
   semShort: (n) => `Sem ${n}`,
   credits: (n) => pl(n, "ECTS credit"),
   doneOf: (a, n) => `${a} of ${pl(n, "chapter")} done`,
@@ -32,6 +32,7 @@ export const en: Dict = {
     resume: "Continue", start: "Start",
     teaching: (sem, week, left) => `Semester ${sem}, week ${week}. ${left} teaching ${left === 1 ? "day" : "days"} left.`,
     exams: (sem, left) => `Semester ${sem}, exam period. ${left} ${left === 1 ? "day" : "days"} left.`,
+    beforeStart: (n) => `Before semester 1. Teaching starts in ${pl(n, "day")}.`,
     free: (sem) => `Semester ${sem}, break between semesters.`,
     readout: (a, n) => `${a} of ${n} ${n === 1 ? "chapter" : "chapters"} done`,
     noChaptersYet: "no chapters yet", noChapters: "no chapters",
@@ -44,6 +45,7 @@ export const en: Dict = {
 
   plan: {
     lead: ["6 semesters. The list follows the ", "2025/2026 study plan in Edison", "; if your plan differs, Edison is right."],
+    preparation: "Secondary school revision that semester 1 builds on. It is not part of the study plan and it is optional. The preparation plan under mathematics gives the order of chapters.",
     now: "right now", optional: "Compulsory electives",
   },
 
@@ -65,6 +67,13 @@ export const en: Dict = {
     have: (n) => `You have ${n}, the minimum is met.`, missing: (n) => `${n} missing.`,
     enoughE: "You have enough points for grade E.", missingE: (n) => `${n} more to reach 51 points for grade E.`,
     attempts: (n, best) => `${pl(n, "attempt")} at a test or exam, the best at ${best}%.`,
+  },
+
+  sources: {
+    title: "What this subject is based on",
+    share: (own: number) => `About ${own}% of the content comes from these materials, ${100 - own}% is internet/AI. This is an estimate, and each chapter has its own.`,
+    outlineOnly: "There is only an outline so far. Study materials will be added with the chapter content.",
+    page: (names: string, own: number) => `Sources: ${own ? `${names} about ${own}%, internet/AI about ${100 - own}%` : "internet/AI 100%"}.`,
   },
 
   chapter: {

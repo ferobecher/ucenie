@@ -1,0 +1,57 @@
+<div class="chips"><span>Prerequisite: forces, energy, cross product</span><span>Used in: Physics I, mechanical tests</span><span>Time: 3 to 4 hours</span></div>
+<h3>Why you need it</h3>
+<p>So far bodies have been points. When a body has dimensions, it also matters where a force acts. There is little new theory, rotation is a translation of what you already know.</p>
+<h3>1. Moment of a force and equilibrium</h3>
+<div class="df"><b>Moment of a force.</b> \(M=rF\sin\varphi\), force times arm. The arm is the perpendicular distance of the line of the force from the axis.</div>
+<div class="df"><b>Equilibrium.</b> The sum of the forces is zero and the sum of the moments about any axis is zero.</div>
+<div class="df"><b>Centre of mass.</b> The point at which the body behaves as if its whole weight acted there. For points \(x_T=\frac{\sum m_ix_i}{\sum m_i}\).</div>
+<figure class="drawing" data-n="paka"><figcaption>A lever is in equilibrium when the moments on both sides are equal. The same rule gives the phase fractions in diagrams.</figcaption></figure>
+<div class="ex"><h4>A 30 kg child sits 2 m from the pivot of a seesaw. Where should a 40 kg child sit?</h4>
+<ol><li>\(30\cdot2=40\cdot x\).</li>
+<li class="res">1.5 m from the pivot</li></ol></div>
+<div class="ex"><h4>A 5 m long beam carries 100 N at a distance of 2 m from the left support</h4>
+<ol><li>Moments about the left support: \(100\cdot2=F_P\cdot5\).</li>
+<li>Sum of the forces: \(F_L+F_P=100\).</li>
+<li class="res">Right support 40 N, left 60 N</li></ol></div>
+<p>A good choice of axis saves an unknown: a force passing through the axis does not appear in the moment equation.</p>
+<h3>2. Rotation as a translation</h3>
+<div class="idea">
+<p><b>As a programmer:</b> the same interface implemented for a different domain. If you know translational motion, you get rotation by swapping the letters.</p>
+</div>
+<div class="scroll"><table><thead><tr><th>Translational motion</th><th>Rotation</th></tr></thead><tbody>
+<tr><td>distance \(s\), velocity \(v\)</td><td>angle \(\varphi\), angular velocity \(\omega\)</td></tr>
+<tr><td>mass \(m\)</td><td>moment of inertia \(J\)</td></tr>
+<tr><td>force \(F=ma\)</td><td>moment of force \(M=J\varepsilon\)</td></tr>
+<tr><td>momentum \(p=mv\)</td><td>angular momentum \(L=J\omega\)</td></tr>
+<tr><td>\(\frac12mv^2\)</td><td>\(\frac12J\omega^2\)</td></tr>
+</tbody></table></div>
+<div class="df"><b>Moment of inertia.</b> \(J=\sum m_ir_i^2\). It matters not only how much mass a body has but also how far it is from the axis.</div>
+<div class="scroll"><table><thead><tr><th>Body, axis through the centre</th><th>\(J\)</th></tr></thead><tbody>
+<tr><td>thin hoop</td><td>\(mr^2\)</td></tr>
+<tr><td>solid cylinder, disc</td><td>\(\frac12mr^2\)</td></tr>
+<tr><td>solid sphere</td><td>\(\frac25mr^2\)</td></tr>
+<tr><td>rod of length \(l\), perpendicular axis</td><td>\(\frac1{12}ml^2\)</td></tr>
+</tbody></table></div>
+<div class="ex"><h4>A solid cylinder rolls down from a height of 1 m. What is its speed?</h4>
+<ol><li>\(mgh=\frac12mv^2+\frac12\cdot\frac12mr^2\cdot\frac{v^2}{r^2}=\frac34mv^2\).</li>
+<li class="res">\(v=\sqrt{\frac43gh}=3.6\) m/s. Without rotation it would be 4.4 m/s, part of the energy is in the spinning.</li></ol></div>
+<div class="df"><b>Conservation of angular momentum.</b> Without an external moment \(J\omega\) does not change. In a pirouette it is enough to pull the arms in, \(J\) falls and \(\omega\) rises.</div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">A hoop and a solid cylinder roll down a hill. The winner is</p>
+<label><input type="radio" value="a">the hoop</label><label><input type="radio" value="b">cylinder</label><label><input type="radio" value="c">neither, they finish together</label>
+<p class="why">The hoop has a larger \(J\), more energy goes into rotation.</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">In a pirouette \(J\) drops to one half. The angular velocity will be</p>
+<label><input type="radio" value="a">half as large</label><label><input type="radio" value="b">the same</label><label><input type="radio" value="c">twice as large</label>
+<p class="why">\(J\omega\) is conserved.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">A force passes right through the axis of rotation. Its moment is</p>
+<label><input type="radio" value="a">zero</label><label><input type="radio" value="b">the largest</label><label><input type="radio" value="c">negative</label>
+<p class="why">The arm is zero.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">The equilibrium of a rigid body needs</p>
+<label><input type="radio" value="a">only a zero sum of forces</label><label><input type="radio" value="b">a zero sum of both forces and moments</label><label><input type="radio" value="c">only a zero sum of moments</label>
+<p class="why">A pair of opposite forces has a zero sum, and yet it turns the body.</p></div>
+</div>
+<h3>Exercises</h3>
+<details><summary>A bolt has to be tightened with a moment of 60 N·m. What force is enough on a 40 cm long spanner?</summary><div><p>\(\frac{60}{0.4}\)</p><p class="res">150 N</p></div></details>
+<details><summary>The centre of mass of the points 1 kg at 0 m and 3 kg at 4 m</summary><div><p>\(\frac{0+12}4\)</p><p class="res">3 m</p></div></details>
+<details><summary>A flywheel, a solid 10 kg disc of radius 0.2 m, 3000 revolutions per minute</summary><div><p>\(J=0.2\) kg·m², \(\omega=314\) rad/s</p><p class="res">Energy about 9.9 kJ</p></div></details>

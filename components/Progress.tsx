@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { semesters } from "@/content/plan";
+import { stages } from "@/content/plan";
 import { useAccount } from "@/lib/account";
 import { addDays, dayMonth, iso, weekday } from "@/lib/dates";
 import { doneCount, href, type Info, quizScore, resolve } from "@/lib/progress";
@@ -66,7 +66,7 @@ export function Progress({ info }: { info: Info }) {
       return { ...acc, [key]: (acc[key] ?? 0) + 1 };
     }, {}),
   ).map(([key, n]) => ({ n, at: resolve(info, key) })).filter((x) => x.at).sort((a, b) => b.n - a.n);
-  const withChapters = semesters.map((x) => ({ n: x.n, subjects: x.subjects.filter((y) => info[y.slug]) })).filter((x) => x.subjects.length);
+  const withChapters = stages.map((x) => ({ n: x.n, subjects: x.subjects.filter((y) => info[y.slug]) })).filter((x) => x.subjects.length);
 
   return (
     <>

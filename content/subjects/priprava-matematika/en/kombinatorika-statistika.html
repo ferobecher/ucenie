@@ -1,0 +1,49 @@
+<div class="chips"><span>Prerequisite: sets, factorial, sum</span><span>Used in: NOM labs, statistics in semester 3</span><span>Time: 3 to 4 hours</span></div>
+<h3>What to check</h3>
+<p>In semester 1 the mean and the standard deviation are enough, they come up when evaluating measurements. The rest returns in basics of applied statistics.</p>
+<h3>1. Combinatorics</h3>
+<p>Two questions decide: does the order matter, and can elements repeat?</p>
+<div class="scroll"><table><thead><tr><th>Selection</th><th>Formula</th><th>Example</th></tr></thead><tbody>
+<tr><td>permutations</td><td>\(n!\)</td><td>orders of all elements of an array</td></tr>
+<tr><td>variations</td><td>\(\frac{n!}{(n-k)!}\)</td><td>a winners' podium, the order matters</td></tr>
+<tr><td>combinations</td><td>\(\binom nk\)</td><td>a committee, the order does not matter</td></tr>
+<tr><td>variations with repetition</td><td>\(n^k\)</td><td>strings of length \(k\), a PIN</td></tr>
+</tbody></table></div>
+<div class="ex"><h4>A PIN, a committee and posts</h4>
+<ol><li>A PIN of four digits: \(10^4=10\,000\).</li>
+<li>A committee of three out of 10 people: \(\binom{10}3=120\).</li>
+<li>A chair, a vice-chair and a secretary out of 10 people: \(10\cdot9\cdot8=720\).</li>
+<li class="res">\(720=120\cdot3!\), every committee can be assigned to the posts in six ways.</li></ol></div>
+<h3>2. Probability</h3>
+\[P(A)=\frac{\text{favourable}}{\text{all}},\qquad P(A')=1-P(A),\qquad P(A\cup B)=P(A)+P(B)-P(A\cap B)\]
+<div class="df"><b>Independent events.</b> \(P(A\cap B)=P(A)P(B)\). This is not the same as mutually exclusive events. Those are, on the contrary, strongly dependent.</div>
+<div class="ex"><h4>At least one six in four rolls</h4>
+<ol><li>Through the complement: no six has the probability \(\left(\frac56\right)^4\).</li>
+<li class="res">\(1-\left(\frac56\right)^4\approx0.518\)</li></ol></div>
+<h3>3. Statistics</h3>
+<div class="df"><b>Location.</b> The mean is \(\bar x=\frac1n\sum x_i\), the median is the middle value after sorting, the mode the most frequent one.</div>
+<div class="df"><b>Variance and standard deviation.</b> \(s^2=\frac1n\sum(x_i-\bar x)^2\), \(s=\sqrt{s^2}\). When estimating from a measured sample, divide by \(n-1\).</div>
+<div class="ex"><h4>Measurements 2, 4, 4, 4, 5, 5, 7, 9</h4>
+<ol><li>\(\bar x=\frac{40}8=5\).</li>
+<li>Squared deviations 9, 1, 1, 1, 0, 0, 4, 16, sum 32, \(s^2=4\).</li>
+<li class="res">\(\bar x=5\), \(s=2\), median \(4.5\), mode 4</li></ol></div>
+<figure class="plot" data-x="-4..4" data-y="-0.05..0.5" data-f="exp(-x^2/2)/sqrt(2*pi) | blue | \(\frac1{\sqrt{2\pi}}e^{-x^2/2}\)" data-area="exp(-x^2/2)/sqrt(2*pi) | 0 | -1..1 | blue" data-v="-1; 1"><figcaption>The normal distribution, this is how random measurement errors spread. Roughly 68 % of the values fall within one standard deviation of the mean.</figcaption></figure>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">In how many ways can you choose two people out of six?</p>
+<label><input type="radio" value="a">12</label><label><input type="radio" value="b">15</label><label><input type="radio" value="c">30</label>
+<p class="why">\(\binom62=\frac{6\cdot5}2\).</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">\(P(A\cup B)=P(A)+P(B)\) holds</p>
+<label><input type="radio" value="a">always</label><label><input type="radio" value="b">for independent events</label><label><input type="radio" value="c">only when the events are mutually exclusive</label>
+<p class="why">Otherwise the intersection would be counted twice.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Two dice, a sum of 7 has the probability</p>
+<label><input type="radio" value="a">\(\frac16\)</label><label><input type="radio" value="b">\(\frac1{12}\)</label><label><input type="radio" value="c">\(\frac7{36}\)</label>
+<p class="why">Six favourable pairs out of 36.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Data 2, 4, 4, 5, 10. What did the one high value shift more?</p>
+<label><input type="radio" value="a">the median</label><label><input type="radio" value="b">the mean</label><label><input type="radio" value="c">both equally</label>
+<p class="why">The mean is 5, the median 4.</p></div>
+</div>
+<h3>Exercises</h3>
+<details><summary>How many five-character codes are there from 26 letters without repetition?</summary><div><p>\(26\cdot25\cdot24\cdot23\cdot22\)</p><p class="res">7 893 600</p></div></details>
+<details><summary>Mean, median and deviation for 2, 4, 4, 5, 10</summary><div><p>Squared deviations 9, 1, 1, 0, 25, sum 36, \(s^2=7.2\)</p><p class="res">\(5\), \(4\), \(s\approx2.68\)</p></div></details>
+<details><summary>You toss a coin twice. What is the probability of at least one tail?</summary><div><p>\(1-\frac14\)</p><p class="res">\(\frac34\)</p></div></details>

@@ -1,0 +1,82 @@
+<div class="chips"><span>Prerequisite: all the previous chapters</span><span>Used in: MA1 from the fourth lecture to the end</span><span>Time: 8 to 10 hours</span></div>
+<h3>Why you need it</h3>
+<p>MA1 will teach you this anyway. The point is not to get ahead, but to arrive at the lecture with a picture the definitions can attach to.</p>
+<h3>1. Limit</h3>
+<div class="idea">
+<p>What the values \(f(x)\) approach as \(x\) approaches \(a\). What happens right at the point \(a\) does not matter, the function need not even exist there.</p>
+<p class="warn"><b>Where the analogy fails:</b> a table of values from code proves nothing. \(\sin\frac1x\) is always zero at the points \(\frac1{k\pi}\), and yet it has no limit at zero.</p>
+</div>
+<figure class="plot" data-x="-10..10" data-y="-0.5..1.5" data-f="sin(x)/x | blue | \(\frac{\sin x}x\)" data-p="0,1 | open"><figcaption>The graph has a hole at zero, but the values approach 1 from both sides.</figcaption></figure>
+\[\forall\varepsilon&gt;0\;\exists\delta&gt;0\;\forall x:0&lt;|x-a|&lt;\delta\Rightarrow|f(x)-L|&lt;\varepsilon\]
+<p>Read it as a game. Your opponent sets a tolerance \(\varepsilon\) around \(L\), you find a neighbourhood \(\delta\) around \(a\) for it. You may choose \(\delta\) only after you know \(\varepsilon\).</p>
+<div class="ex"><h4>Three basic tricks</h4>
+<ol><li>\(\frac00\), factor and cancel: \(\lim_{x\to2}\frac{x^2-4}{x-2}=\lim_{x\to2}(x+2)=4\).</li>
+<li>\(\frac\infty\infty\), divide by the highest power: \(\lim_{x\to\infty}\frac{3x^2+x}{2x^2-5}=\frac32\).</li>
+<li>\(\infty-\infty\) with a root, multiply top and bottom by the conjugate: \(\lim_{x\to\infty}(\sqrt{x^2+x}-x)=\lim_{x\to\infty}\frac x{\sqrt{x^2+x}+x}=\frac12\).</li></ol></div>
+<div class="df"><b>Continuity.</b> \(\lim_{x\to a}f(x)=f(a)\). Elementary functions are continuous wherever they are defined.</div>
+<h3>2. Derivative</h3>
+<div class="idea">
+<p><b>As a programmer:</b> <code>(f(x + h) - f(x)) / h</code> with a small <code>h</code>. The mathematical derivative is the exact limit for \(h\to0\). It is the instantaneous rate of change and the slope of the tangent.</p>
+</div>
+\[f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}h\]
+<figure class="plot" data-x="-2..3" data-y="-2..5" data-f="x^2 | blue | \(x^2\)" data-mode="tangent" data-at="1"><figcaption>Drag the point. The slope of the tangent to the graph of \(x^2\) is always \(2x\).</figcaption></figure>
+<div class="ex"><h4>Derive \((x^2)'\) from the definition</h4>
+<ol><li>\(\frac{(x+h)^2-x^2}h=\frac{2xh+h^2}h=2x+h\).</li>
+<li class="res">For \(h\to0\) what remains is \(2x\).</li></ol></div>
+<div class="scroll"><table><thead><tr><th>\(f\)</th><th>\(f'\)</th><th>\(f\)</th><th>\(f'\)</th></tr></thead><tbody>
+<tr><td>\(x^n\)</td><td>\(nx^{n-1}\)</td><td>\(\sin x\)</td><td>\(\cos x\)</td></tr>
+<tr><td>\(e^x\)</td><td>\(e^x\)</td><td>\(\cos x\)</td><td>\(-\sin x\)</td></tr>
+<tr><td>\(\ln x\)</td><td>\(\frac1x\)</td><td>\(\operatorname{tan}x\)</td><td>\(\frac1{\cos^2x}\)</td></tr>
+<tr><td>\(\sqrt x\)</td><td>\(\frac1{2\sqrt x}\)</td><td>\(\operatorname{arctan}x\)</td><td>\(\frac1{1+x^2}\)</td></tr>
+</tbody></table></div>
+\[(fg)'=f'g+fg',\qquad\left(\frac fg\right)'=\frac{f'g-fg'}{g^2},\qquad\big(f(g(x))\big)'=f'(g(x))\cdot g'(x)\]
+<div class="ex"><h4>Differentiate \(\sin^2(3x+1)\)</h4>
+<ol><li>Layer by layer from the outside: \(2\sin(3x+1)\cdot\cos(3x+1)\cdot3\).</li>
+<li class="res">\(3\sin(6x+2)\)</li></ol></div>
+<h3>3. Behaviour of a function</h3>
+<p>Where \(f'&gt;0\), the function increases, where \(f'&lt;0\), it decreases. There is an extremum where \(f'\) changes sign. The second derivative tells you about the curvature: \(f''&gt;0\) is a bowl (convex), \(f''&lt;0\) a hill (concave).</p>
+<div class="ex"><h4>Find the extrema of \(f(x)=x^3-3x\)</h4>
+<ol><li>\(f'(x)=3x^2-3=3(x-1)(x+1)\), zeros \(\pm1\).</li>
+<li>The signs of \(f'\) are \(+,-,+\).</li>
+<li class="res">Local maximum \(f(-1)=2\), local minimum \(f(1)=-2\)</li></ol></div>
+<figure class="plot" data-x="-3..3" data-y="-4..4" data-f="x^3-3x | blue | \(f\); 3x^2-3 | red | dash | \(f'\)" data-p="-1,2; 1,-2"><figcaption>Where the red derivative is above the axis, the blue function increases. Where it crosses the axis, the function has an extremum.</figcaption></figure>
+<h3>4. Integral</h3>
+<div class="idea">
+<p>It has two faces. It is the reverse of differentiation (you look for \(F\) such that \(F'=f\)) and also the area under a graph as a sum of thin rectangles.</p>
+<p class="warn">Differentiation is mechanical, integration is a search. The function \(e^{-x^2}\) has no antiderivative made of elementary functions.</p>
+</div>
+\[\int f(x)\,dx=F(x)+C,\qquad\int_a^bf(x)\,dx=F(b)-F(a)\]
+<figure class="plot" data-x="-0.3..2.5" data-y="-0.5..4.5" data-f="x^2 | blue | \(x^2\)" data-mode="riemann" data-at="0,2"><figcaption>Add rectangles. Both the lower and the upper sum approach \(\frac83\).</figcaption></figure>
+<div class="ex"><h4>The area under \(x^2\) on \(\langle0,2\rangle\)</h4>
+<ol><li>An antiderivative is \(\frac{x^3}3\).</li>
+<li class="res">\(\frac83-0=\frac83\)</li></ol></div>
+<div class="df"><b>Integration by parts.</b> \(\int uv'\,dx=uv-\int u'v\,dx\), the product rule in reverse. \(\int xe^x\,dx=xe^x-e^x+C\).</div>
+<div class="df"><b>Substitution.</b> The chain rule in reverse. \(\int2x\cos(x^2)\,dx=\sin(x^2)+C\).</div>
+<div class="thm"><h4>Statements to remember</h4><ul><li>\(\lim_{x\to0}\frac{\sin x}x=1\), \(\lim_{x\to\infty}\left(1+\frac1x\right)^x=e\), \(\lim_{x\to0}\frac{e^x-1}x=1\).</li>
+<li>\((fg)'\) is not \(f'g'\).</li>
+<li>\(f'(a)=0\) does not yet guarantee an extremum, \(x^3\) has only an inflection point at zero.</li>
+<li>For small angles \(\sin x\approx x\), which is the first term of the Taylor polynomial.</li></ul></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">Must \(f(a)\) be defined for \(\lim_{x\to a}f(x)\) to exist?</p>
+<label><input type="radio" value="a">yes</label><label><input type="radio" value="b">no</label><label><input type="radio" value="c">only for a continuous function</label>
+<p class="why">An example is \(\frac{\sin x}x\) at zero.</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">\((\sin(3x^2))'\) is</p>
+<label><input type="radio" value="a">\(\cos(3x^2)\)</label><label><input type="radio" value="b">\(6x\sin(3x^2)\)</label><label><input type="radio" value="c">\(6x\cos(3x^2)\)</label>
+<p class="why">The derivative of the inside is what people forget most often.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Why is \(+C\) written with an indefinite integral?</p>
+<label><input type="radio" value="a">the derivative of a constant is zero</label><label><input type="radio" value="b">so that it gives an area</label><label><input type="radio" value="c">it is rounding</label>
+<p class="why">There are infinitely many antiderivatives and they differ by a constant.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">\(\int_0^1(3x^2+2x)\,dx\) is</p>
+<label><input type="radio" value="a">5</label><label><input type="radio" value="b">2</label><label><input type="radio" value="c">1</label>
+<p class="why">\([x^3+x^2]_0^1=2\).</p></div>
+<div class="q" data-id="q5" data-a="c"><p class="qt">\(f'&gt;0\) on an interval means that there \(f\) is</p>
+<label><input type="radio" value="a">positive</label><label><input type="radio" value="b">convex</label><label><input type="radio" value="c">increasing</label>
+<p class="why">The derivative tells you about the slope, not about the value.</p></div>
+</div>
+<h3>Exercises</h3>
+<details><summary>\(\lim_{x\to3}\frac{x^2-9}{x^2-2x-3}\)</summary><div><p>\(\frac{(x-3)(x+3)}{(x-3)(x+1)}\)</p><p class="res">\(\frac64=\frac32\)</p></div></details>
+<details><summary>Differentiate \(\ln(x^2+1)\)</summary><div><p class="res">\(\frac{2x}{x^2+1}\)</p></div></details>
+<details><summary>Find the extrema of \(f(x)=xe^{-x}\)</summary><div><p>\(f'(x)=e^{-x}(1-x)\), sign \(+\) before 1 and \(-\) after it</p><p class="res">Maximum \(f(1)=\frac1e\)</p></div></details>
+<details><summary>\(\int_0^\pi\sin x\,dx\)</summary><div><p>\([-\cos x]_0^\pi=1+1\)</p><p class="res">2</p></div></details>
+<details><summary>Find the extrema of \(f(x)=x^3-3x^2+4\)</summary><div><p>\(f'(x)=3x(x-2)\)</p><p class="res">Maximum \(f(0)=4\), minimum \(f(2)=0\)</p></div></details>

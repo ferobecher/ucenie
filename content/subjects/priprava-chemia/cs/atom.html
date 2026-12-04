@@ -1,0 +1,62 @@
+<div class="chips"><span>Předpoklad: nic</span><span>Využiješ v: NOM (krystaly, vazby), Základy chemie ve 2. semestru</span><span>Čas: 2 až 3 hodiny</span></div>
+<h3>Proč to potřebuješ</h3>
+<p>Základy chemie jsou až ve 2. semestru, ale nauka o materiálech je používá hned. Z polohy prvku v tabulce lze odhadnout, jestli bude kov, jak bude vázaný a co z toho vznikne za materiál.</p>
+<h3>1. Z čeho je atom</h3>
+<div class="scroll"><table><thead><tr><th>Částice</th><th>Náboj</th><th>Hmotnost</th><th>Kde je</th></tr></thead><tbody>
+<tr><td>proton</td><td>\(+1\)</td><td>asi 1 u</td><td>jádro</td></tr>
+<tr><td>neutron</td><td>0</td><td>asi 1 u</td><td>jádro</td></tr>
+<tr><td>elektron</td><td>\(-1\)</td><td>asi \(\frac1{1836}\) u</td><td>obal</td></tr>
+</tbody></table></div>
+<div class="df"><b>Protonové číslo \(Z\).</b> Počet protonů. Určuje, o který prvek jde, a v neutrálním atomu i počet elektronů.</div>
+<div class="df"><b>Nukleonové číslo \(A\).</b> Protony a neutrony dohromady. Zapisuje se \({}^{A}_{Z}\mathrm X\).</div>
+<div class="df"><b>Izotop.</b> Stejné \(Z\), jiný počet neutronů. Chemicky se chová stejně, liší se hmotností.</div>
+<div class="idea">
+<p><b>Programátorsky:</b> \(Z\) je primární klíč prvku. Počet neutronů je jen další sloupec, který identitu nemění.</p>
+</div>
+<div class="ex"><h4>Kolik částic má \({}^{56}_{26}\mathrm{Fe}\) a iont \(\mathrm{Fe^{2+}}\)?</h4>
+<ol><li>Protonů 26, neutronů \(56-26=30\).</li>
+<li>Neutrální atom má 26 elektronů, iont dva ztratil.</li>
+<li class="res">26 protonů, 30 neutronů, 26 a 24 elektronů</li></ol></div>
+<p>Hmotnost v tabulce je průměr izotopů podle výskytu. Chlor má 75,8 % izotopu s hmotností 34,97 u a 24,2 % izotopu s 36,97 u, průměr je 35,45 u.</p>
+<h3>2. Elektronový obal</h3>
+<p>Elektrony jsou ve vrstvách. Vrstva \(n\) pojme nejvýš \(2n^2\) elektronů: 2, 8, 18, 32. O chemickém chování rozhodují ty vnější, valenční.</p>
+<figure class="drawing" data-n="atom"><figcaption>Sodík má jeden valenční elektron a snadno ho odevzdá. Chloru jeden do osmi chybí a snadno ho přijme. Vrstvy jsou schéma, ne dráhy.</figcaption></figure>
+<div class="df"><b>Orbital.</b> Oblast, ve které se elektron pravděpodobně nachází. Pojme dva elektrony s opačným spinem. Typy s, p, d, f mají 1, 3, 5 a 7 orbitalů.</div>
+<div class="idea">
+<p class="warn"><b>Kde model selhává:</b> elektron neobíhá jako planeta. Obrázek s kruhy je pomůcka na počítání, skutečnost popisuje kvantová mechanika.</p>
+</div>
+<div class="ex"><h4>Elektronová konfigurace železa</h4>
+<ol><li>Pořadí zaplňování: 1s, 2s, 2p, 3s, 3p, 4s, 3d.</li>
+<li>Argon má 18 elektronů, zbylých 8 jde do 4s a 3d.</li>
+<li class="res">\([\mathrm{Ar}]\,3d^6\,4s^2\). Částečně zaplněné 3d dává železu magnetismus.</li></ol></div>
+<h3>3. Periodická tabulka</h3>
+<div class="df"><b>Perioda.</b> Řádek, číslo nejvyšší obsazené vrstvy.</div>
+<div class="df"><b>Skupina.</b> Sloupec, stejný počet valenčních elektronů, proto podobné vlastnosti.</div>
+<figure class="drawing" data-n="periodicka-tabulka"><figcaption>Kovy jsou vlevo a uprostřed, nekovy vpravo nahoře, polokovy na hranici. Elektronegativita roste doprava a nahoru.</figcaption></figure>
+<p>Kovy vlevo mají málo valenčních elektronů a jádro je drží slabě. Vpravo je náboj jádra v téže vrstvě větší, elektrony drží pevněji a atom je menší.</p>
+<div class="df"><b>Elektronegativita.</b> Schopnost atomu přitahovat elektrony ve vazbě. Z rozdílu dvou hodnot odhadneš typ vazby.</div>
+<div class="scroll"><table><thead><tr><th>Prvek</th><th>F</th><th>O</th><th>Cl</th><th>N</th><th>C</th><th>H</th><th>Si</th><th>Fe</th><th>Al</th><th>Mg</th><th>Na</th></tr></thead><tbody>
+<tr><td>Pauling</td><td>3,98</td><td>3,44</td><td>3,16</td><td>3,04</td><td>2,55</td><td>2,20</td><td>1,90</td><td>1,83</td><td>1,61</td><td>1,31</td><td>0,93</td></tr>
+</tbody></table></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">Co určuje, o který prvek jde?</p>
+<label><input type="radio" value="a">počet neutronů</label><label><input type="radio" value="b">počet protonů</label><label><input type="radio" value="c">počet elektronů</label>
+<p class="why">Elektrony se mění při vzniku iontů, neutrony u izotopů.</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">\({}^{12}\mathrm C\) a \({}^{14}\mathrm C\) se liší počtem</p>
+<label><input type="radio" value="a">protonů</label><label><input type="radio" value="b">elektronů</label><label><input type="radio" value="c">neutronů</label>
+<p class="why">6 a 8 neutronů, jsou to izotopy.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Prvky v jedné skupině mají stejný počet</p>
+<label><input type="radio" value="a">valenčních elektronů</label><label><input type="radio" value="b">vrstev</label><label><input type="radio" value="c">protonů</label>
+<p class="why">Proto se podobně chovají.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Největší elektronegativitu má</p>
+<label><input type="radio" value="a">sodík</label><label><input type="radio" value="b">fluor</label><label><input type="radio" value="c">železo</label>
+<p class="why">Vpravo nahoře, kromě vzácných plynů.</p></div>
+<div class="q" data-id="q5" data-a="c"><p class="qt">Kolik elektronů pojme vrstva \(n=3\)?</p>
+<label><input type="radio" value="a">8</label><label><input type="radio" value="b">32</label><label><input type="radio" value="c">18</label>
+<p class="why">\(2\cdot3^2\).</p></div>
+</div>
+<h3>Příklady</h3>
+<details><summary>Částice v \({}^{27}_{13}\mathrm{Al}\) a v \(\mathrm{Al^{3+}}\)</summary><div><p>13 protonů, 14 neutronů</p><p class="res">13 a 10 elektronů</p></div></details>
+<details><summary>Průměrná hmotnost mědi: 69,2 % izotopu 62,93 u a 30,8 % izotopu 64,93 u</summary><div><p>\(0{,}692\cdot62{,}93+0{,}308\cdot64{,}93\)</p><p class="res">63,55 u</p></div></details>
+<details><summary>Konfigurace křemíku, \(Z=14\)</summary><div><p>\(1s^2\,2s^2\,2p^6\,3s^2\,3p^2\)</p><p class="res">Čtyři valenční elektrony, stejně jako uhlík</p></div></details>

@@ -9,12 +9,22 @@ const F = { z: "zápočet", k: "klasifikovaný zápočet", s: "zápočet a skú�
 const s = (
   slug: string, code: string, abbr: string, name: string,
   credits: number, finish: keyof typeof F, hours: string, optional?: true,
-): Subject => ({ slug, code, abbr, name, credits, finish: F[finish], hours, optional });
+): Subject => ({ slug, abbr, name, optional, edison: { code, credits, finish: F[finish], hours } });
 
 export const programme = {
   name: "Výpočtové technológie v materiálových vedách",
   code: "B0688A270001",
   planUrl: "https://edison.sso.vsb.cz/cz.vsb.edison.edu.study.prepare.web/StudyPlan.faces?studyPlanId=26999&locale=cs",
+};
+
+/** Opakovanie strednej školy. Nie je v študijnom pláne, preto nemá kredity, termíny ani body. */
+export const preparation: Semester = {
+  n: 0,
+  subjects: [
+    { slug: "priprava-matematika", abbr: "MAT", name: "Príprava z matematiky" },
+    { slug: "priprava-fyzika", abbr: "FYZ", name: "Príprava z fyziky" },
+    { slug: "priprava-chemia", abbr: "CHE", name: "Príprava z chémie" },
+  ],
 };
 
 export const semesters: Semester[] = [
@@ -98,8 +108,10 @@ export const semesters: Semester[] = [
   },
 ];
 
-export const allSubjects = semesters.flatMap((sem) => sem.subjects);
+/** Príprava a po nej semestre, v poradí, v akom sa učia. */
+export const stages = [preparation, ...semesters];
+export const allSubjects = stages.flatMap((sem) => sem.subjects);
 export const subjectBySlug = (slug: string) => allSubjects.find((x) => x.slug === slug);
-export const semesterOf = (slug: string) => semesters.find((sem) => sem.subjects.some((x) => x.slug === slug))!;
+export const semesterOf = (slug: string) => stages.find((sem) => sem.subjects.some((x) => x.slug === slug))!;
 export const edisonUrl = (code: string) =>
   `https://edison.sso.vsb.cz/cz.vsb.edison.edu.study.prepare.web/SubjectVersion.faces?version=${code}&studyPlanId=26999&locale=cs`;

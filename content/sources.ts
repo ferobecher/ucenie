@@ -1,0 +1,177 @@
+import type { Lang } from "@/i18n";
+
+/**
+ * Z akých materiálov vznikol obsah. Uvádzaj len školské a nahraté materiály, ktoré sa naozaj použili.
+ * Všetko ostatné je internet/AI a nerozpisuje sa. Príprava pred štúdiom zdroje nemá.
+ * Pri novej kapitole s obsahom je záznam povinný, bez neho build spadne.
+ */
+type Text = Record<Lang, string>;
+/** short: do riadku v kapitole, title a use: do prehľadu pri predmete. */
+export type Source = { short: Text; title: Text; use: Text };
+/** own: odhad, koľko percent je z uvedených materiálov. Zvyšok do 100 je internet/AI. */
+type Origin = { from: string[]; own: number };
+type SubjectSources = { list: Record<string, Source>; pages: Record<string, Origin> };
+
+const x = (sk: string, cs: string, en: string): Text => ({ sk, cs, en });
+const o = (own: number, ...from: string[]): Origin => ({ from, own });
+
+const edison: Source = {
+  short: x("osnova z Edisonu", "osnova z Edisonu", "the Edison syllabus"),
+  title: x("Edison", "Edison", "Edison"),
+  use: x("Osnova predmetu, poradie tém a hodnotenie", "Osnova předmětu, pořadí témat a hodnocení", "Syllabus, order of topics and grading"),
+};
+
+export const sources: Record<string, SubjectSources | undefined> = {
+  "linearna-algebra": {
+    list: {
+      zapocet: {
+        short: x("1. zápočet", "1. zápočet", "credit test 1"),
+        title: x("Zadanie 1. zápočtovej písomky", "Zadání 1. zápočtové písemky", "Credit test 1 paper"),
+        use: x("Príklady v prvých štyroch kapitolách a štýl prípravy na 2. zápočet", "Příklady v prvních čtyřech kapitolách a styl přípravy na 2. zápočet", "Problems in the first four chapters and the style of the credit test 2 practice"),
+      },
+      skuska: {
+        short: x("skúška z roku 2024", "zkouška z roku 2024", "the 2024 exam"),
+        title: x("Skúšková písomka z 13. 6. 2024", "Zkoušková písemka z 13. 6. 2024", "Exam paper from 13 June 2024"),
+        use: x("Vyriešená v Písomkách z VŠB, podľa nej je postavená simulácia skúšky", "Vyřešená v Písemkách z VŠB, podle ní je postavená simulace zkoušky", "Solved in VŠB exam papers, and the model for the exam simulation"),
+      },
+      vzor: {
+        short: x("vzorová skúška VŠB", "vzorová zkouška VŠB", "the VŠB mock exam"),
+        title: x("Skúška nanečisto z prednášok VŠB", "Zkouška nanečisto z přednášek VŠB", "Mock exam from the VŠB lectures"),
+        use: x("Prezentácia k poslednej prednáške: vzorové príklady v kapitolách a formát skúšky", "Prezentace k poslední přednášce: vzorové příklady v kapitolách a formát zkoušky", "Slides of the last lecture: sample problems in the chapters and the exam format"),
+      },
+      edison,
+    },
+    pages: {
+      matice: o(25, "zapocet", "edison"),
+      sustavy: o(40, "zapocet", "vzor"),
+      "inverzna-matica-lu": o(40, "zapocet"),
+      "vektorove-priestory": o(40, "zapocet"),
+      "nezavislost-baza": o(10, "edison"),
+      "dimenzia-hodnost": o(10, "edison"),
+      "linearne-zobrazenia": o(30, "vzor"),
+      "bilinearne-formy": o(10, "edison"),
+      "klasifikacia-foriem": o(10, "edison"),
+      ortogonalita: o(30, "vzor"),
+      determinanty: o(25, "vzor"),
+      "vlastne-cisla": o(30, "vzor"),
+      aplikacie: o(10, "edison"),
+      "zapocet-2": o(30, "zapocet"),
+      "velky-test": o(10, "edison"),
+      "simulacia-skusky": o(40, "skuska"),
+      "pisomky-vsb": o(60, "skuska", "vzor"),
+      recap: o(10, "edison"),
+    },
+  },
+
+  "matematicka-analyza-1": {
+    list: {
+      skusky: {
+        short: x("staršie skúšky", "starší zkoušky", "past exams"),
+        title: x("Staršie skúšky z VŠB", "Starší zkoušky z VŠB", "Past VŠB exams"),
+        use: x("Skeny písomiek: príklady označené „skúška“, štyri vyriešené varianty a simulácia skúšky", "Skeny písemek: příklady označené „zkouška“, čtyři vyřešené varianty a simulace zkoušky", "Scanned papers: problems marked as exam problems, four solved versions and the exam simulation"),
+      },
+      otazky: {
+        short: x("vypracované otázky ku skúške", "zpracované otázky ke zkoušce", "worked-out exam questions"),
+        title: x("Vypracované otázky ku skúške", "Zpracované otázky ke zkoušce", "Worked-out exam questions"),
+        use: x("Fotky rukou písaných odpovedí: definície, vety a čo sa pri nich pýtajú", "Fotky ručně psaných odpovědí: definice, věty a na co se u nich ptají", "Photos of handwritten answers: definitions, theorems and what is asked about them"),
+      },
+      cvicenia: {
+        short: x("cvičenia 10 až 14", "cvičení 10 až 14", "classes 10 to 14"),
+        title: x("Cvičenia 10 až 14 a prehľady na testy", "Cvičení 10 až 14 a přehledy na testy", "Classes 10 to 14 and test overviews"),
+        use: x("Vlastné poznámky v Obsidiane: extrémy, asymptoty, Taylorov polynóm, integrály a ich použitie", "Vlastní poznámky v Obsidianu: extrémy, asymptoty, Taylorův polynom, integrály a jejich použití", "Own Obsidian notes: extrema, asymptotes, Taylor polynomials, integrals and their applications"),
+      },
+      zbierka: {
+        short: x("zbierka príkladov", "sbírka příkladů", "the problem collection"),
+        title: x("Sbírka příkladů z matematické analýzy 1 (J. Bouchala, VŠB)", "Sbírka příkladů z matematické analýzy 1 (J. Bouchala, VŠB)", "Sbírka příkladů z matematické analýzy 1 (J. Bouchala, VŠB)"),
+        use: x("Typy úloh od indukcie po priebeh funkcie", "Typy úloh od indukce po průběh funkce", "Problem types from induction to curve sketching"),
+      },
+      skripta: {
+        short: x("skriptá", "skripta", "the textbook"),
+        title: x("Skriptá z matematickej analýzy (PDF)", "Skripta z matematické analýzy (PDF)", "Mathematical analysis textbook (PDF)"),
+        use: x("Len obsah a poradie kapitol, text z nich nie je", "Jen obsah a pořadí kapitol, text z nich není", "Only the contents and order of chapters, not the text"),
+      },
+      edison,
+    },
+    pages: {
+      "ciselne-mnoziny": o(30, "otazky", "zbierka"),
+      funkcie: o(40, "skusky", "otazky", "zbierka"),
+      postupnosti: o(30, "otazky", "zbierka"),
+      "limita-spojitost": o(45, "skusky", "otazky", "zbierka"),
+      derivacia: o(40, "skusky", "otazky", "zbierka"),
+      "taylorov-polynom": o(60, "skusky", "cvicenia"),
+      "priebeh-funkcie": o(60, "cvicenia", "skusky", "zbierka"),
+      "neurcity-integral": o(50, "cvicenia"),
+      "metody-integracie": o(60, "skusky", "cvicenia"),
+      "specialne-integraly": o(60, "skusky", "cvicenia"),
+      "urcity-integral": o(40, "cvicenia", "otazky"),
+      "vypocet-integralu": o(75, "skusky", "cvicenia"),
+      "aplikacie-integralu": o(55, "cvicenia"),
+      "nevlastne-integraly": o(10, "edison"),
+      "zapocet-derivacie": o(50, "cvicenia"),
+      "zapocet-integraly": o(50, "cvicenia"),
+      "velky-test": o(20, "skusky", "otazky"),
+      "simulacia-skusky": o(40, "skusky"),
+      "skusky-vsb": o(60, "skusky"),
+      kresliarka: o(0),
+      tahak: o(30, "otazky", "cvicenia"),
+    },
+  },
+
+  "nauka-o-materialoch": {
+    list: {
+      opora: {
+        short: x("opora Nauka o materiálu I", "opora Nauka o materiálu I", "the Nauka o materiálu I study text"),
+        title: x("Študijná opora Nauka o materiálu I (J. Sojka, VŠB)", "Studijní opora Nauka o materiálu I (J. Sojka, VŠB)", "Study text Nauka o materiálu I (J. Sojka, VŠB)"),
+        use: x("Hlavný zdroj: kryštály, termodynamika, fázové diagramy, sústava Fe-C a kontrolné otázky", "Hlavní zdroj: krystaly, termodynamika, fázové diagramy, soustava Fe-C a kontrolní otázky", "Main source: crystals, thermodynamics, phase diagrams, the Fe-C system and review questions"),
+      },
+      pkm: {
+        short: x("poznámky z opory Progresivní materiály", "poznámky z opory Progresivní materiály", "notes on the Progresivní materiály study text"),
+        title: x("Poznámky z opory Progresivní materiály", "Poznámky z opory Progresivní materiály", "Notes on the study text Progresivní materiály"),
+        use: x("Vlastné poznámky v Obsidiane: úvod, mechanické vlastnosti, kovy, keramika, polyméry a kompozity", "Vlastní poznámky v Obsidianu: úvod, mechanické vlastnosti, kovy, keramika, polymery a kompozity", "Own Obsidian notes: introduction, mechanical properties, metals, ceramics, polymers and composites"),
+      },
+      edison,
+    },
+    pages: {
+      uvod: o(60, "pkm"),
+      "mechanicke-vlastnosti": o(45, "pkm"),
+      krystalografia: o(85, "opora"),
+      termodynamika: o(85, "opora"),
+      "binarne-diagramy": o(80, "opora"),
+      "eutektikum-peritektikum": o(80, "opora"),
+      "premeny-v-pevnom-stave": o(85, "opora"),
+      "fe-c-diagram": o(80, "opora"),
+      "fe-c-struktury": o(75, "opora"),
+      "fe-c-vypocty": o(65, "opora"),
+      "liatiny-premeny": o(80, "opora"),
+      "kovy-keramika": o(60, "pkm"),
+      "polymery-kompozity": o(75, "pkm"),
+      "vypocty-diagramy": o(50, "opora"),
+      "kontrolne-otazky": o(80, "opora"),
+      "velky-test": o(60, "opora", "pkm"),
+      "simulacia-skusky": o(50, "opora", "pkm"),
+      tahak: o(65, "opora", "pkm"),
+    },
+  },
+};
+
+/** Zdroje jednej strany. Chýbajúci záznam alebo neznámy zdroj je chyba v obsahu. */
+export function pageSources(lang: Lang, subject: string, page: string) {
+  const s = sources[subject], origin = s?.pages[page];
+  if (!s || !origin) throw new Error(`content/sources.ts: chýbajú zdroje pre ${subject}/${page}`);
+  const names = origin.from.map((id) => {
+    if (!s.list[id]) throw new Error(`content/sources.ts: ${subject}/${page} má neznámy zdroj ${id}`);
+    return s.list[id].short[lang];
+  });
+  return { names: new Intl.ListFormat(lang).format(names), own: origin.own };
+}
+
+/** Prehľad pri predmete: materiály a priemerný podiel zo všetkých strán, zaokrúhlený na 5 %. */
+export function subjectSources(lang: Lang, subject: string) {
+  const s = sources[subject];
+  if (!s) return { list: [{ title: edison.title[lang], use: edison.use[lang] }], own: undefined };
+  const own = Object.values(s.pages).map((p) => p.own);
+  return {
+    list: Object.values(s.list).map((i) => ({ title: i.title[lang], use: i.use[lang] })),
+    own: Math.round(own.reduce((a, b) => a + b, 0) / own.length / 5) * 5,
+  };
+}

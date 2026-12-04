@@ -158,6 +158,7 @@ input, textarea, select { accent-color: var(--blue); caret-color: var(--blue) }
 
 .home-cols { display: grid; grid-template-columns: minmax(0, 628fr) minmax(0, 438fr); gap: 52px 64px; align-items: start }
 .wrap.home-cols { margin-top: 36px }
+.subjects + h2 { margin-top: 44px }
 .subjects { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line) }
 .subjects li { display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line) }
 .subjects li:last-child { border-bottom: 0 }
@@ -221,6 +222,8 @@ input, textarea, select { accent-color: var(--blue); caret-color: var(--blue) }
 .legend .dot { margin: 0 }
 .extras { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); background: var(--bg) }
 .extras li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2px 20px; padding: 12px 0; border-bottom: 1px solid var(--line) }
+.sources { margin-top: 48px }
+.used { font-size: .95rem }
 .home-side .extras li { grid-template-columns: minmax(0, 1fr) }
 .home-side .extras .mut { font-size: .95rem; line-height: 1.45 }
 .part { padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--line) }

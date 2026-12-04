@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { semesters, subjectBySlug } from "@/content/plan";
+import { stages, subjectBySlug } from "@/content/plan";
 import { personName, useAccount } from "@/lib/account";
 import { clock, dayMonth, iso } from "@/lib/dates";
 import { accessOf, canWrite, isMine, type NoteInfo, useNotes } from "@/lib/notes/store";
@@ -107,7 +107,7 @@ function Picker({ info }: { info: Info }) {
     <form className="picker" onSubmit={(e) => { e.preventDefault(); router.push(`/${lang}${openHref(slug, chapter || chapters[0].slug, "moje")}`); }}>
       <label>{all.cal.subject}
         <select value={slug} onChange={(e) => { setSubject(e.target.value); setChapter(""); }}>
-          {semesters.filter((x) => x.subjects.some((s) => info[s.slug])).map((x) => <optgroup key={x.n} label={all.semester(x.n)}>{x.subjects.filter((s) => info[s.slug]).map((s) => <option key={s.slug} value={s.slug}>{n(s.name)}</option>)}</optgroup>)}
+          {stages.filter((x) => x.subjects.some((s) => info[s.slug])).map((x) => <optgroup key={x.n} label={all.semester(x.n)}>{x.subjects.filter((s) => info[s.slug]).map((s) => <option key={s.slug} value={s.slug}>{n(s.name)}</option>)}</optgroup>)}
         </select>
       </label>
       <label>{t.chapter}

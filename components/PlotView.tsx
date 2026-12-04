@@ -33,7 +33,7 @@ function pieces(f: F, a: number, b: number, height: number): P[][] {
         // pri spojitej strmej krivke sa skok delením zmenší, pri nespojitosti nie
         let l = px, r = x, fl = py, fr = y;
         for (let i = 0; i < 30; i++) { const m = (l + r) / 2, fm = f(m); if (Math.abs(fm - fl) > Math.abs(fr - fm)) { r = m; fr = fm; } else { l = m; fl = fm; } }
-        if (!(Math.abs(fr - fl) < jump / 2)) { run.push([l, fl]); end(); run.push([r, fr]); }
+        if (!(Math.abs(fr - fl) < jump / 2)) { if (Number.isFinite(fl)) run.push([l, fl]); end(); if (Number.isFinite(fr)) run.push([r, fr]); }
       }
       run.push([x, y]);
     }

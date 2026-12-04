@@ -1,0 +1,44 @@
+<div class="chips"><span>Predpoklad: planimetria</span><span>V 1. semestri len okrajovo: miera zaplnenia mriežky v NOM</span><span>Čas: 2 hodiny</span></div>
+<h3>Čo si skontrolovať</h3>
+<p>V 1. semestri stereometriu priamo nikto skúšať nebude. Objem gule a kocky však hneď využiješ v náuke o materiáloch, keď budeš počítať, koľko miesta zaberú atómy v kryštáli.</p>
+<h3>1. Telesá</h3>
+<div class="scroll"><table><thead><tr><th>Teleso</th><th>Objem</th><th>Povrch</th></tr></thead><tbody>
+<tr><td>kváder</td><td>\(abc\)</td><td>\(2(ab+bc+ca)\)</td></tr>
+<tr><td>hranol</td><td>\(S_pv\)</td><td>\(2S_p+S_{pl}\)</td></tr>
+<tr><td>valec</td><td>\(\pi r^2v\)</td><td>\(2\pi r(r+v)\)</td></tr>
+<tr><td>ihlan</td><td>\(\frac13S_pv\)</td><td>\(S_p+S_{pl}\)</td></tr>
+<tr><td>kužeľ</td><td>\(\frac13\pi r^2v\)</td><td>\(\pi r(r+s)\), \(s^2=r^2+v^2\)</td></tr>
+<tr><td>guľa</td><td>\(\frac43\pi r^3\)</td><td>\(4\pi r^2\)</td></tr>
+</tbody></table></div>
+<div class="idea">
+<p><b>Prečo \(\frac13\):</b> ihlan aj kužeľ sa zužujú do bodu a prierez klesá s druhou mocninou výšky. \(\int_0^1t^2\,dt=\frac13\). V MA1 tieto vzorce odvodíš ako objemy rotačných telies.</p>
+</div>
+<div class="ex"><h4>Kužeľ s \(r=3\), \(v=4\)</h4>
+<ol><li>Strana \(s=\sqrt{9+16}=5\).</li>
+<li class="res">\(V=12\pi\), povrch \(24\pi\)</li></ol></div>
+<h3>2. Kocka v kryštáli</h3>
+<p>Kocka s hranou \(a\) má uhlopriečku steny \(a\sqrt2\) a telesovú uhlopriečku \(a\sqrt3\). Pozdĺž nich sa v kovoch dotýkajú atómy.</p>
+<div class="ex"><h4>Koľko objemu zaplnia gule s polomerom \(\frac a2\) v rohoch kocky?</h4>
+<ol><li>Do kocky patrí z každej z ôsmich gúľ osmina, spolu jedna.</li>
+<li>\(\frac{\frac43\pi\left(\frac a2\right)^3}{a^3}=\frac\pi6\).</li>
+<li class="res">Približne 52 %. Prostá kubická mriežka je takmer spolovice prázdna.</li></ol></div>
+<h3>3. Polohy v priestore</h3>
+<p>Dve priamky v priestore môžu byť rôznobežné, rovnobežné alebo mimobežné, teda nerovnobežné a bez spoločného bodu. Vzdialenosti a uhly počítaj cez vektory, je to jeden vzorec namiesto konštrukcie.</p>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">Polomer gule zdvojnásobíš. Objem narastie</p>
+<label><input type="radio" value="a">4-krát</label><label><input type="radio" value="b">8-krát</label><label><input type="radio" value="c">2-krát</label>
+<p class="why">Objem rastie s treťou mocninou.</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">Vyšlo ti \(V=2\pi rv\). Prečo je to určite zle?</p>
+<label><input type="radio" value="a">chýba \(\frac43\)</label><label><input type="radio" value="b">\(\pi\) má byť na druhú</label><label><input type="radio" value="c">sú to len dve dĺžky, vychádza m²</label>
+<p class="why">Objem musí obsahovať súčin troch dĺžok. Takúto kontrolu jednotiek rozoberá fyzika.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Ihlan má oproti hranolu s rovnakou podstavou a výškou</p>
+<label><input type="radio" value="a">tretinový objem</label><label><input type="radio" value="b">polovičný objem</label><label><input type="radio" value="c">dvojtretinový objem</label>
+<p class="why">To isté platí pre kužeľ a valec.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Telesová uhlopriečka kocky s hranou \(a\) je</p>
+<label><input type="radio" value="a">\(a\sqrt2\)</label><label><input type="radio" value="b">\(a\sqrt3\)</label><label><input type="radio" value="c">\(2a\)</label>
+<p class="why">Pytagorova veta dvakrát: \(a^2+a^2+a^2\).</p></div>
+</div>
+<h3>Príklady</h3>
+<details><summary>Guľa s polomerom 3</summary><div><p>\(\frac43\pi\cdot27\), \(4\pi\cdot9\)</p><p class="res">\(V=36\pi\), \(S=36\pi\). Rovnaké číslo je náhoda.</p></div></details>
+<details><summary>Valec s \(r=2\), \(v=5\)</summary><div><p>\(\pi\cdot4\cdot5\), \(2\pi\cdot2\cdot7\)</p><p class="res">\(V=20\pi\), \(S=28\pi\)</p></div></details>

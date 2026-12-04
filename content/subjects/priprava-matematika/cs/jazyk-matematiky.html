@@ -1,0 +1,87 @@
+<div class="chips"><span>Předpoklad: nic, tady se začíná</span><span>Využiješ v: MA1 (první cvičení, definice limity), LA (důkazy)</span><span>Čas: 4 až 6 hodin</span></div>
+<h3>Proč to potřebuješ</h3>
+<p>První cvičení MA1 jsou přesně toto: výroky, množiny, indukce. Je to gramatika, ve které jsou napsané všechny další definice. Když nevíš, v jakém pořadí platí kvantifikátory, definici limity nepřečteš.</p>
+<h3>1. Výroky a spojky</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> výrok je <code>boolean</code>, spojky jsou operátory. Věta „\(x&gt;3\)“ ještě výrok není, dokud neznáš \(x\). Je to funkce <code>x =&gt; x &gt; 3</code>, v matematice výroková forma.</p>
+<p class="warn"><b>Kde analogie selhává:</b> implikace není příkaz <code>if</code> ani příčina. Je to jen hodnota <code>!a || b</code>. „Když \(2+2=5\), pak je Měsíc ze sýra“ je pravdivý výrok.</p>
+</div>
+<div class="scroll"><table><thead><tr><th>Spojka</th><th>Zápis</th><th>V JS</th><th>Pravdivá, když</th></tr></thead><tbody>
+<tr><td>negace</td><td>\(\neg A\)</td><td><code>!a</code></td><td>\(A\) neplatí</td></tr>
+<tr><td>konjunkce (a)</td><td>\(A\land B\)</td><td><code>a &amp;&amp; b</code></td><td>platí obě</td></tr>
+<tr><td>disjunkce (nebo)</td><td>\(A\lor B\)</td><td><code>a || b</code></td><td>platí aspoň jedna</td></tr>
+<tr><td>implikace</td><td>\(A\Rightarrow B\)</td><td><code>!a || b</code></td><td>není \(A\) pravda a \(B\) nepravda</td></tr>
+<tr><td>ekvivalence</td><td>\(A\Leftrightarrow B\)</td><td><code>a === b</code></td><td>mají stejnou hodnotu</td></tr>
+</tbody></table></div>
+<div class="df"><b>Obměna.</b> K implikaci \(A\Rightarrow B\) je to \(\neg B\Rightarrow\neg A\) a znamená totéž. Obrácená implikace \(B\Rightarrow A\) je jiné tvrzení.</div>
+<div class="ex"><h4>Dokaž obměnou: je-li \(n^2\) sudé, pak je sudé i \(n\)</h4>
+<ol><li>Obměna: je-li \(n\) liché, pak je \(n^2\) liché.</li>
+<li>\(n=2k+1\), tedy \(n^2=4k^2+4k+1=2(2k^2+2k)+1\).</li>
+<li class="res">To je liché číslo. Obměna platí, platí tedy i původní tvrzení.</li></ol></div>
+<h3>2. Kvantifikátory</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> \(\forall x\in A:P(x)\) je <code>A.every(P)</code>, \(\exists x\in A:P(x)\) je <code>A.some(P)</code>. Pořadí kvantifikátorů je pořadí vnořených cyklů.</p>
+<p class="warn"><b>Kde analogie selhává:</b> <code>every</code> potřebuje konečné pole. Tvrzení o všech reálných číslech je třeba dokázat, test na tisíci hodnotách nic nedokazuje.</p>
+</div>
+<pre><code>// pro každé x existuje y: y smí záviset na x
+X.every(x =&gt; Y.some(y =&gt; P(x, y)))
+// existuje jedno y pro všechna x: silnější tvrzení
+Y.some(y =&gt; X.every(x =&gt; P(x, y)))</code></pre>
+<p>\(\forall x\in\mathbb R\;\exists y\in\mathbb R:y&gt;x\) je pravda, stačí \(y=x+1\). \(\exists y\in\mathbb R\;\forall x\in\mathbb R:y&gt;x\) je nepravda, největší reálné číslo neexistuje.</p>
+<div class="ex"><h4>Zneguj větu „Každý student složil aspoň jednu zkoušku“</h4>
+<ol><li>Zápis: \(\forall s\;\exists k:Z(s,k)\).</li>
+<li>Každý kvantifikátor prohoď a vnitřek zneguj: \(\exists s\;\forall k:\neg Z(s,k)\).</li>
+<li class="res">Existuje student, který nesložil žádnou zkoušku.</li></ol></div>
+<h3>3. Množiny a intervaly</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> množina je <code>Set</code>, nezáleží na pořadí ani na opakování. \(x\in A\) je <code>A.has(x)</code>, průnik je <code>filter</code>, kartézský součin \(A\times B\) jsou dva vnořené cykly.</p>
+<p class="warn"><b>Kde analogie selhává:</b> <code>Set</code> porovnává objekty podle odkazu, takže dvě stejné dvojice jsou v něm dvakrát. V matematice je \(\{(1,2),(1,2)\}=\{(1,2)\}\).</p>
+</div>
+<figure class="drawing" data-n="mnoziny"><figcaption>Sjednocení, průnik a rozdíl dvou množin.</figcaption></figure>
+<div class="df"><b>Interval.</b> \(\langle a,b\rangle\) krajní body obsahuje, \((a,b)\) ne. U nekonečna je vždy kulatá závorka. Na VŠB uvidíš i zápis \([a,b]\), znamená totéž co \(\langle a,b\rangle\).</div>
+<div class="ex"><h4>Pro \(A=\langle-1,3)\) a \(B=(1,5\rangle\) urči \(A\cap B\), \(A\cup B\) a \(A\setminus B\)</h4>
+<ol><li>Nakresli si osu. Společná část je mezi 1 a 3, číslo 1 nepatří do \(B\) a číslo 3 nepatří do \(A\).</li>
+<li>Číslo 1 patří do \(A\) a nepatří do \(B\), proto v rozdílu zůstane.</li>
+<li class="res">\(A\cap B=(1,3)\), \(A\cup B=\langle-1,5\rangle\), \(A\setminus B=\langle-1,1\rangle\)</li></ol></div>
+<h3>4. Číselné obory a absolutní hodnota</h3>
+\[\mathbb N\subset\mathbb Z\subset\mathbb Q\subset\mathbb R\subset\mathbb C\]
+<p>Každý další obor vznikl proto, že v předchozím nějaká operace nefungovala: odčítání, dělení, odmocnina ze 2, odmocnina ze záporného čísla.</p>
+<div class="df"><b>Úplnost.</b> Každá neprázdná shora omezená množina reálných čísel má v \(\mathbb R\) supremum, tedy nejmenší horní mez. V \(\mathbb Q\) to neplatí: \(\{q\in\mathbb Q:q^2&lt;2\}\) by potřebovala \(\sqrt2\).</div>
+<div class="df"><b>Absolutní hodnota.</b> \(|x|=x\) pro \(x\ge0\) a \(|x|=-x\) pro \(x&lt;0\). Číslo \(|x-a|\) je vzdálenost \(x\) od \(a\), proto \(|x-a|&lt;r\) znamená \(x\in(a-r,a+r)\).</div>
+<figure class="plot" data-x="-4..7" data-y="-1..5" data-param="a: -2..4 = 2" data-f="abs(x-a) | blue | \(|x-a|\); 2 | red | dash | \(r=2\)"><figcaption>Posouvej \(a\). Pod červenou čarou jsou právě ta \(x\), která jsou k \(a\) blíž než 2. Takto vypadá okolí bodu v definici limity.</figcaption></figure>
+<h3>5. Matematická indukce</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> je to rekurze. <b>Báze</b> je případ, ve kterém se zastaví, <b>indukční krok</b> říká, že z pravdy pro \(n\) plyne pravda pro \(n+1\).</p>
+<p class="warn">Bez báze „dokážeš“ i nepravdu. Krok pravdivost jen přenáší, sám ji nevytvoří.</p>
+</div>
+<div class="ex"><h4>Dokaž \(1+2+\dots+n=\frac{n(n+1)}2\)</h4>
+<ol><li>Báze \(n=1\): vlevo 1, vpravo \(\frac{1\cdot2}2=1\).</li>
+<li>Krok: ať to platí pro \(n\). Pak \(\frac{n(n+1)}2+(n+1)=(n+1)\left(\frac n2+1\right)=\frac{(n+1)(n+2)}2\).</li>
+<li class="res">To je vzorec pro \(n+1\), tvrzení platí pro všechna \(n\in\mathbb N\).</li></ol></div>
+<div class="thm"><h4>Věty k zapamatování</h4><ul><li>\(A\Rightarrow B\) je totéž co \(\neg A\lor B\) a co \(\neg B\Rightarrow\neg A\).</li>
+<li>\(\neg(A\land B)\) je \(\neg A\lor\neg B\), \(\neg(A\lor B)\) je \(\neg A\land\neg B\), \(\neg(A\Rightarrow B)\) je \(A\land\neg B\).</li>
+<li>\(\neg\forall x:P(x)\) je \(\exists x:\neg P(x)\), \(\neg\exists x:P(x)\) je \(\forall x:\neg P(x)\).</li>
+<li>Trojúhelníková nerovnost: \(|a+b|\le|a|+|b|\).</li></ul></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="c"><p class="qt">Kdy je implikace \(A\Rightarrow B\) nepravdivá?</p>
+<label><input type="radio" value="a">když \(A\) neplatí</label><label><input type="radio" value="b">když neplatí \(A\) ani \(B\)</label><label><input type="radio" value="c">jen když \(A\) platí a \(B\) neplatí</label>
+<p class="why">Z nepravdy plyne cokoli. Jediný špatný případ je pravdivý předpoklad a nepravdivý závěr.</p></div>
+<div class="q" data-id="q2" data-a="b"><p class="qt">„Když prší, je chodník mokrý.“ Co z toho plyne?</p>
+<label><input type="radio" value="a">chodník je mokrý, tedy prší</label><label><input type="radio" value="b">chodník není mokrý, tedy neprší</label><label><input type="radio" value="c">neprší, tedy chodník není mokrý</label>
+<p class="why">Jen obměna. Mokrý chodník mohl někdo pokropit.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Negace výroku \(\forall x\in\mathbb R\;\exists y\in\mathbb R:y&gt;x\) je</p>
+<label><input type="radio" value="a">\(\exists x\;\forall y:y\le x\)</label><label><input type="radio" value="b">\(\forall x\;\exists y:y\le x\)</label><label><input type="radio" value="c">\(\exists x\;\forall y:y&lt;x\)</label>
+<p class="why">Oba kvantifikátory se prohodí a opak \(y&gt;x\) je \(y\le x\).</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">\((A\cup B)'\) se rovná</p>
+<label><input type="radio" value="a">\(A'\cup B'\)</label><label><input type="radio" value="b">\(A'\cap B'\)</label><label><input type="radio" value="c">\(A\cap B\)</label>
+<p class="why">De Morganův zákon: doplněk sjednocení je průnik doplňků.</p></div>
+<div class="q" data-id="q5" data-a="c"><p class="qt">Řešení nerovnice \(|x-3|&lt;5\) je</p>
+<label><input type="radio" value="a">\((-5,5)\)</label><label><input type="radio" value="b">\((3,8)\)</label><label><input type="radio" value="c">\((-2,8)\)</label>
+<p class="why">Čísla vzdálená od 3 méně než 5: od \(3-5\) do \(3+5\).</p></div>
+</div>
+<h3>Příklady</h3>
+<details><summary>\(A=\{1,2,3,4\}\), \(B=\{3,4,5\}\): urči \(A\cup B\), \(A\cap B\), \(A\setminus B\) a počet prvků \(A\times B\)</summary><div><p>Dvojic je \(4\cdot3\).</p><p class="res">\(\{1,2,3,4,5\}\), \(\{3,4\}\), \(\{1,2\}\), 12 dvojic</p></div></details>
+<details><summary>Ověř tabulkou, že \(A\Rightarrow B\) je totéž co \(\neg A\lor B\)</summary><div><p>Projdi čtyři případy hodnot \((A,B)\): \((1,1),(1,0),(0,1),(0,0)\).</p><p class="res">Oba výrazy dají postupně 1, 0, 1, 1.</p></div></details>
+<details><summary>Zneguj \(\forall\varepsilon&gt;0\;\exists\delta&gt;0\;\forall x:|x-a|&lt;\delta\Rightarrow|f(x)-L|&lt;\varepsilon\)</summary><div><p>Prohoď všechny tři kvantifikátory. Negace implikace je „předpoklad platí a závěr ne“.</p><p class="res">\(\exists\varepsilon&gt;0\;\forall\delta&gt;0\;\exists x:|x-a|&lt;\delta\land|f(x)-L|\ge\varepsilon\)</p></div></details>
+<details><summary>Dokaž indukcí, že \(2^n&gt;n\) pro každé \(n\in\mathbb N\)</summary><div><p>Báze: \(2^1=2&gt;1\).</p><p>Krok: \(2^{n+1}=2\cdot2^n&gt;2n\ge n+1\), protože \(n\ge1\).</p><p class="res">Platí pro všechna \(n\in\mathbb N\).</p></div></details>

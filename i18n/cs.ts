@@ -22,7 +22,7 @@ export const cs: Dict = {
   footer: "Bez účtu jsou výsledky i poznámky jen v tomto prohlížeči. Zálohu výsledků si stáhneš na stránce Progres.",
   notFound: { title: "Tato stránka neexistuje", text: "Kapitola se mohla přejmenovat. Najdeš ji v seznamu předmětů.", open: "Otevřít předměty" },
 
-  semester: (n) => `${n}. semestr`,
+  semester: (n) => (n ? `${n}. semestr` : "Příprava na studium"),
   semShort: (n) => `${n}. sem`,
   credits: (n) => pl(n, "kredit", "kredity", "kreditů"),
   doneOf: (a, n) => `Hotovo ${a} z ${ofChapters(n)}`,
@@ -34,6 +34,7 @@ export const cs: Dict = {
     resume: "Pokračovat", start: "Začít",
     teaching: (sem, week, left) => `${sem}. semestr, ${week}. týden. Do konce výuky ${days(left)}.`,
     exams: (sem, left) => `${sem}. semestr, zkouškové období. Zbývá ${days(left)}.`,
+    beforeStart: (n) => `Před 1. semestrem. Do začátku výuky ${days(n)}.`,
     free: (sem) => `${sem}. semestr, volno mezi semestry.`,
     readout: (a, n) => `${a} z ${ofChapters(n)} hotových`,
     noChaptersYet: "zatím bez kapitol", noChapters: "bez kapitol",
@@ -46,6 +47,7 @@ export const cs: Dict = {
 
   plan: {
     lead: ["6 semestrů. Seznam je podle ", "studijního plánu 2025/2026 v Edisonu", "; pokud se tvůj plán liší, platí Edison."],
+    preparation: "Opakování střední školy, na kterém stojí 1. semestr. Není ve studijním plánu a není povinné. Pořadí kapitol je v plánu přípravy u matematiky.",
     now: "právě teď", optional: "Povinně volitelné",
   },
 
@@ -67,6 +69,13 @@ export const cs: Dict = {
     have: (n) => `Máš ${n}, minimum je splněno.`, missing: (n) => `Chybí ${n}.`,
     enoughE: "Na známku E máš dost bodů.", missingE: (n) => `Do 51 bodů na E chybí ${n}.`,
     attempts: (n, best) => `${pl(n, "pokus", "pokusy", "pokusů")} o test nebo zkoušku, nejlepší na ${best} %.`,
+  },
+
+  sources: {
+    title: "Z čeho je předmět zpracovaný",
+    share: (own: number) => `Přibližně ${own} % obsahu je z těchto materiálů, ${100 - own} % je internet/AI. Je to odhad, u každé kapitoly je vlastní.`,
+    outlineOnly: "Zatím je tu jen osnova. Studijní materiály přibudou s obsahem kapitol.",
+    page: (names: string, own: number) => `Zdroje: ${own ? `${names} asi ${own} %, internet/AI asi ${100 - own} %` : "internet/AI 100 %"}.`,
   },
 
   chapter: {

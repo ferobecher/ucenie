@@ -1,0 +1,55 @@
+<div class="chips"><span>Prerequisite: vectors and trigonometry from mathematics</span><span>Used in: Basic Concepts, Physics I</span><span>Time: 2 to 3 hours</span></div>
+<h3>Why you need it</h3>
+<p>The operations are the same as in mathematics, now they have a meaning. Most mechanics problems start in the same way: draw the forces and resolve them into components.</p>
+<h3>1. Scalar and vector</h3>
+<div class="df"><b>Scalar.</b> A number and a unit are enough: mass, temperature, energy, time.</div>
+<div class="df"><b>Vector.</b> It also has a direction: force, velocity, acceleration, momentum.</div>
+<div class="idea">
+<p><b>As a programmer:</b> a vector is an object with components and you choose the coordinate system. Well-rotated axes simplify a problem just as a well-chosen data structure does.</p>
+</div>
+<div class="ex"><h4>A boat moves at 4 m/s perpendicular to a river flowing at 3 m/s</h4>
+<ol><li>The velocities are perpendicular: \(\sqrt{4^2+3^2}\).</li>
+<li>Deviation from the perpendicular direction: \(\operatorname{tan}\alpha=\frac34\).</li>
+<li class="res">5 m/s, \(36.9^\circ\) downstream</li></ol></div>
+<h3>2. Resolving on an inclined plane</h3>
+<p>Put the \(x\)-axis along the plane and the \(y\)-axis perpendicular to it. Only the weight has to be resolved, the other forces already lie on the axes.</p>
+<figure class="drawing" data-n="naklonena-rovina"><figcaption>The weight has a component along the plane and a component perpendicular to it. The angle of the plane appears again between the weight and the perpendicular direction.</figcaption></figure>
+<div class="ex"><h4>A body with a mass of 2 kg on a plane inclined at \(30^\circ\)</h4>
+<ol><li>\(F_G=mg=2\cdot9.81=19.6\) N.</li>
+<li>Along: \(F_G\sin30^\circ\). Perpendicular: \(F_G\cos30^\circ\).</li>
+<li class="res">9.8 N and 17.0 N</li></ol></div>
+<p>A check without computing: for a zero incline the component along the plane must be zero. \(\sin0=0\), correct.</p>
+<h3>3. Two products, two meanings</h3>
+<div class="scroll"><table><thead><tr><th>Product</th><th>Result</th><th>In physics</th><th>Largest when</th></tr></thead><tbody>
+<tr><td>dot</td><td>a number</td><td>work \(W=Fs\cos\varphi\)</td><td>the force acts in the direction of motion</td></tr>
+<tr><td>cross</td><td>a vector</td><td>moment of force \(M=rF\sin\varphi\)</td><td>the force is perpendicular to the arm</td></tr>
+</tbody></table></div>
+<div class="ex"><h4>You pull a suitcase with a force of 50 N at an angle of \(60^\circ\) for ten metres</h4>
+<ol><li>\(W=50\cdot10\cdot\cos60^\circ\).</li>
+<li class="res">250 J</li></ol></div>
+<div class="ex"><h4>A spanner 0.3 m long, a force of 20 N, first perpendicular and then at an angle of \(60^\circ\)</h4>
+<ol><li>Perpendicular: \(0.3\cdot20\).</li>
+<li>At the angle: \(0.3\cdot20\cdot\sin60^\circ\).</li>
+<li class="res">6 N·m and 5.2 N·m</li></ol></div>
+<div class="thm"><h4>To remember</h4><ul><li>The component along an axis is \(F\cos\alpha\), where \(\alpha\) is the angle between the force and the axis.</li>
+<li>A force perpendicular to the motion does no work.</li>
+<li>A force whose line passes through the axis of rotation does not turn the body.</li></ul></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="c"><p class="qt">What is not a vector?</p>
+<label><input type="radio" value="a">momentum</label><label><input type="radio" value="b">acceleration</label><label><input type="radio" value="c">energy</label>
+<p class="why">Energy has no direction.</p></div>
+<div class="q" data-id="q2" data-a="a"><p class="qt">The component of the weight along a plane inclined at \(\alpha\) is</p>
+<label><input type="radio" value="a">\(mg\sin\alpha\)</label><label><input type="radio" value="b">\(mg\cos\alpha\)</label><label><input type="radio" value="c">\(mg\operatorname{tan}\alpha\)</label>
+<p class="why">Check the extreme case: for \(\alpha=0\) it must be zero.</p></div>
+<div class="q" data-id="q3" data-a="b"><p class="qt">Two forces of 3 N and 4 N. Which net force is impossible?</p>
+<label><input type="radio" value="a">1 N</label><label><input type="radio" value="b">8 N</label><label><input type="radio" value="c">5 N</label>
+<p class="why">At most it is 7 N in the same direction, at least 1 N in opposite directions.</p></div>
+<div class="q" data-id="q4" data-a="c"><p class="qt">The work done by the normal force when a crate is pushed along a plane is</p>
+<label><input type="radio" value="a">positive</label><label><input type="radio" value="b">negative</label><label><input type="radio" value="c">zero</label>
+<p class="why">It is perpendicular to the motion, \(\cos90^\circ=0\).</p></div>
+</div>
+<h3>Exercises</h3>
+<details><summary>Two perpendicular forces of 6 N and 8 N</summary><div><p>\(\sqrt{36+64}\)</p><p class="res">10 N</p></div></details>
+<details><summary>At what incline is the component along the plane equal to the perpendicular one?</summary><div><p>\(\sin\alpha=\cos\alpha\)</p><p class="res">\(45^\circ\)</p></div></details>
+<details><summary>A lamp weighing 40 N hangs on two ropes, each at \(60^\circ\) from the vertical</summary><div><p>Vertical components: \(2F\cos60^\circ=40\)</p><p class="res">\(F=40\) N. The more horizontal the ropes, the larger the force.</p></div></details>

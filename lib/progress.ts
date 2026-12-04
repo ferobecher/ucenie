@@ -1,6 +1,6 @@
-import { semesters, subjectBySlug } from "@/content/plan";
+import { preparation, semesters, subjectBySlug } from "@/content/plan";
 import type { ChapterInfo, SubjectInfo } from "./content";
-import { currentSemester, teachingWeek } from "./semester";
+import { beforeStart, currentSemester, teachingWeek } from "./semester";
 import type { State } from "./store";
 
 export type Info = Record<string, SubjectInfo>;
@@ -35,7 +35,7 @@ export function nextUp(s: State, info: Info, today: string | null) {
     const last = resolve(info, s.last);
     if (last) return { ...last, resumed: true };
   }
-  const order = [currentSemester(today), ...semesters].flatMap((x) => x.subjects.map((y) => y.slug)).filter((x) => info[x]);
+  const order = [...(beforeStart(today) ? [preparation] : []), currentSemester(today), ...semesters, preparation].flatMap((x) => x.subjects.map((y) => y.slug)).filter((x) => info[x]);
   const open = (slug: string, c?: ChapterInfo) => !!c?.ready && !s.done[chapterKey(slug, c.slug)];
   for (const slug of order) {
     const c = weekChapter(info[slug], today);

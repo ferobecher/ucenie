@@ -1,0 +1,67 @@
+<div class="chips"><span>Prerequisite: atomic mass, percentages</span><span>Used in: NOM (alloy composition, Fe-C), Fundamentals of Chemistry</span><span>Time: 2 to 3 hours</span></div>
+<h3>Why you need it</h3>
+<p>Materials science gives the composition of alloys in weight percent, but the structure is decided by the number of atoms. Converting between them is a two-line calculation that must come without hesitation.</p>
+<h3>1. Mole</h3>
+<div class="idea">
+<p><b>As a programmer:</b> a mole is a constant for converting between counting pieces and weighing. Like a dozen, only with \(6.022\cdot10^{23}\) pieces.</p>
+</div>
+\[n=\frac mM=\frac N{N_A},\qquad N_A=6.022\cdot10^{23}\,\text{mol}^{-1}\]
+<div class="df"><b>Molar mass \(M\).</b> The mass of one mole in g/mol. Numerically it equals the atomic mass from the table; for a compound add up the atoms.</div>
+<div class="ex"><h4>How many atoms are there in 100 g of iron?</h4>
+<ol><li>\(n=\frac{100}{55.85}=1.79\) mol.</li>
+<li>\(N=1.79\cdot6.022\cdot10^{23}\).</li>
+<li class="res">\(1.08\cdot10^{24}\)</li></ol></div>
+<div class="ex"><h4>Molar mass of \(\mathrm{Fe_2O_3}\)</h4>
+<ol><li>\(2\cdot55.85+3\cdot16.00\).</li>
+<li class="res">159.7 g/mol</li></ol></div>
+<h3>2. Weight and atomic percent</h3>
+<div class="df"><b>Weight percent.</b> The share of a component in the total mass. In a text on alloys this is what is meant unless stated otherwise.</div>
+<div class="df"><b>Atomic percent.</b> The share of the number of atoms. Divide the masses by the molar masses, and only then compute the share.</div>
+\[x_A=\frac{w_A/M_A}{w_A/M_A+w_B/M_B}\]
+<div class="ex"><h4>Steel with 0.8 % C in atomic percent</h4>
+<ol><li>Take 100 g: carbon \(\frac{0.8}{12.01}=0.0666\) mol, iron \(\frac{99.2}{55.85}=1.776\) mol.</li>
+<li>\(\frac{0.0666}{0.0666+1.776}\).</li>
+<li class="res">3.6 %. Carbon atoms are light, so there are more of them than the weight percent suggests.</li></ol></div>
+<div class="ex"><h4>How many weight percent of carbon does cementite \(\mathrm{Fe_3C}\) have?</h4>
+<ol><li>\(\frac{12.01}{3\cdot55.85+12.01}\).</li>
+<li class="res">6.7 %, atomic 25 %. It is the right edge of the Fe-C diagram.</li></ol></div>
+<h3>3. Solid solution</h3>
+<div class="df"><b>Solubility.</b> The largest amount of a substance that dissolves at a given temperature. The rest forms a second phase. Sugar in tea and carbon in iron work in the same way.</div>
+<div class="df"><b>Substitutional solution.</b> Foreign atoms replace the original ones in the lattice. This needs a similar atomic size, for example Cu and Ni.</div>
+<div class="df"><b>Interstitial solution.</b> Small atoms fit between the original ones, for example carbon in iron.</div>
+<figure class="drawing" data-n="roztoky"><figcaption>Two ways a metal can dissolve another element and remain a single phase.</figcaption></figure>
+<h3>4. Chemical equation</h3>
+<p>Atoms are neither created nor destroyed in a reaction, so there must be the same number of each kind on both sides. The coefficients refer to moles, not to grams.</p>
+<div class="ex"><h4>Balance \(\mathrm{Fe_2O_3+CO\to Fe+CO_2}\) and compute the iron from 1 t of the oxide</h4>
+<ol><li>Two irons: \(2\,\mathrm{Fe}\). Every CO takes away one oxygen, three must be taken away.</li>
+<li>\(\mathrm{Fe_2O_3+3\,CO\to2\,Fe+3\,CO_2}\).</li>
+<li>159.7 g of the oxide gives \(2\cdot55.85=111.7\) g of iron.</li>
+<li class="res">0.70 t. This is exactly how reduction runs in a blast furnace.</li></ol></div>
+<div class="df"><b>Oxidation and reduction.</b> Oxidation is the loss of electrons, reduction is gaining them. They always go together. Rusting is the oxidation of iron, making iron from ore is reduction.</div>
+<div class="df"><b>Concentration.</b> \(c=\frac nV\) in mol/l.</div>
+<div class="thm"><h4>To remember</h4><ul><li>First convert grams to moles, only then compare counts.</li>
+<li>A lighter element has a larger share in atomic percent than in weight percent.</li>
+<li>When balancing, change only the coefficients in front of the formulas, never the subscripts inside them.</li></ul></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">Which has more atoms: 1 g of carbon or 1 g of iron?</p>
+<label><input type="radio" value="a">iron</label><label><input type="radio" value="b">carbon</label><label><input type="radio" value="c">the same</label>
+<p class="why">Carbon has a smaller molar mass, so more atoms fit into a gram.</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">The molar mass of water is</p>
+<label><input type="radio" value="a">10 g/mol</label><label><input type="radio" value="b">17 g/mol</label><label><input type="radio" value="c">18 g/mol</label>
+<p class="why">\(2\cdot1+16\).</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Carbon in iron forms a solution that is</p>
+<label><input type="radio" value="a">interstitial</label><label><input type="radio" value="b">substitutional</label><label><input type="radio" value="c">ionic</label>
+<p class="why">A carbon atom is much smaller than an iron atom.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">The balanced equation of rusting is</p>
+<label><input type="radio" value="a">\(\mathrm{Fe+O_2\to Fe_2O_3}\)</label><label><input type="radio" value="b">\(\mathrm{4\,Fe+3\,O_2\to2\,Fe_2O_3}\)</label><label><input type="radio" value="c">\(\mathrm{2\,Fe+3\,O_2\to Fe_2O_3}\)</label>
+<p class="why">4 irons and 6 oxygens on both sides.</p></div>
+<div class="q" data-id="q5" data-a="c"><p class="qt">An element that gives away electrons is</p>
+<label><input type="radio" value="a">reduced</label><label><input type="radio" value="b">dissolved</label><label><input type="radio" value="c">oxidised</label>
+<p class="why">When rusting, iron turns into \(\mathrm{Fe^{3+}}\).</p></div>
+</div>
+<h3>Exercises</h3>
+<details><summary>Brass with 30 % Zn in atomic percent, \(M_{Zn}=65.38\), \(M_{Cu}=63.55\)</summary><div><p>\(\frac{30}{65.38}=0.459\), \(\frac{70}{63.55}=1.102\)</p><p class="res">29.4 %. The atoms are similarly heavy, the difference is small.</p></div></details>
+<details><summary>The concentration of a solution of 5.85 g NaCl in 0.5 l, \(M=58.44\)</summary><div><p>\(n=0.100\) mol</p><p class="res">0.2 mol/l</p></div></details>
+<details><summary>How much oxygen is needed to burn 12 g of carbon completely to \(\mathrm{CO_2}\)?</summary><div><p>1 mol C needs 1 mol \(\mathrm{O_2}\)</p><p class="res">32 g</p></div></details>
+<details><summary>How much aluminium is there in 1 t of \(\mathrm{Al_2O_3}\)?</summary><div><p>\(\frac{2\cdot26.98}{101.96}\)</p><p class="res">529 kg</p></div></details>

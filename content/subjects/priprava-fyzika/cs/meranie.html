@@ -1,0 +1,58 @@
+<div class="chips"><span>Předpoklad: průměr, směrodatná odchylka</span><span>Využiješ v: Základní koncepty, protokoly v NOM, zpracování dat</span><span>Čas: 2 až 3 hodiny</span></div>
+<h3>Proč to potřebuješ</h3>
+<p>Číslo z měření bez nejistoty je polovina výsledku. Základní koncepty mají o měření samostatnou přednášku a v nauce o materiálech to využiješ při každé mechanické zkoušce.</p>
+<h3>1. Druhy chyb</h3>
+<div class="df"><b>Náhodná chyba.</b> Při opakování kolísá na obě strany. Zmenší ji větší počet měření.</div>
+<div class="df"><b>Systematická chyba.</b> Posouvá vše stejným směrem, například špatně vynulovaná váha. Opakování nepomůže, je třeba ji najít.</div>
+<div class="df"><b>Přesnost a správnost.</b> Přesná měření jsou blízko sebe, správná jsou blízko skutečné hodnoty. Jedno bez druhého jde.</div>
+<figure class="drawing" data-n="presnost"><figcaption>Střed terče je skutečná hodnota.</figcaption></figure>
+<div class="idea">
+<p><b>Programátorsky:</b> náhodná chyba je šum, systematická je bug. Šum zprůměruješ, bug musíš opravit.</p>
+</div>
+<h3>2. Opakované měření</h3>
+\[\bar x=\frac1n\sum x_i,\qquad s=\sqrt{\frac{\sum(x_i-\bar x)^2}{n-1}},\qquad s_{\bar x}=\frac s{\sqrt n}\]
+<p>\(s\) mluví o rozptylu jednoho měření, \(s_{\bar x}\) o nejistotě průměru. Na poloviční nejistotu je třeba čtyřikrát víc měření.</p>
+<div class="ex"><h4>Průměr tyče v mm: 10,1; 10,3; 9,9; 10,2; 10,0</h4>
+<ol><li>\(\bar x=10{,}1\). Součet čtverců odchylek \(0{,}10\), \(s=\sqrt{\frac{0{,}10}4}=0{,}158\).</li>
+<li>\(s_{\bar x}=\frac{0{,}158}{\sqrt5}=0{,}07\).</li>
+<li class="res">\(d=(10{,}10\pm0{,}07)\) mm</li></ol></div>
+<h3>3. Zápis výsledku</h3>
+<ol><li>Nejistotu zaokrouhli na jednu, nejvýš dvě platné číslice.</li>
+<li>Hodnotu zaokrouhli na stejné desetinné místo.</li>
+<li>Připiš jednotku.</li></ol>
+<div class="ex"><h4>Zapiš 12,3456 s nejistotou 0,2</h4>
+<ol><li>Nejistota je na desetiny, i hodnota bude na desetiny.</li>
+<li class="res">\(12{,}3\pm0{,}2\)</li></ol></div>
+<div class="df"><b>Relativní nejistota.</b> \(\delta=\frac{\Delta x}{x}\), bez jednotky nebo v procentech. Řekne, které měření je nejslabší článek.</div>
+<h3>4. Šíření nejistot</h3>
+<div class="scroll"><table><thead><tr><th>Výpočet</th><th>Nejistota při nezávislých chybách</th></tr></thead><tbody>
+<tr><td>\(z=x\pm y\)</td><td>\(\Delta z=\sqrt{\Delta x^2+\Delta y^2}\)</td></tr>
+<tr><td>\(z=xy\) nebo \(z=\frac xy\)</td><td>\(\delta z=\sqrt{\delta x^2+\delta y^2}\)</td></tr>
+<tr><td>\(z=x^n\)</td><td>\(\delta z=|n|\,\delta x\)</td></tr>
+</tbody></table></div>
+<div class="ex"><h4>Napětí při síle \(F=40\) kN (±1 %) a průměru \(d=10{,}0\) mm (±1 %)</h4>
+<ol><li>Plocha \(\frac{\pi d^2}4=78{,}5\) mm², relativní nejistota 2 %, protože \(d\) je na druhou.</li>
+<li>\(\sigma=\frac{40\,000}{78{,}5}=509\) MPa, \(\delta\sigma=\sqrt{1^2+2^2}=2{,}2\) %.</li>
+<li class="res">\(\sigma=(509\pm11)\) MPa. Víc pomůže přesněji změřit průměr než sílu.</li></ol></div>
+<div class="thm"><h4>K zapamatování</h4><ul><li>U součtu se skládají absolutní nejistoty, u součinu relativní.</li>
+<li>Rozdíl dvou blízkých čísel má obrovskou relativní nejistotu.</li>
+<li>Desetinná místa navíc z kalkulačky nejsou přesnost.</li></ul></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">Váha ukazuje vždy o 2 g víc. Je to chyba</p>
+<label><input type="radio" value="a">náhodná</label><label><input type="radio" value="b">systematická</label><label><input type="radio" value="c">hrubá, stačí měřit víckrát</label>
+<p class="why">Posun je stále stejný, opakování ho neodhalí.</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">Správný zápis pro 7,8534 s nejistotou 0,16 je</p>
+<label><input type="radio" value="a">\(7{,}8534\pm0{,}16\)</label><label><input type="radio" value="b">\(8\pm0{,}16\)</label><label><input type="radio" value="c">\(7{,}85\pm0{,}16\)</label>
+<p class="why">Stejný počet desetinných míst.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Poloměr má nejistotu 1 %. Objem koule má nejistotu</p>
+<label><input type="radio" value="a">3 %</label><label><input type="radio" value="b">1 %</label><label><input type="radio" value="c">2 %</label>
+<p class="why">\(r^3\), tedy trojnásobek.</p></div>
+<div class="q" data-id="q4" data-a="c"><p class="qt">Chceš nejistotu průměru zmenšit na třetinu. Měření je třeba</p>
+<label><input type="radio" value="a">3krát víc</label><label><input type="radio" value="b">6krát víc</label><label><input type="radio" value="c">9krát víc</label>
+<p class="why">Klesá s \(\sqrt n\).</p></div>
+</div>
+<h3>Příklady</h3>
+<details><summary>Hustota z \(m=(78{,}5\pm0{,}1)\) g a \(V=(10{,}0\pm0{,}2)\) cm³</summary><div><p>Relativně 0,13 % a 2 %, dohromady 2 %</p><p class="res">\((7{,}85\pm0{,}16)\) g/cm³</p></div></details>
+<details><summary>Rozdíl délek \((50{,}0\pm0{,}1)\) mm a \((49{,}6\pm0{,}1)\) mm</summary><div><p>\(\sqrt{0{,}1^2+0{,}1^2}=0{,}14\)</p><p class="res">\((0{,}40\pm0{,}14)\) mm, relativně 35 %</p></div></details>
+<details><summary>Tvrdost z pěti vpichů: 198, 202, 205, 195, 200 HV</summary><div><p>Součet čtverců 58, \(s=3{,}8\), \(s_{\bar x}=1{,}7\)</p><p class="res">\((200\pm2)\) HV</p></div></details>

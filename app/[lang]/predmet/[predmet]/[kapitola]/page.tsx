@@ -13,6 +13,7 @@ import { Variants } from "@/components/Variants";
 import { Videos } from "@/components/Videos";
 import { subjectBySlug } from "@/content/plan";
 import { subjectContent } from "@/content/subjects";
+import { pageSources } from "@/content/sources";
 import { videos } from "@/content/videos";
 import { dict, type Lang, name } from "@/i18n";
 import { outline } from "@/i18n/outlines";
@@ -63,6 +64,7 @@ export default async function Page({ params }: Props) {
   const { chapter, title } = find(lang, predmet, kapitola);
   if (!sub || !info || !title) notFound();
   const key = `${predmet}/${kapitola}`, blocks = chapterBlocks(lang, predmet, kapitola), list = videos[key];
+  const used = blocks && sub.edison && pageSources(lang, predmet, kapitola);
   const [explain, rest] = splitForVideo(blocks ?? []);
   const order = [...info.chapters, ...info.extras], at = order.findIndex((x) => x.slug === kapitola);
   const prev = order[at - 1], next = order[at + 1];
@@ -74,6 +76,7 @@ export default async function Page({ params }: Props) {
         <p className="crumbs"><Link href={`/predmet/${predmet}`}>{name(lang, sub.name)}</Link></p>
         <h1>{title.replace("Fe-C", "Fe\u2011C")}</h1>
         {chapter && <p className="mut">{(info.weekly ? t.chapter.week : t.chapter.chapter)(at + 1)}{chapter.note && `. ${chapter.note}`}</p>}
+        {used && <p className="mut used">{t.sources.page(used.names, used.own)}</p>}
         {blocks && list && <p><a href="#video">{t.video.title}</a></p>}
         {blocks && !isTranslated(lang, predmet, kapitola) && <p className="idea">{t.chapter.notTranslated}</p>}
         <div className="prose">

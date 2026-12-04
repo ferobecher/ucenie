@@ -1,0 +1,84 @@
+<div class="chips"><span>Predpoklad: nerovnice, množiny, intervaly</span><span>Použiješ v: MA1, od druhého týždňa až do konca</span><span>Čas: 6 až 8 hodín</span></div>
+<h3>Prečo to potrebuješ</h3>
+<p>MA1 je od začiatku do konca o funkciách. Kto programuje, má náskok: zobrazenie vstupu na výstup používa denne, len ho inak zapisuje.</p>
+<h3>1. Definícia</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> funkcia je čistá funkcia <code>(x: number) =&gt; number</code>. Rovnaký vstup dá vždy rovnaký výstup a nič iné sa nestane.</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> matematická funkcia je množina dvojíc, nie postup. <code>x =&gt; 2*x</code> a <code>x =&gt; x + x</code> sú dva kódy, ale jedna funkcia. Mimo definičného oboru nevracia <code>NaN</code>, jednoducho tam neexistuje.</p>
+</div>
+<div class="df"><b>Funkcia.</b> Každému \(x\) z definičného oboru \(D(f)\) priradí práve jedno číslo \(f(x)\). Hodnoty, ktoré naozaj nadobudne, tvoria obor hodnôt \(H(f)\).</div>
+<p>Krivka je grafom funkcie, keď ju každá zvislá priamka pretne najviac raz. Kružnica graf funkcie nie je.</p>
+<h3>2. Definičný obor</h3>
+<div class="scroll"><table><thead><tr><th>V predpise je</th><th>Podmienka</th></tr></thead><tbody>
+<tr><td>zlomok \(\frac AB\)</td><td>\(B\neq0\)</td></tr>
+<tr><td>párna odmocnina \(\sqrt A\)</td><td>\(A\ge0\)</td></tr>
+<tr><td>logaritmus \(\ln A\)</td><td>\(A&gt;0\)</td></tr>
+<tr><td>\(\operatorname{tg}x\)</td><td>\(x\neq\frac\pi2+k\pi\)</td></tr>
+<tr><td>\(\arcsin A\), \(\arccos A\)</td><td>\(-1\le A\le1\)</td></tr>
+</tbody></table></div>
+<div class="ex"><h4>Urči \(D(f)\) pre \(f(x)=\frac{\ln(x^2-4)}{\sqrt{6-x}}\)</h4>
+<ol><li>Logaritmus: \(x^2-4&gt;0\), teda \(x&lt;-2\) alebo \(x&gt;2\).</li>
+<li>Odmocnina v menovateli: \(6-x&gt;0\), ostro, lebo nesmie byť ani nula.</li>
+<li class="res">Prienik: \(D(f)=(-\infty,-2)\cup(2,6)\)</li></ol></div>
+<h3>3. Vlastnosti</h3>
+<div class="df"><b>Prostá.</b> Rôzne vstupy dajú rôzne výstupy. Každá vodorovná priamka pretne graf najviac raz.</div>
+<div class="df"><b>Rastúca a klesajúca.</b> Pre \(x_1&lt;x_2\) je \(f(x_1)&lt;f(x_2)\), pri klesajúcej \(f(x_1)&gt;f(x_2)\). Oba druhy sú vždy prosté.</div>
+<div class="df"><b>Párna a nepárna.</b> \(f(-x)=f(x)\), graf je súmerný podľa osi \(y\). Nepárna má \(f(-x)=-f(x)\) a je súmerná podľa začiatku. Väčšina funkcií nie je ani jedno.</div>
+<div class="df"><b>Periodická.</b> \(f(x+T)=f(x)\) pre všetky \(x\).</div>
+<div class="df"><b>Ohraničená.</b> Existuje \(K\) také, že \(|f(x)|\le K\) pre všetky \(x\in D(f)\).</div>
+<div class="ex"><h4>Je \(f(x)=\frac x{x^2+1}\) párna alebo nepárna?</h4>
+<ol><li>\(D(f)=\mathbb R\) je súmerný podľa nuly.</li>
+<li>\(f(-x)=\frac{-x}{x^2+1}=-f(x)\).</li>
+<li class="res">Nepárna</li></ol></div>
+<h3>4. Inverzná a zložená funkcia</h3>
+<div class="idea">
+<p><b>Inverzná</b> je dekóder ku kóderu: <code>decode(encode(x)) === x</code>. Funguje len pri bezstratovom kódovaní, teda pri prostej funkcii. <b>Zložená</b> \(f(g(x))\) je pipeline: najprv \(g\), potom \(f\).</p>
+<p class="warn">\(f^{-1}(x)\) nie je \(\frac1{f(x)}\) a \(f(g(x))\) nie je \(g(f(x))\).</p>
+</div>
+<p>Postup: over, že je \(f\) prostá, napíš \(y=f(x)\), vyjadri \(x\) a vymeň označenie. Platí \(D(f^{-1})=H(f)\) a graf je zrkadlový podľa priamky \(y=x\).</p>
+<div class="ex"><h4>Nájdi inverznú funkciu k \(f(x)=\frac{2x+1}{x-3}\)</h4>
+<ol><li>\(y(x-3)=2x+1\), teda \(x(y-2)=3y+1\).</li>
+<li>\(x=\frac{3y+1}{y-2}\), vymeň označenie.</li>
+<li class="res">\(f^{-1}(x)=\frac{3x+1}{x-2}\), \(x\neq2\)</li></ol></div>
+<figure class="plot" data-x="-6..10" data-y="-6..10" data-f="(2x+1)/(x-3) | blue | \(f\); (3x+1)/(x-2) | red | \(f^{-1}\); x | gray | dash | \(y=x\)"><figcaption>Modrá a červená krivka sú zrkadlové obrazy podľa čiarkovanej priamky.</figcaption></figure>
+<div class="ex"><h4>Rozlož \(h(x)=\sin^2(3x+1)\) na vrstvy</h4>
+<ol><li>Vnútorná: \(u=3x+1\). Stredná: \(v=\sin u\).</li>
+<li>Vonkajšia: \(h=v^2\).</li>
+<li class="res">Po týchto vrstvách budeš zloženú funkciu aj derivovať.</li></ol></div>
+<h3>5. Posúvanie a naťahovanie grafu</h3>
+<div class="scroll"><table><thead><tr><th>Predpis</th><th>Čo sa stane s grafom</th></tr></thead><tbody>
+<tr><td>\(f(x)+a\)</td><td>posun o \(a\) hore</td></tr>
+<tr><td>\(f(x+a)\)</td><td>posun o \(a\) doľava</td></tr>
+<tr><td>\(a\cdot f(x)\)</td><td>\(a\)-krát vyšší</td></tr>
+<tr><td>\(f(ax)\)</td><td>\(a\)-krát užší</td></tr>
+<tr><td>\(-f(x)\), \(f(-x)\)</td><td>preklopenie podľa osi \(x\), podľa osi \(y\)</td></tr>
+<tr><td>\(|f(x)|\)</td><td>záporná časť sa preklopí nad os</td></tr>
+</tbody></table></div>
+<p>Prečo \(f(x+2)\) ide doľava: hodnotu \(f(0)\) dosiahne už pri \(x=-2\). Posúvaš vstup, ako offset v indexe poľa.</p>
+<figure class="plot" data-x="-5..6" data-y="-5..5" data-param="a: -4..4 = 2" data-f="x^2 | gray | dash | \(x^2\); (x-a)^2 | blue | \((x-a)^2\); 3-(x-a)^2 | red | \(-(x-a)^2+3\)"><figcaption>Posúvaj \(a\). Červená je modrá preklopená podľa osi \(x\) a posunutá o 3 hore, vrchol má v bode \([a,3]\).</figcaption></figure>
+<div class="thm"><h4>Vety na zapamätanie</h4><ul><li>Definičný obor je prienik podmienok všetkých častí predpisu.</li>
+<li>Inverzná funkcia existuje práve vtedy, keď je funkcia prostá. Ak nie je, zúži definičný obor: \(x^2\) na \(\langle0,\infty)\) má inverznú \(\sqrt x\).</li>
+<li>\(D(f\circ g)\) sú tie \(x\in D(g)\), pre ktoré \(g(x)\in D(f)\).</li></ul></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="c"><p class="qt">Čo urobí s grafom \(f(x+3)\)?</p>
+<label><input type="radio" value="a">posun hore o 3</label><label><input type="radio" value="b">posun doprava o 3</label><label><input type="radio" value="c">posun doľava o 3</label>
+<p class="why">Pôvodnú hodnotu dosiahne pri menšom \(x\).</p></div>
+<div class="q" data-id="q2" data-a="b"><p class="qt">Kedy má funkcia inverznú?</p>
+<label><input type="radio" value="a">keď je spojitá</label><label><input type="radio" value="b">keď je prostá</label><label><input type="radio" value="c">keď je párna</label>
+<p class="why">Pri dvoch rovnakých výstupoch by sa nedalo určiť, ktorý vstup vrátiť.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Definičný obor \(\frac{\sqrt{x+2}}{\ln(x-1)}\) je</p>
+<label><input type="radio" value="a">\((1,2)\cup(2,\infty)\)</label><label><input type="radio" value="b">\((1,\infty)\)</label><label><input type="radio" value="c">\(\langle-2,\infty)\)</label>
+<p class="why">Treba \(x&gt;1\) a ešte \(\ln(x-1)\neq0\), teda \(x\neq2\).</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">\(f(x)=\sqrt x\), \(g(x)=x-3\). Čo je \(f(g(x))\)?</p>
+<label><input type="radio" value="a">\(\sqrt x-3\)</label><label><input type="radio" value="b">\(\sqrt{x-3}\)</label><label><input type="radio" value="c">\(x\sqrt{x-3}\)</label>
+<p class="why">Najprv sa odčíta 3, potom sa odmocňuje.</p></div>
+<div class="q" data-id="q5" data-a="c"><p class="qt">Funkcia \(x^2\) na celom \(\mathbb R\)</p>
+<label><input type="radio" value="a">má inverznú \(\sqrt x\)</label><label><input type="radio" value="b">má inverznú \(\frac1{x^2}\)</label><label><input type="radio" value="c">inverznú nemá</label>
+<p class="why">Nie je prostá, \(f(-2)=f(2)\). Inverznú má až po zúžení na \(\langle0,\infty)\).</p></div>
+</div>
+<h3>Príklady</h3>
+<details><summary>Urči \(D\) a inverznú funkciu k \(f(x)=\ln(2x-1)\)</summary><div><p>\(2x-1&gt;0\), teda \(x&gt;\frac12\).</p><p>\(e^y=2x-1\)</p><p class="res">\(D=(\frac12,\infty)\), \(f^{-1}(x)=\frac{e^x+1}2\)</p></div></details>
+<details><summary>Načrtni \(y=|x^2-4|\)</summary><div><p>Parabola s vrcholom \([0,-4]\) a nulami \(\pm2\). Časť medzi \(-2\) a 2 preklop nad os.</p><p class="res">Vrchol sa presunie do \([0,4]\), v bodoch \(\pm2\) má graf hroty.</p></div></details>
+<details><summary>Je \(f(x)=x^3+1\) párna alebo nepárna?</summary><div><p>\(f(-x)=-x^3+1\), to nie je \(f(x)\) ani \(-f(x)\).</p><p class="res">Ani jedno</p></div></details>
+<details><summary>Rozlož \(\sqrt{\sin(3x)+1}\) na reťaz</summary><div><p>Od vnútra: \(3x\), potom sínus, potom plus 1.</p><p class="res">Posledná je odmocnina, vrstvy sú štyri.</p></div></details>

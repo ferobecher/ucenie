@@ -273,6 +273,109 @@ const draw: Record<string, (w: Words) => string> = {
     const L = w.liquid, t = (a: string, b: string) => text(75, 138, a) + text(75, 160, b, "middle", M, 14);
     return svg(740, 172, move(12, 0, h + down + t(`${w.eu}`, `${L} → α + β`)) + move(198, 0, h + down + t(w.euoid, "γ → α + β")) + move(384, 0, h + up + t(`${w.per}, ${w.peroid}`, w.solid)) + move(574, 0, h + comp + t(`${w.per}, ${w.peroid}`, w.comp)), true);
   },
+
+  /* Príprava: matematika */
+  mnoziny: (w) => {
+    const a = "M62 55m-42 0a42 42 0 1 0 84 0a42 42 0 1 0 -84 0", b = "M112 55m-42 0a42 42 0 1 0 84 0a42 42 0 1 0 -84 0", lens = "M87 21.3A42 42 0 0 1 87 88.7A42 42 0 0 1 87 21.3Z";
+    const f = soft(B, 34), edge = path(a, B) + path(b, R);
+    const items = [["A ∪ B", w.union, path(a, "none", 0, f) + path(b, "none", 0, f)], ["A ∩ B", w.intersection, path(lens, "none", 0, f)], ["A \\ B", w.difference, path(a, "none", 0, f) + path(lens, "none", 0, BG)]];
+    return svg(590, 160, items.map(([s, t, g], i) => move(10 + i * 196, 4, g + edge + text(40, 60, "A", "middle", B) + text(134, 60, "B", "middle", R) + text(87, 124, s) + text(87, 146, t, "middle", M, 13))).join(""), true);
+  },
+  "jednotkova-kruznica": (w) => {
+    const c: P = [150, 150], r = 112, t = Math.PI / 3, p: P = [c[0] + r * Math.cos(t), c[1] - r * Math.sin(t)];
+    const one = arrow([16, 150], [290, 150], M, 1.6) + arrow([150, 284], [150, 14], M, 1.6) + `<circle cx="150" cy="150" r="${r}" style="fill:none;stroke:${I};stroke-width:2"/>` +
+      path(d([c, p]), I, 2) + path(d([c, [p[0], c[1]]]), R, 4) + path(d([[p[0], c[1]], p]), B, 4) + path(`M180 150A30 30 0 0 0 ${n(150 + 30 * Math.cos(t))} ${n(150 - 30 * Math.sin(t))}`, A, 2.4) +
+      ball(...p, 6, I) + text(182, 136, "x", "start", A) + text((c[0] + p[0]) / 2 + 2, 170, "cos x", "middle", R) + text(p[0] + 8, 106, "sin x", "start", B) + text(p[0] + 10, p[1] - 8, "[cos x, sin x]", "start") + text(268, 170, "1", "start", M) + text(160, 34, "1", "start", M);
+    const q = (x: number, y: number, k: string, s: string, o: string) => text(x, y, k, "middle", "", 17) + text(x, y + 24, `sin ${s}`, "middle", B) + text(x, y + 45, `cos ${o}`, "middle", R);
+    return svg(610, 300, one + move(370, 30, path("M0 120H220M110 0V240", M, 1.6) + q(165, 30, "I", "+", "+") + q(55, 30, "II", "+", "−") + q(55, 156, "III", "−", "−") + q(165, 156, "IV", "−", "+")) + text(480, 22, w.signs, "middle", M, 13), true);
+  },
+  vektory: (w) => {
+    const sum = arrow([20, 170], [170, 120], B, 3) + arrow([170, 120], [220, 20], R, 3) + arrow([20, 170], [220, 20], G, 3) + text(100, 166, "u", "middle", B, 18) + text(206, 80, "v", "start", R, 18) + text(92, 84, "u + v", "end", G, 18);
+    const foot: P = [140, 170], proj = arrow([20, 170], [250, 170], R, 3) + arrow([20, 170], [140, 50], B, 3) + path(d([[140, 50], foot]), M, 1.6, "none", dash) + path("M128 170V158H140", M, 1.6) + path("M20 184V192H140V184", G, 2) + path("M56 170A36 36 0 0 0 45.5 144.5", A, 2.2) + text(62, 156, "φ", "start", A) + text(66, 98, "u", "middle", B, 18) + text(236, 160, "v", "middle", R, 18) + text(80, 212, w.projection, "middle", G);
+    return svg(560, 222, move(0, 0, sum) + move(285, 0, proj));
+  },
+  "gaussova-rovina": (w) => {
+    const axes = arrow([10, 130], [250, 130], M, 1.6) + arrow([120, 250], [120, 12], M, 1.6) + text(250, 152, "Re", "end", M, 13) + text(130, 20, "Im", "start", M, 13);
+    const z: P = [190, 60], one = axes + path(d([[120, 130], z]), B, 2.6) + path(d([z, [190, 200]]), M, 1.4, "none", dash) + path(d([[120, 130], [190, 200]]), R, 2, "none", dash) + path("M154 130A34 34 0 0 0 144 106", A, 2.4) + ball(...z, 6, B) + ball(190, 200, 6, R) + text(200, 56, "z = a + bi", "start", B) + text(200, 206, "z̄ = a − bi", "start", R) + text(142, 86, "|z|", "end", B) + text(158, 120, "φ", "start", A) + text(182, 124, "a", "end", M);
+    const v = [0, 1, 2].map((k): P => [120 + 80 * Math.cos((2 * Math.PI * k) / 3), 130 - 80 * Math.sin((2 * Math.PI * k) / 3)]);
+    const two = axes + `<circle cx="120" cy="130" r="80" style="fill:none;stroke:${M};stroke-width:1.6;stroke-dasharray:5 5"/>` + path(d(v, true), G, 2) + v.map((p, i) => path(d([[120, 130], p]), E, 1.6) + ball(...p, 6, R) + text(p[0] + (i ? -12 : 10), p[1] + (i === 1 ? -8 : i ? 20 : -10), ["1", "z₁", "z₂"][i], i ? "end" : "start", R)).join("") + text(120, 276, w.roots);
+    return svg(620, 286, move(6, 0, one) + move(340, 0, two), true);
+  },
+  tales: (w) => {
+    const ring = `<circle cx="110" cy="110" r="90" style="fill:none;stroke:${I};stroke-width:2"/>`, on = (a: number): P => [110 + 90 * Math.cos(a), 110 - 90 * Math.sin(a)];
+    const C = on(1.1), l: P = [20, 110], r: P = [200, 110], u = (q: P): P => { const k = Math.hypot(q[0] - C[0], q[1] - C[1]); return [((q[0] - C[0]) / k) * 14, ((q[1] - C[1]) / k) * 14]; }, a = u(l), b = u(r);
+    const one = ring + path(d([l, r]), B, 2.6) + path(d([l, C, r]), R, 2.6) + path(d([[C[0] + a[0], C[1] + a[1]], [C[0] + a[0] + b[0], C[1] + a[1] + b[1]], [C[0] + b[0], C[1] + b[1]]]), A, 2) + ball(110, 110, 4, I) + text(110, 134, w.diameter, "middle", B) + text(C[0] + 8, C[1] - 6, "90°", "start", A);
+    const p = on(-2.5), q = on(-.64), V = on(1.35), m: P = [110, 110];
+    const two = ring + path(d([p, V, q]), R, 2.6) + path(d([p, m, q]), B, 2.6) + ball(110, 110, 4, I) + text(V[0] - 1, V[1] + 48, "α", "middle", R, 17) + text(110, 140, "2α", "middle", B, 17);
+    return svg(500, 222, move(6, 6, one) + move(270, 6, two));
+  },
+
+  /* Príprava: fyzika */
+  "naklonena-rovina": (w) => {
+    const a = Math.PI / 6, x: P = [Math.cos(a), Math.sin(a)], y: P = [-Math.sin(a), Math.cos(a)], at = (p: P, k: P, s: number): P => [p[0] + k[0] * s, p[1] + k[1] * s];
+    const top: P = [60, 50], end = at(top, x, 400), c = at(at(top, x, 190), y, -30), G0 = 106;
+    const box = [[-36, -28], [36, -28], [36, 28], [-36, 28]].map(([u, v]) => at(at(c, x, u), y, v));
+    const gx = G0 * Math.sin(a), gy = G0 * Math.cos(a);
+    return svg(520, 264, path(d([top, end, [60, end[1]]], true), I, 2.2, soft(B, 12)) + path(d(box, true), I, 2, soft(A, 30)) +
+      arrow(c, [c[0], c[1] + G0], R, 3.2) + arrow(c, at(c, x, gx), A, 3) + arrow(c, at(c, y, gy), A, 3) + path(d([at(c, x, gx), [c[0], c[1] + G0], at(c, y, gy)]), M, 1.4, "none", dash) +
+      arrow(c, at(c, y, -gy), G, 3.2) + arrow(at(at(c, x, -36), y, 24), at(at(c, x, -92), y, 24), B, 3.2) + ball(...c, 4, I) +
+      path(`M${n(end[0] - 60)} ${n(end[1])}A60 60 0 0 1 ${n(end[0] - 60 * Math.cos(a))} ${n(end[1] - 60 * Math.sin(a))}`, I, 1.8) + text(end[0] - 72, end[1] - 10, "α", "end", "", 17) +
+      text(c[0] + 8, c[1] + G0 - 6, "mg", "start", R) + text(c[0] + gx * x[0] + 14, c[1] + gx * x[1] - 2, "mg sin α", "start", A) + text(at(c, y, gy)[0] - 10, at(c, y, gy)[1] + 8, "mg cos α", "end", A) + text(at(c, y, -gy)[0] + 10, at(c, y, -gy)[1] + 8, `N, ${w.normal}`, "start", G) + text(at(c, x, -96)[0] - 4, at(c, x, -96)[1] - 10, `T, ${w.friction}`, "middle", B));
+  },
+  "kruhovy-pohyb": (w) => {
+    const c: P = [150, 130], r = 92, p = (a: number): P => [c[0] + r * Math.cos(a), c[1] - r * Math.sin(a)], one = (a: number) => {
+      const q = p(a), v: P = [q[0] - 66 * Math.sin(a), q[1] - 66 * Math.cos(a)], g: P = [q[0] - 46 * Math.cos(a), q[1] + 46 * Math.sin(a)];
+      return arrow(q, v, B, 3) + arrow(q, g, R, 3) + ball(...q, 8, I);
+    };
+    return svg(420, 262, `<circle cx="150" cy="130" r="${r}" style="fill:none;stroke:${M};stroke-width:1.8;stroke-dasharray:5 5"/>` + ball(...c, 4, I) + one(.5) + one(2.6) + one(4.7) + key(290, 100, [[B, w.velocity], [R, w.centripetal]]));
+  },
+  zrazky: (w) => {
+    const car = (x: number, y: number, c: string, v?: string) => `<rect x="${x}" y="${y}" width="54" height="26" rx="5" style="fill:${soft(c, 34)};stroke:${c};stroke-width:2"/>` + ball(x + 13, y + 31, 5, I) + ball(x + 41, y + 31, 5, I) + (v ? arrow([x + 12, y - 12], [x + 52, y - 12], c, 2.6) + text(x + 4, y - 7, v, "end", c) : "");
+    const floor = (x: number, y: number) => path(`M${x} ${y}H${x + 230}`, E, 2);
+    const row = (y: number, t: string, after: string) => text(10, y - 34, t, "start") + floor(10, y + 37) + car(50, y, B, "v") + car(160, y, R) + text(264, y + 18, "→", "middle", M, 24) + floor(290, y + 37) + after;
+    return svg(540, 250, row(62, w.elasticHit, car(320, 62, B) + car(430, 62, R, "v")) + row(184, w.inelasticHit, car(380, 184, B) + car(434, 184, R) + arrow([392, 172], [412, 172], G, 2.6) + text(384, 177, "v/2", "end", G)));
+  },
+  paka: (w) => svg(520, 200, path("M30 90H490", I, 5) + path("M210 92L186 140H234Z", I, 2, soft(M, 30)) + `<rect x="36" y="46" width="44" height="42" rx="4" style="fill:${soft(B, 30)};stroke:${B};stroke-width:2"/><rect x="386" y="58" width="30" height="30" rx="4" style="fill:${soft(R, 30)};stroke:${R};stroke-width:2"/>` + arrow([58, 92], [58, 150], B, 3) + arrow([401, 92], [401, 134], R, 3) + path("M58 26V36M58 31H210M210 26V36", B, 1.8) + path("M210 31H401M401 26V36", R, 1.8) + text(134, 22, "r₁", "middle", B) + text(305, 22, "r₂", "middle", R) + text(68, 150, "F₁", "start", B) + text(411, 136, "F₂", "start", R) + text(260, 180, `F₁ r₁ = F₂ r₂, ${w.equilibrium}`)),
+  ohrev: (w) => svg(540, 270, arrow([50, 230], [50, 14]) + arrow([50, 230], [525, 230]) + path("M50 210L110 160H200L330 80H450L505 48", B, 3) + path("M50 160H110M50 80H330", E, 1.4, "none", dash) + text(44, 165, "Tₜ", "end", R) + text(44, 85, "Tᵥ", "end", R) + text(60, 22, w.temperature, "start", M) + text(525, 254, w.heat, "end", M) + text(88, 204, w.solidState, "start") + text(155, 150, w.melting, "middle", G) + text(284, 132, w.liquidState, "start") + text(390, 70, w.boiling, "middle", G) + text(490, 40, w.gas, "end")),
+  entropia: (w) => {
+    const box = (x: number, y: number, left: number[]) => `<rect x="${x}" y="${y}" width="92" height="52" rx="4" style="fill:${BG};stroke:${I};stroke-width:1.8"/>` + path(`M${x + 46} ${y}V${y + 52}`, M, 1.4, "none", dash) + [0, 1, 2, 3].map((k) => { const inL = left.includes(k), same = [0, 1, 2, 3].filter((q) => left.includes(q) === inL), i = same.indexOf(k); return ball(x + (inL ? 0 : 46) + 13 + (i % 2) * 20, y + 15 + Math.floor(i / 2) * 22, 7, [B, R, G, A][k]); }).join("");
+    const two = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]];
+    return svg(560, 190, box(40, 50, [0, 1, 2, 3]) + text(86, 150, w.oneWay) + text(86, 172, "W = 1", "middle", M) + two.map((l, i) => box(210 + (i % 3) * 112, 8 + Math.floor(i / 3) * 64, l)).join("") + text(368, 150, w.sixWays) + text(368, 172, "W = 6", "middle", M));
+  },
+  presnost: (w) => {
+    const target = (pts: P[]) => [50, 34, 17].map((r) => `<circle cx="62" cy="56" r="${r}" style="fill:${r === 17 ? soft(R, 22) : "none"};stroke:${M};stroke-width:1.6"/>`).join("") + pts.map(([x, y]) => ball(62 + x, 56 + y, 4, B)).join("");
+    const tight: P[] = [[0, 0], [7, 4], [-6, 5], [3, -8], [-5, -4]], wide: P[] = [[-30, -12], [26, -24], [20, 26], [-18, 28], [2, -4]], off = (p: P[], x: number, y: number) => p.map(([a, b]): P => [a + x, b + y]);
+    const items: [string, string, P[]][] = [[w.precise, w.accurate, tight], [w.precise, w.inaccurate, off(tight, 28, -24)], [w.imprecise, w.accurate, wide], [w.imprecise, w.inaccurate, wide.map(([a, b]): P => [a * .7 + 22, b * .7 - 22])]];
+    return svg(620, 164, items.map(([a, b, p], i) => move(12 + i * 152, 4, target(p) + text(62, 130, a) + text(62, 150, b, "middle", M, 13))).join(""), true);
+  },
+
+  /* Príprava: chémia */
+  atom: (w) => {
+    const shells = (c: string, s: string, z: string, e: number[], col: string) => ball(110, 110, 19, c) + text(110, 115, s, "middle", BG) + e.map((k, i) => { const r = 42 + i * 26; return `<circle cx="110" cy="110" r="${r}" style="fill:none;stroke:${E};stroke-width:1.6"/>` + Array.from({ length: k }, (_, j) => { const a = (2 * Math.PI * j) / k - Math.PI / 2 + i * .2; return ball(110 + r * Math.cos(a), 110 + r * Math.sin(a), 5, i === e.length - 1 ? col : M); }).join(""); }).join("") + text(110, 228, z) + text(110, 249, e.join(", "), "middle", M);
+    return svg(520, 262, move(10, 0, shells(A, "Na", `${w.sodium}, Z = 11`, [2, 8, 1], R)) + move(286, 0, shells(G, "Cl", `${w.chlorine}, Z = 17`, [2, 8, 7], R)) + text(258, 24, w.valence, "middle", R));
+  },
+  "periodicka-tabulka": (w) => {
+    const rows: (string | 0)[][] = [
+      ["H", ...Array(16).fill(0), "He"], ["Li", "Be", ...Array(10).fill(0), "B", "C", "N", "O", "F", "Ne"], ["Na", "Mg", ...Array(10).fill(0), "Al", "Si", "P", "S", "Cl", "Ar"],
+      "K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr".split(" "), "Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe".split(" "), "Cs Ba La Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn".split(" "),
+    ];
+    const semi = new Set("B Si Ge As Sb Te".split(" ")), non = new Set("H C N O P S Se F Cl Br I At He Ne Ar Kr Xe Rn".split(" ")), noble = new Set("He Ne Ar Kr Xe Rn".split(" "));
+    const color = (e: string) => (noble.has(e) ? soft(M, 22) : non.has(e) ? soft(G, 30) : semi.has(e) ? soft(A, 40) : soft(B, 24));
+    const bold = new Set(["Fe", "C", "Al", "Cu", "Ni", "Si"]);
+    return svg(740, 292, rows.map((r, y) => r.map((e, x) => (e ? `<rect x="${24 + x * 39}" y="${22 + y * 36}" width="36" height="33" rx="4" style="fill:${color(e)};stroke:${bold.has(e) ? R : E};stroke-width:${bold.has(e) ? 2.4 : 1}"/>` + text(42 + x * 39, 44 + y * 36, e) : "")).join("") + text(16, 44 + y * 36, String(y + 1), "end", M, 13)).join("") +
+      arrow([240, 14], [520, 14], R, 2) + text(230, 19, w.electronegativity, "end", R, 13) +
+      [[soft(B, 24), w.metals], [soft(A, 40), w.semimetals], [soft(G, 30), w.nonmetals], [soft(M, 22), w.nobles]].map(([c, t], i) => key(24 + i * 170, 264, [[c, t]])).join(""), true);
+  },
+  vazby: (w) => {
+    const ion = (x: number, y: number, s: string, c: string, r = 15) => ball(x, y, r, c) + text(x, y + 5, s, "middle", BG, 14), rnd = random(77);
+    const metal = [0, 1, 2].flatMap((r) => [0, 1, 2].map((c) => ion(26 + c * 50, 24 + r * 44, "+", B, 13))).join("") + Array.from({ length: 70 }, (): P => [2 + rnd() * 148, 2 + rnd() * 120]).filter(([x, y]) => [0, 1, 2].every((q) => [0, 1, 2].every((k) => Math.hypot(x - 26 - k * 50, y - 24 - q * 44) > 18))).slice(0, 18).map((p) => ball(...p, 2.8, R)).join("");
+    const salt = [0, 1, 2].flatMap((r) => [0, 1, 2, 3].map((c) => ((r + c) % 2 ? ion(20 + c * 38, 24 + r * 40, "−", G, 18) : ion(20 + c * 38, 24 + r * 40, "+", A, 12)))).join("");
+    const site: P[] = [[76, 62], [30, 30], [122, 30], [30, 98], [122, 98]], pair = (a: P, b: P) => path(d([a, b]), I, 2) + [-5, 5].map((k) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]); return ball((a[0] + b[0]) / 2 + ((b[0] - a[0]) / L) * k, (a[1] + b[1]) / 2 + ((b[1] - a[1]) / L) * k, 4, R); }).join("");
+    const cov = site.slice(1).map((p) => pair(site[0], p)).join("") + site.map(([x, y]) => ion(x, y, "C", B)).join("");
+    const chain = (y: number) => path(d(Array.from({ length: 8 }, (_, i): P => [6 + i * 20, y + (i % 2 ? 12 : 0)])), I, 3) + Array.from({ length: 8 }, (_, i) => ball(6 + i * 20, y + (i % 2 ? 12 : 0), 5, B)).join("");
+    const weak = chain(16) + chain(56) + chain(96) + [26, 66, 106, 146].map((x) => path(`M${x} 34V50M${x} 74V90`, R, 2, "none", 'stroke-dasharray="2 5"')).join("");
+    return svg(740, 168, [[w.metallic, metal], [w.ionic, salt], [w.covalent, cov], [w.weak, weak]].map(([t, g], i) => move(16 + i * 186, 4, g + text(76, 152, t))).join(""), true);
+  },
 };
 
 export const drawing = (id: string, lang: Lang) => draw[id]?.(words[lang]);

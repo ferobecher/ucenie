@@ -1,0 +1,71 @@
+<div class="chips"><span>Předpoklad: definiční obor, inverzní funkce, posouvání grafu</span><span>Využiješ v: MA1 od druhé přednášky bez vysvětlování</span><span>Čas: 8 až 12 hodin</span></div>
+<h3>Proč to potřebuješ</h3>
+<p>Toto je standardní knihovna matematiky. MA1 ji importuje a dál se k ní nevrací. U každé funkce potřebuješ definiční obor, obor hodnot a tvar grafu z hlavy.</p>
+<div class="scroll"><table><thead><tr><th>Funkce</th><th>\(D(f)\)</th><th>\(H(f)\)</th><th>Vlastnosti</th></tr></thead><tbody>
+<tr><td>\(ax+b\)</td><td>\(\mathbb R\)</td><td>\(\mathbb R\) pro \(a\neq0\)</td><td>přímka, sklon \(a\)</td></tr>
+<tr><td>\(x^n\), \(n\) sudé</td><td>\(\mathbb R\)</td><td>\(\langle0,\infty)\)</td><td>sudá, není prostá</td></tr>
+<tr><td>\(x^n\), \(n\) liché</td><td>\(\mathbb R\)</td><td>\(\mathbb R\)</td><td>lichá, rostoucí</td></tr>
+<tr><td>\(\frac1x\)</td><td>\(\mathbb R\setminus\{0\}\)</td><td>\(\mathbb R\setminus\{0\}\)</td><td>lichá, klesá na každé větvi</td></tr>
+<tr><td>\(\sqrt x\)</td><td>\(\langle0,\infty)\)</td><td>\(\langle0,\infty)\)</td><td>rostoucí</td></tr>
+<tr><td>\(e^x\)</td><td>\(\mathbb R\)</td><td>\((0,\infty)\)</td><td>rostoucí, \(e^0=1\)</td></tr>
+<tr><td>\(\ln x\)</td><td>\((0,\infty)\)</td><td>\(\mathbb R\)</td><td>rostoucí, \(\ln1=0\)</td></tr>
+<tr><td>\(\sinh x\)</td><td>\(\mathbb R\)</td><td>\(\mathbb R\)</td><td>lichá, rostoucí</td></tr>
+<tr><td>\(\cosh x\)</td><td>\(\mathbb R\)</td><td>\(\langle1,\infty)\)</td><td>sudá</td></tr>
+</tbody></table></div>
+<h3>1. Přímka a parabola</h3>
+<div class="df"><b>Směrnice.</b> V předpisu \(y=ax+b\) říká \(a\), o kolik stoupne \(y\), když \(x\) stoupne o 1. Je to tangens úhlu s osou \(x\). Derivace bude směrnice v jednom bodě.</div>
+<div class="df"><b>Vrchol paraboly.</b> \(x_0=-\frac b{2a}\), \(y_0=f(x_0)\). Po doplnění na čtverec \(f(x)=a(x-x_0)^2+y_0\) je vidět přímo.</div>
+<div class="ex"><h4>Najdi vrchol \(f(x)=2x^2-8x+5\)</h4>
+<ol><li>\(2(x^2-4x)+5=2\big((x-2)^2-4\big)+5\).</li>
+<li class="res">\(2(x-2)^2-3\), vrchol \([2,-3]\), \(H(f)=\langle-3,\infty)\)</li></ol></div>
+<figure class="plot" data-x="-2.5..3" data-y="-3..4" data-f="x^2 | blue | \(x^2\); x^4 | blue | dash | \(x^4\); x^3 | red | \(x^3\); 1/x | green | \(\frac1x\); sqrt(x) | amber | \(\sqrt x\)" data-p="1,1"><figcaption>Všechny mocninné funkce procházejí bodem \([1,1]\). Vyšší exponent je u nuly plošší a dál strmější.</figcaption></figure>
+<h3>2. Lineární lomená funkce</h3>
+<div class="df"><b>Asymptoty.</b> Funkce \(\frac{ax+b}{cx+d}\) s \(c\neq0\) má svislou asymptotu \(x=-\frac dc\) a vodorovnou \(y=\frac ac\). Grafem je hyperbola.</div>
+<div class="ex"><h4>Uprav \(f(x)=\frac{2x+1}{x-1}\) a urči asymptoty</h4>
+<ol><li>\(\frac{2(x-1)+3}{x-1}=2+\frac3{x-1}\).</li>
+<li>Je to graf \(\frac3x\) posunutý o 1 doprava a o 2 nahoru.</li>
+<li class="res">Asymptoty \(x=1\) a \(y=2\), \(H(f)=\mathbb R\setminus\{2\}\)</li></ol></div>
+<figure class="plot" data-x="-5..7" data-y="-5..9" data-f="(2x+1)/(x-1) | blue | \(\frac{2x+1}{x-1}\); 2 | red | dash | \(y=2\)" data-v="1"><figcaption>Graf se k asymptotám přibližuje, ale neprotne je.</figcaption></figure>
+<h3>3. Exponenciála a logaritmus</h3>
+<div class="idea">
+<p>\(a^x\) je složený růst: každý krok o 1 výsledek vynásobí číslem \(a\). \(\log_ax\) se ptá opačně: na kolikátou je třeba umocnit \(a\), aby vyšlo \(x\)? \(\log_2n\) je počet půlení, proto má binární vyhledávání složitost \(O(\log n)\).</p>
+<p class="warn"><b>Kde analogie selhává:</b> v informatice je „log“ obvykle \(\log_2\), na střední \(\log_{10}\), v analýze \(\ln\). <code>Math.log</code> je \(\ln\). V zápisu \(O(\cdot)\) na základu nezáleží, v rovnici ano.</p>
+</div>
+<div class="df"><b>Číslo \(e\).</b> \(e=\lim_{n\to\infty}\left(1+\frac1n\right)^n\approx2{,}71828\). Je to jediný základ, u kterého je sklon grafu \(e^x\) v každém bodě rovný hodnotě funkce. Proto se vše převádí na něj: \(a^x=e^{x\ln a}\).</div>
+\[\ln(xy)=\ln x+\ln y,\qquad\ln\frac xy=\ln x-\ln y,\qquad\ln x^n=n\ln x,\qquad\log_ax=\frac{\ln x}{\ln a}\]
+<figure class="plot" data-x="-4..6" data-y="-4..6" data-f="exp(x) | blue | \(e^x\); ln(x) | red | \(\ln x\); x | gray | dash | \(y=x\)" data-p="0,1; 1,0"><figcaption>\(e^x\) a \(\ln x\) jsou navzájem inverzní. Jedna má asymptotu osu \(x\), druhá osu \(y\).</figcaption></figure>
+<div class="ex"><h4>Vyřeš \(2^{x+1}=5^x\)</h4>
+<ol><li>Základy nejde sjednotit, zlogaritmuj: \((x+1)\ln2=x\ln5\).</li>
+<li>\(\ln2=x(\ln5-\ln2)\).</li>
+<li class="res">\(x=\frac{\ln2}{\ln2{,}5}\approx0{,}756\)</li></ol></div>
+<h3>4. Hyperbolické funkce</h3>
+<p>Na střední obvykle nejsou, v MA1 přijdou. Jsou to jen pojmenované kombinace \(e^x\):</p>
+\[\sinh x=\frac{e^x-e^{-x}}2,\qquad\cosh x=\frac{e^x+e^{-x}}2,\qquad\cosh^2x-\sinh^2x=1\]
+<figure class="plot" data-x="-3..3" data-y="-5..5" data-f="sinh(x) | blue | \(\sinh x\); cosh(x) | red | \(\cosh x\)"><figcaption>\(\cosh x\) má tvar řetězu zavěšeného ve dvou bodech.</figcaption></figure>
+<div class="thm"><h4>Věty k zapamatování</h4><ul><li>\(\ln(x+y)\) rozložit nejde. Logaritmus mění součin na součet, ne naopak.</li>
+<li>\(a^x\) je vždy kladné a prochází bodem \([0,1]\). \(\log_ax\) prochází bodem \([1,0]\).</li>
+<li>Pro \(0&lt;a&lt;1\) jsou \(a^x\) i \(\log_ax\) klesající.</li></ul></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">\(\log x+\log y\) se rovná</p>
+<label><input type="radio" value="a">\(\log(x+y)\)</label><label><input type="radio" value="b">\(\log(xy)\)</label><label><input type="radio" value="c">\(\log x\cdot\log y\)</label>
+<p class="why">Logaritmus převádí násobení na sčítání.</p></div>
+<div class="q" data-id="q2" data-a="a"><p class="qt">\(3^x\) zapsané pomocí \(e\) je</p>
+<label><input type="radio" value="a">\(e^{x\ln3}\)</label><label><input type="radio" value="b">\(e^{3x}\)</label><label><input type="radio" value="c">\(3e^x\)</label>
+<p class="why">\(3=e^{\ln3}\), umocni na \(x\).</p></div>
+<div class="q" data-id="q3" data-a="c"><p class="qt">Obor hodnot funkce \(e^x\) je</p>
+<label><input type="radio" value="a">\(\mathbb R\)</label><label><input type="radio" value="b">\(\langle0,\infty)\)</label><label><input type="radio" value="c">\((0,\infty)\)</label>
+<p class="why">Exponenciála není nikdy nulová ani záporná.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Asymptoty \(\frac{3x-1}{x+2}\) jsou</p>
+<label><input type="radio" value="a">\(x=2\), \(y=3\)</label><label><input type="radio" value="b">\(x=-2\), \(y=3\)</label><label><input type="radio" value="c">\(x=-2\), \(y=-\frac12\)</label>
+<p class="why">Nula jmenovatele a podíl koeficientů u \(x\).</p></div>
+<div class="q" data-id="q5" data-a="a"><p class="qt">Rovnice \(\log_2x+\log_2(x-2)=3\) má řešení</p>
+<label><input type="radio" value="a">\(x=4\)</label><label><input type="radio" value="b">\(x=4\) a \(x=-2\)</label><label><input type="radio" value="c">\(x=5\)</label>
+<p class="why">\(x^2-2x-8=0\) dá 4 a \(-2\), ale musí být \(x&gt;2\).</p></div>
+</div>
+<h3>Příklady</h3>
+<details><summary>Vyřeš \(3^{2x-1}=5\)</summary><div><p>\((2x-1)\ln3=\ln5\)</p><p class="res">\(x=\frac12\left(\frac{\ln5}{\ln3}+1\right)\approx1{,}232\)</p></div></details>
+<details><summary>Urči \(D\), \(H\) a asymptoty \(y=\frac1{x+2}-1\)</summary><div><p>Graf \(\frac1x\) posunutý o 2 doleva a o 1 dolů.</p><p class="res">\(D=\mathbb R\setminus\{-2\}\), \(H=\mathbb R\setminus\{-1\}\), asymptoty \(x=-2\) a \(y=-1\)</p></div></details>
+<details><summary>Jak vypadá \(y=2^{-x}\) a \(y=\ln(x+1)\)?</summary><div><p>\(2^{-x}\) je \(2^x\) překlopené podle osy \(y\).</p><p class="res">První klesá, \(H=(0,\infty)\). Druhá je \(\ln x\) posunutý o 1 doleva, \(D=(-1,\infty)\).</p></div></details>
+<details><summary>Dokaž, že \(\cosh^2x-\sinh^2x=1\)</summary><div><p>\(\frac{(e^x+e^{-x})^2-(e^x-e^{-x})^2}4=\frac{4e^xe^{-x}}4\)</p><p class="res">\(1\)</p></div></details>
+<details><summary>Poločas rozpadu je 8 dní. Kolik látky zůstane po 20 dnech?</summary><div><p>\(\left(\frac12\right)^{20/8}=2^{-2{,}5}\)</p><p class="res">Přibližně 17,7 %</p></div></details>

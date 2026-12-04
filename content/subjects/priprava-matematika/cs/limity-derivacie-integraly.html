@@ -1,0 +1,82 @@
+<div class="chips"><span>Předpoklad: všechny předchozí kapitoly</span><span>Využiješ v: MA1 od čtvrté přednášky do konce</span><span>Čas: 8 až 10 hodin</span></div>
+<h3>Proč to potřebuješ</h3>
+<p>Tohle tě MA1 naučí i tak. Smyslem není učivo předběhnout, ale přijít na přednášku s představou, na kterou se definice dají navázat.</p>
+<h3>1. Limita</h3>
+<div class="idea">
+<p>K čemu se blíží hodnoty \(f(x)\), když se \(x\) blíží k \(a\). Na tom, co je přímo v bodě \(a\), nezáleží, funkce tam ani nemusí existovat.</p>
+<p class="warn"><b>Kde analogie selhává:</b> tabulka hodnot z kódu nic nedokazuje. \(\sin\frac1x\) je v bodech \(\frac1{k\pi}\) vždy nula, a přesto limitu v nule nemá.</p>
+</div>
+<figure class="plot" data-x="-10..10" data-y="-0.5..1.5" data-f="sin(x)/x | blue | \(\frac{\sin x}x\)" data-p="0,1 | open"><figcaption>V nule má graf díru, ale hodnoty se k číslu 1 blíží z obou stran.</figcaption></figure>
+\[\forall\varepsilon&gt;0\;\exists\delta&gt;0\;\forall x:0&lt;|x-a|&lt;\delta\Rightarrow|f(x)-L|&lt;\varepsilon\]
+<p>Čti to jako hru. Soupeř zadá toleranci \(\varepsilon\) kolem \(L\), ty k ní najdeš okolí \(\delta\) kolem \(a\). Volit \(\delta\) smíš až potom, co znáš \(\varepsilon\).</p>
+<div class="ex"><h4>Tři základní triky</h4>
+<ol><li>\(\frac00\), rozlož a zkrať: \(\lim_{x\to2}\frac{x^2-4}{x-2}=\lim_{x\to2}(x+2)=4\).</li>
+<li>\(\frac\infty\infty\), vyděl nejvyšší mocninou: \(\lim_{x\to\infty}\frac{3x^2+x}{2x^2-5}=\frac32\).</li>
+<li>\(\infty-\infty\) s odmocninou, rozšiř sdruženým výrazem: \(\lim_{x\to\infty}(\sqrt{x^2+x}-x)=\lim_{x\to\infty}\frac x{\sqrt{x^2+x}+x}=\frac12\).</li></ol></div>
+<div class="df"><b>Spojitost.</b> \(\lim_{x\to a}f(x)=f(a)\). Elementární funkce jsou spojité všude, kde jsou definované.</div>
+<h3>2. Derivace</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> <code>(f(x + h) - f(x)) / h</code> s malým <code>h</code>. Matematická derivace je přesná limita pro \(h\to0\). Je to okamžitá rychlost změny a směrnice tečny.</p>
+</div>
+\[f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}h\]
+<figure class="plot" data-x="-2..3" data-y="-2..5" data-f="x^2 | blue | \(x^2\)" data-mode="tangent" data-at="1"><figcaption>Táhni bod. Směrnice tečny ke grafu \(x^2\) je vždy \(2x\).</figcaption></figure>
+<div class="ex"><h4>Odvoď \((x^2)'\) z definice</h4>
+<ol><li>\(\frac{(x+h)^2-x^2}h=\frac{2xh+h^2}h=2x+h\).</li>
+<li class="res">Pro \(h\to0\) zůstane \(2x\).</li></ol></div>
+<div class="scroll"><table><thead><tr><th>\(f\)</th><th>\(f'\)</th><th>\(f\)</th><th>\(f'\)</th></tr></thead><tbody>
+<tr><td>\(x^n\)</td><td>\(nx^{n-1}\)</td><td>\(\sin x\)</td><td>\(\cos x\)</td></tr>
+<tr><td>\(e^x\)</td><td>\(e^x\)</td><td>\(\cos x\)</td><td>\(-\sin x\)</td></tr>
+<tr><td>\(\ln x\)</td><td>\(\frac1x\)</td><td>\(\operatorname{tg}x\)</td><td>\(\frac1{\cos^2x}\)</td></tr>
+<tr><td>\(\sqrt x\)</td><td>\(\frac1{2\sqrt x}\)</td><td>\(\operatorname{arctg}x\)</td><td>\(\frac1{1+x^2}\)</td></tr>
+</tbody></table></div>
+\[(fg)'=f'g+fg',\qquad\left(\frac fg\right)'=\frac{f'g-fg'}{g^2},\qquad\big(f(g(x))\big)'=f'(g(x))\cdot g'(x)\]
+<div class="ex"><h4>Derivuj \(\sin^2(3x+1)\)</h4>
+<ol><li>Po vrstvách zvenku: \(2\sin(3x+1)\cdot\cos(3x+1)\cdot3\).</li>
+<li class="res">\(3\sin(6x+2)\)</li></ol></div>
+<h3>3. Průběh funkce</h3>
+<p>Kde je \(f'&gt;0\), funkce roste, kde je \(f'&lt;0\), klesá. Extrém je tam, kde \(f'\) změní znaménko. Druhá derivace mluví o prohnutí: \(f''&gt;0\) je miska (konvexní), \(f''&lt;0\) kopec (konkávní).</p>
+<div class="ex"><h4>Najdi extrémy \(f(x)=x^3-3x\)</h4>
+<ol><li>\(f'(x)=3x^2-3=3(x-1)(x+1)\), nuly \(\pm1\).</li>
+<li>Znaménka \(f'\) jsou \(+,-,+\).</li>
+<li class="res">Lokální maximum \(f(-1)=2\), lokální minimum \(f(1)=-2\)</li></ol></div>
+<figure class="plot" data-x="-3..3" data-y="-4..4" data-f="x^3-3x | blue | \(f\); 3x^2-3 | red | dash | \(f'\)" data-p="-1,2; 1,-2"><figcaption>Kde je červená derivace nad osou, modrá funkce roste. Kde protne osu, má funkce extrém.</figcaption></figure>
+<h3>4. Integrál</h3>
+<div class="idea">
+<p>Má dvě tváře. Je to opak derivace (hledáš \(F\), pro kterou \(F'=f\)) a zároveň plocha pod grafem jako součet tenkých obdélníků.</p>
+<p class="warn">Derivovat lze mechanicky, integrování je hledání. Funkce \(e^{-x^2}\) primitivní funkci z elementárních funkcí nemá.</p>
+</div>
+\[\int f(x)\,dx=F(x)+C,\qquad\int_a^bf(x)\,dx=F(b)-F(a)\]
+<figure class="plot" data-x="-0.3..2.5" data-y="-0.5..4.5" data-f="x^2 | blue | \(x^2\)" data-mode="riemann" data-at="0,2"><figcaption>Přidávej obdélníky. Dolní i horní součet se blíží k \(\frac83\).</figcaption></figure>
+<div class="ex"><h4>Plocha pod \(x^2\) na \(\langle0,2\rangle\)</h4>
+<ol><li>Primitivní funkce je \(\frac{x^3}3\).</li>
+<li class="res">\(\frac83-0=\frac83\)</li></ol></div>
+<div class="df"><b>Per partes.</b> \(\int uv'\,dx=uv-\int u'v\,dx\), obrácené pravidlo pro součin. \(\int xe^x\,dx=xe^x-e^x+C\).</div>
+<div class="df"><b>Substituce.</b> Obrácené pravidlo pro složenou funkci. \(\int2x\cos(x^2)\,dx=\sin(x^2)+C\).</div>
+<div class="thm"><h4>Věty k zapamatování</h4><ul><li>\(\lim_{x\to0}\frac{\sin x}x=1\), \(\lim_{x\to\infty}\left(1+\frac1x\right)^x=e\), \(\lim_{x\to0}\frac{e^x-1}x=1\).</li>
+<li>\((fg)'\) není \(f'g'\).</li>
+<li>\(f'(a)=0\) extrém ještě nezaručuje, \(x^3\) má v nule jen inflexní bod.</li>
+<li>Pro malé úhly je \(\sin x\approx x\), je to první člen Taylorova polynomu.</li></ul></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">Musí být \(f(a)\) definované, aby existovala \(\lim_{x\to a}f(x)\)?</p>
+<label><input type="radio" value="a">ano</label><label><input type="radio" value="b">ne</label><label><input type="radio" value="c">jen u spojité funkce</label>
+<p class="why">Příklad je \(\frac{\sin x}x\) v nule.</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">\((\sin(3x^2))'\) je</p>
+<label><input type="radio" value="a">\(\cos(3x^2)\)</label><label><input type="radio" value="b">\(6x\sin(3x^2)\)</label><label><input type="radio" value="c">\(6x\cos(3x^2)\)</label>
+<p class="why">Na derivaci vnitřku se zapomíná nejčastěji.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Proč se u neurčitého integrálu píše \(+C\)?</p>
+<label><input type="radio" value="a">derivace konstanty je nula</label><label><input type="radio" value="b">aby vyšla plocha</label><label><input type="radio" value="c">je to zaokrouhlení</label>
+<p class="why">Primitivních funkcí je nekonečně mnoho a liší se o konstantu.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">\(\int_0^1(3x^2+2x)\,dx\) je</p>
+<label><input type="radio" value="a">5</label><label><input type="radio" value="b">2</label><label><input type="radio" value="c">1</label>
+<p class="why">\([x^3+x^2]_0^1=2\).</p></div>
+<div class="q" data-id="q5" data-a="c"><p class="qt">\(f'&gt;0\) na intervalu znamená, že \(f\) je tam</p>
+<label><input type="radio" value="a">kladná</label><label><input type="radio" value="b">konvexní</label><label><input type="radio" value="c">rostoucí</label>
+<p class="why">Derivace mluví o sklonu, ne o hodnotě.</p></div>
+</div>
+<h3>Příklady</h3>
+<details><summary>\(\lim_{x\to3}\frac{x^2-9}{x^2-2x-3}\)</summary><div><p>\(\frac{(x-3)(x+3)}{(x-3)(x+1)}\)</p><p class="res">\(\frac64=\frac32\)</p></div></details>
+<details><summary>Derivuj \(\ln(x^2+1)\)</summary><div><p class="res">\(\frac{2x}{x^2+1}\)</p></div></details>
+<details><summary>Najdi extrémy \(f(x)=xe^{-x}\)</summary><div><p>\(f'(x)=e^{-x}(1-x)\), znaménko \(+\) před 1 a \(-\) za ní</p><p class="res">Maximum \(f(1)=\frac1e\)</p></div></details>
+<details><summary>\(\int_0^\pi\sin x\,dx\)</summary><div><p>\([-\cos x]_0^\pi=1+1\)</p><p class="res">2</p></div></details>
+<details><summary>Najdi extrémy \(f(x)=x^3-3x^2+4\)</summary><div><p>\(f'(x)=3x(x-2)\)</p><p class="res">Maximum \(f(0)=4\), minimum \(f(2)=0\)</p></div></details>

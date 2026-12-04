@@ -1,0 +1,71 @@
+<div class="chips"><span>Prerequisite: domain, inverse function, shifting a graph</span><span>Used in: MA1 from the second lecture, without explanation</span><span>Time: 8 to 12 hours</span></div>
+<h3>Why you need it</h3>
+<p>This is the standard library of mathematics. MA1 imports it and never comes back to it. For every function you need the domain, the range and the shape of the graph off the top of your head.</p>
+<div class="scroll"><table><thead><tr><th>Function</th><th>\(D(f)\)</th><th>\(H(f)\)</th><th>Properties</th></tr></thead><tbody>
+<tr><td>\(ax+b\)</td><td>\(\mathbb R\)</td><td>\(\mathbb R\) for \(a\neq0\)</td><td>line, slope \(a\)</td></tr>
+<tr><td>\(x^n\), \(n\) even</td><td>\(\mathbb R\)</td><td>\(\langle0,\infty)\)</td><td>even, not one-to-one</td></tr>
+<tr><td>\(x^n\), \(n\) odd</td><td>\(\mathbb R\)</td><td>\(\mathbb R\)</td><td>odd, increasing</td></tr>
+<tr><td>\(\frac1x\)</td><td>\(\mathbb R\setminus\{0\}\)</td><td>\(\mathbb R\setminus\{0\}\)</td><td>odd, decreases on each branch</td></tr>
+<tr><td>\(\sqrt x\)</td><td>\(\langle0,\infty)\)</td><td>\(\langle0,\infty)\)</td><td>increasing</td></tr>
+<tr><td>\(e^x\)</td><td>\(\mathbb R\)</td><td>\((0,\infty)\)</td><td>increasing, \(e^0=1\)</td></tr>
+<tr><td>\(\ln x\)</td><td>\((0,\infty)\)</td><td>\(\mathbb R\)</td><td>increasing, \(\ln1=0\)</td></tr>
+<tr><td>\(\sinh x\)</td><td>\(\mathbb R\)</td><td>\(\mathbb R\)</td><td>odd, increasing</td></tr>
+<tr><td>\(\cosh x\)</td><td>\(\mathbb R\)</td><td>\(\langle1,\infty)\)</td><td>even</td></tr>
+</tbody></table></div>
+<h3>1. Line and parabola</h3>
+<div class="df"><b>Slope.</b> In \(y=ax+b\), \(a\) says by how much \(y\) rises when \(x\) rises by 1. It is the tangent of the angle with the \(x\)-axis. The derivative will be the slope at a single point.</div>
+<div class="df"><b>Vertex of a parabola.</b> \(x_0=-\frac b{2a}\), \(y_0=f(x_0)\). After completing the square, \(f(x)=a(x-x_0)^2+y_0\), you see it directly.</div>
+<div class="ex"><h4>Find the vertex of \(f(x)=2x^2-8x+5\)</h4>
+<ol><li>\(2(x^2-4x)+5=2\big((x-2)^2-4\big)+5\).</li>
+<li class="res">\(2(x-2)^2-3\), vertex \([2,-3]\), \(H(f)=\langle-3,\infty)\)</li></ol></div>
+<figure class="plot" data-x="-2.5..3" data-y="-3..4" data-f="x^2 | blue | \(x^2\); x^4 | blue | dash | \(x^4\); x^3 | red | \(x^3\); 1/x | green | \(\frac1x\); sqrt(x) | amber | \(\sqrt x\)" data-p="1,1"><figcaption>All power functions pass through the point \([1,1]\). A higher exponent is flatter near zero and steeper further out.</figcaption></figure>
+<h3>2. Linear fractional function</h3>
+<div class="df"><b>Asymptotes.</b> The function \(\frac{ax+b}{cx+d}\) with \(c\neq0\) has the vertical asymptote \(x=-\frac dc\) and the horizontal one \(y=\frac ac\). Its graph is a hyperbola.</div>
+<div class="ex"><h4>Rewrite \(f(x)=\frac{2x+1}{x-1}\) and find the asymptotes</h4>
+<ol><li>\(\frac{2(x-1)+3}{x-1}=2+\frac3{x-1}\).</li>
+<li>It is the graph of \(\frac3x\) shifted by 1 to the right and by 2 up.</li>
+<li class="res">Asymptotes \(x=1\) and \(y=2\), \(H(f)=\mathbb R\setminus\{2\}\)</li></ol></div>
+<figure class="plot" data-x="-5..7" data-y="-5..9" data-f="(2x+1)/(x-1) | blue | \(\frac{2x+1}{x-1}\); 2 | red | dash | \(y=2\)" data-v="1"><figcaption>The graph approaches the asymptotes but does not cross them.</figcaption></figure>
+<h3>3. Exponential and logarithm</h3>
+<div class="idea">
+<p>\(a^x\) is compound growth: every step of 1 multiplies the result by \(a\). \(\log_ax\) asks the opposite question: to what power must \(a\) be raised to give \(x\)? \(\log_2n\) is the number of halvings, which is why binary search has complexity \(O(\log n)\).</p>
+<p class="warn"><b>Where the analogy fails:</b> in computer science “log” usually means \(\log_2\), at secondary school \(\log_{10}\), in analysis \(\ln\). <code>Math.log</code> is \(\ln\). In the notation \(O(\cdot)\) the base does not matter, in an equation it does.</p>
+</div>
+<div class="df"><b>The number \(e\).</b> \(e=\lim_{n\to\infty}\left(1+\frac1n\right)^n\approx2.71828\). It is the only base for which the slope of the graph of \(e^x\) equals the value of the function at every point. That is why everything is converted to it: \(a^x=e^{x\ln a}\).</div>
+\[\ln(xy)=\ln x+\ln y,\qquad\ln\frac xy=\ln x-\ln y,\qquad\ln x^n=n\ln x,\qquad\log_ax=\frac{\ln x}{\ln a}\]
+<figure class="plot" data-x="-4..6" data-y="-4..6" data-f="exp(x) | blue | \(e^x\); ln(x) | red | \(\ln x\); x | gray | dash | \(y=x\)" data-p="0,1; 1,0"><figcaption>\(e^x\) and \(\ln x\) are inverse to each other. One has the \(x\)-axis as its asymptote, the other the \(y\)-axis.</figcaption></figure>
+<div class="ex"><h4>Solve \(2^{x+1}=5^x\)</h4>
+<ol><li>The bases cannot be unified, take logarithms: \((x+1)\ln2=x\ln5\).</li>
+<li>\(\ln2=x(\ln5-\ln2)\).</li>
+<li class="res">\(x=\frac{\ln2}{\ln2.5}\approx0.756\)</li></ol></div>
+<h3>4. Hyperbolic functions</h3>
+<p>They are usually not taught at secondary school, and they do come in MA1. They are just named combinations of \(e^x\):</p>
+\[\sinh x=\frac{e^x-e^{-x}}2,\qquad\cosh x=\frac{e^x+e^{-x}}2,\qquad\cosh^2x-\sinh^2x=1\]
+<figure class="plot" data-x="-3..3" data-y="-5..5" data-f="sinh(x) | blue | \(\sinh x\); cosh(x) | red | \(\cosh x\)"><figcaption>\(\cosh x\) has the shape of a chain hanging from two points.</figcaption></figure>
+<div class="thm"><h4>Statements to remember</h4><ul><li>\(\ln(x+y)\) cannot be split. A logarithm turns a product into a sum, not the other way round.</li>
+<li>\(a^x\) is always positive and passes through \([0,1]\). \(\log_ax\) passes through \([1,0]\).</li>
+<li>For \(0&lt;a&lt;1\) both \(a^x\) and \(\log_ax\) are decreasing.</li></ul></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">\(\log x+\log y\) equals</p>
+<label><input type="radio" value="a">\(\log(x+y)\)</label><label><input type="radio" value="b">\(\log(xy)\)</label><label><input type="radio" value="c">\(\log x\cdot\log y\)</label>
+<p class="why">A logarithm turns multiplication into addition.</p></div>
+<div class="q" data-id="q2" data-a="a"><p class="qt">\(3^x\) written with \(e\) is</p>
+<label><input type="radio" value="a">\(e^{x\ln3}\)</label><label><input type="radio" value="b">\(e^{3x}\)</label><label><input type="radio" value="c">\(3e^x\)</label>
+<p class="why">\(3=e^{\ln3}\), raise to \(x\).</p></div>
+<div class="q" data-id="q3" data-a="c"><p class="qt">The range of the function \(e^x\) is</p>
+<label><input type="radio" value="a">\(\mathbb R\)</label><label><input type="radio" value="b">\(\langle0,\infty)\)</label><label><input type="radio" value="c">\((0,\infty)\)</label>
+<p class="why">An exponential is never zero or negative.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">The asymptotes of \(\frac{3x-1}{x+2}\) are</p>
+<label><input type="radio" value="a">\(x=2\), \(y=3\)</label><label><input type="radio" value="b">\(x=-2\), \(y=3\)</label><label><input type="radio" value="c">\(x=-2\), \(y=-\frac12\)</label>
+<p class="why">The zero of the denominator and the ratio of the coefficients of \(x\).</p></div>
+<div class="q" data-id="q5" data-a="a"><p class="qt">The equation \(\log_2x+\log_2(x-2)=3\) has the solution</p>
+<label><input type="radio" value="a">\(x=4\)</label><label><input type="radio" value="b">\(x=4\) and \(x=-2\)</label><label><input type="radio" value="c">\(x=5\)</label>
+<p class="why">\(x^2-2x-8=0\) gives 4 and \(-2\), but \(x&gt;2\) is required.</p></div>
+</div>
+<h3>Exercises</h3>
+<details><summary>Solve \(3^{2x-1}=5\)</summary><div><p>\((2x-1)\ln3=\ln5\)</p><p class="res">\(x=\frac12\left(\frac{\ln5}{\ln3}+1\right)\approx1.232\)</p></div></details>
+<details><summary>Find \(D\), \(H\) and the asymptotes of \(y=\frac1{x+2}-1\)</summary><div><p>The graph of \(\frac1x\) shifted by 2 to the left and by 1 down.</p><p class="res">\(D=\mathbb R\setminus\{-2\}\), \(H=\mathbb R\setminus\{-1\}\), asymptotes \(x=-2\) and \(y=-1\)</p></div></details>
+<details><summary>What do \(y=2^{-x}\) and \(y=\ln(x+1)\) look like?</summary><div><p>\(2^{-x}\) is \(2^x\) reflected in the \(y\)-axis.</p><p class="res">The first one decreases, \(H=(0,\infty)\). The second is \(\ln x\) shifted by 1 to the left, \(D=(-1,\infty)\).</p></div></details>
+<details><summary>Prove that \(\cosh^2x-\sinh^2x=1\)</summary><div><p>\(\frac{(e^x+e^{-x})^2-(e^x-e^{-x})^2}4=\frac{4e^xe^{-x}}4\)</p><p class="res">\(1\)</p></div></details>
+<details><summary>The half-life is 8 days. How much of the substance is left after 20 days?</summary><div><p>\(\left(\frac12\right)^{20/8}=2^{-2.5}\)</p><p class="res">Approximately 17.7 %</p></div></details>

@@ -1,0 +1,64 @@
+<div class="chips"><span>Předpoklad: vektory, představa derivace</span><span>Využiješ v: Základní koncepty, Fyzika I, Síly a pohyb</span><span>Čas: 4 až 6 hodin</span></div>
+<h3>Proč to potřebuješ</h3>
+<p>Kinematika popisuje pohyb a neptá se na jeho příčinu. Zároveň je to nejlepší místo, kde derivace a integrál dostanou hmatatelný význam.</p>
+<h3>1. Poloha, rychlost, zrychlení</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> poloha je stav, rychlost říká, jak se mění, zrychlení, jak se mění rychlost. Herní smyčka níže je numerická integrace pohybových rovnic.</p>
+<p class="warn"><b>Kde analogie selhává:</b> smyčka s konečným <code>dt</code> chybu postupně sbírá. Přesné řešení je limita pro <code>dt</code> jdoucí k nule.</p>
+</div>
+<pre><code>vel += acc * dt;
+pos += vel * dt;</code></pre>
+<div class="df"><b>Rychlost a zrychlení.</b> \(v(t)=s'(t)\), \(a(t)=v'(t)=s''(t)\). Naopak, dráha je plocha pod grafem rychlosti.</div>
+<div class="df"><b>Průměrná rychlost.</b> Celá dráha dělená celým časem, ne průměr rychlostí.</div>
+<figure class="plot" data-x="0..5" data-y="0..11" data-f="2*x | blue | \(v(t)=2t\)" data-mode="upto" data-at="0"><figcaption>Táhni bod. Plocha pod rychlostí je ujetá dráha, při \(v=2t\) vyjde \(t^2\). Sklon přímky je zrychlení.</figcaption></figure>
+<h3>2. Rovnoměrně zrychlený pohyb</h3>
+\[v=v_0+at,\qquad s=v_0t+\tfrac12at^2,\qquad v^2=v_0^2+2as\]
+<p>První dva vztahy dostaneš integrováním stálého \(a\), třetí z nich vyloučením času. Vzorce platí jen pro stálé zrychlení.</p>
+<div class="ex"><h4>Auto jede 20 m/s a brzdí se zpomalením 5 m/s²</h4>
+<ol><li>Zastaví, když \(0=20-5t\), tedy \(t=4\) s.</li>
+<li>Ze \(0=20^2-2\cdot5\cdot s\).</li>
+<li class="res">4 s, 40 m. Při dvojnásobné rychlosti je dráha čtyřnásobná.</li></ol></div>
+<div class="ex"><h4>Volný pád z 20 m</h4>
+<ol><li>\(20=\frac12\cdot9{,}81\cdot t^2\), \(t=2{,}02\) s.</li>
+<li>\(v=gt\).</li>
+<li class="res">2,0 s, 19,8 m/s. Hmotnost ve výpočtu není.</li></ol></div>
+<h3>3. Vrhy</h3>
+<div class="df"><b>Nezávislost pohybů.</b> Vodorovně se těleso pohybuje rovnoměrně, svisle se zrychlením \(g\) dolů. Spojuje je jen společný čas.</div>
+\[x=v_0t\cos\alpha,\qquad y=v_0t\sin\alpha-\tfrac12gt^2,\qquad\text{dolet }d=\frac{v_0^2\sin2\alpha}g\]
+<figure class="plot" data-x="0..45" data-y="0..22" data-param="a: 0.2..1.4 = 0.78" data-f="x*tg(a)-9.81*x^2/(800*cos(a)^2) | blue | dráha při \(v_0=20\) m/s"><figcaption>Úhel je v radiánech. Nejdál doletí těleso při \(\frac\pi4\approx0{,}785\), tedy při \(45^\circ\). Odpor vzduchu zanedbáváme.</figcaption></figure>
+<div class="ex"><h4>Vodorovný vrh z výšky 5 m rychlostí 10 m/s</h4>
+<ol><li>Čas určí jen pád: \(5=\frac12\cdot9{,}81\cdot t^2\), \(t=1{,}01\) s.</li>
+<li class="res">Dopadne 10,1 m daleko.</li></ol></div>
+<h3>4. Pohyb po kružnici</h3>
+\[\omega=\frac{2\pi}T=2\pi f,\qquad v=\omega r,\qquad a_d=\frac{v^2}r=\omega^2r\]
+<p>I při stálé velikosti rychlosti má těleso zrychlení, protože se mění směr. Míří do středu, proto se jmenuje dostředivé.</p>
+<figure class="drawing" data-n="kruhovy-pohyb"><figcaption>Rychlost leží v tečně, zrychlení míří do středu.</figcaption></figure>
+<div class="ex"><h4>Kolo s poloměrem 0,3 m udělá 10 otáček za sekundu</h4>
+<ol><li>\(\omega=2\pi\cdot10=62{,}8\) rad/s.</li>
+<li>\(v=62{,}8\cdot0{,}3\).</li>
+<li class="res">18,8 m/s, zrychlení na obvodu asi 1180 m/s²</li></ol></div>
+<div class="thm"><h4>K zapamatování</h4><ul><li>Sklon grafu \(s(t)\) je rychlost, sklon \(v(t)\) zrychlení, plocha pod \(v(t)\) dráha.</li>
+<li>Všechna tělesa padají bez odporu vzduchu stejně.</li>
+<li>V nejvyšším bodě vrhu je svislá rychlost nula, zrychlení stále \(g\).</li></ul></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">První polovinu dráhy jedeš 60 km/h, druhou 30 km/h. Průměrná rychlost je</p>
+<label><input type="radio" value="a">45 km/h</label><label><input type="radio" value="b">40 km/h</label><label><input type="radio" value="c">50 km/h</label>
+<p class="why">Pomalejší rychlostí jedeš déle. Na 60 km je třeba \(0{,}5+1=1{,}5\) h.</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">V nejvyšším bodě svislého vrhu je zrychlení</p>
+<label><input type="radio" value="a">nula</label><label><input type="radio" value="b">\(g\) nahoru</label><label><input type="radio" value="c">\(g\) dolů</label>
+<p class="why">Nulová je rychlost, ne zrychlení.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Plocha pod grafem \(v(t)\) je</p>
+<label><input type="radio" value="a">dráha</label><label><input type="radio" value="b">zrychlení</label><label><input type="radio" value="c">čas</label>
+<p class="why">Integrál rychlosti podle času.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Brzdná dráha při dvojnásobné rychlosti je</p>
+<label><input type="radio" value="a">dvojnásobná</label><label><input type="radio" value="b">čtyřnásobná</label><label><input type="radio" value="c">stejná</label>
+<p class="why">\(s=\frac{v_0^2}{2a}\).</p></div>
+<div class="q" data-id="q5" data-a="c"><p class="qt">Kuličku pustíš a druhou ze stejné výšky vodorovně hodíš. První dopadne</p>
+<label><input type="radio" value="a">puštěná</label><label><input type="radio" value="b">hozená</label><label><input type="radio" value="c">obě naráz</label>
+<p class="why">Svislý pohyb mají stejný.</p></div>
+</div>
+<h3>Příklady</h3>
+<details><summary>Auto zrychlí z 0 na 100 km/h za 8 s. Zrychlení a dráha?</summary><div><p>100 km/h = 27,8 m/s</p><p class="res">3,5 m/s², 111 m</p></div></details>
+<details><summary>\(s(t)=t^3-6t^2+9t\) v metrech. Kdy těleso stojí?</summary><div><p>\(v=3t^2-12t+9=3(t-1)(t-3)\)</p><p class="res">V časech 1 s a 3 s</p></div></details>
+<details><summary>Dolet a výška vrhu 20 m/s pod \(45^\circ\)</summary><div><p>\(\frac{400}{9{,}81}\), \(\frac{(20\sin45^\circ)^2}{2\cdot9{,}81}\)</p><p class="res">40,8 m a 10,2 m</p></div></details>

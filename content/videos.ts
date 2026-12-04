@@ -15,6 +15,115 @@ const sparks = (id: string, title: string, length: string): Video => ({ id, titl
 const science = (id: string, title: string, length: string): Video => ({ id, title, author: "MaterialsScience2000", length, lang: "en" });
 
 export const videos: Record<string, Video[] | undefined> = {
+  "priprava-matematika/jazyk-matematiky": [
+    { id: "xAXw3c1VioU", title: "Výroková logika #7 - Kvantifikátory", author: "Tomáš Chabada", length: "18:49", lang: "cs" },
+    ohnisko("Er1DgwNNt2g", "Výroková logika - 1 měsíc výuky ve 40 minutách", "41:27"),
+  ],
+  "priprava-matematika/algebraicke-vyrazy": [
+    valasek("mEZf8hzj-v8", "Úprava algebraických výrazů - příklad 1", "9:54"),
+    isibalo("0SPBkzpQg3w", "17 - Úpravy a příklady výrazů (MAT - Výrazy)", "9:27"),
+    isibalo("he9yd1WRvZE", "13 - Doplnění na čtverec (MAT - Výrazy)", "16:33"),
+  ],
+  "priprava-matematika/rovnice-nerovnice": [
+    valasek("iyFThsttWeo", "Kvadratická rovnice - jak na to - rozklad a diskriminant", "12:25"),
+    { id: "kkb7qSK-HgM", title: "Kvadratické rovnice", author: "Marcela Miková", length: "9:35", lang: "cs" },
+  ],
+  "priprava-matematika/funkcia": [
+    isibalo("mN9R_gu3I4E", "3 - Definiční obor (MAT - Funkce)", "8:05"),
+    valasek("7_vYKrVLEg8", "Vlastnosti funkce 1 - Definiční obor a obor hodnot", "10:25"),
+  ],
+  "priprava-matematika/elementarne-funkcie": [
+    { id: "_-RosPdF2-0", title: "Logaritmy - úvod | Funkce | Matematika | Khan Academy", author: "Khan Academy Czech", length: "4:10", lang: "cs" },
+    { id: "vCQGoBqQ-_w", title: "Řešení logaritmů | Funkce | Matematika | Khan Academy", author: "Khan Academy Czech", length: "4:15", lang: "cs" },
+  ],
+  "priprava-matematika/goniometria": [
+    valasek("RUrWXhO92cM", "Goniometrie - Sinus a cosinus - Jednotková kružnice 1", "10:59"),
+    ohnisko("ArBiuVtg7-Y", "Jednotkové kružnice a její MAGICKÁ moc vám ušetří hromadu starostí", "36:08"),
+    { id: "qvRvROyjdSI", title: "Funkce sinus, funkce kosinus, jednotková kružnice", author: "Marcela Miková", length: "12:19", lang: "cs" },
+  ],
+  "priprava-matematika/vektory": [
+    valasek("2FIELFvrJ-0", "Analytická geometrie 7 - Vektory - základy", "10:09"),
+    valasek("GEIfwDyGl1M", "Analytická geometrie 18 - Vektory - Skalární součin - Jak na to", "7:44"),
+    blue("fNk_zzaMoSs", "Vectors | Chapter 1, Essence of linear algebra", "9:52"),
+  ],
+  "priprava-matematika/postupnosti": [
+    isibalo("yZ78Hr4dxfI", "1 - Úvod do posloupností (MAT - Posloupnosti a nekonečné řady)", "11:33"),
+    isibalo("nNMzttqGCww", "11 - Úvod do aritmetické posloupnosti (MAT - Posloupnosti a nekonečné řady)", "8:17"),
+    isibalo("wyAZr5uOnjs", "16 - Úvod do geometrické posloupnosti (MAT - Posloupnosti a nekonečné řady)", "10:16"),
+  ],
+  "priprava-matematika/komplexne-cisla": [
+    isibalo("CgaYzgFCHEc", "13 - Goniometrický tvar komplexního čísla (MAT - Komplexní čísla)", "17:47"),
+    { id: "ZXZfX3fjp-g", title: "Komplexní čísla - Moivreova věta", author: "Tomáš Chabada", length: "16:41", lang: "cs" },
+  ],
+  "priprava-matematika/limity-derivacie-integraly": [
+    blue("WUvTyaaNkzM", "The essence of calculus", "17:05"),
+    isibalo("tSzMZqrAqPc", "1 - Úvod do limity funkce (MAT - Limita a spojitost funkce)", "23:11"),
+    isibalo("WjQS2cy9Prg", "7 - Základní derivace funkcí (MAT - Diferenciální počet - derivace)", "24:47"),
+  ],
+  "priprava-matematika/planimetria": [
+    { id: "lQv0lgNNvcE", title: "Obvodové a středové úhly kružnice, Thaletova věta", author: "Math, Geometry and Science", length: "16:46", lang: "cs" },
+    isibalo("V7VbaEhpf3Y", "14 - Kružnice, kruh, tětiva, úseč a výseč (MAT - Planimetrie)", "8:18"),
+  ],
+  "priprava-matematika/stereometria": [
+    { id: "PUx3jA059Hk", title: "Objemy a povrchy těles - vzorce, odvození", author: "Tomáš Chabada", length: "10:39", lang: "cs" },
+    isibalo("iwI6_npQM0o", "15 - Jehlan - objem a povrch (MAT - Rovinné útvary a tělesa)", "17:43"),
+  ],
+  "priprava-matematika/kombinatorika-statistika": [
+    valasek("Y14C54Ga8YE", "Kombinatorika úvod 2 - Permutace - Variace - Kombinace", "15:57"),
+    valasek("57ZyhyZJwJQ", "Kombinatorika - jak poznat rozdíl mezi kombinacemi a variacemi", "10:59"),
+    isibalo("UDpfEso-hnE", "1 - Myšlenka pravděpodobnosti (MAT - Pravděpodobnost)", "10:16"),
+  ],
+  "priprava-fyzika/jednotky": [
+    { id: "iZCFOyHlnmQ", title: "SI Units & Dimensional Analysis | 1.1 General Physics", author: "Chad's Prep", length: "12:24", lang: "en" },
+    { id: "HRe1mire4Gc", title: "Unit Conversion the Easy Way (Dimensional Analysis)", author: "ketzbook", length: "6:14", lang: "en" },
+  ],
+  "priprava-fyzika/vektory-vo-fyzike": [
+    { id: "w2beR90RuGE", title: "Rozkládání sil - fyzika SŠ", author: "Petr Němec", length: "15:50", lang: "cs" },
+    { id: "VHXouFLE5Ug", title: "FS-1.7. Statika - rozklad sil", author: "Marek Scholz", length: "11:03", lang: "cs" },
+  ],
+  "priprava-fyzika/kinematika": [
+    { id: "5GAcLowLrCo", title: "Rovnoměrně zrychlený pohyb - fyzika SŠ", author: "Petr Němec", length: "25:47", lang: "cs" },
+    { id: "PLgNbVu4HDk", title: "Rovnoměrně zrychlený pohyb - vzorce", author: "Tomáš Chabada", length: "8:45", lang: "cs" },
+    isibalo("dSA7xiYI_lc", "15 - Rovnoměrný pohyb po kružnici (FYZ - Kinematika)", "29:54"),
+  ],
+  "priprava-fyzika/dynamika": [
+    { id: "0UDhtIX6tXI", title: "Newtonovy zákony", author: "Rande s fyzikou", length: "12:57", lang: "cs" },
+    { id: "0CxIie4AN_A", title: "I. Newtonův zákon polopatě!", author: "Dobré vědět", length: "7:26", lang: "cs" },
+  ],
+  "priprava-fyzika/energia-hybnost": [
+    ohnisko("7a3Z1XB_UjA", "Kinetická a potenciální energie, práce", "12:10"),
+    { id: "UYyaxU1_nGM", title: "Práce, výkon, energie - vzorce, výpočty", author: "Tomáš Chabada", length: "10:10", lang: "cs" },
+  ],
+  "priprava-fyzika/tuhe-teleso": [
+    { id: "zbSJXff_z08", title: "Moment síly vzhledem k ose otáčení - fyzika SŠ", author: "Petr Němec", length: "29:30", lang: "cs" },
+    { id: "qwCR5wR3I38", title: "Moment síly", author: "Václav Nádvorník", length: "4:40", lang: "cs" },
+  ],
+  "priprava-fyzika/teplo-a-plyn": [
+    { id: "Ib2RMwyYWe4", title: "FS-2.3. Plyny, stavová rovnice, izoděje, adiabatický děj | Fyzika maturita", author: "Marek Scholz", length: "23:15", lang: "cs" },
+    { id: "eC_NdvG30X8", title: "Teplo, měrná tepelná kapacita - vzorce, výpočty", author: "Tomáš Chabada", length: "9:03", lang: "cs" },
+    { id: "yrYzE8XIq2E", title: "Fyzika v Klidu 3 - Ideální plyn", author: "Fyzika v Klidu", length: "7:31", lang: "cs" },
+  ],
+  "priprava-fyzika/gibbsova-energia": [
+    { id: "8N1BxHgsoOw", title: "The Laws of Thermodynamics, Entropy, and Gibbs Free Energy", author: "Professor Dave Explains", length: "8:12", lang: "en" },
+    { id: "OjhZYx1FbhI", title: "16. Thermodynamics: Gibbs Free Energy and Entropy", author: "MIT OpenCourseWare", length: "32:01", lang: "en" },
+  ],
+  "priprava-fyzika/meranie": [
+    { id: "ExyDyvLBjb4", title: "KOM01 Chyby měření a nejistota měření", author: "Střední průmyslová škola a Obchodní akademie", length: "19:15", lang: "cs" },
+    { id: "Yoxd3ra0oTQ", title: "04 - Zpracování výsledků měření 1: hrubé a soustavné chyby", author: "Standa Jakoubek - (nejen) fyzika na střední škole", length: "15:58", lang: "cs" },
+  ],
+  "priprava-chemia/atom": [
+    { id: "Xc3CD1HyfnA", title: "Stavba atomu - prvek, izotop, nuklid, iont", author: "Chemická Nalejvárna", length: "6:02", lang: "cs" },
+    { id: "56IiVOefXxc", title: "Elektronové konfigurace pro prvních 20 prvků | Stavba atomu | Chemie | Khan Academy", author: "Khan Academy Czech", length: "10:41", lang: "cs" },
+    { id: "r_GPkdEr7gU", title: "Obecná chemie - 4 - Elektronová konfigurace", author: "Rychlá Chemie", length: "24:38", lang: "cs" },
+  ],
+  "priprava-chemia/chemicka-vazba": [
+    { id: "e6yvP7lGWng", title: "Maturitní otázka 2 - Chemická vazba", author: "Chemická Nalejvárna", length: "9:21", lang: "cs" },
+    { id: "nwCQS5CJJBk", title: "Chemická vazba", author: "CHEMIE ŽIJE", length: "13:50", lang: "cs" },
+  ],
+  "priprava-chemia/latkove-mnozstvo": [
+    { id: "JaSr_OTf1JQ", title: "Jak vypočítat molární hmotnost, látkové množství a Avogadrovo číslo? Jo a spousta koček!", author: "Chemická Nalejvárna", length: "10:43", lang: "cs" },
+    { id: "74-X94OP2XI", title: "Avogadro's Number, The Mole, Grams, Atoms, Molar Mass Calculations - Introduction", author: "The Organic Chemistry Tutor", length: "17:59", lang: "en" },
+  ],
   "linearna-algebra/matice": [
     vsb("WR3jV-9IAuo", "Maticový počet", "29:25"),
     blue("XkY2DOUCWMU", "Matrix multiplication as composition", "10:03"),

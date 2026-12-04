@@ -1,0 +1,78 @@
+<div class="chips"><span>Predpoklad: funkcie, kvadratická rovnica</span><span>Použiješ v: MA1 (limity, integrály), fyzika (rozklad síl, kmity), LA (rotácia)</span><span>Čas: 8 až 10 hodín</span></div>
+<h3>Prečo to potrebuješ</h3>
+<p>Goniometria je takmer všade: v MA1, vo fyzike, v lineárnej algebre, neskôr pri kmitoch a vlnách. Ak máš čas len na jednu kapitolu navyše, vyber túto.</p>
+<h3>1. Radiány a jednotková kružnica</h3>
+<div class="df"><b>Radián.</b> Dĺžka oblúka na kružnici s polomerom 1. Plný uhol je \(2\pi\), teda \(\pi\text{ rad}=180^\circ\). Na radiány prevedieš stupne vynásobením \(\frac\pi{180}\).</div>
+<div class="idea">
+<p><b>Programátorsky:</b> sínus nie je „protiľahlá ku prepone“, ale súradnica. Bod na kružnici je <code>{ x: Math.cos(t), y: Math.sin(t) }</code>. Funguje to pre každý uhol, aj tupý, záporný a väčší než plný.</p>
+<p class="warn"><code>Math.sin</code> pracuje v radiánoch a vzorec \((\sin x)'=\cos x\) platí len v nich.</p>
+</div>
+<figure class="drawing" data-n="jednotkova-kruznica"><figcaption>Kosínus je \(x\)-ová a sínus \(y\)-ová súradnica bodu na jednotkovej kružnici. Vpravo sú znamienka v kvadrantoch.</figcaption></figure>
+<p>Z obrázka hneď vidno: \(\sin^2x+\cos^2x=1\) (Pytagorova veta), obe hodnoty sú medzi \(-1\) a 1, po celom obehu sa opakujú, \(\sin(-x)=-\sin x\) a \(\cos(-x)=\cos x\).</p>
+<div class="scroll"><table><thead><tr><th>\(x\)</th><th>\(0\)</th><th>\(\frac\pi6\)</th><th>\(\frac\pi4\)</th><th>\(\frac\pi3\)</th><th>\(\frac\pi2\)</th></tr></thead><tbody>
+<tr><td>\(\sin x\)</td><td>\(0\)</td><td>\(\frac12\)</td><td>\(\frac{\sqrt2}2\)</td><td>\(\frac{\sqrt3}2\)</td><td>\(1\)</td></tr>
+<tr><td>\(\cos x\)</td><td>\(1\)</td><td>\(\frac{\sqrt3}2\)</td><td>\(\frac{\sqrt2}2\)</td><td>\(\frac12\)</td><td>\(0\)</td></tr>
+<tr><td>\(\operatorname{tg}x\)</td><td>\(0\)</td><td>\(\frac{\sqrt3}3\)</td><td>\(1\)</td><td>\(\sqrt3\)</td><td>nie je</td></tr>
+</tbody></table></div>
+<p>Pomôcka: sínus týchto uhlov je \(\frac{\sqrt0}2,\frac{\sqrt1}2,\frac{\sqrt2}2,\frac{\sqrt3}2,\frac{\sqrt4}2\), kosínus je to isté odzadu.</p>
+<div class="ex"><h4>Vypočítaj \(\cos\frac{5\pi}6\)</h4>
+<ol><li>Uhol je v druhom kvadrante, od \(\pi\) mu chýba \(\frac\pi6\).</li>
+<li>Kosínus je tam záporný.</li>
+<li class="res">\(-\frac{\sqrt3}2\)</li></ol></div>
+<h3>2. Grafy a kmitanie</h3>
+<figure class="plot" data-x="-2*pi..2*pi" data-y="-3..3" data-pi="1" data-f="sin(x) | blue | \(\sin x\); cos(x) | red | \(\cos x\); tg(x) | gray | \(\operatorname{tg}x\)"><figcaption>\(\cos x\) je \(\sin x\) posunutý o \(\frac\pi2\) doľava. \(\operatorname{tg}x\) má periódu \(\pi\).</figcaption></figure>
+<div class="df"><b>Kmitanie.</b> \(y=A\sin(\omega t+\varphi)\): \(A\) je amplitúda, \(\omega\) uhlová frekvencia, perióda je \(T=\frac{2\pi}\omega\) a \(\varphi\) je fázový posun.</div>
+<figure class="plot" data-x="-1..7" data-y="-3..3" data-param="a: 0.5..4 = 2" data-f="sin(x) | gray | dash | \(\sin t\); 2*sin(a*x+1) | blue | \(2\sin(\omega t+1)\)"><figcaption>Posuvník mení \(\omega\). Čím je väčšia, tým kratšia je perióda.</figcaption></figure>
+<h3>3. Vzorce</h3>
+<p>Naspamäť stačí základná identita a súčtové vzorce, zvyšok odvodíš za pol minúty.</p>
+\[\sin(x\pm y)=\sin x\cos y\pm\cos x\sin y,\qquad\cos(x\pm y)=\cos x\cos y\mp\sin x\sin y\]
+\[\sin2x=2\sin x\cos x,\qquad\cos2x=\cos^2x-\sin^2x=1-2\sin^2x=2\cos^2x-1\]
+\[\sin^2x=\frac{1-\cos2x}2,\qquad\cos^2x=\frac{1+\cos2x}2\]
+<p>Posledný riadok je len vyjadrený z predchádzajúceho a v MA1 bez neho nezintegruješ \(\sin^2x\).</p>
+<h3>4. Goniometrické rovnice</h3>
+<ol><li>Uprav na jednu funkciu a substituuj \(t\).</li>
+<li>Pre každé \(t\) nájdi všetky uhly v jednej perióde.</li>
+<li>Pridaj periódu, \(2k\pi\), pri tangense \(k\pi\).</li></ol>
+<div class="ex"><h4>Vyrieš \(2\sin^2x-\sin x-1=0\) na \(\langle0,2\pi)\)</h4>
+<ol><li>\(2t^2-t-1=0\), \(D=9\), \(t=1\) alebo \(t=-\frac12\).</li>
+<li>\(\sin x=1\) dá \(\frac\pi2\).</li>
+<li>\(\sin x=-\frac12\) je v treťom a štvrtom kvadrante: \(\pi+\frac\pi6\) a \(2\pi-\frac\pi6\).</li>
+<li class="res">\(K=\left\{\frac\pi2,\frac{7\pi}6,\frac{11\pi}6\right\}\)</li></ol></div>
+<div class="df"><b>Dve riešenia.</b> Pre \(|c|&lt;1\) má rovnica \(\sin x=c\) v jednej perióde dve riešenia, \(x_0\) a \(\pi-x_0\). Kalkulačka vráti len jedno.</div>
+<h3>5. Cyklometrické funkcie</h3>
+<p>Sínus nie je prostý, inverznú funkciu má až po zúžení. Preto \(\arcsin\) vracia len uhly z \(\langle-\frac\pi2,\frac\pi2\rangle\), \(\arccos\) z \(\langle0,\pi\rangle\) a \(\operatorname{arctg}\) z \((-\frac\pi2,\frac\pi2)\).</p>
+<div class="ex"><h4>Vypočítaj \(\arcsin\left(\sin\frac{3\pi}4\right)\)</h4>
+<ol><li>\(\sin\frac{3\pi}4=\frac{\sqrt2}2\).</li>
+<li>Výsledok musí padnúť do \(\langle-\frac\pi2,\frac\pi2\rangle\).</li>
+<li class="res">\(\frac\pi4\), nie \(\frac{3\pi}4\)</li></ol></div>
+<h3>6. Trojuholník a rozklad vektora</h3>
+\[\frac a{\sin\alpha}=\frac b{\sin\beta}=\frac c{\sin\gamma},\qquad c^2=a^2+b^2-2ab\cos\gamma\]
+<p>Kosínusová veta je zovšeobecnená Pytagorova, pre \(\gamma=90^\circ\) posledný člen vypadne.</p>
+<div class="ex"><h4>Rozlož silu \(F=10\,\text N\) pod uhlom \(30^\circ\) od vodorovnej roviny</h4>
+<ol><li>\(F_x=F\cos\alpha=10\cdot\frac{\sqrt3}2\).</li>
+<li>\(F_y=F\sin\alpha=10\cdot\frac12\).</li>
+<li class="res">\(F_x\approx8{,}66\,\text N\), \(F_y=5\,\text N\)</li></ol></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">\(135^\circ\) v radiánoch je</p>
+<label><input type="radio" value="a">\(\frac{2\pi}3\)</label><label><input type="radio" value="b">\(\frac{3\pi}4\)</label><label><input type="radio" value="c">\(\frac{5\pi}6\)</label>
+<p class="why">\(135\cdot\frac\pi{180}=\frac{3\pi}4\).</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">\(\sin(x+y)\) sa rovná</p>
+<label><input type="radio" value="a">\(\sin x+\sin y\)</label><label><input type="radio" value="b">\(\sin x\cos y-\cos x\sin y\)</label><label><input type="radio" value="c">\(\sin x\cos y+\cos x\sin y\)</label>
+<p class="why">Goniometrické funkcie nie sú lineárne.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">\(\cos2x\) len pomocou sínusu je</p>
+<label><input type="radio" value="a">\(1-2\sin^2x\)</label><label><input type="radio" value="b">\(2\sin^2x-1\)</label><label><input type="radio" value="c">\(1-\sin^2x\)</label>
+<p class="why">\(\cos^2x-\sin^2x\) a \(\cos^2x=1-\sin^2x\).</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Koľko riešení má \(\sin x=0{,}3\) na \(\langle0,2\pi)\)?</p>
+<label><input type="radio" value="a">jedno</label><label><input type="radio" value="b">dve</label><label><input type="radio" value="c">nekonečne veľa</label>
+<p class="why">\(x_0\) a \(\pi-x_0\).</p></div>
+<div class="q" data-id="q5" data-a="c"><p class="qt">V ktorom kvadrante je sínus kladný a kosínus záporný?</p>
+<label><input type="radio" value="a">v prvom</label><label><input type="radio" value="b">v treťom</label><label><input type="radio" value="c">v druhom</label>
+<p class="why">Bod vľavo hore má zápornú \(x\)-ovú a kladnú \(y\)-ovú súradnicu.</p></div>
+</div>
+<h3>Príklady</h3>
+<details><summary>Bez kalkulačky: \(\sin\frac{4\pi}3\), \(\operatorname{tg}\frac{3\pi}4\), \(\arccos\left(-\frac12\right)\)</summary><div><p>Tretí kvadrant s uhlom \(\frac\pi3\), druhý kvadrant s \(\frac\pi4\), uhol z \(\langle0,\pi\rangle\).</p><p class="res">\(-\frac{\sqrt3}2\), \(-1\), \(\frac{2\pi}3\)</p></div></details>
+<details><summary>Vyrieš \(\cos2x=\cos x\) na \(\langle0,2\pi)\)</summary><div><p>\(2t^2-t-1=0\), \(t=1\) alebo \(t=-\frac12\)</p><p class="res">\(x\in\left\{0,\frac{2\pi}3,\frac{4\pi}3\right\}\)</p></div></details>
+<details><summary>Trojuholník má \(a=5\), \(b=7\), \(\gamma=60^\circ\). Vypočítaj \(c\)</summary><div><p>\(c^2=25+49-2\cdot5\cdot7\cdot\frac12=39\)</p><p class="res">\(c=\sqrt{39}\approx6{,}24\)</p></div></details>
+<details><summary>Zjednoduš \(\frac{\sin2x}{1+\cos2x}\)</summary><div><p>\(\frac{2\sin x\cos x}{2\cos^2x}\)</p><p class="res">\(\operatorname{tg}x\)</p></div></details>
+<details><summary>Vyrieš \(2\cos^2x+\cos x-1=0\) na \(\langle0,2\pi)\)</summary><div><p>\(t=\frac12\) alebo \(t=-1\)</p><p class="res">\(x\in\left\{\frac\pi3,\pi,\frac{5\pi}3\right\}\)</p></div></details>

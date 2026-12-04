@@ -1,0 +1,61 @@
+<div class="chips"><span>Prerequisite: heat, enthalpy, derivative</span><span>Used in: NOM (lecture 4, all phase diagrams)</span><span>Time: 3 to 4 hours</span></div>
+<h3>Why you need it</h3>
+<p>Without this chapter phase diagrams look like arbitrary pictures. With it they are a map of which state is energetically the most favourable at a given temperature and composition.</p>
+<h3>1. Entropy</h3>
+<div class="idea">
+<p><b>Intuition:</b> the number of ways the particles can be arranged so that everything looks the same from the outside. Disorder is not a goal. There are simply far more disordered arrangements, so the system almost always ends up in one of them.</p>
+</div>
+<div class="df"><b>Entropy.</b> \(S=k\ln W\), where \(W\) is the number of microscopic arrangements and \(k=1.38\cdot10^{-23}\) J/K.</div>
+<div class="df"><b>The second law of thermodynamics.</b> The entropy of an isolated system does not decrease. Heat does not pass from a colder body to a warmer one by itself.</div>
+<figure class="drawing" data-n="entropia"><figcaption>Four particles in two halves of a container. All of them on the left can be arranged in one way, two and two in six ways.</figcaption></figure>
+<div class="ex"><h4>What is the probability that all 100 particles are in the left half?</h4>
+<ol><li>Each is on the left with the probability \(\frac12\): \(2^{-100}\).</li>
+<li class="res">About \(10^{-30}\). It is not forbidden, you will just never see it.</li></ol></div>
+<p>A liquid has a higher entropy than a crystal and a gas an even higher one. A mixture of two metals has a higher entropy than the separate metals, which is why they dissolve in each other at all.</p>
+<h3>2. Gibbs free energy</h3>
+\[G=H-TS\]
+<div class="df"><b>Spontaneous process.</b> At constant temperature and pressure a system changes so that \(G\) decreases. In equilibrium \(G\) is at its lowest. Texts on materials also call it free enthalpy.</div>
+<p>The term \(H\) wants strong bonds, that is, a crystal. The term \(-TS\) wants many arrangements, that is, a liquid. Temperature decides which one carries more weight.</p>
+<figure class="plot" data-x="0..10" data-y="-4..8" data-f="6-0.3*x | blue | crystal; 8.5-0.8*x | red | melt" data-p="5,4.5 | melting" data-v="5"><figcaption>Schematic: \(G\) of the crystal and of the melt as a function of temperature. The lower line is always the stable one, they cross at the melting point. The melt has a higher entropy, so it falls more steeply.</figcaption></figure>
+<div class="ex"><h4>Melting of ice: \(\Delta H=6010\) J/mol. What is \(\Delta S\) and what happens at \(-10\) °C and at 10 °C?</h4>
+<ol><li>At 273.15 K both phases are in equilibrium: \(\Delta G=0\), so \(\Delta S=\frac{\Delta H}T=22.0\) J/(mol·K).</li>
+<li>At 263 K: \(\Delta G=6010-263.15\cdot22.0\approx+220\) J/mol.</li>
+<li>At 283 K: \(\Delta G\approx-220\) J/mol.</li>
+<li class="res">At \(-10\) °C ice does not melt, at 10 °C it does.</li></ol></div>
+<div class="df"><b>Rate.</b> \(\Delta G&lt;0\) says that a process can happen, not when. Diamond is less stable than graphite at room temperature, and yet it lasts. Such a state is called metastable.</div>
+<h3>3. Phases and the Gibbs rule</h3>
+<div class="df"><b>Phase and component.</b> A phase is a homogeneous part separated by an interface (ice, water). A component is a substance the system is composed of (H₂O, Fe, C).</div>
+\[v=n+2-f,\qquad\text{at constant pressure }v=n+1-f\]
+<p>The number of degrees of freedom \(v\) says how many conditions you can change without changing the phases. \(n\) is the number of components, \(f\) the number of phases.</p>
+<div class="ex"><h4>Melting of a pure metal at constant pressure</h4>
+<ol><li>One component, two phases: \(v=1+1-2=0\).</li>
+<li class="res">The temperature cannot change until everything has melted. Hence the plateau on the curve.</li></ol></div>
+<h3>4. Why a nucleus must outgrow the critical size</h3>
+<p>When a small sphere of crystal forms in the melt, it gains energy through its volume and loses it through its surface:</p>
+\[\Delta G(r)=-\tfrac43\pi r^3\,|\Delta G_V|+4\pi r^2\gamma,\qquad r_{crit}=\frac{2\gamma}{|\Delta G_V|}\]
+<figure class="plot" data-x="0..5" data-y="-6..6" data-param="a: 0.8..2 = 1" data-f="3*x^2-a*x^3 | blue | \(\Delta G(r)\); 3*x^2 | gray | dash | surface; 0-a*x^3 | red | dash | volume"><figcaption>Schematic, the slider is the undercooling. Below the peak it pays for the nucleus to dissolve, beyond it to grow. A larger undercooling shifts the peak to the left and lowers it.</figcaption></figure>
+<div class="ex"><h4>The critical radius for \(\gamma=0.2\) J/m² and \(|\Delta G_V|=10^8\) J/m³</h4>
+<ol><li>\(\frac{2\cdot0.2}{10^8}\).</li>
+<li class="res">\(4\cdot10^{-9}\) m, that is, 4 nm</li></ol></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">A spontaneous process at constant temperature and pressure has</p>
+<label><input type="radio" value="a">\(\Delta H&lt;0\)</label><label><input type="radio" value="b">\(\Delta G&lt;0\)</label><label><input type="radio" value="c">\(\Delta S&lt;0\)</label>
+<p class="why">Ice melts at room temperature even though it absorbs heat.</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">Why do substances melt at high temperature?</p>
+<label><input type="radio" value="a">the enthalpy decreases</label><label><input type="radio" value="b">the entropy decreases</label><label><input type="radio" value="c">the term \(TS\) prevails</label>
+<p class="why">A liquid has a higher entropy and temperature multiplies it.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">At the melting point</p>
+<label><input type="radio" value="a">\(G\) of both phases is the same</label><label><input type="radio" value="b">\(S\) of both phases is the same</label><label><input type="radio" value="c">\(H\) of both phases is the same</label>
+<p class="why">Both phases are in equilibrium, \(\Delta G=0\).</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Two components, three phases, constant pressure. The number of degrees of freedom is</p>
+<label><input type="radio" value="a">1</label><label><input type="radio" value="b">0</label><label><input type="radio" value="c">2</label>
+<p class="why">\(2+1-3=0\), this is the eutectic reaction.</p></div>
+<div class="q" data-id="q5" data-a="c"><p class="qt">A nucleus smaller than the critical one</p>
+<label><input type="radio" value="a">grows</label><label><input type="radio" value="b">stays</label><label><input type="radio" value="c">dissolves</label>
+<p class="why">By growing, \(G\) would rise; by dissolving it falls.</p></div>
+</div>
+<h3>Exercises</h3>
+<details><summary>Derive \(r_{crit}\)</summary><div><p>\(\frac{d\Delta G}{dr}=-4\pi r^2|\Delta G_V|+8\pi r\gamma=0\)</p><p class="res">\(r=\frac{2\gamma}{|\Delta G_V|}\)</p></div></details>
+<details><summary>A reaction has \(\Delta H=50\) kJ/mol and \(\Delta S=100\) J/(mol·K). From what temperature does it proceed?</summary><div><p>\(T=\frac{50\,000}{100}\)</p><p class="res">Above 500 K</p></div></details>
+<details><summary>In how many ways can 6 particles be split into 3 and 3?</summary><div><p>\(\binom63\)</p><p class="res">20, while all of them on the left only in one way</p></div></details>

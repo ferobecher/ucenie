@@ -47,6 +47,9 @@ export const names: Record<string, [cs: string, en: string]> = {
   "Bakalársky seminár II": ["Bakalářský seminář II", "Bachelor Seminar II"],
   "Kvantová fyzika I": ["Kvantová fyzika I", "Quantum Physics I"],
   "Chémia pre technickú prax": ["Chemie pro technickou praxi", "Chemistry for Technical Application"],
+  "Príprava z matematiky": ["Příprava z matematiky", "Preparation: Mathematics"],
+  "Príprava z fyziky": ["Příprava z fyziky", "Preparation: Physics"],
+  "Príprava z chémie": ["Příprava z chemie", "Preparation: Chemistry"],
   "Virtuálna realita": ["Virtuální realita", "Virtual Reality"],
 
   "zápočet": ["zápočet", "credit"],

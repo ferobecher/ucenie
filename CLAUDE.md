@@ -8,15 +8,17 @@ Stránka je v troch jazykoch: `/sk`, `/cs`, `/en`. Originál je slovenský, osta
 
 ## Kde čo je
 
-- `content/plan.ts`: semestre a predmety podľa študijného plánu v Edisone.
+- `content/plan.ts`: semestre a predmety podľa študijného plánu v Edisone. `preparation` je príprava pred štúdiom (semester 0), `stages` sú príprava aj semestre spolu. Predmety prípravy nemajú `edison`, preto sa pri nich neukazujú kredity, kód ani termíny.
 - `content/calendar.ts`: školský harmonogram. Každý rok doplniť nový. Dátumy výučby a skúškového sú v `content/plan.ts` (`teaching`, `exams`).
 - `content/subjects/prvy-rocnik.ts`: osnovy a hodnotenie predmetov, ktoré ešte nemajú obsah.
 - `content/subjects/<predmet>/index.ts`: osnova predmetu, ktorý už obsah má (vzor: `linearna-algebra`, s grafmi `matematicka-analyza-1`, s diagramami a kresbami `nauka-o-materialoch`).
 - `content/subjects/<predmet>/<kapitola>.html`: obsah kapitoly. Keď súbor existuje, kapitola sa sama prepne z osnovy na obsah.
 - `content/subjects/<predmet>/cs/` a `en/`: preklady kapitol s rovnakým názvom súboru. Keď preklad chýba, zobrazí sa slovenská kapitola s poznámkou.
+- `content/subjects/priprava-*`: príprava z matematiky, fyziky a chémie. Na úvode je pred 1. semestrom hore, počas neho dole, potom už len v Predmetoch a Progrese.
 - `content/GRAFY.md`: ako napísať graf do kapitoly. Kreslí ich `components/PlotView.tsx` (Mafs), sťahuje sa až pri grafe.
 - `lib/phase.ts` a `components/Phase.tsx`: fázové diagramy s pákovým pravidlom. `components/Cell.tsx`: roviny a smery v kubickej bunke. `lib/drawings.ts`: nehybné kresby (SVG), ich texty sú v `i18n/drawings.ts`. Použitie je v `content/GRAFY.md`.
 - `content/videos.ts`: videá ku kapitolám, prvé je hlavné.
+- `content/sources.ts`: z akých školských a nahratých materiálov vznikol predmet a každá kapitola, s odhadom percent. Prehľad je na strane predmetu, riadok hore v kapitole.
 - `i18n/sk.ts`, `cs.ts`, `en.ts`: texty stránky. `names.ts`: názvy predmetov, termínov a hodnotení. `outlines-cs.ts`, `outlines-en.ts`: preložené osnovy.
 - `next.config.ts`: adresy bez jazyka presmeruje podľa cookie `lang`, potom podľa jazyka prehliadača.
 - `lib/content.ts`: načíta HTML, vykreslí vzorce a skontroluje testy. Chyba v obsahu zhodí build.
@@ -36,6 +38,8 @@ Stránka je v troch jazykoch: `/sk`, `/cs`, `/en`. Originál je slovenský, osta
 **Predmet:** ak je v `content/plan.ts`, stačí pridať osnovu do `content/subjects/` a zaregistrovať ju v `content/subjects/index.ts`.
 
 **Test, písomku alebo zhrnutie:** pridaj položku do `extras` a súbor s rovnakým slugom.
+
+**Zdroje:** ku každej novej kapitole aj položke z `extras` pridaj záznam do `content/sources.ts`, bez neho build spadne (príprava pred štúdiom zdroje nemá). Uveď len materiály, ktoré sa naozaj použili, a poctivý odhad percent. Zvyšok je „internet/AI“ bez konkrétnych odkazov. Mená spolužiakov tam nepatria.
 
 **Video:** pridaj ho do `content/videos.ts`. Najprv over na YouTube názov, dĺžku a či sa dá vložiť. Na stránke sa samo zaradí za výklad, pred prvý test.
 

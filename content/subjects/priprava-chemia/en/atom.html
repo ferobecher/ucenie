@@ -1,0 +1,62 @@
+<div class="chips"><span>Prerequisite: none</span><span>Used in: NOM (crystals, bonds), Fundamentals of Chemistry in semester 2</span><span>Time: 2 to 3 hours</span></div>
+<h3>Why you need it</h3>
+<p>Fundamentals of Chemistry come only in semester 2, but materials science uses them right away. From the position of an element in the table you can estimate whether it will be a metal, how it will be bonded and what kind of material it will make.</p>
+<h3>1. What an atom is made of</h3>
+<div class="scroll"><table><thead><tr><th>Particle</th><th>Charge</th><th>Mass</th><th>Where it is</th></tr></thead><tbody>
+<tr><td>proton</td><td>\(+1\)</td><td>about 1 u</td><td>nucleus</td></tr>
+<tr><td>neutron</td><td>0</td><td>about 1 u</td><td>nucleus</td></tr>
+<tr><td>electron</td><td>\(-1\)</td><td>about \(\frac1{1836}\) u</td><td>shells</td></tr>
+</tbody></table></div>
+<div class="df"><b>Atomic number \(Z\).</b> The number of protons. It determines which element it is, and in a neutral atom also the number of electrons.</div>
+<div class="df"><b>Mass number \(A\).</b> Protons and neutrons together. It is written \({}^{A}_{Z}\mathrm X\).</div>
+<div class="df"><b>Isotope.</b> The same \(Z\), a different number of neutrons. Chemically it behaves the same, it differs in mass.</div>
+<div class="idea">
+<p><b>As a programmer:</b> \(Z\) is the primary key of an element. The number of neutrons is just another column that does not change its identity.</p>
+</div>
+<div class="ex"><h4>How many particles do \({}^{56}_{26}\mathrm{Fe}\) and the ion \(\mathrm{Fe^{2+}}\) have?</h4>
+<ol><li>Protons 26, neutrons \(56-26=30\).</li>
+<li>The neutral atom has 26 electrons, the ion has lost two.</li>
+<li class="res">26 protons, 30 neutrons, 26 and 24 electrons</li></ol></div>
+<p>The mass in the table is the average of the isotopes weighted by abundance. Chlorine has 75.8 % of the isotope with a mass of 34.97 u and 24.2 % of the isotope with 36.97 u, the average is 35.45 u.</p>
+<h3>2. Electron shells</h3>
+<p>Electrons are in shells. The shell \(n\) holds at most \(2n^2\) electrons: 2, 8, 18, 32. Chemical behaviour is decided by the outer ones, the valence electrons.</p>
+<figure class="drawing" data-n="atom"><figcaption>Sodium has one valence electron and gives it away easily. Chlorine is one short of eight and accepts it easily. The shells are a schematic, not orbits.</figcaption></figure>
+<div class="df"><b>Orbital.</b> A region where an electron is likely to be found. It holds two electrons with opposite spin. The types s, p, d, f have 1, 3, 5 and 7 orbitals.</div>
+<div class="idea">
+<p class="warn"><b>Where the model fails:</b> an electron does not orbit like a planet. The picture with circles is an aid for counting, reality is described by quantum mechanics.</p>
+</div>
+<div class="ex"><h4>The electron configuration of iron</h4>
+<ol><li>Filling order: 1s, 2s, 2p, 3s, 3p, 4s, 3d.</li>
+<li>Argon has 18 electrons, the remaining 8 go to 4s and 3d.</li>
+<li class="res">\([\mathrm{Ar}]\,3d^6\,4s^2\). The partly filled 3d gives iron its magnetism.</li></ol></div>
+<h3>3. Periodic table</h3>
+<div class="df"><b>Period.</b> A row, the number of the highest occupied shell.</div>
+<div class="df"><b>Group.</b> A column, the same number of valence electrons, hence similar properties.</div>
+<figure class="drawing" data-n="periodicka-tabulka"><figcaption>Metals are on the left and in the middle, non-metals at the top right, metalloids on the border. Electronegativity grows to the right and upwards.</figcaption></figure>
+<p>Metals on the left have few valence electrons and the nucleus holds them weakly. On the right the charge of the nucleus is larger within the same shell, it holds the electrons more firmly and the atom is smaller.</p>
+<div class="df"><b>Electronegativity.</b> The ability of an atom to attract electrons in a bond. The difference of two values lets you estimate the type of bond.</div>
+<div class="scroll"><table><thead><tr><th>Element</th><th>F</th><th>O</th><th>Cl</th><th>N</th><th>C</th><th>H</th><th>Si</th><th>Fe</th><th>Al</th><th>Mg</th><th>Na</th></tr></thead><tbody>
+<tr><td>Pauling</td><td>3.98</td><td>3.44</td><td>3.16</td><td>3.04</td><td>2.55</td><td>2.20</td><td>1.90</td><td>1.83</td><td>1.61</td><td>1.31</td><td>0.93</td></tr>
+</tbody></table></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">What determines which element it is?</p>
+<label><input type="radio" value="a">the number of neutrons</label><label><input type="radio" value="b">the number of protons</label><label><input type="radio" value="c">the number of electrons</label>
+<p class="why">Electrons change when ions form, neutrons in isotopes.</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">\({}^{12}\mathrm C\) and \({}^{14}\mathrm C\) differ in the number of</p>
+<label><input type="radio" value="a">protons</label><label><input type="radio" value="b">electrons</label><label><input type="radio" value="c">neutrons</label>
+<p class="why">6 and 8 neutrons, they are isotopes.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Elements in one group have the same number of</p>
+<label><input type="radio" value="a">valence electrons</label><label><input type="radio" value="b">shells</label><label><input type="radio" value="c">protons</label>
+<p class="why">That is why they behave alike.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">The highest electronegativity belongs to</p>
+<label><input type="radio" value="a">sodium</label><label><input type="radio" value="b">fluorine</label><label><input type="radio" value="c">iron</label>
+<p class="why">At the top right, noble gases aside.</p></div>
+<div class="q" data-id="q5" data-a="c"><p class="qt">How many electrons does the shell \(n=3\) hold?</p>
+<label><input type="radio" value="a">8</label><label><input type="radio" value="b">32</label><label><input type="radio" value="c">18</label>
+<p class="why">\(2\cdot3^2\).</p></div>
+</div>
+<h3>Exercises</h3>
+<details><summary>Particles in \({}^{27}_{13}\mathrm{Al}\) and in \(\mathrm{Al^{3+}}\)</summary><div><p>13 protons, 14 neutrons</p><p class="res">13 and 10 electrons</p></div></details>
+<details><summary>The average mass of copper: 69.2 % of the 62.93 u isotope and 30.8 % of the 64.93 u isotope</summary><div><p>\(0.692\cdot62.93+0.308\cdot64.93\)</p><p class="res">63.55 u</p></div></details>
+<details><summary>The configuration of silicon, \(Z=14\)</summary><div><p>\(1s^2\,2s^2\,2p^6\,3s^2\,3p^2\)</p><p class="res">Four valence electrons, the same as carbon</p></div></details>

@@ -2,6 +2,61 @@ import type { Outlines } from "./outlines";
 
 /** Anglické osnovy. [názov, témy oddelené bodkočiarkou, poznámka]; počet tém musí sedieť so slovenskou osnovou. */
 export const en: Outlines = {
+  "priprava-matematika": {
+    about: "Secondary school mathematics at the level semester 1 silently assumes. Every topic starts with an intuition from programming and ends with exercises.",
+    chapters: {
+      "jazyk-matematiky": ["The language of mathematics", "statements and implication; quantifiers; sets and number systems; mathematical induction", "Needed for MA1 and LA"],
+      "algebraicke-vyrazy": ["Algebraic expressions", "powers and roots; factoring; Horner's scheme; rational expressions", "Needed for MA1 and LA"],
+      "rovnice-nerovnice": ["Equations and inequalities", "quadratic equations; roots and absolute value; inequalities; exponential and logarithmic equations", "Needed for MA1 and LA"],
+      funkcia: ["What a function is", "domain; properties; inverse and composite functions; shifting graphs", "Needed for MA1"],
+      "elementarne-funkcie": ["Elementary functions", "parabola; linear rational function; exponential and logarithm; hyperbolic functions", "Needed for MA1"],
+      goniometria: ["Trigonometry", "unit circle; identities; trigonometric equations; inverse trigonometric functions", "Needed for MA1 and physics"],
+      vektory: ["Vectors and analytic geometry", "dot and cross product; lines and planes; conic sections; linear combinations", "Needed for LA and physics"],
+      postupnosti: ["Sequences, sums and the binomial theorem", "arithmetic and geometric sequences; sums; binomial theorem", "Needed for MA1"],
+      "komplexne-cisla": ["Complex numbers", "algebraic form; polar and exponential form; roots", "Needed for LA and oscillations"],
+      "limity-derivacie-integraly": ["Limits, derivatives and integrals", "limit; derivative; curve sketching; integral", "The picture before MA1"],
+      planimetria: ["Plane geometry", "triangles; similarity; circles", "Extra, low priority"],
+      stereometria: ["Solid geometry", "volumes and surfaces; the cube in a crystal", "Extra, low priority"],
+      "kombinatorika-statistika": ["Combinatorics, probability and statistics", "selections; probability; mean and standard deviation", "Extra, low priority"],
+    },
+    extras: {
+      "plan-pripravy": ["Preparation plan", "What to cover when, in 12 or in 4 weeks"],
+      "kontrolny-zoznam": ["Checklist", "What you should manage without help in five minutes"],
+      "suhrnny-test": ["Summary test", "33 points, 90 minutes, timer"],
+      tahak: ["Cheat sheet", "All of secondary school mathematics on one page"],
+    },
+  },
+  "priprava-fyzika": {
+    about: "Physics from zero: units, mechanics, thermodynamics and measurement. Go through the first chapter and thermodynamics before semester 1, the rest before Physics I at the latest.",
+    chapters: {
+      jednotky: ["Units, dimensions and orders of magnitude", "the SI system; dimensional analysis; order-of-magnitude estimates", "Start here"],
+      "vektory-vo-fyzike": ["Vectors in physics", "resolving forces; the inclined plane; work and torque"],
+      kinematika: ["Kinematics", "velocity and acceleration; projectiles; circular motion"],
+      dynamika: ["Dynamics and Newton's laws", "Newton's laws; kinds of forces; free-body diagrams"],
+      "energia-hybnost": ["Energy and momentum", "work and energy; power and efficiency; collisions"],
+      "tuhe-teleso": ["Rigid bodies and rotation", "torque and equilibrium; moment of inertia; angular momentum"],
+      "teplo-a-plyn": ["Heat and the ideal gas", "temperature; equation of state; first law of thermodynamics; changes of state", "Needed for materials science"],
+      "gibbsova-energia": ["Entropy and Gibbs energy", "entropy; Gibbs energy; phase rule; nucleation", "Needed for materials science"],
+      meranie: ["Measurement, errors and uncertainty", "kinds of errors; repeated measurement; writing a result; propagation of uncertainty", "Needed for lab reports"],
+    },
+    extras: {
+      "kontrolny-zoznam": ["Checklist", "Physics and chemistry you should manage without help"],
+      "velky-test": ["Big physics test", "20 questions, graded all at once"],
+      tahak: ["Cheat sheet", "Formulas, units and constants"],
+    },
+  },
+  "priprava-chemia": {
+    about: "The chemistry minimum in 6 to 8 hours: the atom, the bond and the amount of substance. Fundamentals of Chemistry come in semester 2, but materials science uses them straight away.",
+    chapters: {
+      atom: ["The atom and the periodic table", "structure of the atom; electron shells; periodic table; electronegativity", "Needed for materials science"],
+      "chemicka-vazba": ["Chemical bonding", "metallic, ionic and covalent bonds; weak forces; bonds and properties", "The most important of the three"],
+      "latkove-mnozstvo": ["Amount of substance and composition", "the mole; weight and atomic percent; solid solutions; chemical equations", "Needed for materials science"],
+    },
+    extras: {
+      "velky-test": ["Big chemistry test", "15 questions, graded all at once"],
+      tahak: ["Cheat sheet", "Bonds, formulas and molar masses"],
+    },
+  },
   "linearna-algebra": {
     about: "From matrix multiplication to eigenvalues. Every chapter has an intuition through programming, theory, a worked example, a mini-test and problems from credit tests and exams.",
     chapters: {

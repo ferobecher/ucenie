@@ -1,0 +1,61 @@
+<div class="chips"><span>Předpoklad: síly, skalární součin</span><span>Využiješ v: Základní koncepty (zákony zachování), NOM (Charpyho zkouška)</span><span>Čas: 4 až 6 hodin</span></div>
+<h3>Proč to potřebuješ</h3>
+<p>Základní koncepty mají o zákonech zachování samostatnou přednášku. Mnohé úlohy, které jsou přes síly dlouhé, mají přes energii jeden řádek.</p>
+<h3>1. Práce a energie</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> zákon zachování je invariant. Porovnáš stav na začátku a na konci a není třeba simulovat vše mezi tím. Je to rozdíl mezi uzavřeným vzorcem a cyklem.</p>
+<p class="warn">Invariant platí jen za svých podmínek. Mechanická energie se při tření nezachová, část se změní na teplo.</p>
+</div>
+\[W=Fs\cos\varphi,\qquad E_k=\tfrac12mv^2,\qquad E_p=mgh,\qquad E_{pr}=\tfrac12kx^2\]
+<p>Když se síla mění, práce je plocha pod grafem síly. U pružiny \(F=kx\) je to trojúhelník, odtud \(\frac12kx^2\). Stejně je plocha pod tahovým diagramem práce potřebná k přetržení materiálu.</p>
+<figure class="plot" data-x="0..4" data-y="0..9" data-f="2*x | blue | \(F=kx\), \(k=2\)" data-mode="upto" data-at="0"><figcaption>Táhni bod. Plocha pod silou je energie uložená v pružině, \(\frac12kx^2\).</figcaption></figure>
+<div class="df"><b>Zachování mechanické energie.</b> Bez tření a odporu je \(E_k+E_p\) stále stejné.</div>
+<div class="ex"><h4>Jakou rychlostí dopadne těleso z 5 m?</h4>
+<ol><li>\(mgh=\frac12mv^2\), hmotnost se vykrátí.</li>
+<li class="res">\(v=\sqrt{2\cdot9{,}81\cdot5}=9{,}9\) m/s, stejně po hladké skluzavce jakéhokoli tvaru</li></ol></div>
+<div class="ex"><h4>Charpyho kladivo 20 kg vyletí z 1,5 m a po přeražení vzorku vystoupá do 0,6 m</h4>
+<ol><li>Chybějící energie se spotřebovala na lom: \(mg(h_1-h_2)=20\cdot9{,}81\cdot0{,}9\).</li>
+<li class="res">177 J</li></ol></div>
+<h3>2. Výkon a účinnost</h3>
+<div class="df"><b>Výkon.</b> \(P=\frac Wt=Fv\), jednotka watt. Účinnost \(\eta\) je užitečný výkon dělený dodaným.</div>
+<div class="ex"><h4>Motor zvedne 50 kg o 10 m za 20 s, účinnost 70 %</h4>
+<ol><li>\(W=50\cdot9{,}81\cdot10=4905\) J, \(P=245\) W.</li>
+<li>\(\frac{245}{0{,}7}\).</li>
+<li class="res">Příkon 350 W</li></ol></div>
+<h3>3. Hybnost a srážky</h3>
+\[\vec p=m\vec v,\qquad\vec F\,\Delta t=\Delta\vec p\]
+<div class="df"><b>Zachování hybnosti.</b> Když na soustavu nepůsobí vnější síly, celková hybnost se nemění. Platí při každé srážce.</div>
+<figure class="drawing" data-n="zrazky"><figcaption>Pružná srážka stejně těžkých těles: rychlosti si vymění. Nepružná: tělesa se spojí.</figcaption></figure>
+<div class="ex"><h4>Vozík 2 kg s rychlostí 3 m/s narazí do stojícího vozíku 1 kg a spojí se</h4>
+<ol><li>Hybnost: \(2\cdot3=(2+1)v\), \(v=2\) m/s.</li>
+<li>Energie před: 9 J. Po: \(\frac12\cdot3\cdot4=6\) J.</li>
+<li class="res">2 m/s, 3 J se změnily na teplo a deformaci</li></ol></div>
+<p>Proč se hybnost zachová a energie ne? Síly mezi vozíky jsou stejné a opačné, jejich impulzy se vyruší. Energie může přejít do jiných forem, hybnost nemá kam.</p>
+<div class="ex"><h4>Míček 0,15 kg s rychlostí 40 m/s se zastaví za 2 ms</h4>
+<ol><li>\(F=\frac{0{,}15\cdot40}{0{,}002}\).</li>
+<li class="res">3000 N. Airbag čas prodlouží, proto sílu zmenší.</li></ol></div>
+<div class="thm"><h4>K zapamatování</h4><ul><li>Pružná srážka zachová hybnost i kinetickou energii, nepružná jen hybnost.</li>
+<li>Celková energie včetně tepla se zachová vždy.</li>
+<li>Dvojnásobná rychlost je čtyřnásobná kinetická energie.</li></ul></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">Při nepružné srážce se zachová</p>
+<label><input type="radio" value="a">kinetická energie</label><label><input type="radio" value="b">hybnost</label><label><input type="radio" value="c">obě</label>
+<p class="why">Část kinetické energie se změní na teplo.</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">Pružinu stlačíš dvakrát víc. Uložená energie je</p>
+<label><input type="radio" value="a">dvojnásobná</label><label><input type="radio" value="b">stejná</label><label><input type="radio" value="c">čtyřnásobná</label>
+<p class="why">\(\frac12kx^2\).</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Družice obíhá po kružnici. Práce gravitace je</p>
+<label><input type="radio" value="a">nulová</label><label><input type="radio" value="b">kladná</label><label><input type="radio" value="c">záporná</label>
+<p class="why">Síla je stále kolmá na rychlost.</p></div>
+<div class="q" data-id="q4" data-a="c"><p class="qt">Rychlost dopadu po hladké rovině z výšky \(h\) závisí na</p>
+<label><input type="radio" value="a">sklonu</label><label><input type="radio" value="b">hmotnosti</label><label><input type="radio" value="c">výšce</label>
+<p class="why">\(v=\sqrt{2gh}\).</p></div>
+<div class="q" data-id="q5" data-a="b"><p class="qt">Kilowatthodina je jednotka</p>
+<label><input type="radio" value="a">výkonu</label><label><input type="radio" value="b">energie</label><label><input type="radio" value="c">síly</label>
+<p class="why">Výkon krát čas, 1 kWh = 3,6 MJ.</p></div>
+</div>
+<h3>Příklady</h3>
+<details><summary>Jakou rychlost má těleso 0,1 kg vystřelené pružinou \(k=500\) N/m stlačenou o 4 cm?</summary><div><p>\(\frac12\cdot500\cdot0{,}04^2=0{,}4\) J</p><p class="res">2,8 m/s</p></div></details>
+<details><summary>Puška 4 kg vystřelí kulku 10 g rychlostí 800 m/s. Zpětná rychlost?</summary><div><p>\(4v=0{,}01\cdot800\)</p><p class="res">2 m/s</p></div></details>
+<details><summary>Auto 1200 kg brzdí z 20 m/s. Kolik tepla vznikne?</summary><div><p>\(\frac12\cdot1200\cdot400\)</p><p class="res">240 kJ</p></div></details>

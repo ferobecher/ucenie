@@ -1,0 +1,41 @@
+<div class="chips"><span>Predpoklad: základné úpravy</span><span>V 1. semestri priamo nie, opakovanie zo strednej</span><span>Čas: 2 až 3 hodiny</span></div>
+<h3>Čo si skontrolovať</h3>
+<p>Túto kapitolu prejdi rýchlo. Pytagorova veta a podobnosť sú však všade, tie musia sedieť.</p>
+<h3>1. Trojuholník</h3>
+<div class="df"><b>Základ.</b> Súčet uhlov je \(180^\circ\). Súčet dvoch strán je väčší než tretia, inak trojuholník neexistuje.</div>
+<div class="df"><b>Obsah.</b> \(S=\frac12a\,v_a=\frac12ab\sin\gamma\). Z troch strán Herónovým vzorcom \(S=\sqrt{s(s-a)(s-b)(s-c)}\), kde \(s\) je polovica obvodu.</div>
+<div class="df"><b>Pytagorova veta.</b> \(c^2=a^2+b^2\) v pravouhlom trojuholníku s preponou \(c\). Vzdialenosť bodov je to isté: <code>Math.hypot(dx, dy)</code>.</div>
+<p>Ťažisko leží na priesečníku ťažníc a delí ich v pomere 2 : 1, dlhšia časť je pri vrchole. Stred vpísanej kružnice je na osiach uhlov, opísanej na osiach strán.</p>
+<div class="ex"><h4>Obsah trojuholníka so stranami 5, 12, 13</h4>
+<ol><li>\(25+144=169\), je pravouhlý, obsah \(\frac{5\cdot12}2=30\).</li>
+<li>Kontrola Herónom: \(s=15\), \(\sqrt{15\cdot10\cdot3\cdot2}=\sqrt{900}\).</li>
+<li class="res">30</li></ol></div>
+<h3>2. Podobnosť</h3>
+<div class="df"><b>Koeficient \(k\).</b> Dĺžky sa násobia \(k\), obsahy \(k^2\), objemy \(k^3\).</div>
+<div class="idea">
+<p><b>Programátorsky:</b> dvojnásobné zväčšenie obrázka dá štvornásobok pixelov. Rovnako sa v materiáloch mení pomer povrchu k objemu: malá častica má na svoj objem veľa povrchu, preto sa inak taví aj reaguje.</p>
+</div>
+<h3>3. Kružnica</h3>
+\[o=2\pi r,\qquad S=\pi r^2\]
+<div class="df"><b>Obvodový a stredový uhol.</b> Stredový je dvojnásobkom obvodového nad tým istým oblúkom. Nad priemerom je preto obvodový uhol pravý, to je Tálesova veta.</div>
+<figure class="drawing" data-n="tales"><figcaption>Vľavo Tálesova veta. Vpravo stredový uhol, ktorý je dvojnásobkom obvodového.</figcaption></figure>
+<p>Obsah rovnobežníka je \(a\,v_a\), lichobežníka \(\frac{(a+c)v}2\), kosoštvorca \(\frac{ef}2\) z uhlopriečok.</p>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="c"><p class="qt">Všetky strany útvaru zdvojnásobíš. Jeho obsah bude</p>
+<label><input type="radio" value="a">dvojnásobný</label><label><input type="radio" value="b">trojnásobný</label><label><input type="radio" value="c">štvornásobný</label>
+<p class="why">Obsah rastie s \(k^2\).</p></div>
+<div class="q" data-id="q2" data-a="a"><p class="qt">Pravouhlý trojuholník má odvesny 6 a 8. Prepona je</p>
+<label><input type="radio" value="a">10</label><label><input type="radio" value="b">14</label><label><input type="radio" value="c">\(\sqrt{28}\)</label>
+<p class="why">\(\sqrt{36+64}\).</p></div>
+<div class="q" data-id="q3" data-a="b"><p class="qt">Uhol nad priemerom kružnice má</p>
+<label><input type="radio" value="a">\(60^\circ\)</label><label><input type="radio" value="b">\(90^\circ\)</label><label><input type="radio" value="c">\(180^\circ\)</label>
+<p class="why">Polovica stredového uhla \(180^\circ\).</p></div>
+<div class="q" data-id="q4" data-a="c"><p class="qt">Trojuholník so stranami 2, 3, 6</p>
+<label><input type="radio" value="a">je pravouhlý</label><label><input type="radio" value="b">je tupouhlý</label><label><input type="radio" value="c">neexistuje</label>
+<p class="why">\(2+3&lt;6\).</p></div>
+</div>
+<h3>Príklady</h3>
+<details><summary>Výška na preponu v trojuholníku s odvesnami 6 a 8</summary><div><p>\(S=24=\frac{10v}2\)</p><p class="res">\(4{,}8\)</p></div></details>
+<details><summary>Obsah rovnostranného trojuholníka so stranou \(a\)</summary><div><p>\(\frac12a^2\sin60^\circ\)</p><p class="res">\(\frac{\sqrt3}4a^2\)</p></div></details>
+<details><summary>Dva podobné trojuholníky, \(k=3\), menší má 5 cm²</summary><div><p>\(9\cdot5\)</p><p class="res">45 cm²</p></div></details>

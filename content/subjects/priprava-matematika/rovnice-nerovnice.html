@@ -1,0 +1,73 @@
+<div class="chips"><span>Predpoklad: rozklad na súčin, lomené výrazy</span><span>Použiješ v: MA1 (definičné obory, monotónnosť), LA (sústavy)</span><span>Čas: 5 až 7 hodín</span></div>
+<h3>Čo znamená riešiť rovnicu</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> rovnica je predikát <code>x =&gt; L(x) === P(x)</code>. Hľadáš všetky \(x\), pre ktoré vráti <code>true</code>. Prejsť nekonečne veľa čísel sa nedá, preto rovnicu upravuješ.</p>
+<p class="warn"><b>Ekvivalentná úprava</b> množinu riešení nemení. Umocnenie a násobenie výrazom s neznámou ju zmeniť môžu, po nich je skúška povinná.</p>
+</div>
+<h3>1. Sústavy a kvadratická rovnica</h3>
+<p>Rovnica \(ax+by=c\) je priamka. Sústava dvoch rovníc hľadá priesečník: jeden bod, žiadny (rovnobežky) alebo nekonečne veľa (tá istá priamka). Tie isté tri prípady rieši celá lineárna algebra.</p>
+<div class="ex"><h4>Vyrieš \(2x+y=5\), \(x-y=1\)</h4>
+<ol><li>Sčítaj rovnice: \(3x=6\), teda \(x=2\).</li>
+<li>Dosaď: \(2-y=1\).</li>
+<li class="res">\(x=2\), \(y=1\)</li></ol></div>
+\[ax^2+bx+c=0,\qquad D=b^2-4ac,\qquad x_{1,2}=\frac{-b\pm\sqrt D}{2a}\]
+<div class="df"><b>Vietove vzťahy.</b> \(x_1+x_2=-\frac ba\) a \(x_1x_2=\frac ca\). Rýchla kontrola koreňov bez dosadzovania.</div>
+<figure class="plot" data-x="-4..4" data-y="-3..6" data-param="c: -2..2 = -1" data-f="x^2+c | blue | \(x^2+c\); x^2 | gray | dash | \(x^2\)"><figcaption>Posúvaj \(c\). Pre \(D&gt;0\) pretína parabola os dvakrát, pre \(D=0\) sa jej dotkne, pre \(D&lt;0\) ju nepretne a reálne korene nie sú.</figcaption></figure>
+<h3>2. Rovnice s odmocninou a absolútnou hodnotou</h3>
+<div class="ex"><h4>Vyrieš \(\sqrt{x+5}=x-1\)</h4>
+<ol><li>Odmocnina je nezáporná, preto \(x-1\ge0\).</li>
+<li>Umocni: \(x+5=x^2-2x+1\), teda \(x^2-3x-4=(x-4)(x+1)=0\).</li>
+<li>Skúška: pre 4 je \(\sqrt9=3\), sedí. Pre \(-1\) je \(\sqrt4=2\), ale vpravo \(-2\).</li>
+<li class="res">\(K=\{4\}\)</li></ol></div>
+<p>Pri absolútnych hodnotách nájdi body, v ktorých sa vnútro rovná nule. Rozdelia os na intervaly a v každom platí iný predpis, ako vetvy v <code>switch</code>. Nechaj si len riešenia, ktoré ležia vo svojom intervale.</p>
+<div class="ex"><h4>Vyrieš \(|x-1|+|x+2|=5\)</h4>
+<ol><li>Nulové body: \(-2\) a \(1\).</li>
+<li>\(x&lt;-2\): \(-2x-1=5\), \(x=-3\), do intervalu patrí.</li>
+<li>\(-2\le x&lt;1\): \(3=5\), riešenie nie je.</li>
+<li>\(x\ge1\): \(2x+1=5\), \(x=2\), do intervalu patrí.</li>
+<li class="res">\(K=\{-3,2\}\)</li></ol></div>
+<figure class="plot" data-x="-5..4" data-y="-0.5..8" data-f="abs(x-1)+abs(x+2) | blue | \(|x-1|+|x+2|\); 5 | red | dash | \(y=5\)" data-p="-3,5; 2,5"><figcaption>Súčet vzdialeností od bodov \(1\) a \(-2\). Medzi nimi je stále 3.</figcaption></figure>
+<h3>3. Nerovnice</h3>
+<div class="df"><b>Obrátenie znaku.</b> Pri násobení alebo delení záporným číslom sa znak nerovnosti obráti. Lomenú nerovnicu preto nikdy nenásob menovateľom s neznámou, nevieš, aké má znamienko.</div>
+<p>Metóda nulových bodov: všetko na jednu stranu, upraviť na súčin alebo podiel, nájsť nuly čitateľa aj menovateľa, urobiť tabuľku znamienok.</p>
+<div class="ex"><h4>Vyrieš \(\frac{x+1}{x-2}\le0\)</h4>
+<ol><li>Nuly: \(x=-1\) v čitateli, \(x=2\) v menovateli.</li>
+<li>Znamienko podielu na \((-\infty,-1)\), \((-1,2)\), \((2,\infty)\) je \(+,-,+\).</li>
+<li>Bod \(-1\) dáva nulu, patrí do riešenia. Bod 2 nikdy.</li>
+<li class="res">\(K=\langle-1,2)\)</li></ol></div>
+<figure class="plot" data-x="-4..6" data-y="-4..4" data-f="(x+1)/(x-2) | blue | \(\frac{x+1}{x-2}\)" data-area="(x+1)/(x-2) | 0 | -1..1.99 | green" data-p="-1,0" data-v="2"><figcaption>Riešenie je tam, kde je graf pod osou \(x\) alebo na nej.</figcaption></figure>
+<h3>4. Exponenciálne a logaritmické rovnice</h3>
+<p>Exponenciálnu uprav na rovnaký základ alebo zlogaritmuj obe strany. Pri logaritmickej začni podmienkou, že argument je kladný. Pravidlá pre logaritmy sú v kapitole o elementárnych funkciách.</p>
+<div class="ex"><h4>Vyrieš \(\log_2(x+1)+\log_2(x-1)=3\)</h4>
+<ol><li>Podmienka: \(x&gt;1\).</li>
+<li>\(\log_2\big((x+1)(x-1)\big)=3\), teda \(x^2-1=8\).</li>
+<li>\(x=\pm3\), podmienku spĺňa len kladné.</li>
+<li class="res">\(K=\{3\}\)</li></ol></div>
+<div class="thm"><h4>Vety na zapamätanie</h4><ul><li>Po umocnení skúška, vždy.</li>
+<li>Nula menovateľa do riešenia nepatrí, nula čitateľa pri \(\le\) a \(\ge\) patrí.</li>
+<li>\(|x|&lt;r\) je \(-r&lt;x&lt;r\), \(|x|&gt;r\) je \(x&lt;-r\) alebo \(x&gt;r\).</li></ul></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">Z nerovnice \(-2x&gt;6\) vyplýva</p>
+<label><input type="radio" value="a">\(x&gt;-3\)</label><label><input type="radio" value="b">\(x&lt;-3\)</label><label><input type="radio" value="c">\(x&lt;3\)</label>
+<p class="why">Delíš záporným číslom, znak sa obráti.</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">Prečo je pri rovnici s odmocninou povinná skúška?</p>
+<label><input type="radio" value="a">lebo odmocnina môže byť záporná</label><label><input type="radio" value="b">lebo to chce vyučujúci</label><label><input type="radio" value="c">lebo umocnenie môže pridať riešenia</label>
+<p class="why">\(a=b\Rightarrow a^2=b^2\), ale nie naopak: \((-2)^2=2^2\).</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Kvadratická rovnica má korene 2 a 3 a \(a=1\). Aké sú \(b\) a \(c\)?</p>
+<label><input type="radio" value="a">\(b=-5\), \(c=6\)</label><label><input type="radio" value="b">\(b=5\), \(c=6\)</label><label><input type="radio" value="c">\(b=-6\), \(c=5\)</label>
+<p class="why">Viete: súčet je \(-b\), súčin \(c\).</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Riešenie \(\frac{x-1}{x+2}\ge0\) je</p>
+<label><input type="radio" value="a">\((-2,1\rangle\)</label><label><input type="radio" value="b">\((-\infty,-2)\cup\langle1,\infty)\)</label><label><input type="radio" value="c">\((-\infty,-2\rangle\cup\langle1,\infty)\)</label>
+<p class="why">Bod \(-2\) je nula menovateľa, do riešenia nikdy nepatrí.</p></div>
+<div class="q" data-id="q5" data-a="c"><p class="qt">Rovnica \(|2x-1|=x+3\) má riešenia</p>
+<label><input type="radio" value="a">len 4</label><label><input type="radio" value="b">len \(-\frac23\)</label><label><input type="radio" value="c">4 a \(-\frac23\)</label>
+<p class="why">\(2x-1=x+3\) dá 4, \(1-2x=x+3\) dá \(-\frac23\). Obe prejdú skúškou.</p></div>
+</div>
+<h3>Príklady</h3>
+<details><summary>Vyrieš \(2x^2-x-3=0\)</summary><div><p>\(D=1+24=25\), \(x_{1,2}=\frac{1\pm5}4\)</p><p class="res">\(x=\frac32\) alebo \(x=-1\)</p></div></details>
+<details><summary>Vyrieš \(|2x-3|&lt;5\)</summary><div><p>\(-5&lt;2x-3&lt;5\), teda \(-2&lt;2x&lt;8\)</p><p class="res">\((-1,4)\)</p></div></details>
+<details><summary>Vyrieš \(\frac{x^2-4}x\ge0\)</summary><div><p>Nuly \(-2,0,2\), znamienka sú \(-,+,-,+\).</p><p class="res">\(\langle-2,0)\cup\langle2,\infty)\)</p></div></details>
+<details><summary>Vyrieš \(\frac{x^2-9}{x-1}\le0\)</summary><div><p>Nuly \(-3,3\) a vylúčený bod 1, znamienka \(-,+,-,+\).</p><p class="res">\((-\infty,-3\rangle\cup(1,3\rangle\)</p></div></details>
+<details><summary>Vyrieš \(3^{2x}-4\cdot3^x+3=0\)</summary><div><p>Substitúcia \(t=3^x&gt;0\): \(t^2-4t+3=0\), \(t=1\) alebo \(t=3\).</p><p class="res">\(x=0\) alebo \(x=1\)</p></div></details>
+<details><summary>Vyrieš \(\sqrt{2x+3}=x\)</summary><div><p>\(x\ge0\), \(x^2-2x-3=(x-3)(x+1)=0\), záporný koreň vypadne.</p><p class="res">\(x=3\)</p></div></details>

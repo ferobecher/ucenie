@@ -1,0 +1,54 @@
+<div class="chips"><span>Předpoklad: energie, látkové množství</span><span>Využiješ v: NOM (termodynamika, křivky chladnutí), Fyzika I</span><span>Čas: 3 až 4 hodiny</span></div>
+<h3>Proč to potřebuješ</h3>
+<p>Tato a další kapitola jsou potřeba už před 1. semestrem, ne před druhým. Termodynamika v nauce o materiálech na nich stojí přímo.</p>
+<h3>1. Co je teplota</h3>
+<div class="idea">
+<p>Teplota je míra průměrné energie neuspořádaného pohybu částic. V krystalu atomy kmitají kolem svých míst, v plynu létají.</p>
+<p class="warn">Teplo a teplota nejsou totéž. Teplota je vlastnost tělesa, teplo je energie, která přejde mezi dvěma tělesy.</p>
+</div>
+<div class="df"><b>Kelvin.</b> \(T=t+273{,}15\). Nula kelvinů je stav s nejnižší možnou energií. Do vzorců vždy dosazuj kelviny, v rozdílech teplot je to jedno.</div>
+<div class="df"><b>Mol.</b> \(6{,}022\cdot10^{23}\) částic, Avogadrova konstanta \(N_A\). Podrobně v chemii.</div>
+<h3>2. Ideální plyn</h3>
+\[pV=nRT,\qquad R=8{,}314\,\text{J}\,\text{mol}^{-1}\,\text K^{-1}\]
+<p>\(p\) je tlak v pascalech, \(V\) objem v m³, \(n\) látkové množství v molech a \(T\) teplota v kelvinech. Částice považujeme za body, které na sebe nepůsobí.</p>
+<div class="ex"><h4>Objem 1 mol plynu při 0 °C a 101 325 Pa</h4>
+<ol><li>\(V=\frac{nRT}p=\frac{8{,}314\cdot273{,}15}{101\,325}\).</li>
+<li class="res">0,0224 m³, tedy 22,4 litru</li></ol></div>
+<div class="ex"><h4>Pneumatika má 20 °C a 300 kPa. Jaký tlak má při 50 °C?</h4>
+<ol><li>Objem a množství jsou stálé: \(\frac{p_1}{T_1}=\frac{p_2}{T_2}\).</li>
+<li>\(300\cdot\frac{323}{293}\).</li>
+<li class="res">331 kPa. S Celsii by vyšlo nesmyslných 750 kPa.</li></ol></div>
+<figure class="plot" data-x="0.2..6" data-y="0..10" data-param="a: 1..10 = 4" data-f="a/x | blue | \(p=\frac{nRT}V\); 4/x | gray | dash | původní teplota"><figcaption>Izotermy. Posuvník mění teplotu, při vyšší je při stejném objemu vyšší tlak.</figcaption></figure>
+<h3>3. První termodynamický zákon</h3>
+\[\Delta U=Q-W\]
+<p>Vnitřní energie soustavy vzroste o přijaté teplo a klesne o práci, kterou soustava vykoná. Je to zákon zachování energie s teplem v účtu. Při stálém tlaku je \(W=p\,\Delta V\).</p>
+<div class="df"><b>Entalpie.</b> \(H=U+pV\). Při stálém tlaku je přijaté teplo rovné \(\Delta H\). V pecích a v laboratoři je tlak stálý, proto se v materiálech používá právě ona.</div>
+<h3>4. Ohřev a změna skupenství</h3>
+\[Q=mc\,\Delta T,\qquad Q=mL\]
+<div class="ex"><h4>Kolik tepla je třeba na ohřev 2 kg oceli z 20 °C na 800 °C, \(c=460\) J/(kg·K)</h4>
+<ol><li>\(2\cdot460\cdot780\). Měrnou tepelnou kapacitu bereme jako stálou, ve skutečnosti s teplotou roste.</li>
+<li class="res">Asi 718 kJ</li></ol></div>
+<div class="df"><b>Skupenské teplo.</b> Při tání a varu se teplota nemění, i když teplo dodáváš. Spotřebuje se na rozbití vazeb.</div>
+<figure class="drawing" data-n="ohrev"><figcaption>Ohřev čisté látky. Vodorovné úseky jsou prodlevy: existují vedle sebe dvě fáze. Křivka chladnutí čistého kovu je totéž pozpátku.</figcaption></figure>
+<div class="ex"><h4>0,5 kg oceli s 200 °C ponoříš do 2 kg vody s 20 °C</h4>
+<ol><li>Teplo odevzdané je teplo přijaté: \(0{,}5\cdot460\cdot(200-t)=2\cdot4180\cdot(t-20)\).</li>
+<li class="res">\(t=24{,}8\) °C. Voda má velkou tepelnou kapacitu, proto se v ní kalí.</li></ol></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="c"><p class="qt">Teplotu plynu zvýšíš z 20 °C na 40 °C při stálém objemu. Tlak naroste</p>
+<label><input type="radio" value="a">dvakrát</label><label><input type="radio" value="b">čtyřikrát</label><label><input type="radio" value="c">asi o 7 %</label>
+<p class="why">\(\frac{313}{293}=1{,}07\). Kelviny.</p></div>
+<div class="q" data-id="q2" data-a="b"><p class="qt">Voda vře a ty přidáš výkon. Teplota vody</p>
+<label><input type="radio" value="a">stoupne</label><label><input type="radio" value="b">nezmění se</label><label><input type="radio" value="c">klesne</label>
+<p class="why">Rychleji se odpaří, teplota varu je stále stejná.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Plyn přijal 500 J tepla a vykonal práci 200 J. \(\Delta U\) je</p>
+<label><input type="radio" value="a">300 J</label><label><input type="radio" value="b">700 J</label><label><input type="radio" value="c">\(-300\) J</label>
+<p class="why">\(Q-W\).</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Co se děje s energií při tání ledu při 0 °C?</p>
+<label><input type="radio" value="a">zvyšuje teplotu</label><label><input type="radio" value="b">uvolňuje vazby</label><label><input type="radio" value="c">ztrácí se</label>
+<p class="why">Kinetická energie částic se nemění, mění se jejich uspořádání.</p></div>
+</div>
+<h3>Příklady</h3>
+<details><summary>Kolik molů vzduchu je v místnosti 50 m³ při 20 °C a 101 kPa?</summary><div><p>\(\frac{101\,000\cdot50}{8{,}314\cdot293}\)</p><p class="res">Asi 2070 mol, tedy přibližně 60 kg</p></div></details>
+<details><summary>Kolik tepla roztaví 1 kg ledu při 0 °C, \(L=334\) kJ/kg? O kolik by stejné teplo ohřálo 1 kg vody?</summary><div><p>\(\frac{334}{4{,}18}\)</p><p class="res">334 kJ, o 80 °C</p></div></details>
+<details><summary>Plyn se při 100 kPa roztáhne o 10 litrů</summary><div><p>\(10^5\cdot0{,}01\)</p><p class="res">Vykoná práci 1 kJ</p></div></details>

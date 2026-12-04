@@ -1,0 +1,67 @@
+<div class="chips"><span>Predpoklad: atómová hmotnosť, percentá</span><span>Použiješ v: NOM (zloženie zliatin, Fe-C), Základy chémie</span><span>Čas: 2 až 3 hodiny</span></div>
+<h3>Prečo to potrebuješ</h3>
+<p>V náuke o materiáloch sa zloženie zliatin uvádza v hmotnostných percentách, ale o štruktúre rozhoduje počet atómov. Prevod medzi nimi je dvojriadkový výpočet, ktorý musí ísť bez váhania.</p>
+<h3>1. Mól</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> mól je konštanta na prevod medzi počítaním kusov a vážením. Ako tucet, len má \(6{,}022\cdot10^{23}\) kusov.</p>
+</div>
+\[n=\frac mM=\frac N{N_A},\qquad N_A=6{,}022\cdot10^{23}\,\text{mol}^{-1}\]
+<div class="df"><b>Molárna hmotnosť \(M\).</b> Hmotnosť jedného mólu v g/mol. Číselne sa rovná atómovej hmotnosti z tabuľky, pri zlúčenine sčítaj atómy.</div>
+<div class="ex"><h4>Koľko atómov je v 100 g železa?</h4>
+<ol><li>\(n=\frac{100}{55{,}85}=1{,}79\) mol.</li>
+<li>\(N=1{,}79\cdot6{,}022\cdot10^{23}\).</li>
+<li class="res">\(1{,}08\cdot10^{24}\)</li></ol></div>
+<div class="ex"><h4>Molárna hmotnosť \(\mathrm{Fe_2O_3}\)</h4>
+<ol><li>\(2\cdot55{,}85+3\cdot16{,}00\).</li>
+<li class="res">159,7 g/mol</li></ol></div>
+<h3>2. Hmotnostné a atómové percentá</h3>
+<div class="df"><b>Hmotnostné percentá.</b> Podiel hmotnosti zložky na celku. V texte o zliatinách sú to ony, ak nie je napísané inak.</div>
+<div class="df"><b>Atómové percentá.</b> Podiel počtu atómov. Hmotnosti vydeľ molárnymi hmotnosťami a až potom počítaj podiel.</div>
+\[x_A=\frac{w_A/M_A}{w_A/M_A+w_B/M_B}\]
+<div class="ex"><h4>Oceľ s 0,8 % C v atómových percentách</h4>
+<ol><li>Vezmi 100 g: uhlík \(\frac{0{,}8}{12{,}01}=0{,}0666\) mol, železo \(\frac{99{,}2}{55{,}85}=1{,}776\) mol.</li>
+<li>\(\frac{0{,}0666}{0{,}0666+1{,}776}\).</li>
+<li class="res">3,6 %. Atómy uhlíka sú ľahké, preto ich je viac, než hovoria hmotnostné percentá.</li></ol></div>
+<div class="ex"><h4>Koľko hmotnostných percent uhlíka má cementit \(\mathrm{Fe_3C}\)?</h4>
+<ol><li>\(\frac{12{,}01}{3\cdot55{,}85+12{,}01}\).</li>
+<li class="res">6,7 %, atómových 25 %. Je to pravý okraj diagramu Fe-C.</li></ol></div>
+<h3>3. Tuhý roztok</h3>
+<div class="df"><b>Rozpustnosť.</b> Najväčšie množstvo látky, ktoré sa pri danej teplote rozpustí. Zvyšok vytvorí druhú fázu. Cukor v čaji a uhlík v železe fungujú rovnako.</div>
+<div class="df"><b>Substitučný roztok.</b> Cudzie atómy nahradia pôvodné v mriežke. Treba podobnú veľkosť atómov, napríklad Cu a Ni.</div>
+<div class="df"><b>Intersticiálny roztok.</b> Malé atómy sa vmestia medzi pôvodné, napríklad uhlík v železe.</div>
+<figure class="drawing" data-n="roztoky"><figcaption>Dva spôsoby, ako môže kov rozpustiť iný prvok a ostať jednou fázou.</figcaption></figure>
+<h3>4. Chemická rovnica</h3>
+<p>Atómy pri reakcii nevznikajú ani nezanikajú, preto musí byť na oboch stranách rovnaký počet každého druhu. Koeficienty hovoria o móloch, nie o gramoch.</p>
+<div class="ex"><h4>Vyčísli \(\mathrm{Fe_2O_3+CO\to Fe+CO_2}\) a spočítaj železo z 1 t oxidu</h4>
+<ol><li>Dve železá: \(2\,\mathrm{Fe}\). Každé CO odoberie jeden kyslík, treba odobrať tri.</li>
+<li>\(\mathrm{Fe_2O_3+3\,CO\to2\,Fe+3\,CO_2}\).</li>
+<li>Zo 159,7 g oxidu vznikne \(2\cdot55{,}85=111{,}7\) g železa.</li>
+<li class="res">0,70 t. Presne takto beží redukcia vo vysokej peci.</li></ol></div>
+<div class="df"><b>Oxidácia a redukcia.</b> Oxidácia je strata elektrónov, redukcia ich prijatie. Vždy idú spolu. Hrdzavenie je oxidácia železa, výroba železa z rudy je redukcia.</div>
+<div class="df"><b>Koncentrácia.</b> \(c=\frac nV\) v mol/l.</div>
+<div class="thm"><h4>Na zapamätanie</h4><ul><li>Gramy najprv preveď na móly, až potom porovnávaj počty.</li>
+<li>Ľahší prvok má v atómových percentách väčší podiel než v hmotnostných.</li>
+<li>Pri vyčísľovaní meň len koeficienty pred vzorcami, nikdy indexy vo vzorci.</li></ul></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">Čo má viac atómov: 1 g uhlíka alebo 1 g železa?</p>
+<label><input type="radio" value="a">železo</label><label><input type="radio" value="b">uhlík</label><label><input type="radio" value="c">rovnako</label>
+<p class="why">Uhlík má menšiu molárnu hmotnosť, do gramu sa zmestí viac atómov.</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">Molárna hmotnosť vody je</p>
+<label><input type="radio" value="a">10 g/mol</label><label><input type="radio" value="b">17 g/mol</label><label><input type="radio" value="c">18 g/mol</label>
+<p class="why">\(2\cdot1+16\).</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Uhlík v železe tvorí roztok</p>
+<label><input type="radio" value="a">intersticiálny</label><label><input type="radio" value="b">substitučný</label><label><input type="radio" value="c">iónový</label>
+<p class="why">Atóm uhlíka je oveľa menší než železa.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Vyčíslená rovnica hrdzavenia je</p>
+<label><input type="radio" value="a">\(\mathrm{Fe+O_2\to Fe_2O_3}\)</label><label><input type="radio" value="b">\(\mathrm{4\,Fe+3\,O_2\to2\,Fe_2O_3}\)</label><label><input type="radio" value="c">\(\mathrm{2\,Fe+3\,O_2\to Fe_2O_3}\)</label>
+<p class="why">4 železá a 6 kyslíkov na oboch stranách.</p></div>
+<div class="q" data-id="q5" data-a="c"><p class="qt">Prvok, ktorý odovzdá elektróny, sa</p>
+<label><input type="radio" value="a">redukuje</label><label><input type="radio" value="b">rozpustí</label><label><input type="radio" value="c">oxiduje</label>
+<p class="why">Železo pri hrdzavení prejde na \(\mathrm{Fe^{3+}}\).</p></div>
+</div>
+<h3>Príklady</h3>
+<details><summary>Mosadz s 30 % Zn v atómových percentách, \(M_{Zn}=65{,}38\), \(M_{Cu}=63{,}55\)</summary><div><p>\(\frac{30}{65{,}38}=0{,}459\), \(\frac{70}{63{,}55}=1{,}102\)</p><p class="res">29,4 %. Atómy sú podobne ťažké, rozdiel je malý.</p></div></details>
+<details><summary>Koncentrácia roztoku 5,85 g NaCl v 0,5 l, \(M=58{,}44\)</summary><div><p>\(n=0{,}100\) mol</p><p class="res">0,2 mol/l</p></div></details>
+<details><summary>Koľko kyslíka treba na úplné zhorenie 12 g uhlíka na \(\mathrm{CO_2}\)?</summary><div><p>1 mol C potrebuje 1 mol \(\mathrm{O_2}\)</p><p class="res">32 g</p></div></details>
+<details><summary>Koľko hliníka je v 1 t \(\mathrm{Al_2O_3}\)?</summary><div><p>\(\frac{2\cdot26{,}98}{101{,}96}\)</p><p class="res">529 kg</p></div></details>

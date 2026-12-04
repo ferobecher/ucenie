@@ -1,0 +1,73 @@
+<div class="chips"><span>Předpoklad: rozklad na součin, lomené výrazy</span><span>Využiješ v: MA1 (definiční obory, monotonie), LA (soustavy)</span><span>Čas: 5 až 7 hodin</span></div>
+<h3>Co znamená řešit rovnici</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> rovnice je predikát <code>x =&gt; L(x) === P(x)</code>. Hledáš všechna \(x\), pro která vrátí <code>true</code>. Projít nekonečně mnoho čísel nejde, proto rovnici upravuješ.</p>
+<p class="warn"><b>Ekvivalentní úprava</b> množinu řešení nemění. Umocnění a násobení výrazem s neznámou ji změnit mohou, po nich je zkouška povinná.</p>
+</div>
+<h3>1. Soustavy a kvadratická rovnice</h3>
+<p>Rovnice \(ax+by=c\) je přímka. Soustava dvou rovnic hledá průsečík: jeden bod, žádný (rovnoběžky) nebo nekonečně mnoho (táž přímka). Tytéž tři případy řeší celá lineární algebra.</p>
+<div class="ex"><h4>Vyřeš \(2x+y=5\), \(x-y=1\)</h4>
+<ol><li>Sečti rovnice: \(3x=6\), tedy \(x=2\).</li>
+<li>Dosaď: \(2-y=1\).</li>
+<li class="res">\(x=2\), \(y=1\)</li></ol></div>
+\[ax^2+bx+c=0,\qquad D=b^2-4ac,\qquad x_{1,2}=\frac{-b\pm\sqrt D}{2a}\]
+<div class="df"><b>Viètovy vztahy.</b> \(x_1+x_2=-\frac ba\) a \(x_1x_2=\frac ca\). Rychlá kontrola kořenů bez dosazování.</div>
+<figure class="plot" data-x="-4..4" data-y="-3..6" data-param="c: -2..2 = -1" data-f="x^2+c | blue | \(x^2+c\); x^2 | gray | dash | \(x^2\)"><figcaption>Posouvej \(c\). Pro \(D&gt;0\) protíná parabola osu dvakrát, pro \(D=0\) se jí dotkne, pro \(D&lt;0\) ji neprotne a reálné kořeny nejsou.</figcaption></figure>
+<h3>2. Rovnice s odmocninou a absolutní hodnotou</h3>
+<div class="ex"><h4>Vyřeš \(\sqrt{x+5}=x-1\)</h4>
+<ol><li>Odmocnina je nezáporná, proto \(x-1\ge0\).</li>
+<li>Umocni: \(x+5=x^2-2x+1\), tedy \(x^2-3x-4=(x-4)(x+1)=0\).</li>
+<li>Zkouška: pro 4 je \(\sqrt9=3\), sedí. Pro \(-1\) je \(\sqrt4=2\), ale vpravo \(-2\).</li>
+<li class="res">\(K=\{4\}\)</li></ol></div>
+<p>U absolutních hodnot najdi body, ve kterých se vnitřek rovná nule. Rozdělí osu na intervaly a v každém platí jiný předpis, jako větve ve <code>switch</code>. Nech si jen řešení, která leží ve svém intervalu.</p>
+<div class="ex"><h4>Vyřeš \(|x-1|+|x+2|=5\)</h4>
+<ol><li>Nulové body: \(-2\) a \(1\).</li>
+<li>\(x&lt;-2\): \(-2x-1=5\), \(x=-3\), do intervalu patří.</li>
+<li>\(-2\le x&lt;1\): \(3=5\), řešení není.</li>
+<li>\(x\ge1\): \(2x+1=5\), \(x=2\), do intervalu patří.</li>
+<li class="res">\(K=\{-3,2\}\)</li></ol></div>
+<figure class="plot" data-x="-5..4" data-y="-0.5..8" data-f="abs(x-1)+abs(x+2) | blue | \(|x-1|+|x+2|\); 5 | red | dash | \(y=5\)" data-p="-3,5; 2,5"><figcaption>Součet vzdáleností od bodů \(1\) a \(-2\). Mezi nimi je stále 3.</figcaption></figure>
+<h3>3. Nerovnice</h3>
+<div class="df"><b>Obrácení znaku.</b> Při násobení nebo dělení záporným číslem se znak nerovnosti obrátí. Lomenou nerovnici proto nikdy nenásob jmenovatelem s neznámou, nevíš, jaké má znaménko.</div>
+<p>Metoda nulových bodů: vše na jednu stranu, upravit na součin nebo podíl, najít nuly čitatele i jmenovatele, udělat tabulku znamének.</p>
+<div class="ex"><h4>Vyřeš \(\frac{x+1}{x-2}\le0\)</h4>
+<ol><li>Nuly: \(x=-1\) v čitateli, \(x=2\) ve jmenovateli.</li>
+<li>Znaménko podílu na \((-\infty,-1)\), \((-1,2)\), \((2,\infty)\) je \(+,-,+\).</li>
+<li>Bod \(-1\) dává nulu, patří do řešení. Bod 2 nikdy.</li>
+<li class="res">\(K=\langle-1,2)\)</li></ol></div>
+<figure class="plot" data-x="-4..6" data-y="-4..4" data-f="(x+1)/(x-2) | blue | \(\frac{x+1}{x-2}\)" data-area="(x+1)/(x-2) | 0 | -1..1.99 | green" data-p="-1,0" data-v="2"><figcaption>Řešení je tam, kde je graf pod osou \(x\) nebo na ní.</figcaption></figure>
+<h3>4. Exponenciální a logaritmické rovnice</h3>
+<p>Exponenciální uprav na stejný základ nebo zlogaritmuj obě strany. U logaritmické začni podmínkou, že argument je kladný. Pravidla pro logaritmy jsou v kapitole o elementárních funkcích.</p>
+<div class="ex"><h4>Vyřeš \(\log_2(x+1)+\log_2(x-1)=3\)</h4>
+<ol><li>Podmínka: \(x&gt;1\).</li>
+<li>\(\log_2\big((x+1)(x-1)\big)=3\), tedy \(x^2-1=8\).</li>
+<li>\(x=\pm3\), podmínku splňuje jen kladné.</li>
+<li class="res">\(K=\{3\}\)</li></ol></div>
+<div class="thm"><h4>Věty k zapamatování</h4><ul><li>Po umocnění zkouška, vždy.</li>
+<li>Nula jmenovatele do řešení nepatří, nula čitatele u \(\le\) a \(\ge\) patří.</li>
+<li>\(|x|&lt;r\) je \(-r&lt;x&lt;r\), \(|x|&gt;r\) je \(x&lt;-r\) nebo \(x&gt;r\).</li></ul></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">Z nerovnice \(-2x&gt;6\) plyne</p>
+<label><input type="radio" value="a">\(x&gt;-3\)</label><label><input type="radio" value="b">\(x&lt;-3\)</label><label><input type="radio" value="c">\(x&lt;3\)</label>
+<p class="why">Dělíš záporným číslem, znak se obrátí.</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">Proč je u rovnice s odmocninou povinná zkouška?</p>
+<label><input type="radio" value="a">protože odmocnina může být záporná</label><label><input type="radio" value="b">protože to chtějí vyučující</label><label><input type="radio" value="c">protože umocnění může přidat řešení</label>
+<p class="why">\(a=b\Rightarrow a^2=b^2\), ale ne naopak: \((-2)^2=2^2\).</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Kvadratická rovnice má kořeny 2 a 3 a \(a=1\). Jaké jsou \(b\) a \(c\)?</p>
+<label><input type="radio" value="a">\(b=-5\), \(c=6\)</label><label><input type="radio" value="b">\(b=5\), \(c=6\)</label><label><input type="radio" value="c">\(b=-6\), \(c=5\)</label>
+<p class="why">Viète: součet je \(-b\), součin \(c\).</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Řešení \(\frac{x-1}{x+2}\ge0\) je</p>
+<label><input type="radio" value="a">\((-2,1\rangle\)</label><label><input type="radio" value="b">\((-\infty,-2)\cup\langle1,\infty)\)</label><label><input type="radio" value="c">\((-\infty,-2\rangle\cup\langle1,\infty)\)</label>
+<p class="why">Bod \(-2\) je nula jmenovatele, do řešení nikdy nepatří.</p></div>
+<div class="q" data-id="q5" data-a="c"><p class="qt">Rovnice \(|2x-1|=x+3\) má řešení</p>
+<label><input type="radio" value="a">jen 4</label><label><input type="radio" value="b">jen \(-\frac23\)</label><label><input type="radio" value="c">4 a \(-\frac23\)</label>
+<p class="why">\(2x-1=x+3\) dá 4, \(1-2x=x+3\) dá \(-\frac23\). Obě projdou zkouškou.</p></div>
+</div>
+<h3>Příklady</h3>
+<details><summary>Vyřeš \(2x^2-x-3=0\)</summary><div><p>\(D=1+24=25\), \(x_{1,2}=\frac{1\pm5}4\)</p><p class="res">\(x=\frac32\) nebo \(x=-1\)</p></div></details>
+<details><summary>Vyřeš \(|2x-3|&lt;5\)</summary><div><p>\(-5&lt;2x-3&lt;5\), tedy \(-2&lt;2x&lt;8\)</p><p class="res">\((-1,4)\)</p></div></details>
+<details><summary>Vyřeš \(\frac{x^2-4}x\ge0\)</summary><div><p>Nuly \(-2,0,2\), znaménka jsou \(-,+,-,+\).</p><p class="res">\(\langle-2,0)\cup\langle2,\infty)\)</p></div></details>
+<details><summary>Vyřeš \(\frac{x^2-9}{x-1}\le0\)</summary><div><p>Nuly \(-3,3\) a vyloučený bod 1, znaménka \(-,+,-,+\).</p><p class="res">\((-\infty,-3\rangle\cup(1,3\rangle\)</p></div></details>
+<details><summary>Vyřeš \(3^{2x}-4\cdot3^x+3=0\)</summary><div><p>Substituce \(t=3^x&gt;0\): \(t^2-4t+3=0\), \(t=1\) nebo \(t=3\).</p><p class="res">\(x=0\) nebo \(x=1\)</p></div></details>
+<details><summary>Vyřeš \(\sqrt{2x+3}=x\)</summary><div><p>\(x\ge0\), \(x^2-2x-3=(x-3)(x+1)=0\), záporný kořen vypadne.</p><p class="res">\(x=3\)</p></div></details>

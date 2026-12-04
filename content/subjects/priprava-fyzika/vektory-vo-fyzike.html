@@ -1,0 +1,55 @@
+<div class="chips"><span>Predpoklad: vektory a goniometria z matematiky</span><span>Použiješ v: Základné koncepty, Fyzika I</span><span>Čas: 2 až 3 hodiny</span></div>
+<h3>Prečo to potrebuješ</h3>
+<p>Operácie sú tie isté ako v matematike, pribudol význam. Väčšina úloh z mechaniky sa začína rovnako: nakresli sily a rozlož ich do zložiek.</p>
+<h3>1. Skalár a vektor</h3>
+<div class="df"><b>Skalár.</b> Stačí mu číslo a jednotka: hmotnosť, teplota, energia, čas.</div>
+<div class="df"><b>Vektor.</b> Má aj smer: sila, rýchlosť, zrýchlenie, hybnosť.</div>
+<div class="idea">
+<p><b>Programátorsky:</b> vektor je objekt so zložkami a súradnicovú sústavu si volíš ty. Dobre otočené osi úlohu zjednodušia tak ako dobre zvolená dátová štruktúra.</p>
+</div>
+<div class="ex"><h4>Loďka pláva 4 m/s kolmo na rieku, ktorá tečie 3 m/s</h4>
+<ol><li>Rýchlosti sú kolmé: \(\sqrt{4^2+3^2}\).</li>
+<li>Odchýlka od kolmého smeru: \(\operatorname{tg}\alpha=\frac34\).</li>
+<li class="res">5 m/s, \(36{,}9^\circ\) po prúde</li></ol></div>
+<h3>2. Rozklad na naklonenej rovine</h3>
+<p>Os \(x\) daj pozdĺž roviny, os \(y\) kolmo na ňu. Rozložiť treba len tiažovú silu, ostatné už ležia na osiach.</p>
+<figure class="drawing" data-n="naklonena-rovina"><figcaption>Tiažová sila má zložku pozdĺž roviny a zložku kolmo na ňu. Uhol roviny sa zopakuje medzi tiažou a kolmým smerom.</figcaption></figure>
+<div class="ex"><h4>Teleso s hmotnosťou 2 kg na rovine so sklonom \(30^\circ\)</h4>
+<ol><li>\(F_G=mg=2\cdot9{,}81=19{,}6\) N.</li>
+<li>Pozdĺž: \(F_G\sin30^\circ\). Kolmo: \(F_G\cos30^\circ\).</li>
+<li class="res">9,8 N a 17,0 N</li></ol></div>
+<p>Kontrola bez počítania: pri nulovom sklone musí byť zložka pozdĺž roviny nula. \(\sin0=0\), sedí.</p>
+<h3>3. Dva súčiny, dva významy</h3>
+<div class="scroll"><table><thead><tr><th>Súčin</th><th>Výsledok</th><th>Vo fyzike</th><th>Najväčší, keď</th></tr></thead><tbody>
+<tr><td>skalárny</td><td>číslo</td><td>práca \(W=Fs\cos\varphi\)</td><td>sila ide v smere pohybu</td></tr>
+<tr><td>vektorový</td><td>vektor</td><td>moment sily \(M=rF\sin\varphi\)</td><td>sila je kolmá na rameno</td></tr>
+</tbody></table></div>
+<div class="ex"><h4>Kufor ťaháš silou 50 N pod uhlom \(60^\circ\) desať metrov</h4>
+<ol><li>\(W=50\cdot10\cdot\cos60^\circ\).</li>
+<li class="res">250 J</li></ol></div>
+<div class="ex"><h4>Kľúč dlhý 0,3 m, sila 20 N, najprv kolmo a potom pod uhlom \(60^\circ\)</h4>
+<ol><li>Kolmo: \(0{,}3\cdot20\).</li>
+<li>Pod uhlom: \(0{,}3\cdot20\cdot\sin60^\circ\).</li>
+<li class="res">6 N·m a 5,2 N·m</li></ol></div>
+<div class="thm"><h4>Na zapamätanie</h4><ul><li>Zložka v smere osi je \(F\cos\alpha\), kde \(\alpha\) je uhol medzi silou a osou.</li>
+<li>Sila kolmá na pohyb prácu nekoná.</li>
+<li>Sila, ktorej priamka prechádza osou otáčania, neotáča.</li></ul></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="c"><p class="qt">Čo nie je vektor?</p>
+<label><input type="radio" value="a">hybnosť</label><label><input type="radio" value="b">zrýchlenie</label><label><input type="radio" value="c">energia</label>
+<p class="why">Energia smer nemá.</p></div>
+<div class="q" data-id="q2" data-a="a"><p class="qt">Zložka tiaže pozdĺž roviny so sklonom \(\alpha\) je</p>
+<label><input type="radio" value="a">\(mg\sin\alpha\)</label><label><input type="radio" value="b">\(mg\cos\alpha\)</label><label><input type="radio" value="c">\(mg\operatorname{tg}\alpha\)</label>
+<p class="why">Over krajný prípad: pri \(\alpha=0\) musí byť nula.</p></div>
+<div class="q" data-id="q3" data-a="b"><p class="qt">Dve sily 3 N a 4 N. Aká výslednica vyjsť nemôže?</p>
+<label><input type="radio" value="a">1 N</label><label><input type="radio" value="b">8 N</label><label><input type="radio" value="c">5 N</label>
+<p class="why">Najviac je to 7 N pri rovnakom smere, najmenej 1 N pri opačnom.</p></div>
+<div class="q" data-id="q4" data-a="c"><p class="qt">Normálová sila podložky pri posúvaní bedne po rovine koná prácu</p>
+<label><input type="radio" value="a">kladnú</label><label><input type="radio" value="b">zápornú</label><label><input type="radio" value="c">nulovú</label>
+<p class="why">Je kolmá na pohyb, \(\cos90^\circ=0\).</p></div>
+</div>
+<h3>Príklady</h3>
+<details><summary>Dve kolmé sily 6 N a 8 N</summary><div><p>\(\sqrt{36+64}\)</p><p class="res">10 N</p></div></details>
+<details><summary>Pri akom sklone je zložka pozdĺž roviny rovnaká ako kolmá?</summary><div><p>\(\sin\alpha=\cos\alpha\)</p><p class="res">\(45^\circ\)</p></div></details>
+<details><summary>Lampa s tiažou 40 N visí na dvoch lanách, každé je odklonené \(60^\circ\) od zvislice</summary><div><p>Zvislé zložky: \(2F\cos60^\circ=40\)</p><p class="res">\(F=40\) N. Čím vodorovnejšie laná, tým väčšia sila.</p></div></details>

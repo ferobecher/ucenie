@@ -1,0 +1,41 @@
+<div class="chips"><span>Prerequisite: basic algebra</span><span>Not directly in semester 1, secondary school revision</span><span>Time: 2 to 3 hours</span></div>
+<h3>What to check</h3>
+<p>Go through this chapter quickly. The Pythagorean theorem and similarity are everywhere though, those must be solid.</p>
+<h3>1. Triangle</h3>
+<div class="df"><b>Basics.</b> The angles add up to \(180^\circ\). The sum of two sides is larger than the third, otherwise the triangle does not exist.</div>
+<div class="df"><b>Area.</b> \(S=\frac12a\,v_a=\frac12ab\sin\gamma\). From three sides by Heron's formula \(S=\sqrt{s(s-a)(s-b)(s-c)}\), where \(s\) is half the perimeter.</div>
+<div class="df"><b>Pythagorean theorem.</b> \(c^2=a^2+b^2\) in a right triangle with hypotenuse \(c\). The distance between points is the same thing: <code>Math.hypot(dx, dy)</code>.</div>
+<p>The centroid is where the medians meet and divides them in the ratio 2 : 1, with the longer part at the vertex. The centre of the inscribed circle is on the angle bisectors, that of the circumscribed circle on the perpendicular bisectors of the sides.</p>
+<div class="ex"><h4>The area of a triangle with sides 5, 12, 13</h4>
+<ol><li>\(25+144=169\), it is a right triangle, area \(\frac{5\cdot12}2=30\).</li>
+<li>Check with Heron: \(s=15\), \(\sqrt{15\cdot10\cdot3\cdot2}=\sqrt{900}\).</li>
+<li class="res">30</li></ol></div>
+<h3>2. Similarity</h3>
+<div class="df"><b>Ratio \(k\).</b> Lengths are multiplied by \(k\), areas by \(k^2\), volumes by \(k^3\).</div>
+<div class="idea">
+<p><b>As a programmer:</b> scaling an image up twice gives four times as many pixels. The surface-to-volume ratio in materials changes in the same way: a small particle has a lot of surface for its volume, so it melts and reacts differently.</p>
+</div>
+<h3>3. Circle</h3>
+\[o=2\pi r,\qquad S=\pi r^2\]
+<div class="df"><b>Inscribed and central angle.</b> The central angle is twice the inscribed angle over the same arc. Over a diameter the inscribed angle is therefore a right angle, which is Thales's theorem.</div>
+<figure class="drawing" data-n="tales"><figcaption>On the left Thales's theorem. On the right the central angle, which is twice the inscribed one.</figcaption></figure>
+<p>The area of a parallelogram is \(a\,v_a\), of a trapezium \(\frac{(a+c)v}2\), of a rhombus \(\frac{ef}2\) from its diagonals.</p>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="c"><p class="qt">You double all the sides of a shape. Its area will be</p>
+<label><input type="radio" value="a">twice as large</label><label><input type="radio" value="b">three times as large</label><label><input type="radio" value="c">four times as large</label>
+<p class="why">The area grows with \(k^2\).</p></div>
+<div class="q" data-id="q2" data-a="a"><p class="qt">A right triangle has legs 6 and 8. The hypotenuse is</p>
+<label><input type="radio" value="a">10</label><label><input type="radio" value="b">14</label><label><input type="radio" value="c">\(\sqrt{28}\)</label>
+<p class="why">\(\sqrt{36+64}\).</p></div>
+<div class="q" data-id="q3" data-a="b"><p class="qt">The angle over the diameter of a circle is</p>
+<label><input type="radio" value="a">\(60^\circ\)</label><label><input type="radio" value="b">\(90^\circ\)</label><label><input type="radio" value="c">\(180^\circ\)</label>
+<p class="why">Half of the central angle \(180^\circ\).</p></div>
+<div class="q" data-id="q4" data-a="c"><p class="qt">A triangle with sides 2, 3, 6</p>
+<label><input type="radio" value="a">is a right triangle</label><label><input type="radio" value="b">is obtuse</label><label><input type="radio" value="c">does not exist</label>
+<p class="why">\(2+3&lt;6\).</p></div>
+</div>
+<h3>Exercises</h3>
+<details><summary>The altitude to the hypotenuse in a triangle with legs 6 and 8</summary><div><p>\(S=24=\frac{10v}2\)</p><p class="res">\(4.8\)</p></div></details>
+<details><summary>The area of an equilateral triangle with side \(a\)</summary><div><p>\(\frac12a^2\sin60^\circ\)</p><p class="res">\(\frac{\sqrt3}4a^2\)</p></div></details>
+<details><summary>Two similar triangles, \(k=3\), the smaller has 5 cm²</summary><div><p>\(9\cdot5\)</p><p class="res">45 cm²</p></div></details>

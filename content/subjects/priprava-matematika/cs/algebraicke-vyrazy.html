@@ -1,0 +1,81 @@
+<div class="chips"><span>Předpoklad: číselné obory, absolutní hodnota</span><span>Využiješ v: MA1 (limity, parciální zlomky), LA (Gaussova eliminace)</span><span>Čas: 6 až 8 hodin</span></div>
+<h3>Proč to potřebuješ</h3>
+<p>Úpravy nerozhodují, jestli metodu znáš, ale jestli ti vyjde správný výsledek. Při eliminaci i při integrování se nejvíc bodů ztratí ve třetím řádku úpravy zlomku. Je to jako psaní na klávesnici bez koukání.</p>
+<h3>1. Mocniny a odmocniny</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> \(a^n\) je cyklus násobení. Nula, záporná čísla a zlomky v exponentu jsou rozšíření, které zachová stará pravidla: \(a^0=1\), \(a^{-n}=\frac1{a^n}\), \(a^{1/n}=\sqrt[n]a\).</p>
+<p class="warn"><b>Kde pravidla končí:</b> \(\sqrt{ab}=\sqrt a\sqrt b\) platí jen pro \(a,b\ge0\) a \((a+b)^2\) není \(a^2+b^2\).</p>
+</div>
+\[a^ma^n=a^{m+n},\qquad\frac{a^m}{a^n}=a^{m-n},\qquad(a^m)^n=a^{mn},\qquad a^{m/n}=\sqrt[n]{a^m}\]
+<div class="df"><b>Odmocnina z druhé mocniny.</b> \(\sqrt{x^2}=|x|\), ne \(x\). Pro \(x=-3\) je \(\sqrt9=3\).</div>
+<div class="ex"><h4>Zjednoduš \(\frac{(4x^3)^{1/2}\cdot x^{-1}}{\sqrt[3]{8x^6}}\) pro \(x&gt;0\)</h4>
+<ol><li>Čitatel: \((4x^3)^{1/2}=2x^{3/2}\). Jmenovatel: \(\sqrt[3]{8x^6}=2x^2\).</li>
+<li>Exponenty: \(\frac32-1-2=-\frac32\).</li>
+<li class="res">\(x^{-3/2}=\frac1{x\sqrt x}\)</li></ol></div>
+<h3>2. Rozklad na součin</h3>
+<div class="idea">
+<p>Rozklad je refaktoring: výraz dělá totéž, ale je zapsaný jako součin jednoduchých částí. Součin se rovná nule právě tehdy, když je nulový některý činitel, takže z těžké rovnice dostaneš několik lehkých.</p>
+</div>
+<ol><li>Vytknutí společného činitele, vždy jako první.</li>
+<li>Vzorce.</li>
+<li>Kvadratický trojčlen přes kořeny: \(ax^2+bx+c=a(x-x_1)(x-x_2)\).</li>
+<li>Seskupení členů do dvojic.</li>
+<li>Hornerovo schéma u vyšších stupňů.</li></ol>
+\[a^2-b^2=(a-b)(a+b),\qquad(a\pm b)^2=a^2\pm2ab+b^2,\qquad a^3\pm b^3=(a\pm b)(a^2\mp ab+b^2)\]
+<div class="ex"><h4>Rozlož \(2x^3-8x\) a \(x^3-x^2-4x+4\)</h4>
+<ol><li>\(2x^3-8x=2x(x^2-4)\) a dál rozdíl čtverců.</li>
+<li>\(x^2(x-1)-4(x-1)=(x-1)(x^2-4)\).</li>
+<li class="res">\(2x(x-2)(x+2)\) a \((x-1)(x-2)(x+2)\)</li></ol></div>
+<h3>3. Polynomy a Hornerovo schéma</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> polynom je pole koeficientů. Horner ho vyhodnotí jedním průchodem a mezivýsledky jsou zároveň koeficienty podílu po dělení \((x-c)\). Poslední číslo je zbytek a rovná se \(p(c)\).</p>
+</div>
+<pre><code>const horner = (koef, c) =&gt; koef.reduce((acc, k) =&gt; acc * c + k, 0);
+horner([1, -6, 11, -6], 1); // 0, takže x = 1 je kořen</code></pre>
+<p>Pokud jsou koeficienty celé a vedoucí je 1, celočíselné kořeny hledej mezi děliteli absolutního členu.</p>
+<div class="ex"><h4>Rozlož \(x^3-6x^2+11x-6\)</h4>
+<ol><li>Zkus dělitele čísla 6. Pro \(c=1\) dá Horner postupně \(1,-5,6,0\).</li>
+<li>Zbytek je 0, podíl \(x^2-5x+6=(x-2)(x-3)\).</li>
+<li class="res">\((x-1)(x-2)(x-3)\)</li></ol></div>
+<figure class="plot" data-x="-0.5..4.5" data-y="-3..3" data-f="x^3-6x^2+11x-6 | blue | \(x^3-6x^2+11x-6\)" data-p="1,0; 2,0; 3,0"><figcaption>Kořeny jsou body, ve kterých graf protíná osu \(x\).</figcaption></figure>
+<div class="ex"><h4>Vyděl \((x^3+2x^2-5):(x-2)\)</h4>
+<ol><li>Chybějící člen doplň nulou: koeficienty \(1,2,0,-5\).</li>
+<li>Horner pro \(c=2\): \(1,4,8,11\).</li>
+<li class="res">\(x^2+4x+8+\frac{11}{x-2}\)</li></ol></div>
+<h3>4. Lomené výrazy a usměrňování</h3>
+<div class="df"><b>Podmínky.</b> Jmenovatel nesmí být nula. Podmínky si napiš na začátku a nech je u výsledku, i když po krácení už nejsou vidět.</div>
+<p>Krátit se smí jen činitel, nikdy sčítanec. Zlomek \(\frac{x+2}{x+3}\) krátit nejde.</p>
+<div class="ex"><h4>Zjednoduš \(\frac{x^2+x}x-\frac2{x-1}\)</h4>
+<ol><li>Podmínky: \(x\neq0\), \(x\neq1\).</li>
+<li>První zlomek je \(x+1\). Společný jmenovatel: \(\frac{(x+1)(x-1)-2}{x-1}\).</li>
+<li class="res">\(\frac{x^2-3}{x-1}\), \(x\neq0\), \(x\neq1\)</li></ol></div>
+<div class="ex"><h4>Usměrni \(\frac3{\sqrt5-\sqrt2}\)</h4>
+<ol><li>Rozšiř výrazem \(\sqrt5+\sqrt2\), ve jmenovateli vznikne rozdíl čtverců \(5-2=3\).</li>
+<li class="res">\(\sqrt5+\sqrt2\). Stejný trik přijde u limit s odmocninami.</li></ol></div>
+<div class="thm"><h4>Věty k zapamatování</h4><ul><li>\(\sqrt{x^2}=|x|\) a z \(x^2=9\) plyne \(x=3\) nebo \(x=-3\).</li>
+<li>Zbytek po dělení polynomu \(p\) dvojčlenem \((x-c)\) je \(p(c)\).</li>
+<li>Krácením se mění definiční obor: \(\frac{x^2-1}{x-1}=x+1\) jen pro \(x\neq1\).</li></ul></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">\(\sqrt{x^2}\) se rovná</p>
+<label><input type="radio" value="a">\(x\)</label><label><input type="radio" value="b">\(|x|\)</label><label><input type="radio" value="c">\(\pm x\)</label>
+<p class="why">Odmocnina je nezáporná. Pro záporné \(x\) je to \(-x\).</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">\((a^2)^3\) a \(a^{2^3}\) jsou</p>
+<label><input type="radio" value="a">obě \(a^6\)</label><label><input type="radio" value="b">obě \(a^8\)</label><label><input type="radio" value="c">\(a^6\) a \(a^8\)</label>
+<p class="why">Mocnina se vyhodnocuje zprava: \(a^{2^3}=a^{(2^3)}=a^8\).</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">\(a^3-b^3\) se rovná</p>
+<label><input type="radio" value="a">\((a-b)(a^2+ab+b^2)\)</label><label><input type="radio" value="b">\((a-b)(a^2-ab+b^2)\)</label><label><input type="radio" value="c">\((a-b)^3\)</label>
+<p class="why">Ve druhé závorce má prostřední člen opačné znaménko než první závorka.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">\(p(2)=0\). Co platí pro polynom \(p\)?</p>
+<label><input type="radio" value="a">lze ho vydělit \((x+2)\)</label><label><input type="radio" value="b">lze ho vydělit \((x-2)\)</label><label><input type="radio" value="c">má absolutní člen 2</label>
+<p class="why">Zbytek po dělení \((x-2)\) je \(p(2)=0\).</p></div>
+<div class="q" data-id="q5" data-a="c"><p class="qt">\(\frac{x^2-4}{x^2-4x+4}\) se po krácení rovná</p>
+<label><input type="radio" value="a">\(\frac{x+2}{x-2}\) pro všechna \(x\)</label><label><input type="radio" value="b">\(\frac1{4x}\) pro \(x\neq0\)</label><label><input type="radio" value="c">\(\frac{x+2}{x-2}\) pro \(x\neq2\)</label>
+<p class="why">\(\frac{(x-2)(x+2)}{(x-2)^2}\), jmenovatel je nulový v bodě 2.</p></div>
+</div>
+<h3>Příklady</h3>
+<details><summary>Rozlož \(x^3+2x^2-x-2\)</summary><div><p>\(x^2(x+2)-(x+2)=(x+2)(x^2-1)\)</p><p class="res">\((x+2)(x-1)(x+1)\)</p></div></details>
+<details><summary>Zjednoduš \(\frac{x^2-1}{x^2+x}\)</summary><div><p>Podmínky \(x\neq0\), \(x\neq-1\).</p><p>\(\frac{(x-1)(x+1)}{x(x+1)}\)</p><p class="res">\(\frac{x-1}x\), \(x\neq0\), \(x\neq-1\)</p></div></details>
+<details><summary>Usměrni \(\frac1{\sqrt5-\sqrt3}\)</summary><div><p>Rozšiř výrazem \(\sqrt5+\sqrt3\).</p><p class="res">\(\frac{\sqrt5+\sqrt3}2\)</p></div></details>
+<details><summary>Uprav \(\frac1{x-1}-\frac1{x+1}\)</summary><div><p>Společný jmenovatel \((x-1)(x+1)\), čitatel \(x+1-(x-1)=2\).</p><p class="res">\(\frac2{x^2-1}\), \(x\neq\pm1\)</p></div></details>
+<details><summary>Vyděl \((2x^3-3x^2+4):(x-1)\)</summary><div><p>Koeficienty \(2,-3,0,4\), Horner pro 1: \(2,-1,-1,3\).</p><p class="res">\(2x^2-x-1+\frac3{x-1}\)</p></div></details>

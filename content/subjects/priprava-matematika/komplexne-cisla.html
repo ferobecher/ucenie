@@ -1,0 +1,60 @@
+<div class="chips"><span>Predpoklad: jednotková kružnica, \(e^x\), kvadratická rovnica</span><span>Použiješ v: LA (vlastné čísla), kmity a vlny, funkcie komplexnej premennej</span><span>Čas: 4 až 5 hodín</span></div>
+<h3>Prečo to potrebuješ</h3>
+<p>Rovnica \(x^2+1=0\) v \(\mathbb R\) riešenie nemá. Pridáme číslo \(i\) s vlastnosťou \(i^2=-1\) a všetky ostatné pravidlá ostanú. Vlastné čísla matíc aj kmitanie potom vychádzajú prirodzene.</p>
+<h3>1. Algebraický tvar</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> komplexné číslo je typ <code>{ re, im }</code> s preťaženým násobením. Nič viac v ňom nie je.</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> komplexné čísla nemajú poradie. \(z_1&lt;z_2\) nedáva zmysel a zoradiť sa nedajú, porovnať môžeš len ich veľkosti.</p>
+</div>
+\[(a+bi)(c+di)=(ac-bd)+(ad+bc)i,\qquad\bar z=a-bi,\qquad z\bar z=a^2+b^2=|z|^2\]
+<div class="ex"><h4>Vydeľ \(\frac{3+2i}{1-i}\)</h4>
+<ol><li>Rozšír združeným číslom \(1+i\): \(\frac{(3+2i)(1+i)}{1+1}=\frac{3+5i-2}2\).</li>
+<li class="res">\(\frac12+\frac52i\)</li></ol></div>
+<h3>2. Rovina, veľkosť a uhol</h3>
+<p>Číslo \(a+bi\) je bod \([a,b]\). Jeho vzdialenosť od nuly je \(|z|=\sqrt{a^2+b^2}\), uhol od kladnej reálnej osi je argument \(\varphi\).</p>
+<figure class="drawing" data-n="gaussova-rovina"><figcaption>Vľavo číslo, jeho združené číslo, veľkosť a argument. Vpravo tri riešenia rovnice \(z^3=1\).</figcaption></figure>
+<div class="df"><b>Pozor na kvadrant.</b> \(\operatorname{arctg}\frac ba\) dá správny uhol len v prvom a štvrtom kvadrante. Pre \(-1-i\) vyjde \(\frac\pi4\), ale správne je \(\frac{5\pi}4\). V kóde preto <code>Math.atan2(b, a)</code>.</div>
+<h3>3. Goniometrický a exponenciálny tvar</h3>
+\[z=r(\cos\varphi+i\sin\varphi)=re^{i\varphi},\qquad z_1z_2=r_1r_2e^{i(\varphi_1+\varphi_2)},\qquad z^n=r^ne^{in\varphi}\]
+<div class="idea">
+<p><b>Násobenie je otočenie a zväčšenie.</b> Veľkosti sa násobia, uhly sčítajú. Násobenie číslom \(i\) je otočenie o \(90^\circ\), dve také otočenia dajú \(180^\circ\), teda násobenie \(-1\). Preto \(i^2=-1\).</p>
+</div>
+<div class="ex"><h4>Vypočítaj \((1+i)^8\)</h4>
+<ol><li>\(r=\sqrt2\), \(\varphi=\frac\pi4\).</li>
+<li>\((\sqrt2)^8e^{i\cdot2\pi}\).</li>
+<li class="res">16</li></ol></div>
+<div class="ex"><h4>Vypočítaj \((1+i\sqrt3)^5\)</h4>
+<ol><li>\(r=2\), \(\varphi=\frac\pi3\).</li>
+<li>\(32\left(\cos\frac{5\pi}3+i\sin\frac{5\pi}3\right)=32\left(\frac12-\frac{\sqrt3}2i\right)\).</li>
+<li class="res">\(16-16\sqrt3\,i\)</li></ol></div>
+<h3>4. Odmocniny</h3>
+<div class="df"><b>\(n\)-tá odmocnina.</b> Rovnica \(z^n=re^{i\varphi}\) má presne \(n\) riešení \(z_k=\sqrt[n]r\,e^{i\frac{\varphi+2k\pi}n}\), \(k=0,\dots,n-1\). Tvoria vrcholy pravidelného \(n\)-uholníka.</div>
+<p>Kvadratická rovnica so záporným diskriminantom má dva združené korene. Pre \(x^2+2x+5=0\) je \(D=-16\) a \(x_{1,2}=-1\pm2i\).</p>
+<h3>5. Prečo to používa fyzika</h3>
+<p>Kmitanie \(A\cos(\omega t+\varphi)\) je reálna časť \(Ae^{i(\omega t+\varphi)}\). Jedno číslo nesie amplitúdu aj fázu. Namiesto súčtových vzorcov sčítaš dve komplexné čísla a na konci vezmeš reálnu časť.</p>
+<div class="thm"><h4>Vety na zapamätanie</h4><ul><li>Eulerov vzorec: \(e^{i\varphi}=\cos\varphi+i\sin\varphi\), teda \(e^{i\pi}=-1\).</li>
+<li>Mocniny \(i\) sa opakujú po štyroch: \(i,-1,-i,1\).</li>
+<li>Argument nie je jednoznačný, \(\varphi\) a \(\varphi+2k\pi\) sú to isté číslo.</li></ul></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="c"><p class="qt">\(i^3\) je</p>
+<label><input type="radio" value="a">\(i\)</label><label><input type="radio" value="b">\(-1\)</label><label><input type="radio" value="c">\(-i\)</label>
+<p class="why">\(i^2\cdot i=-i\).</p></div>
+<div class="q" data-id="q2" data-a="b"><p class="qt">\(|3-4i|\) je</p>
+<label><input type="radio" value="a">\(-1\)</label><label><input type="radio" value="b">5</label><label><input type="radio" value="c">7</label>
+<p class="why">\(\sqrt{9+16}\), nie súčet zložiek.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Násobenie číslom \(i\)</p>
+<label><input type="radio" value="a">otočí o \(90^\circ\)</label><label><input type="radio" value="b">zväčší dvakrát</label><label><input type="radio" value="c">preklopí podľa osi</label>
+<p class="why">Veľkosť \(i\) je 1, argument \(\frac\pi2\).</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">\((3+2i)(1-4i)\) je</p>
+<label><input type="radio" value="a">\(3-8i\)</label><label><input type="radio" value="b">\(11-10i\)</label><label><input type="radio" value="c">\(-5-10i\)</label>
+<p class="why">\(3-12i+2i-8i^2\) a \(-8i^2=+8\).</p></div>
+<div class="q" data-id="q5" data-a="c"><p class="qt">Koľko riešení má v \(\mathbb C\) rovnica \(z^5=2\)?</p>
+<label><input type="radio" value="a">jedno</label><label><input type="radio" value="b">dve</label><label><input type="radio" value="c">päť</label>
+<p class="why">Ležia na kružnici s polomerom \(\sqrt[5]2\).</p></div>
+</div>
+<h3>Príklady</h3>
+<details><summary>Vypočítaj \(\frac1{2+i}\)</summary><div><p>\(\frac{2-i}{4+1}\)</p><p class="res">\(0{,}4-0{,}2i\)</p></div></details>
+<details><summary>Preveď \(-2+2i\) na exponenciálny tvar a umocni na štvrtú</summary><div><p>\(r=2\sqrt2\), druhý kvadrant, \(\varphi=\frac{3\pi}4\)</p><p>\((2\sqrt2)^4e^{3\pi i}=64\cdot(-1)\)</p><p class="res">\(-64\)</p></div></details>
+<details><summary>Nájdi všetky riešenia \(z^4=-16\)</summary><div><p>\(-16=16e^{i\pi}\), polomer 2, uhly \(\frac\pi4,\frac{3\pi}4,\frac{5\pi}4,\frac{7\pi}4\)</p><p class="res">\(\pm\sqrt2\pm\sqrt2\,i\), všetky štyri kombinácie</p></div></details>
+<details><summary>Vyrieš \(x^2-4x+13=0\)</summary><div><p>\(D=16-52=-36\)</p><p class="res">\(2\pm3i\)</p></div></details>

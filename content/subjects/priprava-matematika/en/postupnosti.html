@@ -1,0 +1,70 @@
+<div class="chips"><span>Prerequisite: function, mathematical induction</span><span>Used in: MA1 (limit of a sequence, Riemann integral)</span><span>Time: 4 to 6 hours</span></div>
+<h3>Why you need it</h3>
+<p>The limit of a sequence is an easier way into limits than the limit of a function, because the index jumps over whole numbers. Sums, in turn, are needed for the integral, which is a limit of sums.</p>
+<h3>1. Sequence</h3>
+<div class="idea">
+<p><b>As a programmer:</b> an infinite array with lazy evaluation. An explicit formula is a function <code>n =&gt; 1 / n</code>, a recursive one computes the next term from the previous one, like a generator.</p>
+</div>
+<div class="df"><b>Sequence.</b> A function whose domain is \(\mathbb N\). It can be increasing, decreasing, bounded. A convergent one approaches a single number, otherwise it is divergent.</div>
+<figure class="plot" data-x="0..12" data-y="-1.5..3" data-seq="(1+1/n)^n"><figcaption>The sequence \(\left(1+\frac1n\right)^n\) increases and approaches the number \(e\). Its graph consists of isolated points.</figcaption></figure>
+<div class="scroll"><table><thead><tr><th>\(a_n\)</th><th>First terms</th><th>Behaviour</th></tr></thead><tbody>
+<tr><td>\(\frac1n\)</td><td>\(1,\frac12,\frac13\)</td><td>converges to 0</td></tr>
+<tr><td>\((-1)^n\)</td><td>\(-1,1,-1\)</td><td>oscillates, diverges</td></tr>
+<tr><td>\(n^2\)</td><td>\(1,4,9\)</td><td>diverges to \(+\infty\)</td></tr>
+<tr><td>\(q^n\), \(|q|&lt;1\)</td><td>\(q,q^2,q^3\)</td><td>converges to 0</td></tr>
+</tbody></table></div>
+<h3>2. Arithmetic and geometric</h3>
+<div class="df"><b>Arithmetic.</b> A constant difference \(d\): \(a_n=a_1+(n-1)d\), \(s_n=\frac{n(a_1+a_n)}2\).</div>
+<div class="df"><b>Geometric.</b> A constant ratio \(q\): \(a_n=a_1q^{n-1}\), \(s_n=a_1\frac{q^n-1}{q-1}\) for \(q\neq1\).</div>
+<div class="df"><b>Infinite geometric series.</b> Only for \(|q|&lt;1\) does it have the sum \(\frac{a_1}{1-q}\).</div>
+<div class="idea">
+<p class="warn">A formula used outside its condition gives a meaningless number. For \(q=2\) it would give \(-a_1\), although the series grows to infinity. It is like reading past the end of an array.</p>
+</div>
+<div class="ex"><h4>Add up \(3+7+11+\dots+99\)</h4>
+<ol><li>\(d=4\), \(99=3+(n-1)\cdot4\), so \(n=25\).</li>
+<li>\(\frac{25\cdot(3+99)}2\).</li>
+<li class="res">1275</li></ol></div>
+<div class="ex"><h4>Why is \(0.\overline9=1\)?</h4>
+<ol><li>\(0.9+0.09+\dots\) is a geometric series with \(a_1=0.9\) and \(q=0.1\).</li>
+<li class="res">\(\frac{0.9}{1-0.1}=1\), exactly</li></ol></div>
+<h3>3. Sum</h3>
+<div class="idea">
+<p><b>As a programmer:</b> \(\sum_{i=1}^nf(i)\) is a <code>for</code> loop with an accumulator. You can take a constant out of the loop, split a sum into two loops, shift the index.</p>
+</div>
+\[\sum_{i=1}^nc=nc,\qquad\sum_{i=1}^ni=\frac{n(n+1)}2,\qquad\sum_{i=1}^ni^2=\frac{n(n+1)(2n+1)}6\]
+<div class="ex"><h4>Compute \(\sum_{i=1}^{10}(2i+3)\)</h4>
+<ol><li>\(2\sum i+\sum3=2\cdot55+10\cdot3\).</li>
+<li class="res">140</li></ol></div>
+<h3>4. Binomial theorem</h3>
+\[n!=1\cdot2\cdots n,\quad0!=1,\qquad\binom nk=\frac{n!}{k!\,(n-k)!},\qquad(a+b)^n=\sum_{k=0}^n\binom nka^{n-k}b^k\]
+<p>The coefficients are rows of Pascal's triangle: \(1\); \(1,1\); \(1,2,1\); \(1,3,3,1\); \(1,4,6,4,1\). Every number is the sum of the two above it.</p>
+<div class="ex"><h4>Expand \((x-2)^4\)</h4>
+<ol><li>The coefficients are \(1,4,6,4,1\), the powers of \(-2\) are \(1,-2,4,-8,16\).</li>
+<li class="res">\(x^4-8x^3+24x^2-32x+16\)</li></ol></div>
+<p>In MA1 you use the binomial theorem to derive \((x^n)'=nx^{n-1}\): in the expansion of \((x+h)^n\) all the terms with \(h^2\) and higher vanish.</p>
+<div class="thm"><h4>Statements to remember</h4><ul><li>You can sum a geometric series only for \(|q|&lt;1\).</li>
+<li>\(\binom nk=\binom n{n-k}\) and \(\binom n0=\binom nn=1\).</li>
+<li>Compound interest is a geometric sequence: \(K_n=K_0\left(1+\frac p{100}\right)^n\).</li></ul></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">An arithmetic sequence has \(a_1=3\), \(d=4\). What is \(a_{10}\)?</p>
+<label><input type="radio" value="a">43</label><label><input type="radio" value="b">39</label><label><input type="radio" value="c">40</label>
+<p class="why">\(3+9\cdot4\). There is one step fewer than there are terms.</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">According to the formula, the sum of the series \(2+4+8+\dots\) is \(-2\). What does it mean?</p>
+<label><input type="radio" value="a">the sum is \(-2\)</label><label><input type="radio" value="b">a sign error</label><label><input type="radio" value="c">the formula must not be used</label>
+<p class="why">It holds only for \(|q|&lt;1\), here \(q=2\).</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">The coefficient of \(x^2\) in \((x+1)^4\) is</p>
+<label><input type="radio" value="a">6</label><label><input type="radio" value="b">4</label><label><input type="radio" value="c">12</label>
+<p class="why">The row \(1,4,6,4,1\).</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">\(\sum_{i=1}^{5}3\) is</p>
+<label><input type="radio" value="a">3</label><label><input type="radio" value="b">15</label><label><input type="radio" value="c">45</label>
+<p class="why">The constant is added five times.</p></div>
+<div class="q" data-id="q5" data-a="c"><p class="qt">The sequence \((-1)^n\) is</p>
+<label><input type="radio" value="a">convergent</label><label><input type="radio" value="b">increasing</label><label><input type="radio" value="c">bounded and divergent</label>
+<p class="why">The values are only \(\pm1\), they do not approach a single number.</p></div>
+</div>
+<h3>Exercises</h3>
+<details><summary>Compute \(\sum_{k=1}^\infty\frac2{3^k}\)</summary><div><p>\(a_1=\frac23\), \(q=\frac13\)</p><p class="res">\(\frac{2/3}{2/3}=1\)</p></div></details>
+<details><summary>The coefficient of \(x^3\) in \((2x+1)^5\)</summary><div><p>\(\binom52(2x)^3=10\cdot8x^3\)</p><p class="res">80</p></div></details>
+<details><summary>A deposit of €10,000 at 4 % a year, 5 years</summary><div><p>\(10\,000\cdot1.04^5\)</p><p class="res">Approximately €12,166.53</p></div></details>
+<details><summary>Prove by induction the formula for \(\sum i^2\)</summary><div><p>Base: \(1=\frac{1\cdot2\cdot3}6\).</p><p>Step: \(\frac{n(n+1)(2n+1)}6+(n+1)^2=\frac{(n+1)(2n^2+7n+6)}6\)</p><p class="res">\(\frac{(n+1)(n+2)(2n+3)}6\), the formula for \(n+1\)</p></div></details>

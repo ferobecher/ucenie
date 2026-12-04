@@ -1,0 +1,61 @@
+<div class="chips"><span>Predpoklad: teplo, entalpia, derivácia</span><span>Použiješ v: NOM (4. prednáška, všetky fázové diagramy)</span><span>Čas: 3 až 4 hodiny</span></div>
+<h3>Prečo to potrebuješ</h3>
+<p>Bez tejto kapitoly vyzerajú fázové diagramy ako svojvoľné obrázky. S ňou sú mapou toho, ktorý stav je pri danej teplote a zložení energeticky najvýhodnejší.</p>
+<h3>1. Entropia</h3>
+<div class="idea">
+<p><b>Intuícia:</b> počet spôsobov, ktorými môžu byť častice rozmiestnené, aby zvonku všetko vyzeralo rovnako. Neporiadok nie je cieľ. Neporiadnych usporiadaní je len oveľa viac, preto v nich sústava takmer vždy skončí.</p>
+</div>
+<div class="df"><b>Entropia.</b> \(S=k\ln W\), kde \(W\) je počet mikroskopických usporiadaní a \(k=1{,}38\cdot10^{-23}\) J/K.</div>
+<div class="df"><b>Druhý termodynamický zákon.</b> Entropia izolovanej sústavy neklesá. Teplo samo neprejde z chladnejšieho telesa na teplejšie.</div>
+<figure class="drawing" data-n="entropia"><figcaption>Štyri častice v dvoch poloviciach nádoby. Všetky vľavo sa dajú usporiadať jedným spôsobom, dve a dve šiestimi.</figcaption></figure>
+<div class="ex"><h4>Aká je pravdepodobnosť, že všetkých 100 častíc je v ľavej polovici?</h4>
+<ol><li>Každá je vľavo s pravdepodobnosťou \(\frac12\): \(2^{-100}\).</li>
+<li class="res">Asi \(10^{-30}\). Zakázané to nie je, len to nikdy neuvidíš.</li></ol></div>
+<p>Kvapalina má vyššiu entropiu než kryštál a plyn ešte vyššiu. Zmes dvoch kovov má vyššiu entropiu než oddelené kovy, preto sa vôbec rozpúšťajú.</p>
+<h3>2. Gibbsova voľná energia</h3>
+\[G=H-TS\]
+<div class="df"><b>Samovoľný dej.</b> Pri stálej teplote a tlaku sa sústava mení tak, aby \(G\) kleslo. V rovnováhe je \(G\) najnižšie. V textoch o materiáloch sa volá aj voľná entalpia.</div>
+<p>Člen \(H\) chce silné väzby, teda kryštál. Člen \(-TS\) chce veľa usporiadaní, teda kvapalinu. Teplota rozhoduje, kto má väčšiu váhu.</p>
+<figure class="plot" data-x="0..10" data-y="-4..8" data-f="6-0.3*x | blue | kryštál; 8.5-0.8*x | red | tavenina" data-p="5,4.5 | topenie" data-v="5"><figcaption>Schéma: \(G\) kryštálu a taveniny v závislosti od teploty. Stabilná je vždy nižšia čiara, pretínajú sa v teplote topenia. Tavenina má vyššiu entropiu, preto klesá strmšie.</figcaption></figure>
+<div class="ex"><h4>Topenie ľadu: \(\Delta H=6010\) J/mol. Aké je \(\Delta S\) a čo sa stane pri \(-10\) °C a 10 °C?</h4>
+<ol><li>Pri 273,15 K sú obe fázy v rovnováhe: \(\Delta G=0\), teda \(\Delta S=\frac{\Delta H}T=22{,}0\) J/(mol·K).</li>
+<li>Pri 263 K: \(\Delta G=6010-263{,}15\cdot22{,}0\approx+220\) J/mol.</li>
+<li>Pri 283 K: \(\Delta G\approx-220\) J/mol.</li>
+<li class="res">Pri \(-10\) °C sa ľad netopí, pri 10 °C áno.</li></ol></div>
+<div class="df"><b>Rýchlosť.</b> \(\Delta G&lt;0\) hovorí, že dej môže prebehnúť, nie kedy. Diamant je pri izbovej teplote menej stabilný než grafit, a predsa vydrží. Taký stav sa volá metastabilný.</div>
+<h3>3. Fázy a Gibbsov zákon</h3>
+<div class="df"><b>Fáza a zložka.</b> Fáza je homogénna časť oddelená rozhraním (ľad, voda). Zložka je látka, z ktorej sústavu skladáš (H₂O, Fe, C).</div>
+\[v=n+2-f,\qquad\text{pri stálom tlaku }v=n+1-f\]
+<p>Počet stupňov voľnosti \(v\) hovorí, koľko podmienok môžeš meniť a fázy sa nezmenia. \(n\) je počet zložiek, \(f\) počet fáz.</p>
+<div class="ex"><h4>Topenie čistého kovu pri stálom tlaku</h4>
+<ol><li>Jedna zložka, dve fázy: \(v=1+1-2=0\).</li>
+<li class="res">Teplota sa meniť nemôže, kým sa všetko neroztopí. Odtiaľ prodleva na krivke.</li></ol></div>
+<h3>4. Prečo zárodok musí prerásť kritickú veľkosť</h3>
+<p>Keď v tavenine vznikne guľôčka kryštálu, objemom energiu získa a povrchom stratí:</p>
+\[\Delta G(r)=-\tfrac43\pi r^3\,|\Delta G_V|+4\pi r^2\gamma,\qquad r_{krit}=\frac{2\gamma}{|\Delta G_V|}\]
+<figure class="plot" data-x="0..5" data-y="-6..6" data-param="a: 0.8..2 = 1" data-f="3*x^2-a*x^3 | blue | \(\Delta G(r)\); 3*x^2 | gray | dash | povrch; 0-a*x^3 | red | dash | objem"><figcaption>Schéma, posuvník je podchladenie. Pod vrcholom sa zárodku oplatí rozpustiť, za ním rásť. Väčšie podchladenie posunie vrchol doľava a zníži ho.</figcaption></figure>
+<div class="ex"><h4>Kritický polomer pre \(\gamma=0{,}2\) J/m² a \(|\Delta G_V|=10^8\) J/m³</h4>
+<ol><li>\(\frac{2\cdot0{,}2}{10^8}\).</li>
+<li class="res">\(4\cdot10^{-9}\) m, teda 4 nm</li></ol></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">Samovoľný dej pri stálej teplote a tlaku má</p>
+<label><input type="radio" value="a">\(\Delta H&lt;0\)</label><label><input type="radio" value="b">\(\Delta G&lt;0\)</label><label><input type="radio" value="c">\(\Delta S&lt;0\)</label>
+<p class="why">Ľad sa pri izbovej teplote topí, hoci teplo prijíma.</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">Prečo sa látky pri vysokej teplote tavia?</p>
+<label><input type="radio" value="a">klesne entalpia</label><label><input type="radio" value="b">klesne entropia</label><label><input type="radio" value="c">člen \(TS\) prevládne</label>
+<p class="why">Kvapalina má vyššiu entropiu a teplota ju násobí.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Pri teplote topenia platí</p>
+<label><input type="radio" value="a">\(G\) oboch fáz je rovnaké</label><label><input type="radio" value="b">\(S\) oboch fáz je rovnaké</label><label><input type="radio" value="c">\(H\) oboch fáz je rovnaké</label>
+<p class="why">Obe fázy sú v rovnováhe, \(\Delta G=0\).</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Dve zložky, tri fázy, stály tlak. Stupňov voľnosti je</p>
+<label><input type="radio" value="a">1</label><label><input type="radio" value="b">0</label><label><input type="radio" value="c">2</label>
+<p class="why">\(2+1-3=0\), to je eutektická reakcia.</p></div>
+<div class="q" data-id="q5" data-a="c"><p class="qt">Zárodok menší než kritický</p>
+<label><input type="radio" value="a">rastie</label><label><input type="radio" value="b">ostáva</label><label><input type="radio" value="c">sa rozpustí</label>
+<p class="why">Rastom by \(G\) stúplo, rozpustením klesá.</p></div>
+</div>
+<h3>Príklady</h3>
+<details><summary>Odvoď \(r_{krit}\)</summary><div><p>\(\frac{d\Delta G}{dr}=-4\pi r^2|\Delta G_V|+8\pi r\gamma=0\)</p><p class="res">\(r=\frac{2\gamma}{|\Delta G_V|}\)</p></div></details>
+<details><summary>Reakcia má \(\Delta H=50\) kJ/mol a \(\Delta S=100\) J/(mol·K). Od akej teploty prebieha?</summary><div><p>\(T=\frac{50\,000}{100}\)</p><p class="res">Nad 500 K</p></div></details>
+<details><summary>Koľkými spôsobmi sa dá 6 častíc rozdeliť na 3 a 3?</summary><div><p>\(\binom63\)</p><p class="res">20, kým všetky vľavo len jedným</p></div></details>

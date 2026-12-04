@@ -21,7 +21,7 @@ export const sk = {
   footer: "Bez účtu sú výsledky aj poznámky len v tomto prehliadači. Zálohu výsledkov si stiahneš na stránke Progres.",
   notFound: { title: "Táto stránka neexistuje", text: "Kapitola sa mohla premenovať. Nájdeš ju v zozname predmetov.", open: "Otvoriť predmety" },
 
-  semester: (n: number) => `${n}. semester`,
+  semester: (n: number) => (n ? `${n}. semester` : "Príprava na štúdium"),
   semShort: (n: number) => `${n}. sem`,
   credits: (n: number) => pl(n, "kredit", "kredity", "kreditov"),
   doneOf: (a: number, n: number) => `Hotových ${a} z ${ofChapters(n)}`,
@@ -33,6 +33,7 @@ export const sk = {
     resume: "Pokračovať", start: "Začať",
     teaching: (sem: number, week: number, left: number) => `${sem}. semester, ${week}. týždeň. Do konca výučby ${days(left)}.`,
     exams: (sem: number, left: number) => `${sem}. semester, skúškové obdobie. Zostáva ${days(left)}.`,
+    beforeStart: (n: number) => `Pred 1. semestrom. Do začiatku výučby ${days(n)}.`,
     free: (sem: number) => `${sem}. semester, voľno medzi semestrami.`,
     readout: (a: number, n: number) => `${a} z ${ofChapters(n)} hotových`,
     noChaptersYet: "zatiaľ bez kapitol", noChapters: "bez kapitol",
@@ -45,6 +46,7 @@ export const sk = {
 
   plan: {
     lead: ["6 semestrov. Zoznam je podľa ", "študijného plánu 2025/2026 v Edisone", "; ak sa tvoj plán líši, platí Edison."],
+    preparation: "Opakovanie strednej školy, na ktorom stojí 1. semester. Nie je v študijnom pláne a nie je povinné. Poradie kapitol je v pláne prípravy pri matematike.",
     now: "práve teraz", optional: "Povinne voliteľné",
   },
 
@@ -66,6 +68,13 @@ export const sk = {
     have: (n: number) => `Máš ${n}, minimum je splnené.`, missing: (n: number) => `Chýba ${n}.`,
     enoughE: "Na známku E máš dosť bodov.", missingE: (n: number) => `Do 51 bodov na E chýba ${n}.`,
     attempts: (n: number, best: number) => `${pl(n, "pokus", "pokusy", "pokusov")} o test alebo skúšku, najlepší na ${best} %.`,
+  },
+
+  sources: {
+    title: "Z čoho je predmet spracovaný",
+    share: (own: number) => `Približne ${own} % obsahu je z týchto materiálov, ${100 - own} % je internet/AI. Je to odhad, pri každej kapitole je vlastný.`,
+    outlineOnly: "Zatiaľ je tu len osnova. Študijné materiály pribudnú s obsahom kapitol.",
+    page: (names: string, own: number) => `Zdroje: ${own ? `${names} asi ${own} %, internet/AI asi ${100 - own} %` : "internet/AI 100 %"}.`,
   },
 
   chapter: {

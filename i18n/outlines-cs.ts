@@ -2,6 +2,61 @@ import type { Outlines } from "./outlines";
 
 /** České osnovy. [názov, témy oddelené bodkočiarkou, poznámka]; počet tém musí sedieť so slovenskou osnovou. */
 export const cs: Outlines = {
+  "priprava-matematika": {
+    about: "Středoškolská matematika v rozsahu, se kterým počítá 1. semestr, i když to nikde nepíše. Každé téma začíná intuicí přes programování a končí příklady.",
+    chapters: {
+      "jazyk-matematiky": ["Jazyk matematiky", "výroky a implikace; kvantifikátory; množiny a číselné obory; matematická indukce", "Předpoklad pro MA1 a LA"],
+      "algebraicke-vyrazy": ["Algebraické výrazy", "mocniny a odmocniny; rozklad na součin; Hornerovo schéma; lomené výrazy", "Předpoklad pro MA1 a LA"],
+      "rovnice-nerovnice": ["Rovnice a nerovnice", "kvadratická rovnice; odmocniny a absolutní hodnota; nerovnice; exponenciální a logaritmické rovnice", "Předpoklad pro MA1 a LA"],
+      funkcia: ["Funkce jako pojem", "definiční obor; vlastnosti; inverzní a složená funkce; posouvání grafu", "Předpoklad pro MA1"],
+      "elementarne-funkcie": ["Elementární funkce", "parabola; lineární lomená funkce; exponenciála a logaritmus; hyperbolické funkce", "Předpoklad pro MA1"],
+      goniometria: ["Goniometrie", "jednotková kružnice; vzorce; goniometrické rovnice; cyklometrické funkce", "Předpoklad pro MA1 a fyziku"],
+      vektory: ["Vektory a analytická geometrie", "skalární a vektorový součin; přímka a rovina; kuželosečky; lineární kombinace", "Předpoklad pro LA a fyziku"],
+      postupnosti: ["Posloupnosti, sumy a binomická věta", "aritmetická a geometrická posloupnost; suma; binomická věta", "Předpoklad pro MA1"],
+      "komplexne-cisla": ["Komplexní čísla", "algebraický tvar; goniometrický a exponenciální tvar; odmocniny", "Předpoklad pro LA a kmity"],
+      "limity-derivacie-integraly": ["Limity, derivace a integrály", "limita; derivace; průběh funkce; integrál", "Představa před MA1"],
+      planimetria: ["Planimetrie", "trojúhelník; podobnost; kružnice", "Doplněk, nízká priorita"],
+      stereometria: ["Stereometrie", "objemy a povrchy; krychle v krystalu", "Doplněk, nízká priorita"],
+      "kombinatorika-statistika": ["Kombinatorika, pravděpodobnost a statistika", "výběry; pravděpodobnost; průměr a směrodatná odchylka", "Doplněk, nízká priorita"],
+    },
+    extras: {
+      "plan-pripravy": ["Plán přípravy", "Co kdy projít za 12 nebo za 4 týdny"],
+      "kontrolny-zoznam": ["Kontrolní seznam", "Co je třeba zvládnout bez pomoci do pěti minut"],
+      "suhrnny-test": ["Souhrnný test", "33 bodů, 90 minut, časovač"],
+      tahak: ["Tahák", "Celá středoškolská matematika na jedné straně"],
+    },
+  },
+  "priprava-fyzika": {
+    about: "Fyzika od nuly: jednotky, mechanika, termodynamika a měření. První kapitolu a termodynamiku projdi ještě před 1. semestrem, zbytek nejpozději před Fyzikou I.",
+    chapters: {
+      jednotky: ["Jednotky, rozměry a řády", "soustava SI; rozměrová analýza; řádový odhad", "Nejdřív tato"],
+      "vektory-vo-fyzike": ["Vektory ve fyzice", "rozklad sil; nakloněná rovina; práce a moment síly"],
+      kinematika: ["Kinematika", "rychlost a zrychlení; vrhy; pohyb po kružnici"],
+      dynamika: ["Dynamika a Newtonovy zákony", "Newtonovy zákony; druhy sil; silový diagram"],
+      "energia-hybnost": ["Energie a hybnost", "práce a energie; výkon a účinnost; srážky"],
+      "tuhe-teleso": ["Tuhé těleso a rotace", "moment síly a rovnováha; moment setrvačnosti; moment hybnosti"],
+      "teplo-a-plyn": ["Teplo a ideální plyn", "teplota; stavová rovnice; první termodynamický zákon; skupenské přeměny", "Předpoklad pro nauku o materiálu"],
+      "gibbsova-energia": ["Entropie a Gibbsova energie", "entropie; Gibbsova energie; fázové pravidlo; nukleace", "Předpoklad pro nauku o materiálu"],
+      meranie: ["Měření, chyby a nejistoty", "druhy chyb; opakované měření; zápis výsledku; šíření nejistot", "Předpoklad pro protokoly"],
+    },
+    extras: {
+      "kontrolny-zoznam": ["Kontrolní seznam", "Fyzika a chemie, co je třeba zvládnout bez pomoci"],
+      "velky-test": ["Velký test z fyziky", "20 otázek, vyhodnotí se naráz"],
+      tahak: ["Tahák", "Vzorce, jednotky a konstanty"],
+    },
+  },
+  "priprava-chemia": {
+    about: "Chemické minimum na 6 až 8 hodin: atom, vazba a látkové množství. Základy chemie jsou až ve 2. semestru, nauka o materiálu je však používá hned.",
+    chapters: {
+      atom: ["Atom a periodická tabulka", "stavba atomu; elektronový obal; periodická tabulka; elektronegativita", "Předpoklad pro nauku o materiálu"],
+      "chemicka-vazba": ["Chemická vazba", "kovová, iontová a kovalentní vazba; slabé síly; vazba a vlastnosti", "Nejdůležitější ze tří"],
+      "latkove-mnozstvo": ["Látkové množství a složení", "mol; hmotnostní a atomová procenta; tuhý roztok; chemická rovnice", "Předpoklad pro nauku o materiálu"],
+    },
+    extras: {
+      "velky-test": ["Velký test z chemie", "15 otázek, vyhodnotí se naráz"],
+      tahak: ["Tahák", "Vazby, vzorce a molární hmotnosti"],
+    },
+  },
   "linearna-algebra": {
     about: "Od násobení matic po vlastní čísla. Každá kapitola má intuici přes programování, teorii, řešený příklad, mini-test a příklady ze zápočtů a zkoušek.",
     chapters: {

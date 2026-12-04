@@ -1,0 +1,54 @@
+<div class="chips"><span>Prerequisite: energy, amount of substance</span><span>Used in: NOM (thermodynamics, cooling curves), Physics I</span><span>Time: 3 to 4 hours</span></div>
+<h3>Why you need it</h3>
+<p>You need this chapter and the next one already before semester 1, not before the second. Thermodynamics in materials science stands directly on them.</p>
+<h3>1. What temperature is</h3>
+<div class="idea">
+<p>Temperature is a measure of the average energy of the disordered motion of particles. In a crystal the atoms vibrate around their places, in a gas they fly.</p>
+<p class="warn">Heat and temperature are not the same. Temperature is a property of a body, heat is the energy that passes between two bodies.</p>
+</div>
+<div class="df"><b>Kelvin.</b> \(T=t+273.15\). Zero kelvins is the state with the lowest possible energy. Always put kelvins into formulas, for temperature differences it makes no difference.</div>
+<div class="df"><b>Mole.</b> \(6.022\cdot10^{23}\) particles, the Avogadro constant \(N_A\). Details are in chemistry.</div>
+<h3>2. Ideal gas</h3>
+\[pV=nRT,\qquad R=8.314\,\text{J}\,\text{mol}^{-1}\,\text K^{-1}\]
+<p>\(p\) is the pressure in pascals, \(V\) the volume in m³, \(n\) the amount of substance in moles and \(T\) the temperature in kelvins. We treat the particles as points that do not act on each other.</p>
+<div class="ex"><h4>The volume of 1 mol of gas at 0 °C and 101,325 Pa</h4>
+<ol><li>\(V=\frac{nRT}p=\frac{8.314\cdot273.15}{101\,325}\).</li>
+<li class="res">0.0224 m³, that is, 22.4 litres</li></ol></div>
+<div class="ex"><h4>A tyre is at 20 °C and 300 kPa. What is its pressure at 50 °C?</h4>
+<ol><li>The volume and the amount are constant: \(\frac{p_1}{T_1}=\frac{p_2}{T_2}\).</li>
+<li>\(300\cdot\frac{323}{293}\).</li>
+<li class="res">331 kPa. With degrees Celsius you would get a nonsensical 750 kPa.</li></ol></div>
+<figure class="plot" data-x="0.2..6" data-y="0..10" data-param="a: 1..10 = 4" data-f="a/x | blue | \(p=\frac{nRT}V\); 4/x | gray | dash | original temperature"><figcaption>Isotherms. The slider changes the temperature; at a higher one the pressure is higher for the same volume.</figcaption></figure>
+<h3>3. The first law of thermodynamics</h3>
+\[\Delta U=Q-W\]
+<p>The internal energy of a system grows by the heat received and falls by the work the system does. It is the law of conservation of energy with heat on the bill. At constant pressure \(W=p\,\Delta V\).</p>
+<div class="df"><b>Enthalpy.</b> \(H=U+pV\). At constant pressure the heat received equals \(\Delta H\). Pressure is constant in furnaces and in the laboratory, which is why materials science uses this quantity.</div>
+<h3>4. Heating and change of state</h3>
+\[Q=mc\,\Delta T,\qquad Q=mL\]
+<div class="ex"><h4>How much heat is needed to heat 2 kg of steel from 20 °C to 800 °C, \(c=460\) J/(kg·K)</h4>
+<ol><li>\(2\cdot460\cdot780\). We take the specific heat capacity as constant, in reality it grows with temperature.</li>
+<li class="res">About 718 kJ</li></ol></div>
+<div class="df"><b>Latent heat.</b> During melting and boiling the temperature does not change although you supply heat. It is spent on breaking bonds.</div>
+<figure class="drawing" data-n="ohrev"><figcaption>Heating of a pure substance. The horizontal sections are plateaus: two phases exist side by side. The cooling curve of a pure metal is the same thing backwards.</figcaption></figure>
+<div class="ex"><h4>You immerse 0.5 kg of steel at 200 °C in 2 kg of water at 20 °C</h4>
+<ol><li>The heat given off is the heat received: \(0.5\cdot460\cdot(200-t)=2\cdot4180\cdot(t-20)\).</li>
+<li class="res">\(t=24.8\) °C. Water has a large heat capacity, which is why it is used for quenching.</li></ol></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="c"><p class="qt">You raise the temperature of a gas from 20 °C to 40 °C at constant volume. The pressure grows</p>
+<label><input type="radio" value="a">twice</label><label><input type="radio" value="b">four times</label><label><input type="radio" value="c">by about 7 %</label>
+<p class="why">\(\frac{313}{293}=1.07\). Kelvins.</p></div>
+<div class="q" data-id="q2" data-a="b"><p class="qt">Water is boiling and you add power. The temperature of the water</p>
+<label><input type="radio" value="a">rises</label><label><input type="radio" value="b">does not change</label><label><input type="radio" value="c">falls</label>
+<p class="why">It evaporates faster, the boiling point stays the same.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">A gas received 500 J of heat and did 200 J of work. \(\Delta U\) is</p>
+<label><input type="radio" value="a">300 J</label><label><input type="radio" value="b">700 J</label><label><input type="radio" value="c">\(-300\) J</label>
+<p class="why">\(Q-W\).</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">What happens to the energy when ice melts at 0 °C?</p>
+<label><input type="radio" value="a">it raises the temperature</label><label><input type="radio" value="b">it loosens the bonds</label><label><input type="radio" value="c">it is lost</label>
+<p class="why">The kinetic energy of the particles does not change, their arrangement does.</p></div>
+</div>
+<h3>Exercises</h3>
+<details><summary>How many moles of air are there in a 50 m³ room at 20 °C and 101 kPa?</summary><div><p>\(\frac{101\,000\cdot50}{8.314\cdot293}\)</p><p class="res">About 2070 mol, that is, roughly 60 kg</p></div></details>
+<details><summary>How much heat melts 1 kg of ice at 0 °C, \(L=334\) kJ/kg? By how much would the same heat warm 1 kg of water?</summary><div><p>\(\frac{334}{4.18}\)</p><p class="res">334 kJ, by 80 °C</p></div></details>
+<details><summary>A gas expands by 10 litres at 100 kPa</summary><div><p>\(10^5\cdot0.01\)</p><p class="res">It does 1 kJ of work</p></div></details>

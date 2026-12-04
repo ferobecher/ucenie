@@ -19,6 +19,13 @@ const sk = {
   linear: "jednoduchý", branched: "rozvetvený", loose: "slabo zosieťovaný", network: "zosieťovaný", thermoplastic: "termoplast", elastomer: "elastomér", thermoset: "reaktoplast",
   particles: "častice", short: "krátke vlákna", long: "dlhé vlákna", fabric: "tkanina alebo vrstvy", liquid: "tav",
   eu: "eutektická", euoid: "eutektoidná", per: "peritektická", peroid: "peritektoidná", solid: "produkt je tuhý roztok", comp: "produkt je zlúčenina",
+  union: "zjednotenie", intersection: "prienik", difference: "rozdiel", signs: "znamienka v kvadrantoch", projection: "priemet u do smeru v", roots: "riešenia z³ = 1",
+  diameter: "priemer", normal: "normálová", friction: "trenie", velocity: "rýchlosť", centripetal: "zrýchlenie", elasticHit: "pružná zrážka",
+  inelasticHit: "nepružná zrážka", equilibrium: "rovnováha", temperature: "teplota", heat: "dodané teplo", solidState: "pevná látka", liquidState: "kvapalina",
+  gas: "plyn", melting: "topenie", boiling: "var", oneWay: "všetky vľavo: 1 spôsob", sixWays: "dve a dve: 6 spôsobov", precise: "presné",
+  imprecise: "nepresné", accurate: "správne", inaccurate: "nesprávne", sodium: "sodík", chlorine: "chlór", valence: "valenčné elektróny",
+  electronegativity: "elektronegativita rastie", metals: "kovy", semimetals: "polokovy", nonmetals: "nekovy", nobles: "vzácne plyny", metallic: "kovová",
+  ionic: "iónová", covalent: "kovalentná", weak: "slabé sily",
 };
 type Words = typeof sk;
 const cs: Words = {
@@ -39,6 +46,13 @@ const cs: Words = {
   linear: "jednoduchý", branched: "rozvětvený", loose: "slabě zesíťovaný", network: "zesíťovaný", thermoplastic: "termoplast", elastomer: "elastomer", thermoset: "reaktoplast",
   particles: "částice", short: "krátká vlákna", long: "dlouhá vlákna", fabric: "tkanina nebo vrstvy", liquid: "tav",
   eu: "eutektická", euoid: "eutektoidní", per: "peritektická", peroid: "peritektoidní", solid: "produkt je tuhý roztok", comp: "produkt je sloučenina",
+  union: "sjednocení", intersection: "průnik", difference: "rozdíl", signs: "znaménka v kvadrantech", projection: "průmět u do směru v", roots: "řešení z³ = 1",
+  diameter: "průměr", normal: "normálová", friction: "tření", velocity: "rychlost", centripetal: "zrychlení", elasticHit: "pružná srážka",
+  inelasticHit: "nepružná srážka", equilibrium: "rovnováha", temperature: "teplota", heat: "dodané teplo", solidState: "pevná látka", liquidState: "kapalina",
+  gas: "plyn", melting: "tání", boiling: "var", oneWay: "všechny vlevo: 1 způsob", sixWays: "dvě a dvě: 6 způsobů", precise: "přesné",
+  imprecise: "nepřesné", accurate: "správné", inaccurate: "nesprávné", sodium: "sodík", chlorine: "chlor", valence: "valenční elektrony",
+  electronegativity: "elektronegativita roste", metals: "kovy", semimetals: "polokovy", nonmetals: "nekovy", nobles: "vzácné plyny", metallic: "kovová",
+  ionic: "iontová", covalent: "kovalentní", weak: "slabé síly",
 };
 const en: Words = {
   G: "Gibbs energy G", position: "state of the system", stable: "stable", unstable: "unstable", metastable: "metastable",
@@ -58,6 +72,13 @@ const en: Words = {
   linear: "linear", branched: "branched", loose: "lightly cross-linked", network: "cross-linked", thermoplastic: "thermoplastic", elastomer: "elastomer", thermoset: "thermoset",
   particles: "particles", short: "short fibres", long: "long fibres", fabric: "fabric or layers", liquid: "L",
   eu: "eutectic", euoid: "eutectoid", per: "peritectic", peroid: "peritectoid", solid: "product is a solid solution", comp: "product is a compound",
+  union: "union", intersection: "intersection", difference: "difference", signs: "signs in the quadrants", projection: "projection of u onto v", roots: "solutions of z³ = 1",
+  diameter: "diameter", normal: "normal force", friction: "friction", velocity: "velocity", centripetal: "acceleration", elasticHit: "elastic collision",
+  inelasticHit: "inelastic collision", equilibrium: "equilibrium", temperature: "temperature", heat: "heat supplied", solidState: "solid", liquidState: "liquid",
+  gas: "gas", melting: "melting", boiling: "boiling", oneWay: "all on the left: 1 way", sixWays: "two and two: 6 ways", precise: "precise",
+  imprecise: "imprecise", accurate: "accurate", inaccurate: "inaccurate", sodium: "sodium", chlorine: "chlorine", valence: "valence electrons",
+  electronegativity: "electronegativity rises", metals: "metals", semimetals: "semimetals", nonmetals: "nonmetals", nobles: "noble gases", metallic: "metallic",
+  ionic: "ionic", covalent: "covalent", weak: "weak forces",
 };
 export const words: Record<Lang, Words> = { sk, cs, en };
 export type { Words };

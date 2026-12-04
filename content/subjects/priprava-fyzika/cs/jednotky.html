@@ -1,0 +1,71 @@
+<div class="chips"><span>Předpoklad: mocniny</span><span>Využiješ v: Základní koncepty, NOM, veškerá fyzika</span><span>Čas: 3 až 4 hodiny</span></div>
+<h3>Proč to potřebuješ</h3>
+<p>Za půl dne práce dostaneš kontrolu, která na zkoušce zachrání víc bodů než kterýkoli vzorec. Je to nejvýhodnější kapitola celé přípravy.</p>
+<h3>1. Rozměr jako typ</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> rozměrová analýza je statická typová kontrola pro fyziku. Když má vyjít energie a vyjde kg·m/s, máš chybu typu. Na čísla se ani nemusíš dívat, vzorec je špatně.</p>
+<p class="warn"><b>Kde analogie selhává:</b> správný rozměr ještě neznamená správný vzorec. Číselné konstanty jako \(\frac12\) nebo \(2\pi\) typ nemají a kontrola je neodhalí.</p>
+</div>
+<pre><code>type Rychlost   = m / s
+type Zrychleni  = m / s²
+type Sila       = kg · m / s²      // newton
+type Energie    = kg · m² / s²     // joule
+type Tlak       = kg / (m · s²)    // pascal</code></pre>
+<div class="df"><b>Základní jednotky SI.</b> metr, kilogram, sekunda, ampér, kelvin, mol, kandela. Všechny ostatní jsou z nich odvozené.</div>
+<div class="ex"><h4>Zkontroluj vzorec \(E_k=\frac12mv^2\)</h4>
+<ol><li>Vpravo: \(\text{kg}\cdot\left(\frac{\text m}{\text s}\right)^2=\frac{\text{kg}\cdot\text m^2}{\text s^2}\).</li>
+<li>Joule je newton krát metr: \(\frac{\text{kg}\cdot\text m}{\text s^2}\cdot\text m\).</li>
+<li class="res">Rozměry sedí.</li></ol></div>
+<div class="ex"><h4>Odhadni tvar vzorce pro periodu kyvadla</h4>
+<ol><li>Záviset může na délce \(l\) (m), tíhovém zrychlení \(g\) (m/s²) a hmotnosti \(m\) (kg).</li>
+<li>Sekundy dostaneš jediným způsobem: \(\sqrt{\frac lg}\). Hmotnost se nemá s čím vykrátit, proto v něm není.</li>
+<li class="res">\(T=\text{konstanta}\cdot\sqrt{\frac lg}\). Přesný výpočet dá konstantu \(2\pi\).</li></ol></div>
+<p>Sčítat lze jen veličiny se stejným rozměrem. Argument exponenciály, logaritmu a sinu musí být bez rozměru.</p>
+<h3>2. Předpony a vědecký zápis</h3>
+<div class="scroll"><table><thead><tr><th>Předpona</th><th>Značka</th><th>Násobek</th><th>Příklad</th></tr></thead><tbody>
+<tr><td>giga</td><td>G</td><td>\(10^9\)</td><td>modul pružnosti oceli asi 210 GPa</td></tr>
+<tr><td>mega</td><td>M</td><td>\(10^6\)</td><td>mez kluzu 300 MPa</td></tr>
+<tr><td>kilo</td><td>k</td><td>\(10^3\)</td><td>hustota železa 7870 kg/m³</td></tr>
+<tr><td>mili</td><td>m</td><td>\(10^{-3}\)</td><td>tloušťka plechu 2 mm</td></tr>
+<tr><td>mikro</td><td>µ</td><td>\(10^{-6}\)</td><td>velikost zrna 20 µm</td></tr>
+<tr><td>nano</td><td>n</td><td>\(10^{-9}\)</td><td>mřížkový parametr 0,287 nm</td></tr>
+</tbody></table></div>
+<div class="ex"><h4>Převeď 7,87 g/cm³, 72 km/h a 1 N/mm²</h4>
+<ol><li>\(\frac{7{,}87\cdot10^{-3}\,\text{kg}}{10^{-6}\,\text m^3}\).</li>
+<li>\(\frac{72\,000\,\text m}{3600\,\text s}\).</li>
+<li>\(\frac{1\,\text N}{10^{-6}\,\text m^2}\).</li>
+<li class="res">7870 kg/m³, 20 m/s, 1 MPa</li></ol></div>
+<div class="df"><b>Platné číslice.</b> Výsledek nemůže být přesnější než nejhorší vstupní hodnota. Z 2,5 a 3,14159 vyjde 7,9, ne 7,853975.</div>
+<h3>3. Řádový odhad</h3>
+<p>Odhad na jednu číslici a mocninu deseti řekne, jestli výsledek vůbec dává smysl.</p>
+<div class="ex"><h4>Kolik sekund má lidský život?</h4>
+<ol><li>Rok má \(365\cdot24\cdot3600\approx3\cdot10^7\) s.</li>
+<li>Osmdesát let: \(80\cdot3\cdot10^7\).</li>
+<li class="res">Asi \(2{,}5\cdot10^9\) s</li></ol></div>
+<div class="ex"><h4>Kolik atomů je v 1 cm³ železa?</h4>
+<ol><li>Hmotnost 7,87 g, mol železa váží 55,85 g, tedy 0,141 mol.</li>
+<li>\(0{,}141\cdot6{,}022\cdot10^{23}\).</li>
+<li class="res">Asi \(8{,}5\cdot10^{22}\) atomů</li></ol></div>
+<p>Ve starších knihách najdeš soustavu CGS s centimetrem, gramem a sekundou: 1 N = \(10^5\) dyn, 1 J = \(10^7\) erg.</p>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">Joule v základních jednotkách je</p>
+<label><input type="radio" value="a">kg·m/s²</label><label><input type="radio" value="b">kg·m²/s²</label><label><input type="radio" value="c">kg·m²/s³</label>
+<p class="why">Newton krát metr. Třetí možnost je watt.</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">Vyšel ti čas \(t=\frac{2h}g\). Je to možné?</p>
+<label><input type="radio" value="a">ano</label><label><input type="radio" value="b">ano, pokud je \(h\) v metrech</label><label><input type="radio" value="c">ne, vychází s²</label>
+<p class="why">\(\frac{\text m}{\text m/\text s^2}=\text s^2\). Chybí odmocnina.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">5 µm je</p>
+<label><input type="radio" value="a">\(5\cdot10^{-6}\) m</label><label><input type="radio" value="b">\(5\cdot10^{-9}\) m</label><label><input type="radio" value="c">\(5\cdot10^{-3}\) m</label>
+<p class="why">Mikro je miliontina.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Který výraz nemůže být správně? (\(t\) čas, \(\tau\) čas, \(v\) rychlost)</p>
+<label><input type="radio" value="a">\(e^{-t/\tau}\)</label><label><input type="radio" value="b">\(e^{-t}\)</label><label><input type="radio" value="c">\(v\cdot t\)</label>
+<p class="why">Exponent musí být bez rozměru.</p></div>
+<div class="q" data-id="q5" data-a="c"><p class="qt">300 MPa je</p>
+<label><input type="radio" value="a">300 N/m²</label><label><input type="radio" value="b">300 N/cm²</label><label><input type="radio" value="c">300 N/mm²</label>
+<p class="why">1 MPa = 1 N/mm², proto se ve zkouškách materiálů počítá v milimetrech.</p></div>
+</div>
+<h3>Příklady</h3>
+<details><summary>Rozměr gravitační konstanty ve vzorci \(F=G\frac{m_1m_2}{r^2}\)</summary><div><p>\(G=\frac{Fr^2}{m_1m_2}\)</p><p class="res">\(\text m^3\,\text{kg}^{-1}\,\text s^{-2}\)</p></div></details>
+<details><summary>Kolik váží 1 m² ocelového plechu tlustého 2 mm, hustota 7850 kg/m³?</summary><div><p>Objem \(1\cdot0{,}002\) m³</p><p class="res">15,7 kg</p></div></details>
+<details><summary>Kolik atomů je vedle sebe na šířce vlasu 70 µm, má-li atom 0,25 nm?</summary><div><p>\(\frac{7\cdot10^{-5}}{2{,}5\cdot10^{-10}}\)</p><p class="res">Asi 280 000</p></div></details>

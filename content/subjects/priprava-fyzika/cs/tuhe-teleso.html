@@ -1,0 +1,57 @@
+<div class="chips"><span>Předpoklad: síly, energie, vektorový součin</span><span>Využiješ v: Fyzika I, mechanické zkoušky</span><span>Čas: 3 až 4 hodiny</span></div>
+<h3>Proč to potřebuješ</h3>
+<p>Dosud byla tělesa body. Když má těleso rozměry, záleží i na tom, kde síla působí. Nové teorie je málo, rotace je překlad toho, co už znáš.</p>
+<h3>1. Moment síly a rovnováha</h3>
+<div class="df"><b>Moment síly.</b> \(M=rF\sin\varphi\), síla krát rameno. Rameno je kolmá vzdálenost přímky síly od osy.</div>
+<div class="df"><b>Rovnováha.</b> Součet sil je nula a součet momentů kolem libovolné osy je nula.</div>
+<div class="df"><b>Těžiště.</b> Bod, ve kterém se těleso chová, jako by tam měla tíha celé působiště. Pro body \(x_T=\frac{\sum m_ix_i}{\sum m_i}\).</div>
+<figure class="drawing" data-n="paka"><figcaption>Páka je v rovnováze, když jsou momenty na obou stranách stejné. Stejným pravidlem se počítají podíly fází v diagramech.</figcaption></figure>
+<div class="ex"><h4>Dítě 30 kg sedí 2 m od osy houpačky. Kam si má sednout dítě 40 kg?</h4>
+<ol><li>\(30\cdot2=40\cdot x\).</li>
+<li class="res">1,5 m od osy</li></ol></div>
+<div class="ex"><h4>Nosník dlouhý 5 m nese 100 N ve vzdálenosti 2 m od levé podpěry</h4>
+<ol><li>Momenty kolem levé podpěry: \(100\cdot2=F_P\cdot5\).</li>
+<li>Součet sil: \(F_L+F_P=100\).</li>
+<li class="res">Pravá podpěra 40 N, levá 60 N</li></ol></div>
+<p>Vhodná osa ušetří neznámou: síla, která osou prochází, v momentové rovnici není.</p>
+<h3>2. Rotace jako překlad</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> totéž rozhraní implementované pro jinou doménu. Když znáš posuvný pohyb, rotaci dostaneš záměnou písmen.</p>
+</div>
+<div class="scroll"><table><thead><tr><th>Posuvný pohyb</th><th>Rotace</th></tr></thead><tbody>
+<tr><td>dráha \(s\), rychlost \(v\)</td><td>úhel \(\varphi\), úhlová rychlost \(\omega\)</td></tr>
+<tr><td>hmotnost \(m\)</td><td>moment setrvačnosti \(J\)</td></tr>
+<tr><td>síla \(F=ma\)</td><td>moment síly \(M=J\varepsilon\)</td></tr>
+<tr><td>hybnost \(p=mv\)</td><td>moment hybnosti \(L=J\omega\)</td></tr>
+<tr><td>\(\frac12mv^2\)</td><td>\(\frac12J\omega^2\)</td></tr>
+</tbody></table></div>
+<div class="df"><b>Moment setrvačnosti.</b> \(J=\sum m_ir_i^2\). Záleží nejen na tom, kolik hmoty těleso má, ale i jak daleko je od osy.</div>
+<div class="scroll"><table><thead><tr><th>Těleso, osa přes střed</th><th>\(J\)</th></tr></thead><tbody>
+<tr><td>tenká obruč</td><td>\(mr^2\)</td></tr>
+<tr><td>plný válec, kotouč</td><td>\(\frac12mr^2\)</td></tr>
+<tr><td>plná koule</td><td>\(\frac25mr^2\)</td></tr>
+<tr><td>tyč délky \(l\), osa kolmo</td><td>\(\frac1{12}ml^2\)</td></tr>
+</tbody></table></div>
+<div class="ex"><h4>Plný válec se skutálí z výšky 1 m. Jakou má rychlost?</h4>
+<ol><li>\(mgh=\frac12mv^2+\frac12\cdot\frac12mr^2\cdot\frac{v^2}{r^2}=\frac34mv^2\).</li>
+<li class="res">\(v=\sqrt{\frac43gh}=3{,}6\) m/s. Bez rotace by to bylo 4,4 m/s, část energie je v otáčení.</li></ol></div>
+<div class="df"><b>Zachování momentu hybnosti.</b> Bez vnějšího momentu se \(J\omega\) nemění. Při piruetě stačí přitáhnout ruce, \(J\) klesne a \(\omega\) stoupne.</div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">Z kopce se kutálí obruč a plný válec. Vyhraje</p>
+<label><input type="radio" value="a">obruč</label><label><input type="radio" value="b">válec</label><label><input type="radio" value="c">doběhnou naráz</label>
+<p class="why">Obruč má větší \(J\), víc energie jde do rotace.</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">Při piruetě se zmenší \(J\) na polovinu. Úhlová rychlost bude</p>
+<label><input type="radio" value="a">poloviční</label><label><input type="radio" value="b">stejná</label><label><input type="radio" value="c">dvojnásobná</label>
+<p class="why">\(J\omega\) se zachová.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Síla prochází přímo osou otáčení. Její moment je</p>
+<label><input type="radio" value="a">nulový</label><label><input type="radio" value="b">největší</label><label><input type="radio" value="c">záporný</label>
+<p class="why">Rameno je nula.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Pro rovnováhu tuhého tělesa je třeba</p>
+<label><input type="radio" value="a">jen nulový součet sil</label><label><input type="radio" value="b">nulový součet sil i momentů</label><label><input type="radio" value="c">jen nulový součet momentů</label>
+<p class="why">Dvojice opačných sil má nulový součet, a přesto těleso otočí.</p></div>
+</div>
+<h3>Příklady</h3>
+<details><summary>Šroub je třeba dotáhnout momentem 60 N·m. Jaká síla stačí na klíči dlouhém 40 cm?</summary><div><p>\(\frac{60}{0{,}4}\)</p><p class="res">150 N</p></div></details>
+<details><summary>Těžiště bodů 1 kg v 0 m a 3 kg ve 4 m</summary><div><p>\(\frac{0+12}4\)</p><p class="res">3 m</p></div></details>
+<details><summary>Setrvačník, plný kotouč 10 kg s poloměrem 0,2 m, 3000 otáček za minutu</summary><div><p>\(J=0{,}2\) kg·m², \(\omega=314\) rad/s</p><p class="res">Energie asi 9,9 kJ</p></div></details>

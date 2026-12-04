@@ -1,0 +1,78 @@
+<div class="chips"><span>Prerequisite: functions, quadratic equation</span><span>Used in: MA1 (limits, integrals), physics (resolving forces, oscillations), LA (rotation)</span><span>Time: 8 to 10 hours</span></div>
+<h3>Why you need it</h3>
+<p>Trigonometry is almost everywhere: in MA1, in physics, in linear algebra, later in oscillations and waves. If you have time for just one extra chapter, pick this one.</p>
+<h3>1. Radians and the unit circle</h3>
+<div class="df"><b>Radian.</b> The length of an arc on a circle of radius 1. A full angle is \(2\pi\), so \(\pi\text{ rad}=180^\circ\). To convert degrees to radians, multiply by \(\frac\pi{180}\).</div>
+<div class="idea">
+<p><b>As a programmer:</b> the sine is not “opposite over hypotenuse” but a coordinate. A point on the circle is <code>{ x: Math.cos(t), y: Math.sin(t) }</code>. This works for every angle, including obtuse, negative and larger than a full turn.</p>
+<p class="warn"><code>Math.sin</code> works in radians, and the formula \((\sin x)'=\cos x\) holds only in them.</p>
+</div>
+<figure class="drawing" data-n="jednotkova-kruznica"><figcaption>The cosine is the \(x\)-coordinate and the sine the \(y\)-coordinate of a point on the unit circle. On the right are the signs in the quadrants.</figcaption></figure>
+<p>The picture shows at once: \(\sin^2x+\cos^2x=1\) (Pythagoras), both values lie between \(-1\) and 1, they repeat after a full turn, \(\sin(-x)=-\sin x\) and \(\cos(-x)=\cos x\).</p>
+<div class="scroll"><table><thead><tr><th>\(x\)</th><th>\(0\)</th><th>\(\frac\pi6\)</th><th>\(\frac\pi4\)</th><th>\(\frac\pi3\)</th><th>\(\frac\pi2\)</th></tr></thead><tbody>
+<tr><td>\(\sin x\)</td><td>\(0\)</td><td>\(\frac12\)</td><td>\(\frac{\sqrt2}2\)</td><td>\(\frac{\sqrt3}2\)</td><td>\(1\)</td></tr>
+<tr><td>\(\cos x\)</td><td>\(1\)</td><td>\(\frac{\sqrt3}2\)</td><td>\(\frac{\sqrt2}2\)</td><td>\(\frac12\)</td><td>\(0\)</td></tr>
+<tr><td>\(\operatorname{tan}x\)</td><td>\(0\)</td><td>\(\frac{\sqrt3}3\)</td><td>\(1\)</td><td>\(\sqrt3\)</td><td>undefined</td></tr>
+</tbody></table></div>
+<p>A memory aid: the sine of these angles is \(\frac{\sqrt0}2,\frac{\sqrt1}2,\frac{\sqrt2}2,\frac{\sqrt3}2,\frac{\sqrt4}2\), the cosine is the same backwards.</p>
+<div class="ex"><h4>Compute \(\cos\frac{5\pi}6\)</h4>
+<ol><li>The angle is in the second quadrant, \(\frac\pi6\) short of \(\pi\).</li>
+<li>The cosine is negative there.</li>
+<li class="res">\(-\frac{\sqrt3}2\)</li></ol></div>
+<h3>2. Graphs and oscillation</h3>
+<figure class="plot" data-x="-2*pi..2*pi" data-y="-3..3" data-pi="1" data-f="sin(x) | blue | \(\sin x\); cos(x) | red | \(\cos x\); tg(x) | gray | \(\operatorname{tan}x\)"><figcaption>\(\cos x\) is \(\sin x\) shifted by \(\frac\pi2\) to the left. \(\operatorname{tan}x\) has the period \(\pi\).</figcaption></figure>
+<div class="df"><b>Oscillation.</b> \(y=A\sin(\omega t+\varphi)\): \(A\) is the amplitude, \(\omega\) the angular frequency, the period is \(T=\frac{2\pi}\omega\) and \(\varphi\) is the phase shift.</div>
+<figure class="plot" data-x="-1..7" data-y="-3..3" data-param="a: 0.5..4 = 2" data-f="sin(x) | gray | dash | \(\sin t\); 2*sin(a*x+1) | blue | \(2\sin(\omega t+1)\)"><figcaption>The slider changes \(\omega\). The larger it is, the shorter the period.</figcaption></figure>
+<h3>3. Formulas</h3>
+<p>You only need to memorise the basic identity and the addition formulas, the rest takes half a minute to derive.</p>
+\[\sin(x\pm y)=\sin x\cos y\pm\cos x\sin y,\qquad\cos(x\pm y)=\cos x\cos y\mp\sin x\sin y\]
+\[\sin2x=2\sin x\cos x,\qquad\cos2x=\cos^2x-\sin^2x=1-2\sin^2x=2\cos^2x-1\]
+\[\sin^2x=\frac{1-\cos2x}2,\qquad\cos^2x=\frac{1+\cos2x}2\]
+<p>The last line is just the previous one rearranged, and without it you cannot integrate \(\sin^2x\) in MA1.</p>
+<h3>4. Trigonometric equations</h3>
+<ol><li>Rewrite it with a single function and substitute \(t\).</li>
+<li>For every \(t\) find all the angles within one period.</li>
+<li>Add the period, \(2k\pi\), for the tangent \(k\pi\).</li></ol>
+<div class="ex"><h4>Solve \(2\sin^2x-\sin x-1=0\) on \(\langle0,2\pi)\)</h4>
+<ol><li>\(2t^2-t-1=0\), \(D=9\), \(t=1\) or \(t=-\frac12\).</li>
+<li>\(\sin x=1\) gives \(\frac\pi2\).</li>
+<li>\(\sin x=-\frac12\) is in the third and fourth quadrant: \(\pi+\frac\pi6\) and \(2\pi-\frac\pi6\).</li>
+<li class="res">\(K=\left\{\frac\pi2,\frac{7\pi}6,\frac{11\pi}6\right\}\)</li></ol></div>
+<div class="df"><b>Two solutions.</b> For \(|c|&lt;1\) the equation \(\sin x=c\) has two solutions within one period, \(x_0\) and \(\pi-x_0\). A calculator returns only one.</div>
+<h3>5. Inverse trigonometric functions</h3>
+<p>The sine is not one-to-one, it has an inverse only after being restricted. That is why \(\arcsin\) returns only angles from \(\langle-\frac\pi2,\frac\pi2\rangle\), \(\arccos\) from \(\langle0,\pi\rangle\) and \(\operatorname{arctan}\) from \((-\frac\pi2,\frac\pi2)\).</p>
+<div class="ex"><h4>Compute \(\arcsin\left(\sin\frac{3\pi}4\right)\)</h4>
+<ol><li>\(\sin\frac{3\pi}4=\frac{\sqrt2}2\).</li>
+<li>The result must fall into \(\langle-\frac\pi2,\frac\pi2\rangle\).</li>
+<li class="res">\(\frac\pi4\), not \(\frac{3\pi}4\)</li></ol></div>
+<h3>6. Triangles and resolving a vector</h3>
+\[\frac a{\sin\alpha}=\frac b{\sin\beta}=\frac c{\sin\gamma},\qquad c^2=a^2+b^2-2ab\cos\gamma\]
+<p>The law of cosines is a generalised Pythagorean theorem; for \(\gamma=90^\circ\) the last term vanishes.</p>
+<div class="ex"><h4>Resolve the force \(F=10\,\text N\) acting at \(30^\circ\) to the horizontal</h4>
+<ol><li>\(F_x=F\cos\alpha=10\cdot\frac{\sqrt3}2\).</li>
+<li>\(F_y=F\sin\alpha=10\cdot\frac12\).</li>
+<li class="res">\(F_x\approx8.66\,\text N\), \(F_y=5\,\text N\)</li></ol></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">\(135^\circ\) in radians is</p>
+<label><input type="radio" value="a">\(\frac{2\pi}3\)</label><label><input type="radio" value="b">\(\frac{3\pi}4\)</label><label><input type="radio" value="c">\(\frac{5\pi}6\)</label>
+<p class="why">\(135\cdot\frac\pi{180}=\frac{3\pi}4\).</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">\(\sin(x+y)\) equals</p>
+<label><input type="radio" value="a">\(\sin x+\sin y\)</label><label><input type="radio" value="b">\(\sin x\cos y-\cos x\sin y\)</label><label><input type="radio" value="c">\(\sin x\cos y+\cos x\sin y\)</label>
+<p class="why">Trigonometric functions are not linear.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">\(\cos2x\) using only the sine is</p>
+<label><input type="radio" value="a">\(1-2\sin^2x\)</label><label><input type="radio" value="b">\(2\sin^2x-1\)</label><label><input type="radio" value="c">\(1-\sin^2x\)</label>
+<p class="why">\(\cos^2x-\sin^2x\) and \(\cos^2x=1-\sin^2x\).</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">How many solutions does \(\sin x=0.3\) have on \(\langle0,2\pi)\)?</p>
+<label><input type="radio" value="a">one</label><label><input type="radio" value="b">two</label><label><input type="radio" value="c">infinitely many</label>
+<p class="why">\(x_0\) and \(\pi-x_0\).</p></div>
+<div class="q" data-id="q5" data-a="c"><p class="qt">In which quadrant is the sine positive and the cosine negative?</p>
+<label><input type="radio" value="a">in the first</label><label><input type="radio" value="b">in the third</label><label><input type="radio" value="c">in the second</label>
+<p class="why">A point at the top left has a negative \(x\)-coordinate and a positive \(y\)-coordinate.</p></div>
+</div>
+<h3>Exercises</h3>
+<details><summary>Without a calculator: \(\sin\frac{4\pi}3\), \(\operatorname{tan}\frac{3\pi}4\), \(\arccos\left(-\frac12\right)\)</summary><div><p>Third quadrant with the angle \(\frac\pi3\), second quadrant with \(\frac\pi4\), angle from \(\langle0,\pi\rangle\).</p><p class="res">\(-\frac{\sqrt3}2\), \(-1\), \(\frac{2\pi}3\)</p></div></details>
+<details><summary>Solve \(\cos2x=\cos x\) on \(\langle0,2\pi)\)</summary><div><p>\(2t^2-t-1=0\), \(t=1\) or \(t=-\frac12\)</p><p class="res">\(x\in\left\{0,\frac{2\pi}3,\frac{4\pi}3\right\}\)</p></div></details>
+<details><summary>A triangle has \(a=5\), \(b=7\), \(\gamma=60^\circ\). Compute \(c\)</summary><div><p>\(c^2=25+49-2\cdot5\cdot7\cdot\frac12=39\)</p><p class="res">\(c=\sqrt{39}\approx6.24\)</p></div></details>
+<details><summary>Simplify \(\frac{\sin2x}{1+\cos2x}\)</summary><div><p>\(\frac{2\sin x\cos x}{2\cos^2x}\)</p><p class="res">\(\operatorname{tan}x\)</p></div></details>
+<details><summary>Solve \(2\cos^2x+\cos x-1=0\) on \(\langle0,2\pi)\)</summary><div><p>\(t=\frac12\) or \(t=-1\)</p><p class="res">\(x\in\left\{\frac\pi3,\pi,\frac{5\pi}3\right\}\)</p></div></details>

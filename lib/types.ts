@@ -29,16 +29,15 @@ export type SubjectContent = {
 
 export type Subject = {
   slug: string;
-  code: string;
   abbr: string;
   name: string;
-  credits: number;
-  finish: "zápočet" | "klasifikovaný zápočet" | "zápočet a skúška";
-  hours: string;
   optional?: boolean;
+  /** Údaje z Edisonu. Príprava pred štúdiom ich nemá. */
+  edison?: { code: string; credits: number; finish: "zápočet" | "klasifikovaný zápočet" | "zápočet a skúška"; hours: string };
 };
 
 export type Semester = {
+  /** 0 je príprava pred prvým semestrom. */
   n: number;
   subjects: Subject[];
   /** Výučba a skúškové, ak je známy harmonogram. */

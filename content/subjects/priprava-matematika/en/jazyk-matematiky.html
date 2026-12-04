@@ -1,0 +1,87 @@
+<div class="chips"><span>Prerequisite: none, this is where you start</span><span>Used in: MA1 (first classes, definition of a limit), LA (proofs)</span><span>Time: 4 to 6 hours</span></div>
+<h3>Why you need it</h3>
+<p>The first MA1 classes are exactly this: propositions, sets, induction. It is the grammar in which all the later definitions are written. If you do not know in what order the quantifiers apply, you cannot read the definition of a limit.</p>
+<h3>1. Propositions and connectives</h3>
+<div class="idea">
+<p><b>As a programmer:</b> a proposition is a <code>boolean</code>, connectives are operators. The sentence “\(x&gt;3\)” is not a proposition until you know \(x\). It is a function <code>x =&gt; x &gt; 3</code>, in mathematics a propositional function.</p>
+<p class="warn"><b>Where the analogy fails:</b> an implication is neither an <code>if</code> statement nor a cause. It is just the value of <code>!a || b</code>. “If \(2+2=5\), then the Moon is made of cheese” is a true proposition.</p>
+</div>
+<div class="scroll"><table><thead><tr><th>Connective</th><th>Notation</th><th>In JS</th><th>True when</th></tr></thead><tbody>
+<tr><td>negation</td><td>\(\neg A\)</td><td><code>!a</code></td><td>\(A\) does not hold</td></tr>
+<tr><td>conjunction (and)</td><td>\(A\land B\)</td><td><code>a &amp;&amp; b</code></td><td>both hold</td></tr>
+<tr><td>disjunction (or)</td><td>\(A\lor B\)</td><td><code>a || b</code></td><td>at least one holds</td></tr>
+<tr><td>implication</td><td>\(A\Rightarrow B\)</td><td><code>!a || b</code></td><td>it is not the case that \(A\) is true and \(B\) false</td></tr>
+<tr><td>equivalence</td><td>\(A\Leftrightarrow B\)</td><td><code>a === b</code></td><td>they have the same value</td></tr>
+</tbody></table></div>
+<div class="df"><b>Contrapositive.</b> For the implication \(A\Rightarrow B\) it is \(\neg B\Rightarrow\neg A\), and it means the same. The converse \(B\Rightarrow A\) is a different statement.</div>
+<div class="ex"><h4>Prove by the contrapositive: if \(n^2\) is even, then \(n\) is even too</h4>
+<ol><li>Contrapositive: if \(n\) is odd, then \(n^2\) is odd.</li>
+<li>\(n=2k+1\), so \(n^2=4k^2+4k+1=2(2k^2+2k)+1\).</li>
+<li class="res">That is an odd number. The contrapositive holds, so the original statement holds as well.</li></ol></div>
+<h3>2. Quantifiers</h3>
+<div class="idea">
+<p><b>As a programmer:</b> \(\forall x\in A:P(x)\) is <code>A.every(P)</code>, \(\exists x\in A:P(x)\) is <code>A.some(P)</code>. The order of quantifiers is the order of nested loops.</p>
+<p class="warn"><b>Where the analogy fails:</b> <code>every</code> needs a finite array. A statement about all real numbers has to be proved; a test on a thousand values proves nothing.</p>
+</div>
+<pre><code>// for every x there is a y: y may depend on x
+X.every(x =&gt; Y.some(y =&gt; P(x, y)))
+// there is one y for all x: a stronger statement
+Y.some(y =&gt; X.every(x =&gt; P(x, y)))</code></pre>
+<p>\(\forall x\in\mathbb R\;\exists y\in\mathbb R:y&gt;x\) is true, \(y=x+1\) is enough. \(\exists y\in\mathbb R\;\forall x\in\mathbb R:y&gt;x\) is false, there is no largest real number.</p>
+<div class="ex"><h4>Negate the sentence “Every student has passed at least one exam”</h4>
+<ol><li>Notation: \(\forall s\;\exists k:Z(s,k)\).</li>
+<li>Swap every quantifier and negate the inside: \(\exists s\;\forall k:\neg Z(s,k)\).</li>
+<li class="res">There is a student who has not passed any exam.</li></ol></div>
+<h3>3. Sets and intervals</h3>
+<div class="idea">
+<p><b>As a programmer:</b> a set is a <code>Set</code>, neither order nor repetition matters. \(x\in A\) is <code>A.has(x)</code>, an intersection is <code>filter</code>, the Cartesian product \(A\times B\) is two nested loops.</p>
+<p class="warn"><b>Where the analogy fails:</b> <code>Set</code> compares objects by reference, so two equal pairs are in it twice. In mathematics \(\{(1,2),(1,2)\}=\{(1,2)\}\).</p>
+</div>
+<figure class="drawing" data-n="mnoziny"><figcaption>Union, intersection and difference of two sets.</figcaption></figure>
+<div class="df"><b>Interval.</b> \(\langle a,b\rangle\) contains its end points, \((a,b)\) does not. Infinity always gets a round bracket. At VŠB you will also see the notation \([a,b]\), which means the same as \(\langle a,b\rangle\).</div>
+<div class="ex"><h4>For \(A=\langle-1,3)\) and \(B=(1,5\rangle\) find \(A\cap B\), \(A\cup B\) and \(A\setminus B\)</h4>
+<ol><li>Draw the number line. The common part is between 1 and 3; the number 1 is not in \(B\) and the number 3 is not in \(A\).</li>
+<li>The number 1 is in \(A\) and not in \(B\), so it stays in the difference.</li>
+<li class="res">\(A\cap B=(1,3)\), \(A\cup B=\langle-1,5\rangle\), \(A\setminus B=\langle-1,1\rangle\)</li></ol></div>
+<h3>4. Number sets and absolute value</h3>
+\[\mathbb N\subset\mathbb Z\subset\mathbb Q\subset\mathbb R\subset\mathbb C\]
+<p>Each further set was created because some operation did not work in the previous one: subtraction, division, the root of 2, the root of a negative number.</p>
+<div class="df"><b>Completeness.</b> Every non-empty set of real numbers that is bounded above has a supremum in \(\mathbb R\), that is, a least upper bound. In \(\mathbb Q\) this fails: \(\{q\in\mathbb Q:q^2&lt;2\}\) would need \(\sqrt2\).</div>
+<div class="df"><b>Absolute value.</b> \(|x|=x\) for \(x\ge0\) and \(|x|=-x\) for \(x&lt;0\). The number \(|x-a|\) is the distance of \(x\) from \(a\), so \(|x-a|&lt;r\) means \(x\in(a-r,a+r)\).</div>
+<figure class="plot" data-x="-4..7" data-y="-1..5" data-param="a: -2..4 = 2" data-f="abs(x-a) | blue | \(|x-a|\); 2 | red | dash | \(r=2\)"><figcaption>Move \(a\). Below the red line are exactly those \(x\) that are closer to \(a\) than 2. This is what a neighbourhood of a point looks like in the definition of a limit.</figcaption></figure>
+<h3>5. Mathematical induction</h3>
+<div class="idea">
+<p><b>As a programmer:</b> it is recursion. <b>The base</b> is the case where it stops, <b>the induction step</b> says that truth for \(n\) implies truth for \(n+1\).</p>
+<p class="warn">Without the base you can “prove” even a falsehood. The step only passes truth on, it does not create it.</p>
+</div>
+<div class="ex"><h4>Prove \(1+2+\dots+n=\frac{n(n+1)}2\)</h4>
+<ol><li>Base \(n=1\): left 1, right \(\frac{1\cdot2}2=1\).</li>
+<li>Step: suppose it holds for \(n\). Then \(\frac{n(n+1)}2+(n+1)=(n+1)\left(\frac n2+1\right)=\frac{(n+1)(n+2)}2\).</li>
+<li class="res">That is the formula for \(n+1\), so the statement holds for all \(n\in\mathbb N\).</li></ol></div>
+<div class="thm"><h4>Statements to remember</h4><ul><li>\(A\Rightarrow B\) is the same as \(\neg A\lor B\) and as \(\neg B\Rightarrow\neg A\).</li>
+<li>\(\neg(A\land B)\) is \(\neg A\lor\neg B\), \(\neg(A\lor B)\) is \(\neg A\land\neg B\), \(\neg(A\Rightarrow B)\) is \(A\land\neg B\).</li>
+<li>\(\neg\forall x:P(x)\) is \(\exists x:\neg P(x)\), \(\neg\exists x:P(x)\) is \(\forall x:\neg P(x)\).</li>
+<li>Triangle inequality: \(|a+b|\le|a|+|b|\).</li></ul></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="c"><p class="qt">When is the implication \(A\Rightarrow B\) false?</p>
+<label><input type="radio" value="a">when \(A\) does not hold</label><label><input type="radio" value="b">when neither \(A\) nor \(B\) holds</label><label><input type="radio" value="c">only when \(A\) holds and \(B\) does not</label>
+<p class="why">Anything follows from a falsehood. The only bad case is a true assumption and a false conclusion.</p></div>
+<div class="q" data-id="q2" data-a="b"><p class="qt">“If it is raining, the pavement is wet.” What follows from this?</p>
+<label><input type="radio" value="a">the pavement is wet, so it is raining</label><label><input type="radio" value="b">the pavement is not wet, so it is not raining</label><label><input type="radio" value="c">it is not raining, so the pavement is not wet</label>
+<p class="why">Only the contrapositive. Someone may have sprinkled the pavement.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">The negation of \(\forall x\in\mathbb R\;\exists y\in\mathbb R:y&gt;x\) is</p>
+<label><input type="radio" value="a">\(\exists x\;\forall y:y\le x\)</label><label><input type="radio" value="b">\(\forall x\;\exists y:y\le x\)</label><label><input type="radio" value="c">\(\exists x\;\forall y:y&lt;x\)</label>
+<p class="why">Both quantifiers swap and the opposite of \(y&gt;x\) is \(y\le x\).</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">\((A\cup B)'\) equals</p>
+<label><input type="radio" value="a">\(A'\cup B'\)</label><label><input type="radio" value="b">\(A'\cap B'\)</label><label><input type="radio" value="c">\(A\cap B\)</label>
+<p class="why">De Morgan's law: the complement of a union is the intersection of the complements.</p></div>
+<div class="q" data-id="q5" data-a="c"><p class="qt">The solution of the inequality \(|x-3|&lt;5\) is</p>
+<label><input type="radio" value="a">\((-5,5)\)</label><label><input type="radio" value="b">\((3,8)\)</label><label><input type="radio" value="c">\((-2,8)\)</label>
+<p class="why">The numbers less than 5 away from 3: from \(3-5\) to \(3+5\).</p></div>
+</div>
+<h3>Exercises</h3>
+<details><summary>\(A=\{1,2,3,4\}\), \(B=\{3,4,5\}\): find \(A\cup B\), \(A\cap B\), \(A\setminus B\) and the number of elements of \(A\times B\)</summary><div><p>The number of pairs is \(4\cdot3\).</p><p class="res">\(\{1,2,3,4,5\}\), \(\{3,4\}\), \(\{1,2\}\), 12 pairs</p></div></details>
+<details><summary>Check with a table that \(A\Rightarrow B\) is the same as \(\neg A\lor B\)</summary><div><p>Go through the four cases of the values \((A,B)\): \((1,1),(1,0),(0,1),(0,0)\).</p><p class="res">Both expressions give 1, 0, 1, 1 in turn.</p></div></details>
+<details><summary>Negate \(\forall\varepsilon&gt;0\;\exists\delta&gt;0\;\forall x:|x-a|&lt;\delta\Rightarrow|f(x)-L|&lt;\varepsilon\)</summary><div><p>Swap all three quantifiers. The negation of an implication is “the assumption holds and the conclusion does not”.</p><p class="res">\(\exists\varepsilon&gt;0\;\forall\delta&gt;0\;\exists x:|x-a|&lt;\delta\land|f(x)-L|\ge\varepsilon\)</p></div></details>
+<details><summary>Prove by induction that \(2^n&gt;n\) for every \(n\in\mathbb N\)</summary><div><p>Base: \(2^1=2&gt;1\).</p><p>Step: \(2^{n+1}=2\cdot2^n&gt;2n\ge n+1\), because \(n\ge1\).</p><p class="res">It holds for all \(n\in\mathbb N\).</p></div></details>

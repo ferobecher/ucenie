@@ -1,0 +1,60 @@
+<div class="chips"><span>Prerequisite: unit circle, \(e^x\), quadratic equation</span><span>Used in: LA (eigenvalues), oscillations and waves, functions of a complex variable</span><span>Time: 4 to 5 hours</span></div>
+<h3>Why you need it</h3>
+<p>The equation \(x^2+1=0\) has no solution in \(\mathbb R\). We add a number \(i\) with the property \(i^2=-1\) and all the other rules stay. Eigenvalues of matrices and oscillations then come out naturally.</p>
+<h3>1. Algebraic form</h3>
+<div class="idea">
+<p><b>As a programmer:</b> a complex number is a type <code>{ re, im }</code> with overloaded multiplication. There is nothing more to it.</p>
+<p class="warn"><b>Where the analogy fails:</b> complex numbers have no order. \(z_1&lt;z_2\) makes no sense and they cannot be sorted, you can only compare their magnitudes.</p>
+</div>
+\[(a+bi)(c+di)=(ac-bd)+(ad+bc)i,\qquad\bar z=a-bi,\qquad z\bar z=a^2+b^2=|z|^2\]
+<div class="ex"><h4>Divide \(\frac{3+2i}{1-i}\)</h4>
+<ol><li>Multiply top and bottom by the conjugate \(1+i\): \(\frac{(3+2i)(1+i)}{1+1}=\frac{3+5i-2}2\).</li>
+<li class="res">\(\frac12+\frac52i\)</li></ol></div>
+<h3>2. Plane, magnitude and angle</h3>
+<p>The number \(a+bi\) is the point \([a,b]\). Its distance from zero is \(|z|=\sqrt{a^2+b^2}\), the angle from the positive real axis is the argument \(\varphi\).</p>
+<figure class="drawing" data-n="gaussova-rovina"><figcaption>On the left a number, its conjugate, the magnitude and the argument. On the right the three solutions of \(z^3=1\).</figcaption></figure>
+<div class="df"><b>Mind the quadrant.</b> \(\operatorname{arctan}\frac ba\) gives the right angle only in the first and fourth quadrant. For \(-1-i\) it gives \(\frac\pi4\), but the right value is \(\frac{5\pi}4\). That is why code uses <code>Math.atan2(b, a)</code>.</div>
+<h3>3. Trigonometric and exponential form</h3>
+\[z=r(\cos\varphi+i\sin\varphi)=re^{i\varphi},\qquad z_1z_2=r_1r_2e^{i(\varphi_1+\varphi_2)},\qquad z^n=r^ne^{in\varphi}\]
+<div class="idea">
+<p><b>Multiplication is a rotation and a scaling.</b> Magnitudes multiply, angles add. Multiplying by \(i\) is a rotation by \(90^\circ\); two such rotations give \(180^\circ\), that is, multiplication by \(-1\). Hence \(i^2=-1\).</p>
+</div>
+<div class="ex"><h4>Compute \((1+i)^8\)</h4>
+<ol><li>\(r=\sqrt2\), \(\varphi=\frac\pi4\).</li>
+<li>\((\sqrt2)^8e^{i\cdot2\pi}\).</li>
+<li class="res">16</li></ol></div>
+<div class="ex"><h4>Compute \((1+i\sqrt3)^5\)</h4>
+<ol><li>\(r=2\), \(\varphi=\frac\pi3\).</li>
+<li>\(32\left(\cos\frac{5\pi}3+i\sin\frac{5\pi}3\right)=32\left(\frac12-\frac{\sqrt3}2i\right)\).</li>
+<li class="res">\(16-16\sqrt3\,i\)</li></ol></div>
+<h3>4. Roots</h3>
+<div class="df"><b>The \(n\)-th root.</b> The equation \(z^n=re^{i\varphi}\) has exactly \(n\) solutions \(z_k=\sqrt[n]r\,e^{i\frac{\varphi+2k\pi}n}\), \(k=0,\dots,n-1\). They are the vertices of a regular \(n\)-gon.</div>
+<p>A quadratic equation with a negative discriminant has two conjugate roots. For \(x^2+2x+5=0\) we have \(D=-16\) and \(x_{1,2}=-1\pm2i\).</p>
+<h3>5. Why physics uses it</h3>
+<p>The oscillation \(A\cos(\omega t+\varphi)\) is the real part of \(Ae^{i(\omega t+\varphi)}\). One number carries both the amplitude and the phase. Instead of the addition formulas you add two complex numbers and take the real part at the end.</p>
+<div class="thm"><h4>Statements to remember</h4><ul><li>Euler's formula: \(e^{i\varphi}=\cos\varphi+i\sin\varphi\), so \(e^{i\pi}=-1\).</li>
+<li>The powers of \(i\) repeat after four: \(i,-1,-i,1\).</li>
+<li>The argument is not unique, \(\varphi\) and \(\varphi+2k\pi\) are the same number.</li></ul></div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="c"><p class="qt">\(i^3\) is</p>
+<label><input type="radio" value="a">\(i\)</label><label><input type="radio" value="b">\(-1\)</label><label><input type="radio" value="c">\(-i\)</label>
+<p class="why">\(i^2\cdot i=-i\).</p></div>
+<div class="q" data-id="q2" data-a="b"><p class="qt">\(|3-4i|\) is</p>
+<label><input type="radio" value="a">\(-1\)</label><label><input type="radio" value="b">5</label><label><input type="radio" value="c">7</label>
+<p class="why">\(\sqrt{9+16}\), not the sum of the components.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Multiplying by \(i\)</p>
+<label><input type="radio" value="a">rotates by \(90^\circ\)</label><label><input type="radio" value="b">doubles the size</label><label><input type="radio" value="c">reflects in the axis</label>
+<p class="why">The magnitude of \(i\) is 1, the argument \(\frac\pi2\).</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">\((3+2i)(1-4i)\) is</p>
+<label><input type="radio" value="a">\(3-8i\)</label><label><input type="radio" value="b">\(11-10i\)</label><label><input type="radio" value="c">\(-5-10i\)</label>
+<p class="why">\(3-12i+2i-8i^2\) and \(-8i^2=+8\).</p></div>
+<div class="q" data-id="q5" data-a="c"><p class="qt">How many solutions does \(z^5=2\) have in \(\mathbb C\)?</p>
+<label><input type="radio" value="a">one</label><label><input type="radio" value="b">two</label><label><input type="radio" value="c">five</label>
+<p class="why">They lie on a circle of radius \(\sqrt[5]2\).</p></div>
+</div>
+<h3>Exercises</h3>
+<details><summary>Compute \(\frac1{2+i}\)</summary><div><p>\(\frac{2-i}{4+1}\)</p><p class="res">\(0.4-0.2i\)</p></div></details>
+<details><summary>Convert \(-2+2i\) to the exponential form and raise it to the fourth power</summary><div><p>\(r=2\sqrt2\), second quadrant, \(\varphi=\frac{3\pi}4\)</p><p>\((2\sqrt2)^4e^{3\pi i}=64\cdot(-1)\)</p><p class="res">\(-64\)</p></div></details>
+<details><summary>Find all solutions of \(z^4=-16\)</summary><div><p>\(-16=16e^{i\pi}\), radius 2, angles \(\frac\pi4,\frac{3\pi}4,\frac{5\pi}4,\frac{7\pi}4\)</p><p class="res">\(\pm\sqrt2\pm\sqrt2\,i\), all four combinations</p></div></details>
+<details><summary>Solve \(x^2-4x+13=0\)</summary><div><p>\(D=16-52=-36\)</p><p class="res">\(2\pm3i\)</p></div></details>
