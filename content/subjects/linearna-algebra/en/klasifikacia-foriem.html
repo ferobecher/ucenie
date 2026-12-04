@@ -1,0 +1,45 @@
+<div class="chips"><span>Courses: LA, MA2 (extrema of functions of several variables), optimisation</span><span>Prerequisite: T8, T11 (determinants of minors)</span></div>
+
+<h3>Overview</h3>
+<p>Classifying a QF means finding the sign of \(Q(x)\) for all \(x\neq o\). Two methods: <b>Sylvester's criterion</b> (leading principal minors) and <b>diagonalisation by congruence</b> (completing the square / symmetric elimination).</p>
+
+<h3>Intuition</h3>
+<div class="idea">
+<p><b>In programming terms:</b> it is an invariant of the type “for every \(x\neq o\): \(Q(x)>0\)”, that is <code>all(x =&gt; Q(x) &gt; 0)</code>. You cannot test all \(x\), so you need a theorem. Sylvester is a test on the “prefixes” of the matrix: the determinants of the upper left submatrices \(1\times1,2\times2,\dots\)</p>
+<p><b>Geometry:</b> a positive definite QF is a bowl (minimum), an indefinite one is a saddle (a Pringles crisp).</p>
+<p class="warn"><b>Where the analogy fails:</b> Sylvester reliably decides only PD and ND. If some minor is 0, the criterion does not decide and you have to diagonalise.</p>
+</div>
+
+<h3>Theory</h3>
+<div class="df"><b>Types:</b> positive definite (PD): \(Q(x)>0\); positive semidefinite (PSD): \(Q(x)\ge0\) and not PD; negative (semi)definite analogously; indefinite: takes both positive and negative values.</div>
+<div class="df"><b>Sylvester's criterion</b> (\(D_k\) = the determinant of the upper left \(k\times k\) submatrix of the symmetric matrix):<br>PD \(\iff D_1>0,D_2>0,\dots,D_n>0\).<br>ND \(\iff D_1<0,D_2>0,D_3<0,\dots\) (signs alternate, starting with minus).</div>
+<div class="thm"><h4>Theorems to remember</h4><ul>
+<li>If all \(D_k\neq0\) and it is neither the PD nor the ND pattern → <b>indefinite</b>. E.g. \(D_2<0\) always means indefinite.</li>
+<li>After diagonalisation by congruence \(Q=d_1y_1^2+\dots+d_ny_n^2\): all \(d_i>0\) PD; \(\ge0\) with a zero PSD; different signs indefinite.</li>
+<li><b>Sylvester's law of inertia:</b> the number of positive, negative and zero \(d_i\) does not depend on how you diagonalise.</li>
+<li>Shortcut: the signs of the eigenvalues of the symmetric matrix tell you the same (T12).</li>
+</ul></div>
+
+<h3>Worked example</h3>
+<div class="ex"><h4>\(Q=2x_1^2+2x_2^2+2x_3^2+2x_1x_2+2x_2x_3\)</h4>
+<ol><li>Matrix \(\begin{pmatrix}2&1&0\\1&2&1\\0&1&2\end{pmatrix}\).</li>
+<li>\(D_1=2>0\), \(D_2=4-1=3>0\), \(D_3=2(4-1)-1(2-0)+0=4>0\).</li>
+<li class="res">Positive definite.</li></ol>
+<h4>Completing the square: \(Q=x^2+4xy+5y^2\)</h4>
+<p>\(=(x+2y)^2-4y^2+5y^2=(x+2y)^2+y^2\). The substitution \(u=x+2y,\;v=y\) is regular: \(Q=u^2+v^2\). <span class="res">PD</span> (agrees with Sylvester: \(D_1=1\), \(D_2=5-4=1\)).</p></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="t9q1" data-a="a"><p class="qt">\(D_1=3,\;D_2=-3,\;D_3=-18\). The QF is</p>
+<label><input type="radio" value="a">indefinite</label><label><input type="radio" value="b">ND</label><label><input type="radio" value="c">PD</label>
+<p class="why">\(D_2<0\) → indefinite. (The matrix \(\begin{pmatrix}3&3&3\\3&2&1\\3&1&5\end{pmatrix}\) from the VŠB sample exam.)</p></div>
+<div class="q" data-id="t9q2" data-a="b"><p class="qt">\(D_1<0,\;D_2>0,\;D_3<0\). The QF is</p>
+<label><input type="radio" value="a">PD</label><label><input type="radio" value="b">ND</label><label><input type="radio" value="c">indefinite</label></div>
+<div class="q" data-id="t9q3" data-a="c"><p class="qt">After congruence the diagonal is \((2,0,5)\). The QF is</p>
+<label><input type="radio" value="a">PD</label><label><input type="radio" value="b">indefinite</label><label><input type="radio" value="c">positive semidefinite</label>
+<p class="why">No negative entries, but one zero: \(Q\ge0\) and there is \(x\neq o\) with \(Q(x)=0\).</p></div>
+<div class="q" data-id="t9q4" data-a="a"><p class="qt">\(Q=x_1^2-x_2^2\) is</p>
+<label><input type="radio" value="a">indefinite</label><label><input type="radio" value="b">PSD</label>
+<p class="why">\(Q(1,0)=1>0\), \(Q(0,1)=-1<0\).</p></div>
+</div>
+<details><summary>Example: \(Q=x_1^2+x_3^2+2x_1x_2+4x_1x_3+2x_2x_3\)</summary><div><p>Matrix \(\begin{pmatrix}1&1&2\\1&0&1\\2&1&1\end{pmatrix}\), \(D_1=1\), \(D_2=0-1=-1<0\). <span class="res">Indefinite.</span></p></div></details>

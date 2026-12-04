@@ -1,0 +1,45 @@
+<div class="chips"><span>Předmět: LA, mechanika (hlavní napětí), kmitání, PCA, kvantová fyzika</span><span>Předpoklad: T11, M8 komplexní čísla (kořeny mohou být komplexní)</span></div>
+
+<h3>Přehled</h3>
+<p>Vlastní vektor je směr, který matice neotočí, jen natáhne: \(Av=\lambda v\), \(v\neq o\). Číslo \(\lambda\) je vlastní číslo. Hledají se z charakteristické rovnice \(\det(A-\lambda I)=0\).</p>
+
+<h3>Intuice</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> pokud \(v\) je vlastní vektor, opakované volání <code>A(A(A(v)))</code> je jen \(\lambda^3v\). Na tom stojí power iteration a PageRank: opakované násobení maticí zkonverguje k vlastnímu vektoru největšího \(|\lambda|\).</p>
+<p><b>Materiálově:</b> tenzor napětí je symetrická \(3\times3\) matice. Jeho vlastní čísla jsou <b>hlavní napětí</b> a vlastní vektory směry, ve kterých nepůsobí smykové napětí.</p>
+<p class="warn"><b>Kde analogie selhává:</b> ne každá matice má dost vlastních vektorů (např. \(\begin{pmatrix}1&1\\0&1\end{pmatrix}\)) a reálná matice může mít komplexní vlastní čísla (otočení).</p>
+</div>
+
+<h3>Teorie</h3>
+<div class="df"><b>Postup:</b> (1) \(\det(A-\lambda I)=0\) → \(\lambda\); (2) pro každé \(\lambda\) řeš \((A-\lambda I)v=o\); vlastní vektory = nenulová řešení.</div>
+<div class="df"><b>Diagonalizace:</b> pokud má \(A\) \(n\) LN vlastních vektorů (sloupce \(P\)), pak \(A=PDP^{-1}\), \(D\) = diagonála vlastních čísel.</div>
+<div class="thm"><h4>Věty k zapamatování</h4><ul>
+<li>\(\sum\lambda_i=\operatorname{tr}A\) (součet diagonály), \(\prod\lambda_i=\det A\). Skvělá kontrola!</li>
+<li>\(0\) je vlastní číslo \(\iff A\) je singulární.</li>
+<li>Trojúhelníková matice: vlastní čísla jsou na diagonále.</li>
+<li>Vlastní vektory k různým \(\lambda\) jsou LN; \(n\) různých \(\lambda\) → diagonalizovatelná.</li>
+<li>Reálná symetrická matice: všechna \(\lambda\) reálná, vlastní vektory lze zvolit ortonormálně (\(A=QDQ^T\)).</li>
+<li>Vlastní vektor je určen až na nenulový násobek: piš \(t\,v,\;t\neq0\).</li>
+</ul></div>
+
+<h3>Řešený příklad</h3>
+<div class="ex"><h4>\(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\)</h4>
+<ol><li>\(\det\begin{pmatrix}2-\lambda&1\\1&2-\lambda\end{pmatrix}=(2-\lambda)^2-1=\lambda^2-4\lambda+3=(\lambda-1)(\lambda-3)\).</li>
+<li>Kontrola: \(1+3=4=\operatorname{tr}A\), \(1\cdot3=3=\det A\) ✓.</li>
+<li>\(\lambda=1\): \(\begin{pmatrix}1&1\\1&1\end{pmatrix}v=o\Rightarrow v=t(-1,1)\). \(\lambda=3\): \(\begin{pmatrix}-1&1\\1&-1\end{pmatrix}v=o\Rightarrow v=t(1,1)\).</li>
+<li class="res">\(\lambda_1=1,\;v_1=t(-1,1)\); \(\lambda_2=3,\;v_2=t(1,1)\), \(t\neq0\). Jsou kolmé (symetrická matice).</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="t12q1" data-a="a"><p class="qt">\(\lambda\) je vlastní číslo \(A\) právě tehdy, když</p>
+<label><input type="radio" value="a">\(\det(A-\lambda I)=0\)</label><label><input type="radio" value="b">\(\det A=\lambda\)</label><label><input type="radio" value="c">\(A-\lambda I=0\)</label></div>
+<div class="q" data-id="t12q2" data-a="b"><p class="qt">\(A=\begin{pmatrix}4&1\\2&3\end{pmatrix}\) má vlastní čísla</p>
+<label><input type="radio" value="a">4 a 3</label><label><input type="radio" value="b">2 a 5</label><label><input type="radio" value="c">1 a 6</label>
+<p class="why">\(\lambda^2-7\lambda+10\). Součet 7 = stopa, součin 10 = det ✓.</p></div>
+<div class="q" data-id="t12q3" data-a="c"><p class="qt">Reálná symetrická matice má</p>
+<label><input type="radio" value="a">vždy nulové vlastní číslo</label><label><input type="radio" value="b">komplexní vlastní čísla</label><label><input type="radio" value="c">reálná vlastní čísla a ortogonální vlastní vektory</label></div>
+<div class="q" data-id="t12q4" data-a="a"><p class="qt">Může být nulový vektor vlastním vektorem?</p>
+<label><input type="radio" value="a">ne, podle definice \(v\neq o\)</label><label><input type="radio" value="b">ano, ke každému \(\lambda\)</label></div>
+</div>
+<details><summary>Příklad: \(A=\begin{pmatrix}2&0&0\\1&3&0\\0&1&4\end{pmatrix}\)</summary><div><p>Trojúhelníková → \(\lambda=2,3,4\). <span class="res">\(\lambda=2: t(2,-2,1)\); \(\lambda=3: t(0,-1,1)\); \(\lambda=4: t(0,0,1)\)</span></p></div></details>
+<details><summary>Příklad (vzorová zkouška VŠB): \(A=\begin{pmatrix}0&0&0\\0&0&1\\0&1&0\end{pmatrix}\)</summary><div><p>Char. polynom \(-\lambda^3+\lambda\). <span class="res">\(\lambda=1: t(0,1,1)\); \(\lambda=0: t(1,0,0)\); \(\lambda=-1: t(0,-1,1)\)</span></p></div></details>

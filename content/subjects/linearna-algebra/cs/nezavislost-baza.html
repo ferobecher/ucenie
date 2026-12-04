@@ -1,0 +1,51 @@
+<div class="chips"><span>Předmět: LA, NOM (báze krystalové mřížky), Numerická LA</span><span>Předpoklad: T2, T4</span></div>
+
+<h3>Přehled</h3>
+<p>Vektory jsou lineárně nezávislé (LN), pokud žádný z nich není zbytečný, tj. nejde poskládat z ostatních. Báze je LN množina, která generuje celý prostor. Souřadnice vektoru v bázi jsou koeficienty, kterými ho z báze poskládáš.</p>
+
+<h3>Intuice</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> báze je minimální sada „primitiv“, ze kterých jde složit všechno a nic není duplicitní. Souřadnice jsou <b>serializace</b>: vektor (např. polynom) zakóduješ do pole čísel vzhledem ke zvolené bázi. Jiná báze = jiný formát, stejný objekt.</p>
+<p><b>LZ</b> = v seznamu je redundance: některý vektor je kombinací ostatních (jako sloupec v tabulce, který je součtem jiných sloupců).</p>
+<p class="warn"><b>Kde analogie selhává:</b> serializace je jednoznačná, jen pokud je báze opravdu báze (LN a generuje). U LZ množiny má tentýž vektor nekonečně mnoho „zápisů“.</p>
+</div>
+
+<h3>Teorie</h3>
+<div class="df"><b>Lineární nezávislost.</b> \(v_1,\dots,v_k\) jsou LN, pokud z \(\alpha_1v_1+\dots+\alpha_kv_k=o\) vyplývá \(\alpha_1=\dots=\alpha_k=0\). Jinak jsou LZ.</div>
+<div class="df"><b>Báze</b> prostoru \(V\) je uspořádaná LN množina, jejíž lineární obal je \(V\). <b>Souřadnice</b> \([v]_B=(\alpha_1,\dots,\alpha_n)\), pokud \(v=\alpha_1b_1+\dots+\alpha_nb_n\).</div>
+<div class="df"><b>Postup (test LN):</b> vektory dej do řádků (nebo sloupců) matice a eliminací zjisti hodnost. Hodnost = počet vektorů \(\iff\) LN. Pro \(n\) vektorů v \(\mathbb R^n\) stačí \(\det\neq0\).</div>
+
+<div class="thm"><h4>Věty k zapamatování</h4><ul>
+<li>Souřadnice v dané bázi jsou <b>jednoznačné</b>.</li>
+<li>Množina obsahující \(o\) je vždy LZ. Více než \(n\) vektorů v \(n\)-rozměrném prostoru je vždy LZ.</li>
+<li>Vektory jsou LZ \(\iff\) aspoň jeden z nich je lineární kombinací ostatních.</li>
+<li>Podmnožina LN množiny je LN; nadmnožina LZ množiny je LZ.</li>
+<li>Polynomy porovnávej přes koeficienty: \(p=a+bx+cx^2\leftrightarrow(a,b,c)\) v bázi \((1,x,x^2)\).</li>
+</ul></div>
+
+<h3>Řešený příklad</h3>
+<div class="ex"><h4>Souřadnice \(v=(3,2,3)\) v bázi \(f_1=(1,0,1),f_2=(0,1,1),f_3=(1,1,0)\)</h4>
+<ol><li>Je to báze? \(\det\begin{pmatrix}1&0&1\\0&1&1\\1&1&0\end{pmatrix}=-2\neq0\), tedy LN, 3 vektory v \(\mathbb R^3\) → báze.</li>
+<li>Hledáme \(a f_1+b f_2+c f_3=v\): \(a+c=3,\;b+c=2,\;a+b=3\).</li>
+<li>Sečtením: \(2(a+b+c)=8\Rightarrow a+b+c=4\). Potom \(a=4-2=2\), \(b=4-3=1\), \(c=4-3=1\).</li>
+<li class="res">\([v]_F=(2,1,1)\). Zkouška: \(2(1,0,1)+(0,1,1)+(1,1,0)=(3,2,3)\) ✓</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="t5q1" data-a="a"><p class="qt">Čtyři vektory v \(\mathbb R^3\) jsou</p>
+<label><input type="radio" value="a">vždy LZ</label><label><input type="radio" value="b">vždy LN</label><label><input type="radio" value="c">záleží na vektorech</label>
+<p class="why">\(\dim\mathbb R^3=3\), víc LN vektorů tam není.</p></div>
+<div class="q" data-id="t5q2" data-a="c"><p class="qt">Vektory \((1,2)\) a \((2,4)\) jsou</p>
+<label><input type="radio" value="a">LN</label><label><input type="radio" value="b">báze \(\mathbb R^2\)</label><label><input type="radio" value="c">LZ</label>
+<p class="why">\((2,4)=2\cdot(1,2)\).</p></div>
+<div class="q" data-id="t5q3" data-a="b"><p class="qt">Souřadnice vektoru \((5,1)\) v bázi \(((1,1),(1,-1))\) jsou</p>
+<label><input type="radio" value="a">\((5,1)\)</label><label><input type="radio" value="b">\((3,2)\)</label><label><input type="radio" value="c">\((2,3)\)</label>
+<p class="why">\(a+b=5,\;a-b=1\Rightarrow a=3,b=2\).</p></div>
+<div class="q" data-id="t5q4" data-a="a"><p class="qt">Množina \(\{v_1,v_2,o\}\) je</p>
+<label><input type="radio" value="a">vždy LZ</label><label><input type="radio" value="b">LN, pokud jsou \(v_1,v_2\) LN</label>
+<p class="why">\(0\cdot v_1+0\cdot v_2+1\cdot o=o\) je netriviální kombinace.</p></div>
+</div>
+
+<h3>Příklady</h3>
+<details><summary>1. Jsou \(1+x,\;x+x^2,\;1+2x+x^2\) LN v \(P_2\)?</summary><div><p>Souřadnice v \((1,x,x^2)\): \((1,1,0),(0,1,1),(1,2,1)\). Třetí = součet prvních dvou. <span class="res">LZ: \(p_3=p_1+p_2\).</span></p></div></details>
+<details><summary>2. Doplň \((1,1,0)\) a \((0,1,1)\) na bázi \(\mathbb R^3\)</summary><div><p>Zkus \((0,0,1)\): \(\det\begin{pmatrix}1&1&0\\0&1&1\\0&0&1\end{pmatrix}=1\neq0\). <span class="res">\(((1,1,0),(0,1,1),(0,0,1))\) je báze.</span></p></div></details>

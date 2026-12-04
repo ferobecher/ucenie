@@ -1,0 +1,49 @@
+<p class="lead">Credit test 1 had 6 problems: Gauss, LU, subspace, linear combination, matrix product, inverse matrix. Credit test 2 will be worded the same way, but from the later material (T5–T10, possibly determinants and eigenvalues). Below are three variants in the same style, with solutions you can expand. Solve on paper, then compare.</p>
+<div class="idea" style="margin-top:12px"><p><b>What will probably come up:</b> linear (in)dependence and bases, coordinates in a basis (polynomials too), linear mappings (matrix, kernel, image, preimage), the matrix of a BF/QF and its classification, Gram-Schmidt or perpendicular vectors and projections, a 4×4 determinant. The types from credit test 1 come back in the exam, their solutions are in T1–T4.</p></div>
+
+<div class="variants">
+<div class="sheet" data-name="Variant A"><ol>
+<li>Decide whether the vectors \(u=(1,2,1),\;v=(2,1,0),\;w=(1,-1,-1)\) are linearly independent. If not, express one of them as a linear combination of the others.
+<details><summary>Solution</summary><div><p>\(\det\begin{pmatrix}1&2&1\\2&1&0\\1&-1&-1\end{pmatrix}=0\) → LD. We look for \(\alpha u+\beta v+\gamma w=o\): the solution is \((1,-1,1)\).</p><p class="res">LD: \(u-v+w=o\), so \(w=v-u\).</p></div></details></li>
+<li>Find the coordinates of the polynomial \(p=3x^2+x+2\) with respect to the basis \(B=(x^2+1,\;x+1,\;x^2+x)\).
+<details><summary>Solution</summary><div><p>\(a(x^2+1)+b(x+1)+c(x^2+x)=(a+c)x^2+(b+c)x+(a+b)\). So \(a+c=3,\;b+c=1,\;a+b=2\). Sum: \(a+b+c=3\Rightarrow a=2,b=0,c=1\).</p><p class="res">\([p]_B=(2,0,1)\)</p></div></details></li>
+<li>A linear mapping \(A:\mathbb R^3\to\mathbb R^2\) is given by the rule \(A(x,y,z)=(x+2y-z,\;2x+4y-2z)\). Find its matrix and a basis and the dimension of the kernel and of the range.
+<details><summary>Solution</summary><div><p>\(A=\begin{pmatrix}1&2&-1\\2&4&-2\end{pmatrix}\), row 2 = 2× the first, \(h=1\). Kernel: \(x+2y-z=0\).</p><p class="res">\(\ker A=\langle(-2,1,0),(1,0,1)\rangle\), dim 2; \(\operatorname{Im}A=\langle(1,2)\rangle\), dim 1. Check \(2+1=3\) ✓</p></div></details></li>
+<li>Find the determinant of the matrix \(\begin{pmatrix}1&0&2&1\\2&1&0&3\\0&1&1&1\\1&2&0&1\end{pmatrix}\).
+<details><summary>Solution</summary><div><p>\(R_2-2R_1\), \(R_4-R_1\), expansion along the 1st column, then 3×3 by Sarrus.</p><p class="res">\(\det=-10\)</p></div></details></li>
+<li>Write down the matrix of the quadratic form \(Q(x)=x_1^2+4x_1x_2+2x_2^2+2x_2x_3+x_3^2\) and determine its type (definiteness).
+<details><summary>Solution</summary><div><p>\(\begin{pmatrix}1&2&0\\2&2&1\\0&1&1\end{pmatrix}\); \(D_1=1\), \(D_2=2-4=-2<0\).</p><p class="res">Indefinite.</p></div></details></li>
+<li>Use the Gram-Schmidt process to orthogonalise the vectors \((1,0,1),(1,1,0),(0,1,1)\).
+<details><summary>Solution</summary><div><p>\(u_1=(1,0,1)\); \(u_2=(1,1,0)-\tfrac12(1,0,1)=(\tfrac12,1,-\tfrac12)\); \(u_3=(0,1,1)-\tfrac12u_1-\tfrac{1/2}{3/2}u_2=(-\tfrac23,\tfrac23,\tfrac23)\).</p><p class="res">\((1,0,1),\;(1,2,-1),\;(-1,1,1)\) (after multiplying by constants)</p></div></details></li>
+</ol></div>
+
+<div class="sheet" data-name="Variant B"><ol>
+<li>Find a basis and the dimension of the subspace \(U=\{(x_1,x_2,x_3,x_4)\in\mathbb R^4\mid x_1+x_2-x_3=0,\;x_2+x_4=0\}\).
+<details><summary>Solution</summary><div><p>Free variables \(x_3=s,\;x_4=t\): \(x_2=-t\), \(x_1=s+t\).</p><p class="res">Basis \((1,0,1,0),(1,-1,0,1)\); \(\dim U=2\)</p></div></details></li>
+<li>Find the coordinates of the vector \(v=(1,2,3)\) with respect to the basis \(F=((1,1,0),(0,1,1),(1,0,1))\).
+<details><summary>Solution</summary><div><p>\(a+c=1,\;a+b=2,\;b+c=3\Rightarrow a+b+c=3\).</p><p class="res">\([v]_F=(0,2,1)\)</p></div></details></li>
+<li>A linear mapping \(A:\mathbb R^3\to\mathbb R^2\) is given by the equalities \(A(1,0,1)=(1,2)\), \(A(0,1,1)=(0,1)\), \(A(1,1,0)=(1,1)\). Find the matrix \(A\), \(A(1,2,3)\) and all vectors that map to \((2,3)\).
+<details><summary>Solution</summary><div><p>\(A=CB^{-1}=\begin{pmatrix}1&0&0\\1&0&1\end{pmatrix}\) (check it on the given vectors). \(A(1,2,3)=(1,4)\). Preimage: \(x=2,\;x+z=3\), \(y\) free.</p><p class="res">\(A(1,2,3)=(1,4)\); preimages \((2,t,1),\;t\in\mathbb R\); \(\ker A=\langle(0,1,0)\rangle\)</p></div></details></li>
+<li>A bilinear form is given by the rule \(f(x,y)=x_1y_1+2x_1y_2-x_2y_1+3x_2y_3+2x_3y_1+x_3y_2+x_3y_3\). Find its matrix and split it into a symmetric and an antisymmetric part.
+<details><summary>Solution</summary><div><p>\(A=\begin{pmatrix}1&2&0\\-1&0&3\\2&1&1\end{pmatrix}\)</p><p class="res">\(A_s=\begin{pmatrix}1&\tfrac12&1\\\tfrac12&0&2\\1&2&1\end{pmatrix},\;A_a=\begin{pmatrix}0&\tfrac32&-1\\-\tfrac32&0&1\\1&-1&0\end{pmatrix}\)</p></div></details></li>
+<li>Determine the definiteness of the quadratic form \(Q(x)=2x_1^2+x_2^2+3x_3^2+2x_1x_2+2x_2x_3\).
+<details><summary>Solution</summary><div><p>\(\begin{pmatrix}2&1&0\\1&1&1\\0&1&3\end{pmatrix}\): \(D_1=2,\;D_2=1,\;D_3=1\).</p><p class="res">Positive definite.</p></div></details></li>
+<li>Find the orthogonal projection of the vector \(b=(1,2,3)\) onto the subspace \(W=\langle(1,1,0),(0,1,1)\rangle\).
+<details><summary>Solution</summary><div><p>Normal equations \(\begin{pmatrix}2&1\\1&2\end{pmatrix}c=\begin{pmatrix}3\\5\end{pmatrix}\Rightarrow c=(\tfrac13,\tfrac73)\).</p><p class="res">\(p=(\tfrac13,\tfrac83,\tfrac73)\); \(b-p=(\tfrac23,-\tfrac23,\tfrac23)\perp W\) ✓</p></div></details></li>
+</ol></div>
+
+<div class="sheet" data-name="Variant C"><ol>
+<li>Decide whether the polynomials \(p_1=1+x,\;p_2=x+x^2,\;p_3=1+2x+x^2\) are linearly independent.
+<details><summary>Solution</summary><div><p class="res">LD: \(p_3=p_1+p_2\) (the determinant of the coordinates is 0).</p></div></details></li>
+<li>Depending on the parameter \(a\in\mathbb R\), find the rank of the matrix \(\begin{pmatrix}1&2&1\\2&a&2\\1&2&a\end{pmatrix}\).
+<details><summary>Solution</summary><div><p>\(\det=(a-1)(a-4)\).</p><p class="res">\(a\in\{1,4\}\): \(h=2\); otherwise \(h=3\).</p></div></details></li>
+<li>Find the matrix of the mapping \(D:P_2\to P_2,\;D(p)=p'\) with respect to the basis \((1,x,x^2)\), its kernel and its range.
+<details><summary>Solution</summary><div><p class="res">\(\begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix}\); \(\ker D\) = constants (dim 1); \(\operatorname{Im}D=P_1\) (dim 2)</p></div></details></li>
+<li>Find the determinant \(\begin{pmatrix}2&1&0&0\\1&2&1&0\\0&1&2&1\\0&0&1&2\end{pmatrix}\).
+<details><summary>Solution</summary><div><p>Recurrence for a tridiagonal matrix: \(d_1=2,\;d_2=3,\;d_k=2d_{k-1}-d_{k-2}\Rightarrow d_3=4,\;d_4=5\).</p><p class="res">\(\det=5\)</p></div></details></li>
+<li>Determine the definiteness of the quadratic form \(Q(x)=x_1^2+x_3^2+2x_1x_2+4x_1x_3+2x_2x_3\).
+<details><summary>Solution</summary><div><p>\(D_1=1,\;D_2=-1\).</p><p class="res">Indefinite.</p></div></details></li>
+<li>(if eigenvalues have already been covered) Find the eigenvalues and eigenvectors of the matrix \(\begin{pmatrix}3&0&0\\0&1&2\\0&2&1\end{pmatrix}\).
+<details><summary>Solution</summary><div><p class="res">\(\lambda=3\) (double): \(s(1,0,0)+t(0,1,1)\); \(\lambda=-1\): \(t(0,-1,1)\). Check: \(3+3-1=5=\operatorname{tr}\) ✓</p></div></details></li>
+</ol></div>
+</div>

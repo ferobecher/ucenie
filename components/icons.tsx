@@ -13,3 +13,7 @@ export const Contrast = () => (
     <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" />
   </svg>
 );
+export const Play = () => (
+  <svg className="icon" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z" fill="currentColor" /></svg>
+);
+export const ChevronDown = () => <Icon size={14} d="M5 9l7 7 7-7" />;

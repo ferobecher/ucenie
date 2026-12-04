@@ -4,9 +4,11 @@ import path from "node:path";
 import katex from "katex";
 import { type HTMLElement, NodeType, parse } from "node-html-parser";
 import { subjectContent } from "@/content/subjects";
+import type { Lang } from "@/i18n";
+import { outline } from "@/i18n/outlines";
 
 /**
- * Číta kapitoly z content/subjects/<predmet>/<kapitola>.html.
+ * Číta kapitoly z content/subjects/<predmet>/<kapitola>.html, preklady z podpriečinkov cs a en.
  * Formát je opísaný v CLAUDE.md. Chyba v obsahu zhodí build, takže sa rozbitá kapitola nenasadí.
  */
 export type Question = { id: string; correct: string; text: string; options: { value: string; html: string }[]; why?: string };
@@ -17,21 +19,31 @@ export type Block =
   | { type: "variants"; variants: { name: string; html: string }[] }
   | { type: "exam"; minutes: number; pass: number; items: ExamItem[] };
 
-const file = (subject: string, chapter: string) => path.join(process.cwd(), "content/subjects", subject, `${chapter}.html`);
-export const hasBody = (subject: string, chapter: string) => fs.existsSync(file(subject, chapter));
+const file = (lang: Lang, subject: string, chapter: string) => path.join(process.cwd(), "content/subjects", subject, lang === "sk" ? "" : lang, `${chapter}.html`);
+export const hasBody = (subject: string, chapter: string) => fs.existsSync(file("sk", subject, chapter));
+export const isTranslated = (lang: Lang, subject: string, chapter: string) => fs.existsSync(file(lang, subject, chapter));
 
 const unescape = (s: string) => s.replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&");
 
 const cache = new Map<string, Block[]>();
 
-export function chapterBlocks(subject: string, chapter: string): Block[] | null {
-  const where = `${subject}/${chapter}`;
-  if (cache.has(where)) return cache.get(where)!;
+/** Čo musí mať preklad rovnaké ako originál, aby uložené odpovede a body platili vo všetkých jazykoch. */
+const shape = (blocks: Block[]) =>
+  JSON.stringify(blocks.map((b) =>
+    b.type === "quiz" ? b.questions.map((q) => [q.id, q.correct, q.options.map((o) => o.value)])
+    : b.type === "exam" ? [b.minutes, b.pass, b.items.map((i) => [i.max, i.theory?.correct, i.theory?.options.map((o) => o.value)])]
+    : b.type === "variants" ? b.variants.length : "html"));
+
+/** Kapitola v danom jazyku. Keď preklad chýba, vráti slovenský originál. */
+export function chapterBlocks(lang: Lang, subject: string, chapter: string): Block[] | null {
   if (!hasBody(subject, chapter)) return null;
+  if (lang !== "sk" && !isTranslated(lang, subject, chapter)) return chapterBlocks("sk", subject, chapter);
+  const where = `${subject}/${lang === "sk" ? "" : `${lang}/`}${chapter}`;
+  if (cache.has(where)) return cache.get(where)!;
 
   // Vzorce najprv vybrať: obsahujú < a &, ktoré by HTML parser pokazil.
   const math: string[] = [];
-  const raw = fs.readFileSync(file(subject, chapter), "utf8").replace(/\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]/g, (_, inline, display) => {
+  const raw = fs.readFileSync(file(lang, subject, chapter), "utf8").replace(/\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]/g, (_, inline, display) => {
     const tex = unescape(inline ?? display);
     let html: string;
     try {
@@ -99,19 +111,21 @@ export function chapterBlocks(subject: string, chapter: string): Block[] | null 
 
   const ids = blocks.flatMap((b) => (b.type === "quiz" ? b.questions.map((q) => q.id) : []));
   if (new Set(ids).size !== ids.length) throw new Error(`${where}: dve otázky majú rovnaké data-id`);
+  if (lang !== "sk" && shape(blocks) !== shape(chapterBlocks("sk", subject, chapter)!))
+    throw new Error(`${where}: preklad má iné otázky, odpovede alebo body ako slovenský originál`);
   cache.set(where, blocks);
   return blocks;
 }
 
 export const questionIds = (subject: string, chapter: string) =>
-  (chapterBlocks(subject, chapter) ?? []).flatMap((b) => (b.type === "quiz" ? b.questions.map((q) => q.id) : []));
+  (chapterBlocks("sk", subject, chapter) ?? []).flatMap((b) => (b.type === "quiz" ? b.questions.map((q) => q.id) : []));
 
 /** Ľahký prehľad kapitol pre klientské komponenty. */
 export type ChapterInfo = { slug: string; n: number; title: string; ready: boolean; questions: string[]; topics: number; tag?: "z1" | "z2" | "sk" };
 export type SubjectInfo = { weekly: boolean; chapters: ChapterInfo[]; extras: { slug: string; title: string; about: string }[] };
 
-export function subjectInfo(slug: string): SubjectInfo | null {
-  const c = subjectContent[slug];
+export function subjectInfo(lang: Lang, slug: string): SubjectInfo | null {
+  const c = outline(lang, slug);
   if (!c) return null;
   return {
     weekly: !!c.weekly,
@@ -122,5 +136,5 @@ export function subjectInfo(slug: string): SubjectInfo | null {
   };
 }
 
-export const allInfo = () =>
-  Object.fromEntries(Object.keys(subjectContent).map((slug) => [slug, subjectInfo(slug)!])) as Record<string, SubjectInfo>;
+export const allInfo = (lang: Lang) =>
+  Object.fromEntries(Object.keys(subjectContent).map((slug) => [slug, subjectInfo(lang, slug)!])) as Record<string, SubjectInfo>;

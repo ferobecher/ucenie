@@ -1,0 +1,56 @@
+<div class="chips"><span>Courses: LA, later Numerical LA</span><span>Prerequisite: T1, M2 (fractions!)</span><span>In the exam: a system of 4–5 equations</span></div>
+
+<h3>Overview</h3>
+<p>We write the system \(Ax=b\) as an augmented matrix \((A\,|\,b)\) and use elementary row operations to bring it to <b>echelon form</b>. Then back substitution goes from the bottom up.</p>
+
+<h3>Intuition</h3>
+<div class="idea">
+<p><b>In programming terms:</b> Gaussian elimination is an algorithm with three nested loops, \(O(n^3)\). Every elementary operation preserves an <b>invariant</b>: the solution set. It is refactoring that does not change the behaviour of the program.</p>
+<p><b>Free variables</b> are like optional parameters: you can choose them freely and the rest is computed.</p>
+<p class="warn"><b>Where the analogy fails:</b> on a computer, dividing by a small pivot makes the rounding error grow (which is why the largest pivot is chosen). On paper you calculate exactly with fractions, but you make arithmetic mistakes.</p>
+</div>
+
+<h3>Theory</h3>
+<div class="df"><b>Elementary row operations:</b> (1) swapping two rows, (2) multiplying a row by a <i>nonzero</i> number, (3) adding a multiple of another row.</div>
+<div class="df"><b>Echelon form:</b> each row starts with more zeros than the previous one; the first nonzero entry of a row is the <i>pivot</i>. Columns without a pivot belong to free variables.</div>
+<div class="df"><b>Rank</b> \(h(A)\) = the number of nonzero rows in echelon form (details in T6).</div>
+
+<div class="thm"><h4>Frobenius theorem (solvability)</h4><ul>
+<li>The system \(Ax=b\) has a solution \(\iff h(A)=h(A|b)\).</li>
+<li>If \(h(A)=h(A|b)=n\) (the number of unknowns), there is <b>exactly one</b> solution.</li>
+<li>If \(h(A)=h(A|b)\lt n\), there are <b>infinitely many</b> solutions with \(n-h\) parameters.</li>
+<li>A row \((0\;0\;\dots\;0\,|\,c)\) with \(c\neq0\) means a contradiction: there is no solution.</li>
+<li>The homogeneous system \(Ax=o\) always has at least the trivial solution \(x=o\).</li>
+</ul></div>
+
+<h3>Worked example</h3>
+<div class="ex"><h4>\(x+y+z=6,\;2x-y+z=3,\;x+2y-z=2\)</h4>
+<ol><li>\(\left(\begin{array}{ccc|c}1&1&1&6\\2&-1&1&3\\1&2&-1&2\end{array}\right)\); \(R_2-2R_1\), \(R_3-R_1\): \(\left(\begin{array}{ccc|c}1&1&1&6\\0&-3&-1&-9\\0&1&-2&-4\end{array}\right)\)</li>
+<li>\(3R_3+R_2\): third row \((0\;0\;-7\,|\,-21)\). Echelon form, \(h(A)=h(A|b)=3=n\), the solution is unique.</li>
+<li>Back substitution: \(z=3\); \(-3y-3=-9\Rightarrow y=2\); \(x=6-2-3=1\).</li>
+<li class="res">\(x=(1,2,3)\). Check by substituting into all three equations: \(2-2+3=3\) ✓, \(1+4-3=2\) ✓.</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="t2q1" data-a="a"><p class="qt">A system with \(n\) unknowns has infinitely many solutions if</p>
+<label><input type="radio" value="a">\(h(A)=h(A|b)\lt n\)</label><label><input type="radio" value="b">\(h(A)\lt h(A|b)\)</label><label><input type="radio" value="c">\(h(A)=h(A|b)=n\)</label>
+<p class="why">Equal ranks = solvable; fewer pivots than unknowns = free parameters.</p></div>
+<div class="q" data-id="t2q2" data-a="d"><p class="qt">Which operation is NOT elementary?</p>
+<label><input type="radio" value="a">swapping two rows</label><label><input type="radio" value="b">multiplying a row by the number \(-3\)</label><label><input type="radio" value="c">adding 2 times another row</label><label><input type="radio" value="d">multiplying a row by zero</label>
+<p class="why">Multiplying by zero destroys information (it is not reversible), so it changes the solution set.</p></div>
+<div class="q" data-id="t2q3" data-a="b"><p class="qt">After elimination you get the row \((0\;0\;0\,|\,5)\). This means:</p>
+<label><input type="radio" value="a">\(x_3=5\)</label><label><input type="radio" value="b">the system has no solution</label><label><input type="radio" value="c">infinitely many solutions</label>
+<p class="why">The row says \(0=5\), which is a contradiction. At the same time \(h(A|b)>h(A)\).</p></div>
+<div class="q" data-id="t2q4" data-a="a"><p class="qt">A homogeneous system \(Ax=o\):</p>
+<label><input type="radio" value="a">always has at least one solution</label><label><input type="radio" value="b">may have no solution</label><label><input type="radio" value="c">always has infinitely many solutions</label>
+<p class="why">\(x=o\) always works. There are infinitely many solutions only when \(h(A)\lt n\).</p></div>
+</div>
+
+<h3>Examples</h3>
+<details><summary>1. (from the credit test) A homogeneous 4×4 system: \(x_1+x_2+2x_3-x_4=0\), \(-x_1-2x_2-x_4=0\), \(x_2-2x_3+2x_4=0\), \(-x_1-3x_2+2x_3-3x_4=0\)</summary><div>
+<p>Elimination: \(R_2+R_1\to(0,-1,2,-2)\), \(R_4+R_1\to(0,-2,4,-4)\). Rows 3 and 4 are then multiples of row 2 and drop out. Reduced form: \(x_1+4x_3-3x_4=0\), \(x_2-2x_3+2x_4=0\). \(h=2\), there are 4 unknowns, so 2 parameters \(x_3=s,\;x_4=t\).</p>
+<p class="res">\(x=s(-4,2,1,0)+t(3,-2,0,1),\quad s,t\in\mathbb R\)</p>
+<p>Check: substitute \((-4,2,1,0)\) into equation 1: \(-4+2+2-0=0\) ✓.</p></div></details>
+<details><summary>2. (VŠB sample exam) \(x_1-x_2-x_3-x_4=0,\;-x_1+2x_2+2x_3+x_4=1,\;2x_1-3x_3+x_4=1,\;3x_1-4x_2-x_3=0\)</summary><div>
+<p>Elimination gives full rank 4, the solution is unique.</p>
+<p class="res">\(x=(1,\;2/3,\;1/3,\;0)\)</p></div></details>

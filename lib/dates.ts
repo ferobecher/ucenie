@@ -15,26 +15,15 @@ export const daysBetween = (a: string, b: string) => Math.round((parse(b).getTim
 /** 0 = pondelok */
 export const weekday = (s: string) => (parse(s).getDay() + 6) % 7;
 
-export const dayMonth = (s: string) => {
+export const dayMonth = (s: string, locale: string) => {
   const d = parse(s);
-  return `${d.getDate()}. ${d.getMonth() + 1}.`;
+  return locale.startsWith("en") ? d.toLocaleDateString(locale, { day: "numeric", month: "short" }) : `${d.getDate()}. ${d.getMonth() + 1}.`;
 };
 
-export const fullDate = (s: string) =>
-  parse(s).toLocaleDateString("sk-SK", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+export const fullDate = (s: string, locale: string) =>
+  parse(s).toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
-export const monthName = (y: number, m: number) => {
-  const t = new Date(y, m, 1).toLocaleDateString("sk-SK", { month: "long" });
+export const monthName = (y: number, m: number, locale: string) => {
+  const t = new Date(y, m, 1).toLocaleDateString(locale, { month: "long" });
   return `${t[0].toUpperCase()}${t.slice(1)} ${y}`;
-};
-
-/** Slovenské skloňovanie: plural(3, "deň", "dni", "dní") */
-export const plural = (n: number, one: string, few: string, many: string) =>
-  `${n} ${n === 1 ? one : n >= 2 && n <= 4 ? few : many}`;
-
-export const inDays = (from: string, to: string) => {
-  const n = daysBetween(from, to);
-  if (n === 0) return "dnes";
-  if (n === 1) return "zajtra";
-  return n < 0 ? "prebieha" : `o ${plural(n, "deň", "dni", "dní")}`;
 };

@@ -1,0 +1,55 @@
+<div class="chips"><span>Courses: LA, MA2, Fourier analysis</span><span>Prerequisite: M7 vectors, M1 logic (∀, ∃)</span><span>Key for: T5–T10</span></div>
+
+<h3>Overview</h3>
+<p>A vector space is any set whose elements we can add and multiply by a number, with 8 axioms satisfied. Vectors do not have to be arrows: they can be polynomials, matrices, functions. A subspace is a subset that is itself a space.</p>
+
+<h3>Intuition</h3>
+<div class="idea">
+<p><b>In programming terms:</b> a vector space is an <b>interface</b> with the methods <code>add(u,v)</code> and <code>scale(k,u)</code>, and the axioms are its contract (unit tests). \(\mathbb R^n\), polynomials \(P_n\) and matrices \(\mathbb R^{m\times n}\) all implement it.</p>
+<p><b>A subspace</b> is a subset <b>closed</b> under both operations: whatever you do, you never “jump out” of the type. Like a filter after which <code>map</code> still returns elements that pass the filter.</p>
+<p class="warn"><b>Where the analogy fails:</b> in Java it is enough to declare an interface. In mathematics the axioms must be <b>proved</b>, and for a subspace that means checking closure for <i>all</i> vectors, not on an example.</p>
+</div>
+
+<h3>Theory</h3>
+<div class="df"><b>Subspace.</b> A nonempty \(U\subseteq V\) is a subspace if (1) \(o\in U\), (2) \(u,v\in U\Rightarrow u+v\in U\), (3) \(u\in U,\;\alpha\in\mathbb R\Rightarrow\alpha u\in U\).</div>
+<div class="df"><b>A linear combination</b> of the vectors \(v_1,\dots,v_k\) is \(\alpha_1v_1+\dots+\alpha_kv_k\). <b>The linear span</b> \(\langle v_1,\dots,v_k\rangle\) is the set of all their linear combinations, and it is always a subspace.</div>
+
+<div class="thm"><h4>Theorems to remember</h4><ul>
+<li>Every subspace contains the zero vector. <b>Quick test:</b> if \(o\notin U\), it is not a subspace (e.g. \(x+y+z=1\)).</li>
+<li>The solution set of a <b>homogeneous</b> system \(Ax=o\) is a subspace; that of a nonhomogeneous one is not.</li>
+<li>The intersection of subspaces is a subspace; a union in general is not.</li>
+<li>Subspaces of \(\mathbb R^3\): \(\{o\}\), lines through the origin, planes through the origin, \(\mathbb R^3\).</li>
+</ul></div>
+
+<h3>Worked example</h3>
+<div class="ex"><h4>(from the credit test) Is \(U=\{(x,y,z)\in\mathbb R^3: 2x+y=0\}\) a subspace of \(\mathbb R^3\)?</h4>
+<p style="font-size:15px">Note: the assignment said \(\in\mathbb R^2\), which is a typo; the triples lie in \(\mathbb R^3\).</p>
+<ol><li>\(o=(0,0,0)\): \(2\cdot0+0=0\) ✓, so \(o\in U\).</li>
+<li>Let \(u=(x_1,y_1,z_1),v=(x_2,y_2,z_2)\in U\), i.e. \(2x_1+y_1=0\), \(2x_2+y_2=0\). Then \(2(x_1+x_2)+(y_1+y_2)=0+0=0\), so \(u+v\in U\).</li>
+<li>\(2(\alpha x_1)+\alpha y_1=\alpha(2x_1+y_1)=0\), so \(\alpha u\in U\).</li>
+<li class="res">Yes, \(U\) is a subspace (a plane through the origin, \(U=\langle(1,-2,0),(0,0,1)\rangle\)).</li></ol>
+<h4>Is \(-x^2-2x-2\) a linear combination of \(e_1=x^2-3x+1,\;e_2=x+2,\;e_3=x-1\)? (from the credit test)</h4>
+<ol><li>\(a e_1+b e_2+c e_3=ax^2+(-3a+b+c)x+(a+2b-c)\). Compare the coefficients:</li>
+<li>\(x^2\): \(a=-1\); \(x\): \(3+b+c=-2\Rightarrow b+c=-5\); const.: \(-1+2b-c=-2\Rightarrow 2b-c=-1\).</li>
+<li>Adding up: \(3b=-6\Rightarrow b=-2,\;c=-3\).</li>
+<li class="res">Yes: \(-x^2-2x-2=-e_1-2e_2-3e_3\).</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="t4q1" data-a="a"><p class="qt">Which set is a subspace of \(\mathbb R^3\)?</p>
+<label><input type="radio" value="a">\(\{x+y+z=0\}\)</label><label><input type="radio" value="b">\(\{x+y+z=1\}\)</label><label><input type="radio" value="c">\(\{x\ge0\}\)</label><label><input type="radio" value="d">\(\{xy=0\}\)</label>
+<p class="why">(b) does not contain \(o\); (c) is not closed under multiplication by \(-1\); (d) is not closed under addition: \((1,0,0)+(0,1,0)\).</p></div>
+<div class="q" data-id="t4q2" data-a="b"><p class="qt">The linear span of one nonzero vector in \(\mathbb R^3\) is</p>
+<label><input type="radio" value="a">that one vector</label><label><input type="radio" value="b">a line through the origin</label><label><input type="radio" value="c">a plane</label>
+<p class="why">All multiples of \(\alpha v\).</p></div>
+<div class="q" data-id="t4q3" data-a="c"><p class="qt">The solution set of the system \(Ax=b\), \(b\neq o\):</p>
+<label><input type="radio" value="a">is always a subspace</label><label><input type="radio" value="b">is a subspace if it has a solution</label><label><input type="radio" value="c">is not a subspace</label>
+<p class="why">\(A\cdot o=o\neq b\), so \(o\) is not a solution.</p></div>
+<div class="q" data-id="t4q4" data-a="a"><p class="qt">The union of two different lines through the origin in \(\mathbb R^2\):</p>
+<label><input type="radio" value="a">is not a subspace</label><label><input type="radio" value="b">is a subspace</label>
+<p class="why">The sum of a vector from one line and a vector from the other lies outside both.</p></div>
+</div>
+
+<h3>Examples</h3>
+<details><summary>1. Is \(\{(x,y)\in\mathbb R^2: xy\ge0\}\) a subspace?</summary><div><p>It contains \(o\) and all multiples, but \((1,0)+(0,-1)=(1,-1)\) and \(1\cdot(-1)<0\). <span class="res">No, it is not closed under addition.</span></p></div></details>
+<details><summary>2. Is \(\{p\in P_2: p(1)=0\}\) a subspace of \(P_2\)?</summary><div><p>Zero polynomial: \(0(1)=0\) ✓; \((p+q)(1)=0+0\) ✓; \((\alpha p)(1)=\alpha\cdot0\) ✓. <span class="res">Yes.</span></p></div></details>

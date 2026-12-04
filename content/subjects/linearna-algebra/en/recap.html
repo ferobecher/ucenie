@@ -1,0 +1,40 @@
+<p class="lead">Everything essential on one screen. Expand a topic and go through the algorithm and formulas.</p>
+<details><summary>Matrices and operations (T1)</summary><div><p>\(c_{ij}\) = \(i\)-th row · \(j\)-th column; \((m\times k)(k\times n)=m\times n\). \(AB\neq BA\). \((AB)^T=B^TA^T\).</p></div></details>
+<details><summary>Gaussian elimination and the Frobenius theorem (T2)</summary><div><p>\((A|b)\) → echelon form → back substitution. Solvable \(\iff h(A)=h(A|b)\); a unique solution if \(=n\); otherwise \(n-h\) parameters. A row \((0\dots0|c\neq0)\) = contradiction.</p></div></details>
+<details><summary>Inverse and LU (T3)</summary><div><p>\((A|I)\to(I|A^{-1})\). 2×2: \(\tfrac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\). \((AB)^{-1}=B^{-1}A^{-1}\). LU: the multipliers go into \(L\), the result of elimination is \(U\); a zero pivot → \(PA=LU\). Always check.</p></div></details>
+<details><summary>Subspace and linear combinations (T4)</summary><div><p>Subspace: \(o\in U\), closed under \(+\) and \(\cdot\). A proof uses general \(u,v\), a counterexample is concrete. LC: compare coefficients → a system.</p></div></details>
+<details><summary>LI, basis, coordinates (T5)</summary><div><p>LI \(\iff\) only the trivial LC gives \(o\) \(\iff\) rank = number of vectors (\(\det\neq0\) for \(n\) vectors in \(\mathbb R^n\)). Coordinates: solve \(\sum\alpha_ib_i=v\).</p></div></details>
+<details><summary>Dimension and rank (T6)</summary><div><p>\(\dim\mathbb R^n=n\), \(\dim P_n=n+1\). \(h(A)=h(A^T)\). Solutions of \(Ax=o\): dim \(n-h\). \(Ax=b\): \(x_p\) + kernel.</p></div></details>
+<details><summary>Linear mappings (T7)</summary><div><p>Columns of the matrix = images of the basis vectors. Given on a basis: \(A=CB^{-1}\), or compute \(A(e_i)\) from linearity. \(\dim\ker+\dim\operatorname{Im}=\dim U\). Preimage of \(w\): solve \(Ax=w\).</p></div></details>
+<details><summary>BF and QF (T8)</summary><div><p>\(a_{ij}=f(e_i,e_j)\) (in another basis too!). QF: \(x_i^2\)→diagonal, \(x_ix_j\)→half in both places. \(A_s=\tfrac12(A+A^T)\), \(A_a=\tfrac12(A-A^T)\). Induced QF \(K(x)=B(x,x)\).</p></div></details>
+<details><summary>Classifying a QF (T9)</summary><div><p>Sylvester: all \(D_k>0\) PD; \(-,+,-,\dots\) ND; \(D_2<0\) indefinite; a zero → diagonalise (complete the square). Signs of the diagonal = signs of the eigenvalues.</p></div></details>
+<details><summary>Orthogonality (T10)</summary><div><p>Perpendicular to \(a,b,\dots\) = kernel of the matrix with rows \(a,b,\dots\). GS: \(u_k=v_k-\sum\tfrac{v_k\cdot u_j}{u_j\cdot u_j}u_j\). Projection: \(W^TWc=W^Tb\), \(p=Wc\). LSQ: \(A^TA\hat x=A^Tb\).</p></div></details>
+<details><summary>Determinants (T11)</summary><div><p>Sarrus for 3×3; 4×4: create zeros + Laplace. Swapping rows: \(-\); a multiple of a row: \(\times k\); adding: no change. Proportional rows → 0. \(\det AB=\det A\det B\).</p></div></details>
+<details><summary>Eigenvalues (T12)</summary><div><p>\(\det(A-\lambda I)=0\), then \((A-\lambda I)v=o\), \(v\neq o\). Check: \(\sum\lambda=\operatorname{tr}A\), \(\prod\lambda=\det A\). “Show that \(\lambda\) is an eigenvalue” = show \(\det(A-\lambda I)=0\).</p></div></details>
+<details><summary>The theory question: common traps</summary><div><ul>
+<li>The product \(AB\) is defined when columns of \(A\) = rows of \(B\) (not “the same size”).</li>
+<li>The kernel and image of a linear mapping are always subspaces.</li>
+<li>Every space has the subspaces \(\{o\}\) and itself.</li>
+<li>Orthonormal (and nonzero orthogonal) vectors are LI.</li>
+<li>Regular = has an inverse (is not singular).</li>
+<li>Rank = number of nonzero rows <i>in echelon form</i>.</li>
+</ul></div></details>
+
+<h3 style="margin-top:26px;font-size:22px">Videos that explain the material well and intuitively</h3>
+<details open><summary>In Czech: LA lectures from VŠB (D. Lukáš), exactly this course</summary><div><ol>
+<li><a href="https://youtu.be/smD11h-rxf0">Systems of linear equations</a></li>
+<li><a href="https://youtu.be/MisTs4uvWKg">Gaussian elimination</a></li>
+<li><a href="https://youtu.be/WR3jV-9IAuo">Matrix algebra, inverse matrix 1</a> · <a href="https://youtu.be/F1mBjgR_6vQ">2</a></li>
+<li><a href="https://youtu.be/iZBZZi2QUOs">Vector spaces</a></li>
+<li><a href="https://youtu.be/eh6RswbhUqY">Bases and solvability of systems</a></li>
+<li><a href="https://youtu.be/N85FLL8NoMg">Linear mappings</a></li>
+<li><a href="https://youtu.be/BftJVT92Uew">Bilinear forms, determinants</a></li>
+<li><a href="https://youtu.be/VdlbMuWDTfU">Quadratic forms</a></li>
+<li><a href="https://youtu.be/ZByX2Al65ug">Orthogonality</a> · <a href="https://youtu.be/kc6uLZ_Y_bc">Orthogonality II</a></li>
+<li><a href="https://youtu.be/eMKYJuUbwEU">Eigenvalues and eigenvectors</a></li>
+</ol><p>The list comes from the course page (homel.vsb.cz/~kal0063). You will also find these videos directly in the chapters.</p></div></details>
+<details open><summary>In English: the best intuition</summary><div><ul>
+<li><a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab"><b>3Blue1Brown: Essence of Linear Algebra</b></a> – about 3 hours of animations. Matrices as transformations, the determinant as a change of area, eigenvectors. Watch it first, ideally before T7, T11 and T12. It does not replace practice, you will not learn to calculate there.</li>
+<li><a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"><b>MIT 18.06, Gilbert Strang</b></a> – a complete course with lectures and assignments. Excellent for elimination, LU, the 4 fundamental subspaces, projections and least squares.</li>
+<li><a href="https://www.khanacademy.org/math/linear-algebra"><b>Khan Academy: Linear Algebra</b></a> – slow, step by step; good for kernel, image, Gram-Schmidt and eigenvalues when something does not click.</li>
+</ul></div></details>

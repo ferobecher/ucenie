@@ -1,0 +1,49 @@
+<div class="chips"><span>Courses: LA, Experimental data processing</span><span>Prerequisite: T2, T5</span></div>
+
+<h3>Overview</h3>
+<p>Dimension is the number of vectors in (any) basis. The rank of a matrix is the number of LI rows (= LI columns). Together they give a complete picture of what the solution set of a system looks like.</p>
+
+<h3>Intuition</h3>
+<div class="idea">
+<p><b>In programming terms:</b> dimension = <b>degrees of freedom</b>, how many independent parameters you need to describe an element. Rank = how much “real information” is in the matrix once duplicate rows are removed.</p>
+<p><b>Solution of a system = offset + all no-op changes:</b> \(x=x_p+x_h\), where \(x_p\) is one solution and \(x_h\) runs through the solutions of the homogeneous system (changes of the input that do not change the output).</p>
+<p class="warn"><b>Where the analogy fails:</b> the “number of rows” is not the rank. You get the rank only after elimination, when the dependent rows drop out.</p>
+</div>
+
+<h3>Theory</h3>
+<div class="df"><b>Dimension:</b> \(\dim\mathbb R^n=n\), \(\dim P_n=n+1\), \(\dim\mathbb R^{m\times n}=mn\), \(\dim\{o\}=0\).</div>
+<div class="df"><b>Rank</b> \(h(A)\) = max. number of LI rows = max. number of LI columns = number of pivots.</div>
+<div class="thm"><h4>Theorems to remember</h4><ul>
+<li>\(h(A)=h(A^T)\); elementary operations do not change the rank; \(h(A)\le\min(m,n)\).</li>
+<li>For \(Ax=o\) with \(n\) unknowns: \(\dim\{\text{solutions}\}=n-h(A)\).</li>
+<li>All solutions of \(Ax=b\): \(x=x_p+t_1u_1+\dots+t_ku_k\), where \(u_i\) is a basis of the solutions of \(Ax=o\), \(k=n-h(A)\).</li>
+<li>In an \(n\)-dimensional space, \(n\) LI vectors are automatically a basis.</li>
+</ul></div>
+
+<h3>Worked example</h3>
+<div class="ex"><h4>All solutions: \(x_1+2x_2-x_3+x_4=2,\;2x_1+4x_2+x_3+5x_4=7,\;x_1+2x_2+2x_3+4x_4=5\)</h4>
+<ol><li>\(R_2-2R_1\): \((0,0,3,3\,|\,3)\); \(R_3-R_1\): \((0,0,3,3\,|\,3)\). The third row drops out.</li>
+<li>Reduced: \(x_1+2x_2+2x_4=3\), \(x_3+x_4=1\). \(h=2\), \(n=4\) → 2 parameters: \(x_2=s,\;x_4=t\).</li>
+<li>\(x_3=1-t\), \(x_1=3-2s-2t\).</li>
+<li class="res">\(x=(3,0,1,0)+s(-2,1,0,0)+t(-2,0,-1,1)\)</li>
+<li>\(x_p=(3,0,1,0)\) is a particular solution, the rest is a basis of the kernel (a 2D subspace).</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="t6q1" data-a="c"><p class="qt">\(\dim P_2\) (polynomials of degree at most 2) is</p>
+<label><input type="radio" value="a">2</label><label><input type="radio" value="b">∞</label><label><input type="radio" value="c">3</label>
+<p class="why">Basis \((1,x,x^2)\).</p></div>
+<div class="q" data-id="t6q2" data-a="a"><p class="qt">A matrix of size \(3\times5\) has rank at most</p>
+<label><input type="radio" value="a">3</label><label><input type="radio" value="b">5</label><label><input type="radio" value="c">15</label>
+<p class="why">\(h\le\min(m,n)\).</p></div>
+<div class="q" data-id="t6q3" data-a="b"><p class="qt">\(Ax=o\) has 6 unknowns and \(h(A)=4\). The dimension of the solution space:</p>
+<label><input type="radio" value="a">4</label><label><input type="radio" value="b">2</label><label><input type="radio" value="c">6</label>
+<p class="why">\(n-h=6-4\).</p></div>
+<div class="q" data-id="t6q4" data-a="b"><p class="qt">The rank of \(\begin{pmatrix}1&2&3\\2&4&6\\1&0&1\end{pmatrix}\) is</p>
+<label><input type="radio" value="a">1</label><label><input type="radio" value="b">2</label><label><input type="radio" value="c">3</label>
+<p class="why">Row 2 = 2× the first, the third is not a multiple of the first.</p></div>
+</div>
+
+<h3>Examples</h3>
+<details><summary>1. Basis and dimension of \(U=\{x\in\mathbb R^4: x_1+x_2+x_3+x_4=0\}\)</summary><div><p>One equation, \(h=1\), \(\dim=4-1=3\). Free variables \(x_2,x_3,x_4\). <span class="res">Basis: \((-1,1,0,0),(-1,0,1,0),(-1,0,0,1)\); \(\dim U=3\).</span></p></div></details>
+<details><summary>2. For which \(a\) does \(\begin{pmatrix}1&2&1\\2&a&2\\1&2&a\end{pmatrix}\) have rank less than 3?</summary><div><p>\(\det=(a-1)(a-4)\). <span class="res">For \(a=1\) or \(a=4\) we get \(h=2\), otherwise \(h=3\).</span></p></div></details>

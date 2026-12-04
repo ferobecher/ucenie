@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { ExamItem } from "@/lib/content";
 import { addAttempt, type ExamDraft, setExam, useStore } from "@/lib/store";
+import { useT } from "./LangProvider";
 
 /** Bodovanie teórie na skúške LA: obe správne 10, jedno správne 6, jedno správne a jedno nesprávne 4. */
 const theoryScore = (picked: string[], correct: string[]) => {
@@ -17,7 +18,7 @@ const clock = (ms: number) => {
 };
 
 export function Exam({ chapter, minutes, pass, items }: { chapter: string; minutes: number; pass: number; items: ExamItem[] }) {
-  const s = useStore();
+  const s = useStore(), t = useT().t.exam;
   const full = minutes * 60_000;
   const d: ExamDraft = s.exams[chapter] ?? { left: full, endAt: null, points: {}, theory: [] };
   const [now, setNow] = useState(0);
@@ -27,8 +28,8 @@ export function Exam({ chapter, minutes, pass, items }: { chapter: string; minut
     if (!d.endAt) return;
     const tick = () => setNow(Date.now());
     tick();
-    const t = setInterval(tick, 500);
-    return () => clearInterval(t);
+    const timer = setInterval(tick, 500);
+    return () => clearInterval(timer);
   }, [d.endAt]);
 
   const left = d.endAt ? Math.min(full, Math.max(0, d.endAt - (now || d.endAt - d.left))) : d.left;
@@ -44,17 +45,17 @@ export function Exam({ chapter, minutes, pass, items }: { chapter: string; minut
   const finish = () => {
     addAttempt({ key: chapter, kind: "skuska", score: total, max });
     setExam(chapter, null);
-    setResult(`Uložené: ${total} z ${max}. ${total >= pass ? `Skúšku by si spravil, minimum je ${pass}.` : `Pod minimom ${pass} bodov. Pozri sa na príklady, kde si stratil najviac.`}`);
+    setResult(`${t.saved(total, max)} ${total >= pass ? t.passed(pass) : t.failed(pass)}`);
   };
 
   return (
     <div className="exam">
       <div className="timer">
-        <span className="clock num" role="timer">{left === 0 ? "Čas!" : clock(left)}</span>
-        {left > 0 && <button type="button" className="btn" onClick={toggleClock}>{d.endAt ? "Pauza" : d.left < full ? "Pokračovať" : "Spustiť čas"}</button>}
-        {(d.endAt || d.left < full) && <button type="button" className="btn ghost" onClick={() => save({ endAt: null, left: full })}>Vynulovať čas</button>}
+        <span className="clock num" role="timer">{left === 0 ? t.timeUp : clock(left)}</span>
+        {left > 0 && <button type="button" className="btn" onClick={toggleClock}>{d.endAt ? t.pause : d.left < full ? t.resume : t.start}</button>}
+        {(d.endAt || d.left < full) && <button type="button" className="btn ghost" onClick={() => save({ endAt: null, left: full })}>{t.reset}</button>}
       </div>
-      {attempts.length > 0 && <p className="mut">Najlepší výsledok {Math.max(...attempts.map((a) => a.score))}/{max}, počet pokusov: {attempts.length}.</p>}
+      {attempts.length > 0 && <p className="mut">{t.best(Math.max(...attempts.map((a) => a.score)), max, attempts.length)}</p>}
       <ol className="sheet">
         {items.map((it, i) => (
           <li key={i}>
@@ -77,7 +78,7 @@ export function Exam({ chapter, minutes, pass, items }: { chapter: string; minut
               </>
             ) : (
               <label className="self">
-                Moje body
+                {t.myPoints}
                 <input
                   type="number" min={0} max={it.max} inputMode="numeric" value={d.points[i] ?? ""}
                   onChange={(e) => {
@@ -86,15 +87,15 @@ export function Exam({ chapter, minutes, pass, items }: { chapter: string; minut
                     save({ points: e.target.value === "" || Number.isNaN(v) ? rest : { ...rest, [i]: v } });
                   }}
                 />
-                z {it.max}
+                {t.outOf(it.max)}
               </label>
             )}
           </li>
         ))}
       </ol>
       <div className="quiz-foot">
-        <button type="button" className="btn" disabled={!touched} onClick={finish}>Uložiť výsledok</button>
-        <p className="score" aria-live="polite">{result ?? (touched ? "Body sa priebežne ukladajú, sčítajú sa po uložení." : "Obodúj sa pri príkladoch alebo zaškrtni teóriu.")}</p>
+        <button type="button" className="btn" disabled={!touched} onClick={finish}>{t.save}</button>
+        <p className="score" aria-live="polite">{result ?? (touched ? t.draft : t.empty)}</p>
       </div>
     </div>
   );

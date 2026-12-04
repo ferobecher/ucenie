@@ -1,0 +1,53 @@
+<div class="chips"><span>Předmět: LA, počítačová grafika, mechanika (deformace)</span><span>Předpoklad: T5, T6, M3 funkce</span></div>
+
+<h3>Přehled</h3>
+<p>Lineární zobrazení zachovává sčítání a násobení číslem. Je celé určeno tím, kam pošle bázové vektory, a proto ho lze zapsat maticí. Jádro (nulový prostor) a obraz (obor hodnot) jsou dva podprostory, které o něm řeknou vše podstatné.</p>
+
+<h3>Intuice</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> čistá funkce s vlastností <code>f(a+b)==f(a)+f(b)</code> a <code>f(k*a)==k*f(a)</code>. Matice je její kompletní <b>lookup tabulka</b> na bázových vektorech: \(j\)-tý sloupec = \(f(e_j)\). Pro ostatní vstupy si výstup dopočítáš z linearity.</p>
+<p><b>Jádro</b> = vstupy, které skončí v nule (informace, která se ztratí). <b>Obraz</b> = všechny výstupy, které funkce umí vrátit.</p>
+<p class="warn"><b>Kde analogie selhává:</b> \(x\mapsto x+1\) je v programování „jednoduchá“ funkce, ale lineární není: posouvá nulu. Lineární zobrazení musí poslat \(o\mapsto o\).</p>
+</div>
+
+<h3>Teorie</h3>
+<div class="df"><b>Lineární zobrazení</b> \(A:U\to V\): \(A(u+v)=Au+Av\) a \(A(\alpha u)=\alpha Au\) (princip superpozice).</div>
+<div class="df"><b>Jádro</b> \(\ker A=\{u: Au=o\}\), <b>obraz</b> \(\operatorname{Im}A=\{Au: u\in U\}\) = lineární obal sloupců matice.</div>
+<div class="df"><b>Zobrazení zadané na bázi:</b> pokud \(A(b_i)=c_i\), pak matice \(A=C\,B^{-1}\), kde \(B\) má ve sloupcích \(b_i\) a \(C\) má ve sloupcích \(c_i\).</div>
+<div class="thm"><h4>Věty k zapamatování</h4><ul>
+<li><b>Věta o dimenzi:</b> \(\dim\ker A+\dim\operatorname{Im}A=\dim U\).</li>
+<li>\(\dim\operatorname{Im}A=h(A)\). Báze obrazu = LN sloupce matice.</li>
+<li>\(A\) je prosté \(\iff\ker A=\{o\}\).</li>
+<li>Vzor vektoru \(w\): řeš soustavu \(Ax=w\) (řešení = jeden vzor + jádro).</li>
+<li>Skládání zobrazení = násobení matic.</li>
+</ul></div>
+
+<h3>Řešený příklad</h3>
+<div class="ex"><h4>\(A(x,y,z)=(x+y,\;y-z)\), \(A:\mathbb R^3\to\mathbb R^2\). Matice, jádro, obraz.</h4>
+<ol><li>Sloupce = obrazy \(e_1,e_2,e_3\): \(A(1,0,0)=(1,0)\), \(A(0,1,0)=(1,1)\), \(A(0,0,1)=(0,-1)\). \(A=\begin{pmatrix}1&1&0\\0&1&-1\end{pmatrix}\).</li>
+<li>Jádro: \(x+y=0,\;y-z=0\Rightarrow y=t,z=t,x=-t\). \(\ker A=\langle(-1,1,1)\rangle\), dimenze 1.</li>
+<li>Věta o dimenzi: \(\dim\operatorname{Im}A=3-1=2\), tedy \(\operatorname{Im}A=\mathbb R^2\), báze např. \((1,0),(1,1)\).</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="t7q1" data-a="b"><p class="qt">\(A:\mathbb R^3\to\mathbb R^2\), \(\dim\ker A=1\). Potom \(\dim\operatorname{Im}A=\)</p>
+<label><input type="radio" value="a">1</label><label><input type="radio" value="b">2</label><label><input type="radio" value="c">3</label>
+<p class="why">\(3-1=2\). Odčítáš od dimenze <b>definičního</b> prostoru.</p></div>
+<div class="q" data-id="t7q2" data-a="a"><p class="qt">Které zobrazení \(\mathbb R^2\to\mathbb R^2\) je lineární?</p>
+<label><input type="radio" value="a">\((x,y)\mapsto(x+y,2x)\)</label><label><input type="radio" value="b">\((x,y)\mapsto(x+1,y)\)</label><label><input type="radio" value="c">\((x,y)\mapsto(x^2,y)\)</label><label><input type="radio" value="d">\((x,y)\mapsto(xy,0)\)</label>
+<p class="why">Lineární jsou jen výrazy typu „konstanta × proměnná“ bez absolutního členu.</p></div>
+<div class="q" data-id="t7q3" data-a="c"><p class="qt">Sloupce matice zobrazení (ve standardních bázích) jsou</p>
+<label><input type="radio" value="a">vektory jádra</label><label><input type="radio" value="b">vzory bázových vektorů</label><label><input type="radio" value="c">obrazy bázových vektorů</label></div>
+<div class="q" data-id="t7q4" data-a="a"><p class="qt">Matice otočení roviny o 90° proti směru hodinových ručiček:</p>
+<label><input type="radio" value="a">\(\begin{pmatrix}0&-1\\1&0\end{pmatrix}\)</label><label><input type="radio" value="b">\(\begin{pmatrix}0&1\\-1&0\end{pmatrix}\)</label><label><input type="radio" value="c">\(\begin{pmatrix}1&0\\0&-1\end{pmatrix}\)</label>
+<p class="why">\(e_1=(1,0)\mapsto(0,1)\) je první sloupec, \(e_2\mapsto(-1,0)\) druhý.</p></div>
+</div>
+
+<h3>Příklady</h3>
+<details><summary>1. (vzorová zkouška VŠB) \(A(1,1,0)=(2,1,1),\;A(1,1,1)=(1,-1,1),\;A(0,1,0)=(1,2,0)\). Jádro a obraz.</summary><div>
+<p>\(A=CB^{-1}=\begin{pmatrix}1&1&-1\\-1&2&-2\\1&0&0\end{pmatrix}\), \(h=2\).</p>
+<p class="res">\(\ker A=\langle(0,1,1)\rangle\), dim 1; \(\operatorname{Im}A=\langle(2,1,1),(0,-3,1)\rangle\), dim 2 (\(1+2=3\) ✓)</p>
+<p>Stejný obraz dostaneš i jako \(\langle(1,-1,1),(1,2,0)\rangle\); báze není jednoznačná.</p></div></details>
+<details><summary>2. Derivace \(D:P_2\to P_2\). Matice v bázi \((1,x,x^2)\), jádro, obraz.</summary><div>
+<p>\(D(1)=0,\;D(x)=1,\;D(x^2)=2x\) → sloupce \((0,0,0),(1,0,0),(0,2,0)\).</p>
+<p class="res">\(D=\begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix}\); \(\ker D\) = konstanty (dim 1), \(\operatorname{Im}D=P_1\) (dim 2).</p></div></details>

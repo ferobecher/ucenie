@@ -1,0 +1,40 @@
+<p class="lead">Vše podstatné na jednu obrazovku. Rozbal téma, projdi algoritmus a vzorce.</p>
+<details><summary>Matice a operace (T1)</summary><div><p>\(c_{ij}\) = \(i\)-tý řádek · \(j\)-tý sloupec; \((m\times k)(k\times n)=m\times n\). \(AB\neq BA\). \((AB)^T=B^TA^T\).</p></div></details>
+<details><summary>Gaussova eliminace a Frobeniova věta (T2)</summary><div><p>\((A|b)\) → stupňovitý tvar → zpětný chod. Řešitelné \(\iff h(A)=h(A|b)\); jediné řešení, pokud \(=n\); jinak \(n-h\) parametrů. Řádek \((0\dots0|c\neq0)\) = spor.</p></div></details>
+<details><summary>Inverze a LU (T3)</summary><div><p>\((A|I)\to(I|A^{-1})\). 2×2: \(\tfrac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\). \((AB)^{-1}=B^{-1}A^{-1}\). LU: multiplikátory do \(L\), výsledek eliminace je \(U\); nulový pivot → \(PA=LU\). Vždy zkouška.</p></div></details>
+<details><summary>Podprostor a lineární kombinace (T4)</summary><div><p>Podprostor: \(o\in U\), uzavřený na \(+\) a \(\cdot\). Důkaz pro obecné \(u,v\), protipříklad konkrétní. LK: porovnej koeficienty → soustava.</p></div></details>
+<details><summary>LN, báze, souřadnice (T5)</summary><div><p>LN \(\iff\) jen triviální LK dá \(o\) \(\iff\) hodnost = počet vektorů (\(\det\neq0\) pro \(n\) vektorů v \(\mathbb R^n\)). Souřadnice: řeš \(\sum\alpha_ib_i=v\).</p></div></details>
+<details><summary>Dimenze a hodnost (T6)</summary><div><p>\(\dim\mathbb R^n=n\), \(\dim P_n=n+1\). \(h(A)=h(A^T)\). Řešení \(Ax=o\): dim \(n-h\). \(Ax=b\): \(x_p\) + jádro.</p></div></details>
+<details><summary>Lineární zobrazení (T7)</summary><div><p>Sloupce matice = obrazy bázových vektorů. Zadané na bázi: \(A=CB^{-1}\) nebo dopočítej \(A(e_i)\) z linearity. \(\dim\ker+\dim\operatorname{Im}=\dim U\). Vzor \(w\): řeš \(Ax=w\).</p></div></details>
+<details><summary>BF a KF (T8)</summary><div><p>\(a_{ij}=f(e_i,e_j)\) (i v jiné bázi!). KF: \(x_i^2\)→diagonála, \(x_ix_j\)→polovina na obě místa. \(A_s=\tfrac12(A+A^T)\), \(A_a=\tfrac12(A-A^T)\). Indukovaná KF \(K(x)=B(x,x)\).</p></div></details>
+<details><summary>Klasifikace KF (T9)</summary><div><p>Sylvester: všechny \(D_k>0\) PD; \(-,+,-,\dots\) ND; \(D_2<0\) indefinitní; nula → diagonalizuj (doplnění na čtverce). Znaménka diagonály = znaménka vlastních čísel.</p></div></details>
+<details><summary>Ortogonalita (T10)</summary><div><p>Kolmé na \(a,b,\dots\) = jádro matice s řádky \(a,b,\dots\). GS: \(u_k=v_k-\sum\tfrac{v_k\cdot u_j}{u_j\cdot u_j}u_j\). Projekce: \(W^TWc=W^Tb\), \(p=Wc\). LSQ: \(A^TA\hat x=A^Tb\).</p></div></details>
+<details><summary>Determinanty (T11)</summary><div><p>Sarrus pro 3×3; 4×4: nuly úpravami + Laplace. Výměna řádků: \(-\); násobek řádku: \(\times k\); přičtení: beze změny. Úměrné řádky → 0. \(\det AB=\det A\det B\).</p></div></details>
+<details><summary>Vlastní čísla (T12)</summary><div><p>\(\det(A-\lambda I)=0\), potom \((A-\lambda I)v=o\), \(v\neq o\). Kontrola: \(\sum\lambda=\operatorname{tr}A\), \(\prod\lambda=\det A\). „Ukaž, že \(\lambda\) je vlastní číslo“ = ukaž \(\det(A-\lambda I)=0\).</p></div></details>
+<details><summary>Teoretická otázka: časté pasti</summary><div><ul>
+<li>Součin \(AB\) je definován, když sloupce \(A\) = řádky \(B\) (ne „stejný typ“).</li>
+<li>Jádro a obraz lineárního zobrazení jsou vždy podprostory.</li>
+<li>Každý prostor má podprostory \(\{o\}\) a sebe.</li>
+<li>Ortonormální (i nenulové ortogonální) vektory jsou LN.</li>
+<li>Regulární = má inverzi (ne singulární).</li>
+<li>Hodnost = počet nenulových řádků <i>ve stupňovitém tvaru</i>.</li>
+</ul></div></details>
+
+<h3 style="margin-top:26px;font-size:22px">Videa, kde je látka dobře a intuitivně vysvětlená</h3>
+<details open><summary>Česky: přednášky LA z VŠB (D. Lukáš), přesně tento předmět</summary><div><ol>
+<li><a href="https://youtu.be/smD11h-rxf0">Soustavy lineárních rovnic</a></li>
+<li><a href="https://youtu.be/MisTs4uvWKg">Gaussova eliminace</a></li>
+<li><a href="https://youtu.be/WR3jV-9IAuo">Maticový počet, inverzní matice 1</a> · <a href="https://youtu.be/F1mBjgR_6vQ">2</a></li>
+<li><a href="https://youtu.be/iZBZZi2QUOs">Vektorové prostory</a></li>
+<li><a href="https://youtu.be/eh6RswbhUqY">Báze a řešitelnost soustav</a></li>
+<li><a href="https://youtu.be/N85FLL8NoMg">Lineární zobrazení</a></li>
+<li><a href="https://youtu.be/BftJVT92Uew">Bilineární formy, determinanty</a></li>
+<li><a href="https://youtu.be/VdlbMuWDTfU">Kvadratické formy</a></li>
+<li><a href="https://youtu.be/ZByX2Al65ug">Ortogonalita</a> · <a href="https://youtu.be/kc6uLZ_Y_bc">Ortogonalita II</a></li>
+<li><a href="https://youtu.be/eMKYJuUbwEU">Vlastní čísla a vektory</a></li>
+</ol><p>Seznam je ze stránky předmětu (homel.vsb.cz/~kal0063). Tato videa najdeš i přímo v jednotlivých kapitolách.</p></div></details>
+<details open><summary>Anglicky: nejlepší intuice</summary><div><ul>
+<li><a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab"><b>3Blue1Brown: Essence of Linear Algebra</b></a> – asi 3 hodiny animací. Matice jako transformace, determinant jako změna plochy, vlastní vektory. Podívej se jako na první, ideálně před T7, T11 a T12. Není to náhrada cvičení, počítat se tam nenaučíš.</li>
+<li><a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"><b>MIT 18.06, Gilbert Strang</b></a> – kompletní kurz s přednáškami a zadáními. Výborný pro eliminaci, LU, 4 základní podprostory, projekce a nejmenší čtverce.</li>
+<li><a href="https://www.khanacademy.org/math/linear-algebra"><b>Khan Academy: Linear Algebra</b></a> – pomalé, krok za krokem; dobré na jádro, obraz, Gram-Schmidt a vlastní čísla, když něco nesedí.</li>
+</ul></div></details>

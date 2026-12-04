@@ -1,0 +1,56 @@
+<div class="chips"><span>Předmět: LA, později Numerická LA</span><span>Předpoklad: T1, M2 (zlomky!)</span><span>U zkoušky: soustava 4–5 rovnic</span></div>
+
+<h3>Přehled</h3>
+<p>Soustavu \(Ax=b\) zapíšeme jako rozšířenou matici \((A\,|\,b)\) a elementárními řádkovými úpravami ji převedeme na <b>stupňovitý tvar</b>. Potom jde zpětný chod odspodu nahoru.</p>
+
+<h3>Intuice</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> Gaussova eliminace je algoritmus se třemi vnořenými cykly, \(O(n^3)\). Každá elementární úprava zachovává <b>invariant</b>: množinu řešení. Je to refaktoring, který nemění chování programu.</p>
+<p><b>Volné proměnné</b> jsou jako nepovinné parametry: můžeš si je zvolit libovolně a ostatní se dopočítají.</p>
+<p class="warn"><b>Kde analogie selhává:</b> v počítači se dělí malým pivotem a roste chyba zaokrouhlení (proto se vybírá největší pivot). Na papíře počítáš přesně se zlomky, ale chyby děláš v aritmetice.</p>
+</div>
+
+<h3>Teorie</h3>
+<div class="df"><b>Elementární řádkové úpravy:</b> (1) výměna dvou řádků, (2) vynásobení řádku <i>nenulovým</i> číslem, (3) přičtení násobku jiného řádku.</div>
+<div class="df"><b>Stupňovitý tvar:</b> každý další řádek začíná více nulami než předchozí; první nenulový prvek řádku je <i>pivot</i>. Sloupce bez pivotu patří volným proměnným.</div>
+<div class="df"><b>Hodnost</b> \(h(A)\) = počet nenulových řádků ve stupňovitém tvaru (podrobně v T6).</div>
+
+<div class="thm"><h4>Frobeniova věta (řešitelnost)</h4><ul>
+<li>Soustava \(Ax=b\) má řešení \(\iff h(A)=h(A|b)\).</li>
+<li>Pokud \(h(A)=h(A|b)=n\) (počet neznámých), řešení je <b>právě jedno</b>.</li>
+<li>Pokud \(h(A)=h(A|b)\lt n\), řešení je <b>nekonečně mnoho</b> s \(n-h\) parametry.</li>
+<li>Řádek \((0\;0\;\dots\;0\,|\,c)\) s \(c\neq0\) znamená spor: řešení neexistuje.</li>
+<li>Homogenní soustava \(Ax=o\) má vždy aspoň triviální řešení \(x=o\).</li>
+</ul></div>
+
+<h3>Řešený příklad</h3>
+<div class="ex"><h4>\(x+y+z=6,\;2x-y+z=3,\;x+2y-z=2\)</h4>
+<ol><li>\(\left(\begin{array}{ccc|c}1&1&1&6\\2&-1&1&3\\1&2&-1&2\end{array}\right)\); \(R_2-2R_1\), \(R_3-R_1\): \(\left(\begin{array}{ccc|c}1&1&1&6\\0&-3&-1&-9\\0&1&-2&-4\end{array}\right)\)</li>
+<li>\(3R_3+R_2\): třetí řádek \((0\;0\;-7\,|\,-21)\). Stupňovitý tvar, \(h(A)=h(A|b)=3=n\), řešení je jediné.</li>
+<li>Zpětný chod: \(z=3\); \(-3y-3=-9\Rightarrow y=2\); \(x=6-2-3=1\).</li>
+<li class="res">\(x=(1,2,3)\). Zkouška dosazením do všech tří rovnic: \(2-2+3=3\) ✓, \(1+4-3=2\) ✓.</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="t2q1" data-a="a"><p class="qt">Soustava s \(n\) neznámými má nekonečně mnoho řešení, pokud</p>
+<label><input type="radio" value="a">\(h(A)=h(A|b)\lt n\)</label><label><input type="radio" value="b">\(h(A)\lt h(A|b)\)</label><label><input type="radio" value="c">\(h(A)=h(A|b)=n\)</label>
+<p class="why">Shodné hodnosti = řešitelná; méně pivotů než neznámých = volné parametry.</p></div>
+<div class="q" data-id="t2q2" data-a="d"><p class="qt">Která úprava NENÍ elementární?</p>
+<label><input type="radio" value="a">výměna dvou řádků</label><label><input type="radio" value="b">vynásobení řádku číslem \(-3\)</label><label><input type="radio" value="c">přičtení 2násobku jiného řádku</label><label><input type="radio" value="d">vynásobení řádku nulou</label>
+<p class="why">Násobení nulou zničí informaci (není vratné), takže mění množinu řešení.</p></div>
+<div class="q" data-id="t2q3" data-a="b"><p class="qt">Po eliminaci dostaneš řádek \((0\;0\;0\,|\,5)\). Znamená to:</p>
+<label><input type="radio" value="a">\(x_3=5\)</label><label><input type="radio" value="b">soustava nemá řešení</label><label><input type="radio" value="c">nekonečně mnoho řešení</label>
+<p class="why">Řádek říká \(0=5\), což je spor. Zároveň \(h(A|b)>h(A)\).</p></div>
+<div class="q" data-id="t2q4" data-a="a"><p class="qt">Homogenní soustava \(Ax=o\):</p>
+<label><input type="radio" value="a">má vždy aspoň jedno řešení</label><label><input type="radio" value="b">může být neřešitelná</label><label><input type="radio" value="c">má vždy nekonečně mnoho řešení</label>
+<p class="why">\(x=o\) vyhovuje vždy. Nekonečně mnoho řešení má jen při \(h(A)\lt n\).</p></div>
+</div>
+
+<h3>Příklady</h3>
+<details><summary>1. (ze zápočtu) Homogenní soustava 4×4: \(x_1+x_2+2x_3-x_4=0\), \(-x_1-2x_2-x_4=0\), \(x_2-2x_3+2x_4=0\), \(-x_1-3x_2+2x_3-3x_4=0\)</summary><div>
+<p>Eliminace: \(R_2+R_1\to(0,-1,2,-2)\), \(R_4+R_1\to(0,-2,4,-4)\). Řádky 3 a 4 jsou potom násobky řádku 2, vypadnou. Redukovaný tvar: \(x_1+4x_3-3x_4=0\), \(x_2-2x_3+2x_4=0\). \(h=2\), neznámé jsou 4, tedy 2 parametry \(x_3=s,\;x_4=t\).</p>
+<p class="res">\(x=s(-4,2,1,0)+t(3,-2,0,1),\quad s,t\in\mathbb R\)</p>
+<p>Zkouška: dosaď \((-4,2,1,0)\) do 1. rovnice: \(-4+2+2-0=0\) ✓.</p></div></details>
+<details><summary>2. (vzorová zkouška VŠB) \(x_1-x_2-x_3-x_4=0,\;-x_1+2x_2+2x_3+x_4=1,\;2x_1-3x_3+x_4=1,\;3x_1-4x_2-x_3=0\)</summary><div>
+<p>Eliminací dostaneš plnou hodnost 4, řešení je jediné.</p>
+<p class="res">\(x=(1,\;2/3,\;1/3,\;0)\)</p></div></details>

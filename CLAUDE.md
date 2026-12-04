@@ -2,7 +2,7 @@
 
 Osobný študijný zošit k programu Výpočtové technológie v materiálových vedách (FMT VŠB-TUO). Používa ho jeden človek. Next.js (App Router, TypeScript), všetko sa generuje staticky, bez databázy a prihlasovania. Hosting: Vercel, nasadzuje sa push do `main`.
 
-Texty stránky sú po slovensky, zadania z písomiek môžu zostať po česky. Kód a názvy premenných sú po anglicky.
+Stránka je v troch jazykoch: `/sk`, `/cs`, `/en`. Originál je slovenský, ostatné sú preklady. Zadania z písomiek môžu v `sk` a `cs` zostať po česky. Kód a názvy premenných sú po anglicky.
 
 ## Kde čo je
 
@@ -11,6 +11,10 @@ Texty stránky sú po slovensky, zadania z písomiek môžu zostať po česky. K
 - `content/subjects/prvy-rocnik.ts`: osnovy a hodnotenie predmetov, ktoré ešte nemajú obsah.
 - `content/subjects/<predmet>/index.ts`: osnova predmetu, ktorý už obsah má (vzor: `linearna-algebra`).
 - `content/subjects/<predmet>/<kapitola>.html`: obsah kapitoly. Keď súbor existuje, kapitola sa sama prepne z osnovy na obsah.
+- `content/subjects/<predmet>/cs/` a `en/`: preklady kapitol s rovnakým názvom súboru. Keď preklad chýba, zobrazí sa slovenská kapitola s poznámkou.
+- `content/videos.ts`: videá ku kapitolám, prvé je hlavné.
+- `i18n/sk.ts`, `cs.ts`, `en.ts`: texty stránky. `names.ts`: názvy predmetov, termínov a hodnotení. `outlines-cs.ts`, `outlines-en.ts`: preložené osnovy.
+- `next.config.ts`: adresy bez jazyka presmeruje podľa cookie `lang`, potom podľa jazyka prehliadača.
 - `lib/content.ts`: načíta HTML, vykreslí vzorce a skontroluje testy. Chyba v obsahu zhodí build.
 - `lib/store.ts`: všetky výsledky v localStorage pod kľúčom `ucenie`.
 - `app/globals.css`: celý vzhľad, farby sú premenné na začiatku.
@@ -23,12 +27,20 @@ Texty stránky sú po slovensky, zadania z písomiek môžu zostať po česky. K
 
 **Test, písomku alebo zhrnutie:** pridaj položku do `extras` a súbor s rovnakým slugom.
 
+**Video:** pridaj ho do `content/videos.ts`. Najprv over na YouTube názov, dĺžku a či sa dá vložiť. Na stránke sa samo zaradí za výklad, pred prvý test.
+
+**Preklad:** ku každej novej kapitole, predmetu a textu pridaj českú aj anglickú verziu. V preloženom HTML musia ostať rovnaké vzorce, `data-id`, `data-a` a hodnoty odpovedí; build to pri testoch skontroluje. Preklad osnovy musí mať rovnaký počet tém.
+
+## Jazyky v kóde
+
+V klientských komponentoch použi `useT()`: `t` sú texty, `n(text)` preloží názov z `content/`. Na serveri `dict(lang)` a `name(lang, text)`. Odkazy rob cez `components/Link`, jazyk do adresy doplní sám. Text priamo v komponente nepíš. Vzor: `components/Plan.tsx`.
+
 ## Formát kapitoly
 
 Obvyklé poradie: Prehľad, Intuícia, Teória, Vety na zapamätanie, Riešený príklad, Mini-test, Príklady. Vzorce: `\( ... \)` v riadku, `\[ ... \]` samostatne (KaTeX).
 
 ```html
-<div class="chips"><span>Predpoklad: derivácie</span><a class="vid" href="https://...">Video</a></div>
+<div class="chips"><span>Predpoklad: derivácie</span></div>
 <div class="idea"><p>Intuícia</p><p class="warn">Kde analógia zlyháva</p></div>
 <div class="df"><b>Pojem.</b> Definícia.</div>
 <div class="thm"><h4>Vety</h4><ul><li>...</li></ul></div>
@@ -47,6 +59,7 @@ Obvyklé poradie: Prehľad, Intuícia, Teória, Vety na zapamätanie, Riešený 
 
 ## Na čo si dať pozor
 
+- Slugy sú vo všetkých jazykoch rovnaké (slovenské), výsledky sú spoločné.
 - **Nemeň existujúce slugy, `data-id` otázok ani `id` hodnotení.** Sú to kľúče uložených výsledkov, po zmene by sa stratili.
 - Tvar dát v `lib/store.ts` meň len s prevodom starých dát vo funkcii `normalize`. Nové pole stačí pridať do `EMPTY`.
 - Výsledky príkladov pred pridaním over výpočtom. Fakty o predmetoch (body, osnova, termíny) ber z Edisonu alebo webu FMT, nevymýšľaj ich.

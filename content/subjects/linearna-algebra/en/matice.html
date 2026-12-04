@@ -1,0 +1,52 @@
+<div class="chips"><span>Course: LA (470-2205)</span><span>Prerequisite: M2 algebra skills, M7 vectors</span><span>Next: all of LA, NumPy/MATLAB, Numerical LA</span></div>
+
+<h3>Overview</h3>
+<p>A matrix of size \(m\times n\) is a table of numbers with \(m\) rows and \(n\) columns. We can add matrices, multiply them by a number, multiply them together and transpose them. Multiplication is the only operation that is not trivial: <b>row times column</b>.</p>
+
+<h3>Intuition</h3>
+<div class="idea">
+<p><b>In programming terms:</b> a matrix is <code>number[m][n]</code> with the type \(m\times n\). The product \(AB\) exists only when the “inner” dimensions match: \((m\times k)\cdot(k\times n)=m\times n\). It is like type checking when composing functions <code>f(g(x))</code>: the output type of \(g\) must fit the input of \(f\).</p>
+<p><b>Why \(AB\neq BA\):</b> a matrix is an encoded function and the product is composition. “First rotate, then mirror” is not the same as “first mirror, then rotate”.</p>
+<p class="warn"><b>Where the analogy fails:</b> an array in JS has no algebra. A matrix does: associativity \((AB)C=A(BC)\) and distributivity hold, but commutativity does not, and \(AB=0\) implies neither \(A=0\) nor \(B=0\).</p>
+</div>
+
+<h3>Theory</h3>
+<div class="df"><b>Matrix product.</b> For \(A\) of size \(m\times k\) and \(B\) of size \(k\times n\), \(C=AB\) has size \(m\times n\), where \(c_{ij}=\sum_{l=1}^{k}a_{il}b_{lj}\) (the dot product of the \(i\)-th row of \(A\) and the \(j\)-th column of \(B\)).</div>
+<div class="df"><b>Transpose.</b> \((A^T)_{ij}=a_{ji}\), rows become columns. A matrix is <i>symmetric</i> if \(A^T=A\), <i>antisymmetric</i> if \(A^T=-A\).</div>
+<div class="df"><b>The identity matrix</b> \(I\) has 1 on the diagonal and 0 elsewhere; \(AI=IA=A\). It is the neutral element, like <code>x =&gt; x</code>.</div>
+
+<div class="thm"><h4>Theorems to remember</h4><ul>
+<li>\((AB)C=A(BC)\), \(A(B+C)=AB+AC\), but in general \(AB\neq BA\).</li>
+<li>\((AB)^T=B^TA^T\) (the order is reversed, just like for the inverse).</li>
+<li>\((A+B)^2=A^2+AB+BA+B^2\), not \(A^2+2AB+B^2\).</li>
+<li>The product row·column is a number, column·row is a matrix.</li>
+</ul></div>
+
+<h3>Worked example</h3>
+<div class="ex"><h4>Show that \(AB\neq BA\) for \(A=\begin{pmatrix}1&2\\3&4\end{pmatrix}\), \(B=\begin{pmatrix}0&1\\1&0\end{pmatrix}\)</h4>
+<ol><li>\(AB\): entry (1,1) = row 1 · column 1 = \(1\cdot0+2\cdot1=2\); (1,2) = \(1\cdot1+2\cdot0=1\); etc. \(AB=\begin{pmatrix}2&1\\4&3\end{pmatrix}\). Multiplying by \(B\) from the right <b>swapped the columns</b>.</li>
+<li>\(BA=\begin{pmatrix}3&4\\1&2\end{pmatrix}\). Multiplying by \(B\) from the left <b>swapped the rows</b>.</li>
+<li>Conclusion: \(AB\neq BA\). By the way, this is also the principle of permutation matrices in the LU decomposition.</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="t1q1" data-a="b"><p class="qt">\(A\) has size \(2\times3\), \(B\) has size \(3\times4\). What size is \(AB\)?</p>
+<label><input type="radio" value="a">\(3\times3\)</label><label><input type="radio" value="b">\(2\times4\)</label><label><input type="radio" value="c">\(4\times2\)</label><label><input type="radio" value="d">it is not defined</label>
+<p class="why">The inner dimensions (3 and 3) match and drop out, the outer ones remain: \(2\times4\). \(BA\) would not be defined.</p></div>
+<div class="q" data-id="t1q2" data-a="b"><p class="qt">\((AB)^T\) equals</p>
+<label><input type="radio" value="a">\(A^TB^T\)</label><label><input type="radio" value="b">\(B^TA^T\)</label><label><input type="radio" value="c">\(AB\)</label><label><input type="radio" value="d">\(BA\)</label>
+<p class="why">Transposition reverses the order, like taking off shoes and socks.</p></div>
+<div class="q" data-id="t1q3" data-a="c"><p class="qt">For square matrices \(A,B\) of the same size, \(AB=BA\) holds:</p>
+<label><input type="radio" value="a">always</label><label><input type="radio" value="b">never</label><label><input type="radio" value="c">only in special cases (e.g. \(B=I\))</label>
+<p class="why">Sometimes they commute (e.g. \(A\) and \(I\), \(A\) and \(A^2\)), in general they do not.</p></div>
+<div class="q" data-id="t1q4" data-a="d"><p class="qt">\((A+B)^2=\)</p>
+<label><input type="radio" value="a">\(A^2+2AB+B^2\)</label><label><input type="radio" value="b">\(A^2+B^2\)</label><label><input type="radio" value="c">\(A^2+2BA+B^2\)</label><label><input type="radio" value="d">\(A^2+AB+BA+B^2\)</label>
+<p class="why">Expand \((A+B)(A+B)\) without changing the order.</p></div>
+</div>
+
+<h3>Examples</h3>
+<details><summary>1. (from the credit test) Multiply \(\begin{pmatrix}1&1&0\\1&0&-2\\1&1&1\end{pmatrix}\begin{pmatrix}1&1&1\\1&2&-2\\0&1&1\end{pmatrix}\)</summary><div>
+<p>Row 1 · columns: \((1+1+0,\;1+2+0,\;1-2+0)=(2,3,-1)\). Row 2: \((1+0+0,\;1+0-2,\;1+0-2)=(1,-1,-1)\). Row 3: \((1+1+0,\;1+2+1,\;1-2+1)=(2,4,0)\).</p>
+<p class="res">\(\begin{pmatrix}2&3&-1\\1&-1&-1\\2&4&0\end{pmatrix}\)</p></div></details>
+<details><summary>2. Compute \((1\;2\;3)\begin{pmatrix}1\\0\\-1\end{pmatrix}\) and \(\begin{pmatrix}1\\2\end{pmatrix}(3\;4)\)</summary><div>
+<p>Row · column = a number: \(1-3=\) <span class="res">\(-2\)</span>. Column · row = the matrix \(2\times2\): <span class="res">\(\begin{pmatrix}3&4\\6&8\end{pmatrix}\)</span>.</p></div></details>

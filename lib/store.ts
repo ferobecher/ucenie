@@ -111,8 +111,15 @@ export const useSaved = () => useSyncExternalStore(subscribe, () => saved, () =>
 export const useToday = () =>
   useSyncExternalStore(
     (l) => {
+      // Každú minútu a hneď po návrate na kartu: uspaný tablet časovače nespúšťa.
       const t = setInterval(l, 60_000);
-      return () => clearInterval(t);
+      document.addEventListener("visibilitychange", l);
+      window.addEventListener("pageshow", l);
+      return () => {
+        clearInterval(t);
+        document.removeEventListener("visibilitychange", l);
+        window.removeEventListener("pageshow", l);
+      };
     },
     () => iso(new Date()),
     () => null as string | null,

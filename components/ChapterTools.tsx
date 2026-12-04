@@ -1,10 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect } from "react";
 import type { ChapterInfo } from "@/lib/content";
 import { toggleDone, toggleTopic, useStore, visit } from "@/lib/store";
 import { Check } from "./icons";
+import { useT } from "./LangProvider";
+import Link from "./Link";
 
 export function Visit({ chapter }: { chapter: string }) {
   useEffect(() => visit(chapter), [chapter]);
@@ -12,10 +13,10 @@ export function Visit({ chapter }: { chapter: string }) {
 }
 
 export function DoneButton({ chapter }: { chapter: string }) {
-  const done = !!useStore().done[chapter];
+  const done = !!useStore().done[chapter], t = useT().t.chapter;
   return (
     <button type="button" className={`btn ${done ? "done" : ""}`} aria-pressed={done} onClick={() => toggleDone(chapter)}>
-      {done && <Check />}{done ? "Kapitola je hotová" : "Označiť ako hotovú"}
+      {done && <Check />}{done ? t.isDone : t.markDone}
     </button>
   );
 }
@@ -37,7 +38,7 @@ export function Topics({ chapter, topics }: { chapter: string; topics: string[] 
 }
 
 export function Rail({ subject, name, chapters, extras, current }: { subject: string; name: string; chapters: ChapterInfo[]; extras: { slug: string; title: string }[]; current: string }) {
-  const s = useStore();
+  const s = useStore(), t = useT().t.chapter;
   const item = (slug: string, title: string, n?: number) => (
     <li key={slug}>
       <Link href={`/predmet/${subject}/${slug}`} aria-current={slug === current ? "page" : undefined}>
@@ -46,7 +47,7 @@ export function Rail({ subject, name, chapters, extras, current }: { subject: st
     </li>
   );
   return (
-    <nav className="rail" aria-label={`Kapitoly: ${name}`}>
+    <nav className="rail" aria-label={t.list(name)}>
       <ol>{chapters.map((c) => item(c.slug, c.title, c.n))}</ol>
       {extras.length > 0 && <ul>{extras.map((x) => item(x.slug, x.title))}</ul>}
     </nav>

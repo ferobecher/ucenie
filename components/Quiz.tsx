@@ -3,11 +3,12 @@
 import { useId, useState } from "react";
 import type { Question } from "@/lib/content";
 import { addAttempt, answer, clearAnswers, useStore } from "@/lib/store";
+import { useT } from "./LangProvider";
 
 const H = ({ html, className }: { html: string; className?: string }) => <span className={className} dangerouslySetInnerHTML={{ __html: html }} />;
 
 export function Quiz({ chapter, questions, batch }: { chapter: string; questions: Question[]; batch: boolean }) {
-  const s = useStore(), uid = useId();
+  const s = useStore(), uid = useId(), t = useT().t.quiz;
   const [draft, setDraft] = useState<Record<string, string>>({});
   const [checked, setChecked] = useState(false);
 
@@ -36,7 +37,7 @@ export function Quiz({ chapter, questions, batch }: { chapter: string; questions
   return (
     <div className="quiz">
       {batch && attempts.length > 0 && (
-        <p className="mut">Posledný pokus {attempts[0].score}/{attempts[0].max}, najlepší {Math.max(...attempts.map((a) => a.score))}/{attempts[0].max}.</p>
+        <p className="mut">{t.attempts(attempts[0].score, Math.max(...attempts.map((a) => a.score)), attempts[0].max)}</p>
       )}
       {questions.map((q, i) => (
         <fieldset key={q.id} className="q" disabled={batch && checked}>
@@ -48,7 +49,7 @@ export function Quiz({ chapter, questions, batch }: { chapter: string; questions
               <label key={o.value} className={mark}>
                 <input type="radio" name={`${uid}${q.id}`} checked={on} onChange={() => choose(q, o.value)} />
                 <H html={o.html} />
-                {mark && <span className="verdict">{mark === "ok" ? "správne" : "nesprávne"}</span>}
+                {mark && <span className="verdict">{mark === "ok" ? t.ok : t.bad}</span>}
               </label>
             );
           })}
@@ -56,13 +57,13 @@ export function Quiz({ chapter, questions, batch }: { chapter: string; questions
         </fieldset>
       ))}
       <div className="quiz-foot">
-        {batch && !checked && <button type="button" className="btn" disabled={!answered} onClick={evaluate}>Vyhodnotiť test</button>}
+        {batch && !checked && <button type="button" className="btn" disabled={!answered} onClick={evaluate}>{t.check}</button>}
         <p className="score" aria-live="polite">
           {done
-            ? `${ok} z ${questions.length} správne. ${share >= 0.8 ? "Teória sedí." : share >= 0.55 ? "Dobrý základ, pozri si chyby." : "Vráť sa k teórii a skús znova."}`
-            : answered ? `Zodpovedané ${answered} z ${questions.length}.` : ""}
+            ? `${t.score(ok, questions.length)} ${share >= 0.8 ? t.great : share >= 0.55 ? t.good : t.poor}`
+            : answered ? t.answered(answered, questions.length) : ""}
         </p>
-        {(batch ? checked : answered > 0) && <button type="button" className="btn ghost" onClick={reset}>Skúsiť znova</button>}
+        {(batch ? checked : answered > 0) && <button type="button" className="btn ghost" onClick={reset}>{t.retry}</button>}
       </div>
     </div>
   );

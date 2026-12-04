@@ -1,0 +1,42 @@
+<p class="lead">Skutečná zkoušková písemka z LA1 z 13. 6. 2024, plně vyřešená a ověřená výpočtem. Pod ní oficiální „zkouška nanečisto“ od vyučujících a odkazy na typové příklady.</p>
+
+<div class="sheet"><h3>Zkoušková písemka z LA1, 13. 6. 2024</h3><ol>
+<li>Gauss: \(x_1-x_3+x_4=-1\), \(2x_1-x_2+x_4=3\), \(x_1-x_2+2x_3=4\), \(x_1-x_2+x_3-x_4=4\).
+<details><summary>Řešení</summary><div><p>\(\det A=1\neq0\), řešení je jediné. Kontrola ve 2. rovnici: \(-2+5+0=3\) ✓.</p><p class="res">\(x=(-1,-5,0,0)\)</p></div></details></li>
+<li>\(A:\mathbb R^3\to\mathbb R^4\), \(A(-1,0,-1)=(1,1,0,1)\), \(A(0,0,1)=(3,2,-1,1)\), \(A(-1,-2,0)=(0,1,1,2)\). Všechny vektory, které se zobrazí na \(v=(-5,-1,4,3)\).
+<details><summary>Řešení</summary><div><p>Nejprve \(A(e_3)=(3,2,-1,1)\); \(A(e_1)=-A(-1,0,-1)-A(e_3)=(-4,-3,1,-2)\); \(A(e_2)=\tfrac12\big(-A(-1,-2,0)-A(e_1)\big)=(2,1,-1,0)\).</p>
+<p>\(A=\begin{pmatrix}-4&2&3\\-3&1&2\\1&-1&-1\\-2&0&1\end{pmatrix}\), \(h=2\). Soustava \(Ax=v\) je řešitelná.</p>
+<p class="res">\(x=(-\tfrac32,-\tfrac{11}2,0)+t(1,-1,2),\;t\in\mathbb R\)</p><p>Kontrola 1. řádku: \(6-11+0=-5\) ✓; \(A(1,-1,2)=o\) ✓.</p></div></details></li>
+<li>\(B(x,y)=x_1y_1-x_2y_2-x_1y_2-x_2y_1\). Matice v bázi \(e_1=(1,0),e_2=(1,1)\), symetrie, indukovaná KF.
+<details><summary>Řešení</summary><div><p>\(B(e_1,e_1)=1\); \(B(e_1,e_2)=1-0-1-0=0\); \(B(e_2,e_1)=1-0-0-1=0\); \(B(e_2,e_2)=1-1-1-1=-2\).</p><p class="res">\(\begin{pmatrix}1&0\\0&-2\end{pmatrix}\), symetrická (\(b_{12}=b_{21}\), dokonce pro všechna \(x,y\) platí \(B(x,y)=B(y,x)\)); \(K(x)=x_1^2-2x_1x_2-x_2^2\)</p><p>V souřadnicích vzhledem k bázi \((e_1,e_2)\): \(K=y_1^2-2y_2^2\), tedy indefinitní.</p></div></details></li>
+<li>\(\det\begin{pmatrix}1&1&1&1\\-1&-2&0&1\\2&0&0&1\\2&3&1&0\end{pmatrix}\)
+<details><summary>Řešení</summary><div><p>Všimni si: \(R_4=R_1-R_2\) (\((1+1,1+2,1-0,1-1)=(2,3,1,0)\)). Řádky jsou LZ.</p><p class="res">\(\det=0\)</p></div></details></li>
+<li>Všechny vektory kolmé na \(a=(1,1,1,1),\;b=(2,-1,-1,2),\;c=(2,0,-1,1),\;d=(0,-1,0,1)\).
+<details><summary>Řešení</summary><div><p>Homogenní soustava s řádky \(a,b,c,d\), hodnost 3.</p><p class="res">\(t(-1,1,-1,1),\;t\in\mathbb R\)</p></div></details></li>
+<li>Ukaž, že \(\lambda=0\) je vlastní číslo \(B=\begin{pmatrix}-1&0&0&1\\0&0&-1&1\\1&1&1&1\\1&0&-1&0\end{pmatrix}\), a najdi vlastní vektory.
+<details><summary>Řešení</summary><div><p>\(\det(B-0I)=\det B=0\), takže \(0\) je vlastní číslo. Řeš \(Bx=o\), \(h(B)=3\).</p><p class="res">\(t(1,-3,1,1),\;t\neq0\)</p><p>Kontrola 3. řádku: \(1-3+1+1=0\) ✓.</p></div></details></li>
+<li>Teorie (a–e).
+<details><summary>Řešení</summary><div><p class="res">Pravdivé a), e).</p><p>(b) součin je definován, když počet sloupců \(A\) = počet řádků \(B\); (c) obor hodnot je vždy podprostor; (d) každý prostor má aspoň \(\{o\}\) a sebe; (e) ortonormální vektory jsou nenulové a kolmé, tedy LN.</p></div></details></li>
+</ol></div>
+
+<details><summary>Zkouška nanečisto, VŠB (lekce 12, R. Kalus), výsledky ověřeny</summary><div>
+<p>Formát: 6 výpočetních příkladů + 1 teorie, 105 min; teorie má 5 tvrzení, z nich právě 2 pravdivá.</p>
+<ol>
+<li>Soustava 4×4 → \((1,\tfrac23,\tfrac13,0)\) (řešena v T2).</li>
+<li>Zobrazení na bázi → jádro \(\langle(0,1,1)\rangle\), obraz dim 2 (řešeno v T7).</li>
+<li>KF \(x_2^2+x_4^2-2x_1x_2-2x_1x_3-2x_3x_4\): indefinitní. Pozn.: vlastní čísla matice jsou \(2,\sqrt2,-\sqrt2,0\), takže po diagonalizaci musí vyjít 2 kladná, 1 záporné a 1 nulové číslo; diagonála uvedená ve vzorovém řešení tomu neodpovídá, závěr „indefinitní“ je správný.</li>
+<li>Inverze a \(\det=1\) blokové matice (T11).</li>
+<li>Kolmé vektory → \(s(1,-2,1,0)+t(2,-3,0,1)\); GS na \((1,1,0),(0,1,1),(0,1,0)\) → \((1,1,0),(-1,1,2),(-1,1,-1)\) (normovaný třetí je \((-1,1,-1)/\sqrt3\)).</li>
+<li>Vlastní čísla \(1,0,-1\) (T12).</li>
+<li>Teorie o inverzní matici: pravdivé „inverze existuje právě když \(\det\neq0\)“ a „\(A^{-1}A=AA^{-1}=I\)“.</li>
+</ol></div></details>
+
+<h3 style="margin-top:22px;font-size:20px">Odkazy na oficiální materiály</h3>
+<ul>
+<li><a href="https://homel.vsb.cz/~kal0063/vyuka/la1p/prezentace/lekce_12.pdf">Zkouška nanečisto, LA (VŠB, R. Kalus)</a> – formát, okruhy, vzorová písemka s postupy</li>
+<li><a href="https://homel.vsb.cz/~kal0063/vyuka/la1p/priklady_vzor/priklady_zaklad_1cast.pdf">Typové příklady, základ 1. část</a> · <a href="https://homel.vsb.cz/~kal0063/vyuka/la1p/priklady_vzor/priklady_zaklad_2cast.pdf">2. část</a> · <a href="https://homel.vsb.cz/~kal0063/vyuka/la1p/priklady_vzor/priklady_rozsirene_1cast.pdf">rozšířené 1</a> · <a href="https://homel.vsb.cz/~kal0063/vyuka/la1p/priklady_vzor/priklady_rozsirene_2cast.pdf">rozšířené 2</a></li>
+<li><a href="https://homel.vsb.cz/~kal0063/vyuka/la1p/priklady_vzor/sbirka.pdf">Sbírka neřešených příkladů</a> (odkazuje na ni i garant P. Beremlijski)</li>
+<li><a href="https://homel.vsb.cz/~luk76/Teaching/LA1/Prednasky/12.pdf">Zkouška nanečisto, FEI (D. Lukáš)</a> – starší verze, má i komplexní čísla</li>
+<li><a href="https://homel.vsb.cz/~ulc0011/souhrn_la.pdf">Souhrn ze cvičení LA (D. Ulčák, FEI)</a></li>
+<li><a href="http://mi21.vsb.cz/modul/linearni-algebra">Dostál: Lineární algebra (skripta, MI21)</a> – povinná literatura</li>
+</ul>
