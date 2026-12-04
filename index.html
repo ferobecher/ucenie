@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lineárna algebra skúška</title>
+<meta name="description" content="Príprava na zápočet a skúšku z lineárnej algebry na VŠB-TUO: 13 týždňov učiva, riešené príklady, testy a simulácia skúšky.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d47c9'/%3E%3Cpath d='M12 7H8v18h4M20 7h4v18h-4' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: calm, dense, exact
+   IDEA the student's own grid-paper lecture notebook: red ink for definitions and theorems, blue pen for work
+   PICTURE the semester drawn as a 4x4 matrix in big brackets; each entry is a week, coloured by which test it feeds
+   COLOUR white grid paper, near-black ink, pen blue #1d47c9, definition red #cf2a1e, check green #128a4f
+   TYPE Instrument Sans 700 + Atkinson Hyperlegible
+   LAYOUT title over the matrix full width; sections in one 860px reading column with a sticky link row */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111418);--grid:light-dark(#e7edf6,#1b2129);--ink:light-dark(#15171c,#e8ebf0);--mut:light-dark(#555c68,#a3acb9);--blue:light-dark(#1d47c9,#86a6ff);--red:light-dark(#cf2a1e,#ff7a6e);--green:light-dark(#128a4f,#5fd19a);--amber:light-dark(#a35d00,#ffb547);--panel:light-dark(#f4f7fc,#181d24);--line:light-dark(#d3dae6,#2b333e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16.5px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Instrument Sans",system-ui,sans-serif;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+a{color:var(--blue)}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,16px)}
+.scroll,pre{overflow-x:auto}
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:36px 0 12px}
+.top h1{font-size:clamp(32px,5.4vw,50px)}
+.top p{margin:10px 0 0;color:var(--mut);max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:15px}
+.facts b{color:var(--red)}
+.mx{position:relative;margin:26px 0 8px;padding:6px 26px}
+.mx::before,.mx::after{content:"";position:absolute;top:0;bottom:0;width:16px;border:3px solid var(--ink)}
+.mx::before{left:0;border-right:0;border-radius:14px 0 0 14px}
+.mx::after{right:0;border-left:0;border-radius:0 14px 14px 0}
+.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cell{display:block;text-decoration:none;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:84px;transition:transform .15s,border-color .15s}
+.cell:hover,.cell:focus-visible{border-color:var(--blue);transform:translateY(-2px);outline:none}
+.cell i{font-style:normal;font-family:"Instrument Sans";font-weight:700;font-size:22px;display:block;line-height:1}
+.cell span{display:block;font-size:14px;margin-top:6px;line-height:1.3}
+.cell.z1{border-left:6px solid var(--blue)}.cell.z2{border-left:6px solid var(--red)}.cell.sk{border-left:6px solid var(--amber)}
+.cell.x{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin:10px 0 0}
+.legend s{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;text-decoration:none}
+@media(max-width:600px){.cells{grid-template-columns:repeat(2,minmax(0,1fr))}.cell{min-height:70px}.mx{padding:6px 20px}}
+</style>
+<header class="wrap top">
+  <h1>Lineárna algebra: príprava na zápočet a skúšku</h1>
+  <p>13 týždňov učiva VŠB-TUO (470-2205, FMT/FEI) ako jedna matica. Každý týždeň má prehľad, intuíciu cez programovanie, teóriu, vety na zapamätanie, riešený príklad, mini-test a príklady. Na konci je príprava na 2. zápočet, veľký test, simulácia skúšky a rýchly recap.</p>
+  <div class="facts"><span><b>30 b</b> semester (2 písomky + projekt), min. 10</span><span><b>70 b</b> skúška, min. 21</span><span><b>6 + 1</b> príkladov po 10 b, 105 min</span><span><b>51</b> bodov na E</span></div>
+  <div class="mx" role="navigation" aria-label="Týždne">
+    <div class="cells">
+      <a class="cell z1" href="#t1"><i>1</i><span>Matice a operácie</span></a>
+      <a class="cell z1" href="#t2"><i>2</i><span>Sústavy, Gaussova eliminácia</span></a>
+      <a class="cell z1" href="#t3"><i>3</i><span>Inverzná matica, LU rozklad</span></a>
+      <a class="cell z1" href="#t4"><i>4</i><span>Vektorové priestory, podpriestory</span></a>
+      <a class="cell z2" href="#t5"><i>5</i><span>Lineárna nezávislosť, báza, súradnice</span></a>
+      <a class="cell z2" href="#t6"><i>6</i><span>Dimenzia, hodnosť, riešiteľnosť</span></a>
+      <a class="cell z2" href="#t7"><i>7</i><span>Lineárne zobrazenia</span></a>
+      <a class="cell z2" href="#t8"><i>8</i><span>Bilineárne a kvadratické formy</span></a>
+      <a class="cell z2" href="#t9"><i>9</i><span>Klasifikácia kvadratických foriem</span></a>
+      <a class="cell z2" href="#t10"><i>10</i><span>Skalárny súčin, ortogonalita</span></a>
+      <a class="cell sk" href="#t11"><i>11</i><span>Determinanty</span></a>
+      <a class="cell sk" href="#t12"><i>12</i><span>Vlastné čísla a vektory</span></a>
+      <a class="cell sk" href="#t13"><i>13</i><span>Aplikácie, skúška nanečisto</span></a>
+      <a class="cell x" href="#z2"><i>Z2</i><span>Príprava na 2. zápočet</span></a>
+      <a class="cell x" href="#test"><i>Test</i><span>Veľký test + simulácia skúšky</span></a>
+      <a class="cell x" href="#recap"><i>Σ</i><span>Recap a písomky VŠB</span></a>
+    </div>
+  </div>
+  <div class="legend"><span><s style="background:var(--blue)"></s>1. zápočet (bol)</span><span><s style="background:var(--red)"></s>pravdepodobne 2. zápočet</span><span><s style="background:var(--amber)"></s>hlavne skúška</span></div>
+  <p style="font-size:14px">Poradie tém je podľa sylabu LA na VŠB. Rozsah 2. zápočtu je odhad podľa toho, čo bolo na 1. zápočte; presný rozsah si over u cvičiaceho.</p>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-block:1px solid var(--line)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:6px}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 10px;border-radius:8px}
+.nav a:hover{background:var(--panel)}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<nav class="nav" aria-label="Sekcie"><div class="wrap scroll">
+<a href="#t1">T1</a><a href="#t2">T2</a><a href="#t3">T3</a><a href="#t4">T4</a><a href="#t5">T5</a><a href="#t6">T6</a><a href="#t7">T7</a><a href="#t8">T8</a><a href="#t9">T9</a><a href="#t10">T10</a><a href="#t11">T11</a><a href="#t12">T12</a><a href="#t13">T13</a><a href="#z2"><b>2. zápočet</b></a><a href="#test"><b>Test</b></a><a href="#skuska"><b>Simulácia skúšky</b></a><a href="#vsb">Písomky VŠB</a><a href="#recap">Recap</a>
+</div></nav>
+
+<style>
+.wk{padding:44px 0 8px;border-bottom:2px dashed var(--line)}
+.wk>h2{font-size:clamp(28px,4vw,38px);margin-bottom:6px}
+.wk>h2 small{display:block;font-size:15px;font-family:"Atkinson Hyperlegible";color:var(--mut);font-weight:400;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.chips .vid{font-size:13.5px;border-radius:99px;padding:3px 10px;background:var(--red);color:#fff;text-decoration:none;font-weight:700}
+.chips span{font-size:13.5px;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:3px 10px}
+.wk h3{font-size:21px;margin:26px 0 8px}
+.idea{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.idea p{margin:6px 0}
+.warn{color:var(--amber)}
+.df{border-left:4px solid var(--red);padding:2px 0 2px 14px;margin:12px 0}
+.df b:first-child{color:var(--red)}
+.thm{border:2px solid var(--red);border-radius:12px;padding:10px 18px;background:var(--bg)}
+.thm h4{color:var(--red);font-size:16px;margin:4px 0 6px}
+.thm ol,.thm ul{margin:4px 0;padding-left:22px}
+.thm li{margin:5px 0}
+.ex{border:1.5px solid var(--blue);border-radius:12px;padding:12px 18px;background:var(--bg)}
+.ex h4{color:var(--blue);font-size:16px;margin:4px 0}
+.ex ol{padding-left:22px}
+.ex li{margin:6px 0}
+details{border:1px solid var(--line);border-radius:10px;background:var(--bg);margin:8px 0}
+summary{cursor:pointer;padding:11px 14px;font-weight:700;min-height:44px}
+summary:focus-visible{outline:2px solid var(--blue);border-radius:10px}
+details>div{padding:0 16px 12px;border-top:1px solid var(--line)}
+.res{color:var(--green);font-weight:700}
+</style>
+<style>
+.quiz{display:grid;gap:12px}
+.q{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--bg)}
+.q .qt{margin:0 0 8px;font-weight:700}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+.q label:hover{background:var(--panel)}
+.q input{width:18px;height:18px;margin-top:4px;flex:none;accent-color:var(--blue)}
+.q label.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 12%,transparent)}
+.q label.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent)}
+.q .why{display:none;margin:8px 0 0;font-size:15px;color:var(--mut)}
+.q.done .why{display:block}
+.score{font-weight:700;margin-top:6px}
+button{font:700 15px "Instrument Sans",sans-serif;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 18px;min-height:44px;cursor:pointer}
+button.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+</style>
+
+<main class="wrap">
+
+<!-- ============ T1 ============ -->
+<section class="wk" id="t1">
+<h2><small>Týždeň 1 · zápočet 1 · skúška</small>Matice a maticové operácie</h2>
+<div class="chips"><span>Predmet: LA (470-2205)</span><span>Predpoklad: M2 algebraická zdatnosť, M7 vektory</span><span>Ďalej: celá LA, NumPy/MATLAB, Numerická LA</span><a class="vid" href="https://youtu.be/WR3jV-9IAuo">▶ VŠB video: maticový počet</a></div>
+
+<h3>Prehľad</h3>
+<p>Matica typu \(m\times n\) je tabuľka čísel s \(m\) riadkami a \(n\) stĺpcami. Vieme ich sčítať, násobiť číslom, násobiť medzi sebou a transponovať. Násobenie je jediná operácia, ktorá je netriviálna: <b>riadok krát stĺpec</b>.</p>
+
+<h3>Intuícia</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> matica je <code>number[m][n]</code> s typom \(m\times n\). Súčin \(AB\) existuje iba vtedy, keď sa „vnútorné“ rozmery zhodujú: \((m\times k)\cdot(k\times n)=m\times n\). Je to ako typová kontrola pri skladaní funkcií <code>f(g(x))</code>: výstupný typ \(g\) musí sedieť na vstup \(f\).</p>
+<p><b>Prečo \(AB\neq BA\):</b> matica je zakódovaná funkcia a súčin je skladanie. „Najprv otoč, potom zrkadli“ nie je to isté ako „najprv zrkadli, potom otoč“.</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> pole v JS nemá algebru. Matica áno: platí asociativita \((AB)C=A(BC)\) a distributivita, ale nie komutativita a z \(AB=0\) nevyplýva \(A=0\) ani \(B=0\).</p>
+</div>
+
+<h3>Teória</h3>
+<div class="df"><b>Súčin matíc.</b> Pre \(A\) typu \(m\times k\) a \(B\) typu \(k\times n\) je \(C=AB\) typu \(m\times n\), kde \(c_{ij}=\sum_{l=1}^{k}a_{il}b_{lj}\) (skalárny súčin \(i\)-tého riadku \(A\) a \(j\)-tého stĺpca \(B\)).</div>
+<div class="df"><b>Transpozícia.</b> \((A^T)_{ij}=a_{ji}\), riadky sa stanú stĺpcami. Matica je <i>symetrická</i>, ak \(A^T=A\), <i>antisymetrická</i>, ak \(A^T=-A\).</div>
+<div class="df"><b>Jednotková matica</b> \(I\) má na diagonále 1, inde 0; \(AI=IA=A\). Je to neutrálny prvok ako <code>x =&gt; x</code>.</div>
+
+<div class="thm"><h4>Vety na zapamätanie</h4><ul>
+<li>\((AB)C=A(BC)\), \(A(B+C)=AB+AC\), ale vo všeobecnosti \(AB\neq BA\).</li>
+<li>\((AB)^T=B^TA^T\) (poradie sa otočí, rovnako ako pri inverzii).</li>
+<li>\((A+B)^2=A^2+AB+BA+B^2\), nie \(A^2+2AB+B^2\).</li>
+<li>Súčin riadok·stĺpec je číslo, stĺpec·riadok je matica.</li>
+</ul></div>
+
+<h3>Riešený príklad</h3>
+<div class="ex"><h4>Ukáž, že \(AB\neq BA\) pre \(A=\begin{pmatrix}1&2\\3&4\end{pmatrix}\), \(B=\begin{pmatrix}0&1\\1&0\end{pmatrix}\)</h4>
+<ol><li>\(AB\): prvok (1,1) = riadok 1 · stĺpec 1 = \(1\cdot0+2\cdot1=2\); (1,2) = \(1\cdot1+2\cdot0=1\); atď. \(AB=\begin{pmatrix}2&1\\4&3\end{pmatrix}\). Násobenie \(B\) sprava <b>prehodilo stĺpce</b>.</li>
+<li>\(BA=\begin{pmatrix}3&4\\1&2\end{pmatrix}\). Násobenie \(B\) zľava <b>prehodilo riadky</b>.</li>
+<li>Záver: \(AB\neq BA\). Toto je mimochodom aj princíp permutačných matíc v LU rozklade.</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-a="b"><p class="qt">1. \(A\) je typu \(2\times3\), \(B\) typu \(3\times4\). Akého typu je \(AB\)?</p>
+<label><input type="radio" name="t1q1" value="a">\(3\times3\)</label><label><input type="radio" name="t1q1" value="b">\(2\times4\)</label><label><input type="radio" name="t1q1" value="c">\(4\times2\)</label><label><input type="radio" name="t1q1" value="d">nie je definovaný</label>
+<p class="why">Vnútorné rozmery (3 a 3) sa zhodujú a vypadnú, zostanú vonkajšie: \(2\times4\). \(BA\) by definované nebolo.</p></div>
+<div class="q" data-a="b"><p class="qt">2. \((AB)^T\) sa rovná</p>
+<label><input type="radio" name="t1q2" value="a">\(A^TB^T\)</label><label><input type="radio" name="t1q2" value="b">\(B^TA^T\)</label><label><input type="radio" name="t1q2" value="c">\(AB\)</label><label><input type="radio" name="t1q2" value="d">\(BA\)</label>
+<p class="why">Transpozícia otáča poradie, ako keď vyzliekaš ponožky a topánky.</p></div>
+<div class="q" data-a="c"><p class="qt">3. Pre štvorcové matice \(A,B\) rovnakého typu platí \(AB=BA\):</p>
+<label><input type="radio" name="t1q3" value="a">vždy</label><label><input type="radio" name="t1q3" value="b">nikdy</label><label><input type="radio" name="t1q3" value="c">len v špeciálnych prípadoch (napr. \(B=I\))</label>
+<p class="why">Niekedy komutujú (napr. \(A\) a \(I\), \(A\) a \(A^2\)), vo všeobecnosti nie.</p></div>
+<div class="q" data-a="d"><p class="qt">4. \((A+B)^2=\)</p>
+<label><input type="radio" name="t1q4" value="a">\(A^2+2AB+B^2\)</label><label><input type="radio" name="t1q4" value="b">\(A^2+B^2\)</label><label><input type="radio" name="t1q4" value="c">\(A^2+2BA+B^2\)</label><label><input type="radio" name="t1q4" value="d">\(A^2+AB+BA+B^2\)</label>
+<p class="why">Roznásobíme \((A+B)(A+B)\) bez prehadzovania poradia.</p></div>
+</div>
+
+<h3>Príklady</h3>
+<details><summary>1. (zo zápočtu) Vynásob \(\begin{pmatrix}1&1&0\\1&0&-2\\1&1&1\end{pmatrix}\begin{pmatrix}1&1&1\\1&2&-2\\0&1&1\end{pmatrix}\)</summary><div>
+<p>Riadok 1 · stĺpce: \((1+1+0,\;1+2+0,\;1-2+0)=(2,3,-1)\). Riadok 2: \((1+0+0,\;1+0-2,\;1+0-2)=(1,-1,-1)\). Riadok 3: \((1+1+0,\;1+2+1,\;1-2+1)=(2,4,0)\).</p>
+<p class="res">\(\begin{pmatrix}2&3&-1\\1&-1&-1\\2&4&0\end{pmatrix}\)</p></div></details>
+<details><summary>2. Vypočítaj \((1\;2\;3)\begin{pmatrix}1\\0\\-1\end{pmatrix}\) a \(\begin{pmatrix}1\\2\end{pmatrix}(3\;4)\)</summary><div>
+<p>Riadok · stĺpec = číslo: \(1-3=\) <span class="res">\(-2\)</span>. Stĺpec · riadok = matica \(2\times2\): <span class="res">\(\begin{pmatrix}3&4\\6&8\end{pmatrix}\)</span>.</p></div></details>
+</section>
+
+<!-- ============ T2 ============ -->
+<section class="wk" id="t2">
+<h2><small>Týždeň 2 · zápočet 1 · skúška (príklad 1)</small>Sústavy lineárnych rovníc a Gaussova eliminácia</h2>
+<div class="chips"><span>Predmet: LA, neskôr Numerická LA</span><span>Predpoklad: T1, M2 (zlomky!)</span><span>Na skúške: sústava 4–5 rovníc</span><a class="vid" href="https://youtu.be/smD11h-rxf0">▶ VŠB video: sústavy</a><a class="vid" href="https://youtu.be/MisTs4uvWKg">▶ VŠB video: Gaussova eliminácia</a></div>
+
+<h3>Prehľad</h3>
+<p>Sústavu \(Ax=b\) zapíšeme ako rozšírenú maticu \((A\,|\,b)\) a elementárnymi riadkovými úpravami ju prevedieme na <b>stupňovitý tvar</b>. Potom ide spätný chod odspodu nahor.</p>
+
+<h3>Intuícia</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> Gaussova eliminácia je algoritmus s tromi vnorenými cyklami, \(O(n^3)\). Každá elementárna úprava zachováva <b>invariant</b>: množinu riešení. Je to refaktoring, ktorý nemení správanie programu.</p>
+<p><b>Voľné premenné</b> sú ako nepovinné parametre: môžeš si ich zvoliť ľubovoľne a ostatné sa dopočítajú.</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> v počítači sa delí malým pivotom a rastie chyba zaokrúhlenia (preto sa vyberá najväčší pivot). Na papieri počítaš presne so zlomkami, ale chyby robíš v aritmetike.</p>
+</div>
+
+<h3>Teória</h3>
+<div class="df"><b>Elementárne riadkové úpravy:</b> (1) výmena dvoch riadkov, (2) vynásobenie riadku <i>nenulovým</i> číslom, (3) pripočítanie násobku iného riadku.</div>
+<div class="df"><b>Stupňovitý tvar:</b> každý ďalší riadok začína viac nulami než predchádzajúci; prvý nenulový prvok riadku je <i>pivot</i>. Stĺpce bez pivotu patria voľným premenným.</div>
+<div class="df"><b>Hodnosť</b> \(h(A)\) = počet nenulových riadkov v stupňovitom tvare (podrobne v T6).</div>
+
+<div class="thm"><h4>Frobeniova veta (riešiteľnosť)</h4><ul>
+<li>Sústava \(Ax=b\) má riešenie \(\iff h(A)=h(A|b)\).</li>
+<li>Ak \(h(A)=h(A|b)=n\) (počet neznámych), riešenie je <b>práve jedno</b>.</li>
+<li>Ak \(h(A)=h(A|b)\lt n\), riešení je <b>nekonečne veľa</b> s \(n-h\) parametrami.</li>
+<li>Riadok \((0\;0\;\dots\;0\,|\,c)\) s \(c\neq0\) znamená spor: riešenie neexistuje.</li>
+<li>Homogénna sústava \(Ax=o\) má vždy aspoň triviálne riešenie \(x=o\).</li>
+</ul></div>
+
+<h3>Riešený príklad</h3>
+<div class="ex"><h4>\(x+y+z=6,\;2x-y+z=3,\;x+2y-z=2\)</h4>
+<ol><li>\(\left(\begin{array}{ccc|c}1&1&1&6\\2&-1&1&3\\1&2&-1&2\end{array}\right)\); \(R_2-2R_1\), \(R_3-R_1\): \(\left(\begin{array}{ccc|c}1&1&1&6\\0&-3&-1&-9\\0&1&-2&-4\end{array}\right)\)</li>
+<li>\(3R_3+R_2\): tretí riadok \((0\;0\;-7\,|\,-21)\). Stupňovitý tvar, \(h(A)=h(A|b)=3=n\), riešenie je jediné.</li>
+<li>Spätný chod: \(z=3\); \(-3y-3=-9\Rightarrow y=2\); \(x=6-2-3=1\).</li>
+<li class="res">\(x=(1,2,3)\). Skúška dosadením do všetkých troch rovníc: \(2-2+3=3\) ✓, \(1+4-3=2\) ✓.</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-a="a"><p class="qt">1. Sústava s \(n\) neznámymi má nekonečne veľa riešení, ak</p>
+<label><input type="radio" name="t2q1" value="a">\(h(A)=h(A|b)\lt n\)</label><label><input type="radio" name="t2q1" value="b">\(h(A)\lt h(A|b)\)</label><label><input type="radio" name="t2q1" value="c">\(h(A)=h(A|b)=n\)</label>
+<p class="why">Zhodné hodnosti = riešiteľná; menej pivotov než neznámych = voľné parametre.</p></div>
+<div class="q" data-a="d"><p class="qt">2. Ktorá úprava NIE JE elementárna?</p>
+<label><input type="radio" name="t2q2" value="a">výmena dvoch riadkov</label><label><input type="radio" name="t2q2" value="b">vynásobenie riadku číslom \(-3\)</label><label><input type="radio" name="t2q2" value="c">pripočítanie 2-násobku iného riadku</label><label><input type="radio" name="t2q2" value="d">vynásobenie riadku nulou</label>
+<p class="why">Násobenie nulou zničí informáciu (nie je vratné), takže mení množinu riešení.</p></div>
+<div class="q" data-a="b"><p class="qt">3. Po eliminácii dostaneš riadok \((0\;0\;0\,|\,5)\). Znamená to:</p>
+<label><input type="radio" name="t2q3" value="a">\(x_3=5\)</label><label><input type="radio" name="t2q3" value="b">sústava nemá riešenie</label><label><input type="radio" name="t2q3" value="c">nekonečne veľa riešení</label>
+<p class="why">Riadok hovorí \(0=5\), čo je spor. Zároveň \(h(A|b)>h(A)\).</p></div>
+<div class="q" data-a="a"><p class="qt">4. Homogénna sústava \(Ax=o\):</p>
+<label><input type="radio" name="t2q4" value="a">má vždy aspoň jedno riešenie</label><label><input type="radio" name="t2q4" value="b">môže byť neriešiteľná</label><label><input type="radio" name="t2q4" value="c">má vždy nekonečne veľa riešení</label>
+<p class="why">\(x=o\) vyhovuje vždy. Nekonečne veľa riešení má len pri \(h(A)\lt n\).</p></div>
+</div>
+
+<h3>Príklady</h3>
+<details><summary>1. (zo zápočtu) Homogénna sústava 4×4: \(x_1+x_2+2x_3-x_4=0\), \(-x_1-2x_2-x_4=0\), \(x_2-2x_3+2x_4=0\), \(-x_1-3x_2+2x_3-3x_4=0\)</summary><div>
+<p>Eliminácia: \(R_2+R_1\to(0,-1,2,-2)\), \(R_4+R_1\to(0,-2,4,-4)\). Riadky 3 a 4 sú potom násobkami riadku 2, vypadnú. Redukovaný tvar: \(x_1+4x_3-3x_4=0\), \(x_2-2x_3+2x_4=0\). \(h=2\), neznámych 4, teda 2 parametre \(x_3=s,\;x_4=t\).</p>
+<p class="res">\(x=s(-4,2,1,0)+t(3,-2,0,1),\quad s,t\in\mathbb R\)</p>
+<p>Skúška: dosaď \((-4,2,1,0)\) do 1. rovnice: \(-4+2+2-0=0\) ✓.</p></div></details>
+<details><summary>2. (vzorová skúška VŠB) \(x_1-x_2-x_3-x_4=0,\;-x_1+2x_2+2x_3+x_4=1,\;2x_1-3x_3+x_4=1,\;3x_1-4x_2-x_3=0\)</summary><div>
+<p>Elimináciou dostaneš plnú hodnosť 4, riešenie je jediné.</p>
+<p class="res">\(x=(1,\;2/3,\;1/3,\;0)\)</p></div></details>
+</section>
+
+<!-- ============ T3 ============ -->
+<section class="wk" id="t3">
+<h2><small>Týždeň 3 · zápočet 1 · skúška (príklad 4)</small>Inverzná matica a LU rozklad</h2>
+<div class="chips"><span>Predmet: LA, Numerická LA</span><span>Predpoklad: T1, T2</span><span>NumPy: <code>np.linalg.inv</code>, <code>scipy.linalg.lu</code></span><a class="vid" href="https://youtu.be/F1mBjgR_6vQ">▶ VŠB video: inverzná matica</a></div>
+
+<h3>Prehľad</h3>
+<p>Inverzná matica \(A^{-1}\) „vráti“ účinok \(A\): \(A^{-1}A=AA^{-1}=I\). Počíta sa Gaussovou-Jordanovou elimináciou na \((A\,|\,I)\to(I\,|\,A^{-1})\). LU rozklad zapíše Gaussovu elimináciu ako súčin \(A=LU\).</p>
+
+<h3>Intuícia</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> \(A\) je <code>encode</code>, \(A^{-1}\) je <code>decode</code>. Existuje len vtedy, keď \(A\) nič nestráca (je prosté). Ak dva rôzne vstupy dávajú rovnaký výstup, decode nevie, ktorý vrátiť.</p>
+<p><b>LU rozklad</b> je cache: elimináciu urobíš raz (\(O(n^3)\)) a pre každú novú pravú stranu \(b\) už len dvakrát spätne dosádzaš (\(O(n^2)\)): \(Ly=b\), potom \(Ux=y\).</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> v praxi sa \(A^{-1}\) takmer nikdy nepočíta explicitne; rieši sa sústava (MATLAB <code>A\b</code>). Na skúške ju však počítať musíš.</p>
+</div>
+
+<h3>Teória</h3>
+<div class="df"><b>Regulárna matica</b> je štvorcová matica, ktorá má inverznú. Inak je <b>singulárna</b>.</div>
+<div class="df"><b>LU rozklad:</b> \(A=LU\), \(L\) dolná trojuholníková s jednotkami na diagonále (obsahuje multiplikátory eliminácie), \(U\) horná trojuholníková (výsledok eliminácie). Ak treba vymeniť riadky (nulový pivot), píšeme \(PA=LU\) s permutačnou maticou \(P\).</div>
+
+<div class="thm"><h4>Vety na zapamätanie</h4><ul>
+<li>Pre štvorcovú \(A\) typu \(n\times n\) sú ekvivalentné: \(A\) je regulárna \(\iff \det A\neq0 \iff h(A)=n \iff Ax=o\) má len triviálne riešenie.</li>
+<li>\((AB)^{-1}=B^{-1}A^{-1}\), \((A^T)^{-1}=(A^{-1})^T\), \((A^{-1})^{-1}=A\).</li>
+<li>\(\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\dfrac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\)</li>
+<li>Vždy urob skúšku \(A^{-1}A=I\) (aspoň jeden riadok).</li>
+</ul></div>
+
+<h3>Riešený príklad</h3>
+<div class="ex"><h4>Inverzia \(A=\begin{pmatrix}1&0&2\\2&1&0\\0&1&1\end{pmatrix}\)</h4>
+<ol><li>\(\left(\begin{array}{ccc|ccc}1&0&2&1&0&0\\2&1&0&0&1&0\\0&1&1&0&0&1\end{array}\right)\); \(R_2-2R_1\): \((0,1,-4\,|\,-2,1,0)\).</li>
+<li>\(R_3-R_2\): \((0,0,5\,|\,2,-1,1)\); \(R_3/5\): \((0,0,1\,|\,\tfrac25,-\tfrac15,\tfrac15)\).</li>
+<li>Nahor: \(R_2+4R_3\): \((0,1,0\,|\,-\tfrac25,\tfrac15,\tfrac45)\); \(R_1-2R_3\): \((1,0,0\,|\,\tfrac15,\tfrac25,-\tfrac25)\).</li>
+<li class="res">\(A^{-1}=\frac15\begin{pmatrix}1&2&-2\\-2&1&4\\2&-1&1\end{pmatrix}\)</li></ol>
+<h4>LU rozklad \(A=\begin{pmatrix}2&1&1\\4&3&3\\8&7&9\end{pmatrix}\)</h4>
+<ol><li>\(R_2-\mathbf{2}R_1\), \(R_3-\mathbf{4}R_1\): \(\begin{pmatrix}2&1&1\\0&1&1\\0&3&5\end{pmatrix}\); potom \(R_3-\mathbf{3}R_2\): \(U=\begin{pmatrix}2&1&1\\0&1&1\\0&0&2\end{pmatrix}\).</li>
+<li>Multiplikátory (tučné) zapíšeš pod diagonálu: \(L=\begin{pmatrix}1&0&0\\2&1&0\\4&3&1\end{pmatrix}\). Skúška: \(LU=A\) ✓.</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-a="c"><p class="qt">1. \((AB)^{-1}=\)</p>
+<label><input type="radio" name="t3q1" value="a">\(A^{-1}B^{-1}\)</label><label><input type="radio" name="t3q1" value="b">\(AB\)</label><label><input type="radio" name="t3q1" value="c">\(B^{-1}A^{-1}\)</label>
+<p class="why">Undo robíš v opačnom poradí: posledná operácia sa vracia prvá.</p></div>
+<div class="q" data-a="a"><p class="qt">2. Štvorcová matica \(A\) má inverznú práve vtedy, keď</p>
+<label><input type="radio" name="t3q2" value="a">\(\det A\neq0\)</label><label><input type="radio" name="t3q2" value="b">všetky prvky sú nenulové</label><label><input type="radio" name="t3q2" value="c">je symetrická</label>
+<p class="why">Napr. \(\begin{pmatrix}0&1\\1&0\end{pmatrix}\) má nuly a inverziu má; \(\begin{pmatrix}1&1\\1&1\end{pmatrix}\) je symetrická a nemá.</p></div>
+<div class="q" data-a="b"><p class="qt">3. Pri LU rozklade je na pozícii (1,1) nula. Čo spravíš?</p>
+<label><input type="radio" name="t3q3" value="a">rozklad neexistuje, koniec</label><label><input type="radio" name="t3q3" value="b">vymením riadky a hľadám \(PA=LU\)</label><label><input type="radio" name="t3q3" value="c">delím nulou a pokračujem</label>
+<p class="why">Presne to bolo na 1. zápočte (matica s \(a_{11}=0\)).</p></div>
+<div class="q" data-a="b"><p class="qt">4. V matici \(L\) z LU rozkladu sú pod diagonálou</p>
+<label><input type="radio" name="t3q4" value="a">prvky pôvodnej \(A\)</label><label><input type="radio" name="t3q4" value="b">multiplikátory, ktorými sa odčítavali riadky</label><label><input type="radio" name="t3q4" value="c">nuly</label>
+<p class="why">Ak si robil \(R_i-m\cdot R_j\), na pozíciu \((i,j)\) v \(L\) píšeš \(m\).</p></div>
+</div>
+
+<h3>Príklady</h3>
+<details><summary>1. (zo zápočtu) LU rozklad \(A=\begin{pmatrix}0&3&1\\-1&6&2\\2&-5&-2\end{pmatrix}\)</summary><div>
+<p>\(a_{11}=0\), preto vymeníme 1. a 2. riadok: \(P=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}\), \(PA=\begin{pmatrix}-1&6&2\\0&3&1\\2&-5&-2\end{pmatrix}\).</p>
+<p>\(R_3-(-2)R_1\): \((0,7,2)\). \(R_3-\tfrac73R_2\): \((0,0,2-\tfrac73)=(0,0,-\tfrac13)\).</p>
+<p class="res">\(PA=LU,\quad L=\begin{pmatrix}1&0&0\\0&1&0\\-2&\tfrac73&1\end{pmatrix},\;U=\begin{pmatrix}-1&6&2\\0&3&1\\0&0&-\tfrac13\end{pmatrix}\)</p>
+<p>Skúška 3. riadku: \(-2(-1,6,2)+\tfrac73(0,3,1)+(0,0,-\tfrac13)=(2,-5,-2)\) ✓.</p></div></details>
+<details><summary>2. (zo zápočtu) Inverzia tej istej \(A=\begin{pmatrix}0&3&1\\-1&6&2\\2&-5&-2\end{pmatrix}\)</summary><div>
+<p>\((A|I)\), najprv výmena \(R_1\leftrightarrow R_2\), potom eliminácia. \(\det A=-1\), takže výsledok má celé čísla.</p>
+<p class="res">\(A^{-1}=\begin{pmatrix}2&-1&0\\-2&2&1\\7&-6&-3\end{pmatrix}\)</p>
+<p>Skúška prvého riadku \(A\cdot A^{-1}\): \((0\cdot2+3\cdot(-2)+1\cdot7,\;\dots)=(1,0,0)\) ✓.</p></div></details>
+<details><summary>3. Inverzia \(\begin{pmatrix}2&1\\5&3\end{pmatrix}\) vzorcom</summary><div><p>\(ad-bc=6-5=1\). <span class="res">\(\begin{pmatrix}3&-1\\-5&2\end{pmatrix}\)</span></p></div></details>
+</section>
+
+<!-- ============ T4 ============ -->
+<section class="wk" id="t4">
+<h2><small>Týždeň 4 · zápočet 1 · skúška (teória)</small>Vektorové priestory a podpriestory</h2>
+<div class="chips"><span>Predmet: LA, MA2, Fourierova analýza</span><span>Predpoklad: M7 vektory, M1 logika (∀, ∃)</span><span>Kľúčové pre: T5–T10</span><a class="vid" href="https://youtu.be/iZBZZi2QUOs">▶ VŠB video: vektorové priestory</a></div>
+
+<h3>Prehľad</h3>
+<p>Vektorový priestor je akákoľvek množina, v ktorej vieme prvky sčítať a násobiť číslom a platí 8 axióm. Vektormi nemusia byť šípky: môžu to byť polynómy, matice, funkcie. Podpriestor je podmnožina, ktorá je sama priestorom.</p>
+
+<h3>Intuícia</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> vektorový priestor je <b>interface</b> s metódami <code>add(u,v)</code> a <code>scale(k,u)</code> a axiómy sú jeho kontrakt (unit testy). \(\mathbb R^n\), polynómy \(P_n\) aj matice \(\mathbb R^{m\times n}\) ho implementujú.</p>
+<p><b>Podpriestor</b> je podmnožina <b>uzavretá</b> na obe operácie: nech robíš čokoľvek, z typu „nevyskočíš“. Ako filter, po ktorom <code>map</code> stále vracia prvky, čo filtrom prejdú.</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> interface v Jave stačí deklarovať. V matematike treba axiómy <b>dokázať</b>, a pri podpriestore to znamená overiť uzavretosť pre <i>všetky</i> vektory, nie na príklade.</p>
+</div>
+
+<h3>Teória</h3>
+<div class="df"><b>Podpriestor.</b> Neprázdna \(U\subseteq V\) je podpriestor, ak (1) \(o\in U\), (2) \(u,v\in U\Rightarrow u+v\in U\), (3) \(u\in U,\;\alpha\in\mathbb R\Rightarrow\alpha u\in U\).</div>
+<div class="df"><b>Lineárna kombinácia</b> vektorov \(v_1,\dots,v_k\) je \(\alpha_1v_1+\dots+\alpha_kv_k\). <b>Lineárny obal</b> \(\langle v_1,\dots,v_k\rangle\) je množina všetkých ich lineárnych kombinácií a je to vždy podpriestor.</div>
+
+<div class="thm"><h4>Vety na zapamätanie</h4><ul>
+<li>Každý podpriestor obsahuje nulový vektor. <b>Rýchly test:</b> ak \(o\notin U\), nie je to podpriestor (napr. \(x+y+z=1\)).</li>
+<li>Množina riešení <b>homogénnej</b> sústavy \(Ax=o\) je podpriestor; nehomogénnej nie je.</li>
+<li>Prienik podpriestorov je podpriestor; zjednotenie vo všeobecnosti nie.</li>
+<li>Podpriestory \(\mathbb R^3\): \(\{o\}\), priamky cez počiatok, roviny cez počiatok, \(\mathbb R^3\).</li>
+</ul></div>
+
+<h3>Riešený príklad</h3>
+<div class="ex"><h4>(zo zápočtu) Je \(U=\{(x,y,z)\in\mathbb R^3: 2x+y=0\}\) podpriestor \(\mathbb R^3\)?</h4>
+<p style="font-size:15px">Pozn.: v zadaní bolo \(\in\mathbb R^2\), čo je preklep; trojice ležia v \(\mathbb R^3\).</p>
+<ol><li>\(o=(0,0,0)\): \(2\cdot0+0=0\) ✓, teda \(o\in U\).</li>
+<li>Nech \(u=(x_1,y_1,z_1),v=(x_2,y_2,z_2)\in U\), t.j. \(2x_1+y_1=0\), \(2x_2+y_2=0\). Potom \(2(x_1+x_2)+(y_1+y_2)=0+0=0\), teda \(u+v\in U\).</li>
+<li>\(2(\alpha x_1)+\alpha y_1=\alpha(2x_1+y_1)=0\), teda \(\alpha u\in U\).</li>
+<li class="res">Áno, \(U\) je podpriestor (rovina cez počiatok, \(U=\langle(1,-2,0),(0,0,1)\rangle\)).</li></ol>
+<h4>Je \(-x^2-2x-2\) lineárnou kombináciou \(e_1=x^2-3x+1,\;e_2=x+2,\;e_3=x-1\)? (zo zápočtu)</h4>
+<ol><li>\(a e_1+b e_2+c e_3=ax^2+(-3a+b+c)x+(a+2b-c)\). Porovnaj koeficienty:</li>
+<li>\(x^2\): \(a=-1\); \(x\): \(3+b+c=-2\Rightarrow b+c=-5\); konšt.: \(-1+2b-c=-2\Rightarrow 2b-c=-1\).</li>
+<li>Sčítaním: \(3b=-6\Rightarrow b=-2,\;c=-3\).</li>
+<li class="res">Áno: \(-x^2-2x-2=-e_1-2e_2-3e_3\).</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-a="a"><p class="qt">1. Ktorá množina je podpriestor \(\mathbb R^3\)?</p>
+<label><input type="radio" name="t4q1" value="a">\(\{x+y+z=0\}\)</label><label><input type="radio" name="t4q1" value="b">\(\{x+y+z=1\}\)</label><label><input type="radio" name="t4q1" value="c">\(\{x\ge0\}\)</label><label><input type="radio" name="t4q1" value="d">\(\{xy=0\}\)</label>
+<p class="why">(b) neobsahuje \(o\); (c) nie je uzavretá na násobenie \(-1\); (d) nie je uzavretá na súčet: \((1,0,0)+(0,1,0)\).</p></div>
+<div class="q" data-a="b"><p class="qt">2. Lineárny obal jedného nenulového vektora v \(\mathbb R^3\) je</p>
+<label><input type="radio" name="t4q2" value="a">ten jeden vektor</label><label><input type="radio" name="t4q2" value="b">priamka cez počiatok</label><label><input type="radio" name="t4q2" value="c">rovina</label>
+<p class="why">Všetky násobky \(\alpha v\).</p></div>
+<div class="q" data-a="c"><p class="qt">3. Množina riešení sústavy \(Ax=b\), \(b\neq o\):</p>
+<label><input type="radio" name="t4q3" value="a">je vždy podpriestor</label><label><input type="radio" name="t4q3" value="b">je podpriestor, ak má riešenie</label><label><input type="radio" name="t4q3" value="c">nie je podpriestor</label>
+<p class="why">\(A\cdot o=o\neq b\), takže \(o\) nie je riešenie.</p></div>
+<div class="q" data-a="a"><p class="qt">4. Zjednotenie dvoch rôznych priamok cez počiatok v \(\mathbb R^2\):</p>
+<label><input type="radio" name="t4q4" value="a">nie je podpriestor</label><label><input type="radio" name="t4q4" value="b">je podpriestor</label>
+<p class="why">Súčet vektora z jednej a z druhej priamky leží mimo oboch.</p></div>
+</div>
+
+<h3>Príklady</h3>
+<details><summary>1. Je \(\{(x,y)\in\mathbb R^2: xy\ge0\}\) podpriestor?</summary><div><p>Obsahuje \(o\) aj násobky, ale \((1,0)+(0,-1)=(1,-1)\) a \(1\cdot(-1)<0\). <span class="res">Nie, nie je uzavretá na súčet.</span></p></div></details>
+<details><summary>2. Je \(\{p\in P_2: p(1)=0\}\) podpriestor \(P_2\)?</summary><div><p>Nulový polynóm: \(0(1)=0\) ✓; \((p+q)(1)=0+0\) ✓; \((\alpha p)(1)=\alpha\cdot0\) ✓. <span class="res">Áno.</span></p></div></details>
+</section>
+
+<!-- ============ T5 ============ -->
+<section class="wk" id="t5">
+<h2><small>Týždeň 5 · zápočet 2 · skúška (príklad 2)</small>Lineárna nezávislosť, báza, súradnice</h2>
+<div class="chips"><span>Predmet: LA, NOM (báza kryštálovej mriežky), Numerická LA</span><span>Predpoklad: T2, T4</span><a class="vid" href="https://youtu.be/eh6RswbhUqY">▶ VŠB video: báza a riešiteľnosť</a></div>
+
+<h3>Prehľad</h3>
+<p>Vektory sú lineárne nezávislé (LN), ak žiadny z nich nie je zbytočný, t.j. nedá sa poskladať z ostatných. Báza je LN množina, ktorá generuje celý priestor. Súradnice vektora v báze sú koeficienty, ktorými ho z bázy poskladáš.</p>
+
+<h3>Intuícia</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> báza je minimálna sada „primitív“, z ktorých sa dá zložiť všetko a nič nie je duplicitné. Súradnice sú <b>serializácia</b>: vektor (napr. polynóm) zakóduješ do poľa čísel vzhľadom na zvolenú bázu. Iná báza = iný formát, rovnaký objekt.</p>
+<p><b>LZ</b> = v zozname je redundancia: niektorý vektor je kombináciou ostatných (ako stĺpec v tabuľke, ktorý je súčtom iných stĺpcov).</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> serializácia je jednoznačná len ak je báza naozaj báza (LN a generuje). Pri LZ množine má ten istý vektor nekonečne veľa „zápisov“.</p>
+</div>
+
+<h3>Teória</h3>
+<div class="df"><b>Lineárna nezávislosť.</b> \(v_1,\dots,v_k\) sú LN, ak z \(\alpha_1v_1+\dots+\alpha_kv_k=o\) vyplýva \(\alpha_1=\dots=\alpha_k=0\). Inak sú LZ.</div>
+<div class="df"><b>Báza</b> priestoru \(V\) je usporiadaná LN množina, ktorej lineárny obal je \(V\). <b>Súradnice</b> \([v]_B=(\alpha_1,\dots,\alpha_n)\), ak \(v=\alpha_1b_1+\dots+\alpha_nb_n\).</div>
+<div class="df"><b>Postup (test LN):</b> vektory daj do riadkov (alebo stĺpcov) matice a elimináciou zisti hodnosť. Hodnosť = počet vektorov \(\iff\) LN. Pre \(n\) vektorov v \(\mathbb R^n\) stačí \(\det\neq0\).</div>
+
+<div class="thm"><h4>Vety na zapamätanie</h4><ul>
+<li>Súradnice v danej báze sú <b>jednoznačné</b>.</li>
+<li>Množina obsahujúca \(o\) je vždy LZ. Viac než \(n\) vektorov v \(n\)-rozmernom priestore je vždy LZ.</li>
+<li>Vektory sú LZ \(\iff\) aspoň jeden z nich je lineárnou kombináciou ostatných.</li>
+<li>Podmnožina LN množiny je LN; nadmnožina LZ množiny je LZ.</li>
+<li>Polynómy porovnávaj cez koeficienty: \(p=a+bx+cx^2\leftrightarrow(a,b,c)\) v báze \((1,x,x^2)\).</li>
+</ul></div>
+
+<h3>Riešený príklad</h3>
+<div class="ex"><h4>Súradnice \(v=(3,2,3)\) v báze \(f_1=(1,0,1),f_2=(0,1,1),f_3=(1,1,0)\)</h4>
+<ol><li>Je to báza? \(\det\begin{pmatrix}1&0&1\\0&1&1\\1&1&0\end{pmatrix}=-2\neq0\), teda LN, 3 vektory v \(\mathbb R^3\) → báza.</li>
+<li>Hľadáme \(a f_1+b f_2+c f_3=v\): \(a+c=3,\;b+c=2,\;a+b=3\).</li>
+<li>Sčítaním: \(2(a+b+c)=8\Rightarrow a+b+c=4\). Potom \(a=4-2=2\), \(b=4-3=1\), \(c=4-3=1\).</li>
+<li class="res">\([v]_F=(2,1,1)\). Skúška: \(2(1,0,1)+(0,1,1)+(1,1,0)=(3,2,3)\) ✓</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-a="a"><p class="qt">1. Štyri vektory v \(\mathbb R^3\) sú</p>
+<label><input type="radio" name="t5q1" value="a">vždy LZ</label><label><input type="radio" name="t5q1" value="b">vždy LN</label><label><input type="radio" name="t5q1" value="c">závisí od vektorov</label>
+<p class="why">\(\dim\mathbb R^3=3\), viac LN vektorov tam nie je.</p></div>
+<div class="q" data-a="c"><p class="qt">2. Vektory \((1,2)\) a \((2,4)\) sú</p>
+<label><input type="radio" name="t5q2" value="a">LN</label><label><input type="radio" name="t5q2" value="b">báza \(\mathbb R^2\)</label><label><input type="radio" name="t5q2" value="c">LZ</label>
+<p class="why">\((2,4)=2\cdot(1,2)\).</p></div>
+<div class="q" data-a="b"><p class="qt">3. Súradnice vektora \((5,1)\) v báze \(((1,1),(1,-1))\) sú</p>
+<label><input type="radio" name="t5q3" value="a">\((5,1)\)</label><label><input type="radio" name="t5q3" value="b">\((3,2)\)</label><label><input type="radio" name="t5q3" value="c">\((2,3)\)</label>
+<p class="why">\(a+b=5,\;a-b=1\Rightarrow a=3,b=2\).</p></div>
+<div class="q" data-a="a"><p class="qt">4. Množina \(\{v_1,v_2,o\}\) je</p>
+<label><input type="radio" name="t5q4" value="a">vždy LZ</label><label><input type="radio" name="t5q4" value="b">LN, ak sú \(v_1,v_2\) LN</label>
+<p class="why">\(0\cdot v_1+0\cdot v_2+1\cdot o=o\) je netriviálna kombinácia.</p></div>
+</div>
+
+<h3>Príklady</h3>
+<details><summary>1. Sú \(1+x,\;x+x^2,\;1+2x+x^2\) LN v \(P_2\)?</summary><div><p>Súradnice v \((1,x,x^2)\): \((1,1,0),(0,1,1),(1,2,1)\). Tretí = súčet prvých dvoch. <span class="res">LZ: \(p_3=p_1+p_2\).</span></p></div></details>
+<details><summary>2. Doplň \((1,1,0)\) a \((0,1,1)\) na bázu \(\mathbb R^3\)</summary><div><p>Skús \((0,0,1)\): \(\det\begin{pmatrix}1&1&0\\0&1&1\\0&0&1\end{pmatrix}=1\neq0\). <span class="res">\(((1,1,0),(0,1,1),(0,0,1))\) je báza.</span></p></div></details>
+</section>
+
+<!-- ============ T6 ============ -->
+<section class="wk" id="t6">
+<h2><small>Týždeň 6 · zápočet 2 · skúška</small>Dimenzia, hodnosť matice a riešenie sústav</h2>
+<div class="chips"><span>Predmet: LA, Spracovanie exp. dát</span><span>Predpoklad: T2, T5</span><a class="vid" href="https://youtu.be/eh6RswbhUqY">▶ VŠB video: báza a riešiteľnosť</a></div>
+
+<h3>Prehľad</h3>
+<p>Dimenzia je počet vektorov v (ľubovoľnej) báze. Hodnosť matice je počet LN riadkov (= LN stĺpcov). Spolu dávajú úplný obraz o tom, ako vyzerá množina riešení sústavy.</p>
+
+<h3>Intuícia</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> dimenzia = <b>stupne voľnosti</b>, koľko nezávislých parametrov potrebuješ na opis prvku. Hodnosť = koľko „skutočnej informácie“ je v matici po odstránení duplicitných riadkov.</p>
+<p><b>Riešenie sústavy = offset + všetky no-op zmeny:</b> \(x=x_p+x_h\), kde \(x_p\) je jedno riešenie a \(x_h\) beží cez riešenia homogénnej sústavy (zmeny vstupu, ktoré výstup nezmenia).</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> „počet riadkov“ nie je hodnosť. Hodnosť je až po eliminácii, keď vypadnú závislé riadky.</p>
+</div>
+
+<h3>Teória</h3>
+<div class="df"><b>Dimenzia:</b> \(\dim\mathbb R^n=n\), \(\dim P_n=n+1\), \(\dim\mathbb R^{m\times n}=mn\), \(\dim\{o\}=0\).</div>
+<div class="df"><b>Hodnosť</b> \(h(A)\) = max. počet LN riadkov = max. počet LN stĺpcov = počet pivotov.</div>
+<div class="thm"><h4>Vety na zapamätanie</h4><ul>
+<li>\(h(A)=h(A^T)\); elementárne úpravy hodnosť nemenia; \(h(A)\le\min(m,n)\).</li>
+<li>Pre \(Ax=o\) s \(n\) neznámymi: \(\dim\{\text{riešení}\}=n-h(A)\).</li>
+<li>Všetky riešenia \(Ax=b\): \(x=x_p+t_1u_1+\dots+t_ku_k\), kde \(u_i\) je báza riešení \(Ax=o\), \(k=n-h(A)\).</li>
+<li>V \(n\)-rozmernom priestore: \(n\) LN vektorov je automaticky báza.</li>
+</ul></div>
+
+<h3>Riešený príklad</h3>
+<div class="ex"><h4>Všetky riešenia: \(x_1+2x_2-x_3+x_4=2,\;2x_1+4x_2+x_3+5x_4=7,\;x_1+2x_2+2x_3+4x_4=5\)</h4>
+<ol><li>\(R_2-2R_1\): \((0,0,3,3\,|\,3)\); \(R_3-R_1\): \((0,0,3,3\,|\,3)\). Tretí riadok vypadne.</li>
+<li>Redukovane: \(x_1+2x_2+2x_4=3\), \(x_3+x_4=1\). \(h=2\), \(n=4\) → 2 parametre: \(x_2=s,\;x_4=t\).</li>
+<li>\(x_3=1-t\), \(x_1=3-2s-2t\).</li>
+<li class="res">\(x=(3,0,1,0)+s(-2,1,0,0)+t(-2,0,-1,1)\)</li>
+<li>\(x_p=(3,0,1,0)\) je partikulárne riešenie, zvyšok je báza jadra (2D podpriestor).</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-a="c"><p class="qt">1. \(\dim P_2\) (polynómy stupňa najviac 2) je</p>
+<label><input type="radio" name="t6q1" value="a">2</label><label><input type="radio" name="t6q1" value="b">∞</label><label><input type="radio" name="t6q1" value="c">3</label>
+<p class="why">Báza \((1,x,x^2)\).</p></div>
+<div class="q" data-a="a"><p class="qt">2. Matica typu \(3\times5\) má hodnosť najviac</p>
+<label><input type="radio" name="t6q2" value="a">3</label><label><input type="radio" name="t6q2" value="b">5</label><label><input type="radio" name="t6q2" value="c">15</label>
+<p class="why">\(h\le\min(m,n)\).</p></div>
+<div class="q" data-a="b"><p class="qt">3. \(Ax=o\) má 6 neznámych a \(h(A)=4\). Dimenzia priestoru riešení:</p>
+<label><input type="radio" name="t6q3" value="a">4</label><label><input type="radio" name="t6q3" value="b">2</label><label><input type="radio" name="t6q3" value="c">6</label>
+<p class="why">\(n-h=6-4\).</p></div>
+<div class="q" data-a="b"><p class="qt">4. Hodnosť \(\begin{pmatrix}1&2&3\\2&4&6\\1&0&1\end{pmatrix}\) je</p>
+<label><input type="radio" name="t6q4" value="a">1</label><label><input type="radio" name="t6q4" value="b">2</label><label><input type="radio" name="t6q4" value="c">3</label>
+<p class="why">2. riadok = 2× prvý, tretí nie je násobkom prvého.</p></div>
+</div>
+
+<h3>Príklady</h3>
+<details><summary>1. Báza a dimenzia \(U=\{x\in\mathbb R^4: x_1+x_2+x_3+x_4=0\}\)</summary><div><p>Jedna rovnica, \(h=1\), \(\dim=4-1=3\). Voľné \(x_2,x_3,x_4\). <span class="res">Báza: \((-1,1,0,0),(-1,0,1,0),(-1,0,0,1)\); \(\dim U=3\).</span></p></div></details>
+<details><summary>2. Pre aké \(a\) má \(\begin{pmatrix}1&2&1\\2&a&2\\1&2&a\end{pmatrix}\) hodnosť menšiu než 3?</summary><div><p>\(\det=(a-1)(a-4)\). <span class="res">Pre \(a=1\) alebo \(a=4\) je \(h=2\), inak \(h=3\).</span></p></div></details>
+</section>
+
+<!-- ============ T7 ============ -->
+<section class="wk" id="t7">
+<h2><small>Týždeň 7 · zápočet 2 · skúška (príklad 2)</small>Lineárne zobrazenia</h2>
+<div class="chips"><span>Predmet: LA, počítačová grafika, mechanika (deformácie)</span><span>Predpoklad: T5, T6, M3 funkcia</span><a class="vid" href="https://youtu.be/N85FLL8NoMg">▶ VŠB video: lineárne zobrazenia</a></div>
+
+<h3>Prehľad</h3>
+<p>Lineárne zobrazenie zachováva sčítanie a násobenie číslom. Je celé určené tým, kam pošle bázové vektory, a preto sa dá zapísať maticou. Jadro (nulový priestor) a obraz (obor hodnôt) sú dva podpriestory, ktoré o ňom povedia všetko podstatné.</p>
+
+<h3>Intuícia</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> čistá funkcia s vlastnosťou <code>f(a+b)==f(a)+f(b)</code> a <code>f(k*a)==k*f(a)</code>. Matica je jej kompletná <b>lookup tabuľka</b> na bázových vektoroch: \(j\)-tý stĺpec = \(f(e_j)\). Pre ostatné vstupy si výstup dopočítaš z linearity.</p>
+<p><b>Jadro</b> = vstupy, ktoré skončia v nule (informácia, ktorá sa stratí). <b>Obraz</b> = všetky výstupy, ktoré funkcia vie vrátiť.</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> \(x\mapsto x+1\) je v programovaní „jednoduchá“ funkcia, ale lineárna nie je: posúva nulu. Lineárne zobrazenie musí poslať \(o\mapsto o\).</p>
+</div>
+
+<h3>Teória</h3>
+<div class="df"><b>Lineárne zobrazenie</b> \(A:U\to V\): \(A(u+v)=Au+Av\) a \(A(\alpha u)=\alpha Au\) (princíp superpozície).</div>
+<div class="df"><b>Jadro</b> \(\ker A=\{u: Au=o\}\), <b>obraz</b> \(\operatorname{Im}A=\{Au: u\in U\}\) = lineárny obal stĺpcov matice.</div>
+<div class="df"><b>Zobrazenie zadané na báze:</b> ak \(A(b_i)=c_i\), tak matica \(A=C\,B^{-1}\), kde \(B\) má v stĺpcoch \(b_i\) a \(C\) má v stĺpcoch \(c_i\).</div>
+<div class="thm"><h4>Vety na zapamätanie</h4><ul>
+<li><b>Veta o dimenzii:</b> \(\dim\ker A+\dim\operatorname{Im}A=\dim U\).</li>
+<li>\(\dim\operatorname{Im}A=h(A)\). Báza obrazu = LN stĺpce matice.</li>
+<li>\(A\) je prosté \(\iff\ker A=\{o\}\).</li>
+<li>Vzor vektora \(w\): rieš sústavu \(Ax=w\) (riešenie = jeden vzor + jadro).</li>
+<li>Skladanie zobrazení = násobenie matíc.</li>
+</ul></div>
+
+<h3>Riešený príklad</h3>
+<div class="ex"><h4>\(A(x,y,z)=(x+y,\;y-z)\), \(A:\mathbb R^3\to\mathbb R^2\). Matica, jadro, obraz.</h4>
+<ol><li>Stĺpce = obrazy \(e_1,e_2,e_3\): \(A(1,0,0)=(1,0)\), \(A(0,1,0)=(1,1)\), \(A(0,0,1)=(0,-1)\). \(A=\begin{pmatrix}1&1&0\\0&1&-1\end{pmatrix}\).</li>
+<li>Jadro: \(x+y=0,\;y-z=0\Rightarrow y=t,z=t,x=-t\). \(\ker A=\langle(-1,1,1)\rangle\), dimenzia 1.</li>
+<li>Veta o dimenzii: \(\dim\operatorname{Im}A=3-1=2\), teda \(\operatorname{Im}A=\mathbb R^2\), báza napr. \((1,0),(1,1)\).</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-a="b"><p class="qt">1. \(A:\mathbb R^3\to\mathbb R^2\), \(\dim\ker A=1\). Potom \(\dim\operatorname{Im}A=\)</p>
+<label><input type="radio" name="t7q1" value="a">1</label><label><input type="radio" name="t7q1" value="b">2</label><label><input type="radio" name="t7q1" value="c">3</label>
+<p class="why">\(3-1=2\). Odčítavaš od dimenzie <b>definičného</b> priestoru.</p></div>
+<div class="q" data-a="a"><p class="qt">2. Ktoré zobrazenie \(\mathbb R^2\to\mathbb R^2\) je lineárne?</p>
+<label><input type="radio" name="t7q2" value="a">\((x,y)\mapsto(x+y,2x)\)</label><label><input type="radio" name="t7q2" value="b">\((x,y)\mapsto(x+1,y)\)</label><label><input type="radio" name="t7q2" value="c">\((x,y)\mapsto(x^2,y)\)</label><label><input type="radio" name="t7q2" value="d">\((x,y)\mapsto(xy,0)\)</label>
+<p class="why">Lineárne sú len výrazy typu „konštanta × premenná“ bez absolútneho člena.</p></div>
+<div class="q" data-a="c"><p class="qt">3. Stĺpce matice zobrazenia (v štandardných bázach) sú</p>
+<label><input type="radio" name="t7q3" value="a">vektory jadra</label><label><input type="radio" name="t7q3" value="b">vzory bázových vektorov</label><label><input type="radio" name="t7q3" value="c">obrazy bázových vektorov</label></div>
+<div class="q" data-a="a"><p class="qt">4. Matica otočenia roviny o 90° proti smeru hodín:</p>
+<label><input type="radio" name="t7q4" value="a">\(\begin{pmatrix}0&-1\\1&0\end{pmatrix}\)</label><label><input type="radio" name="t7q4" value="b">\(\begin{pmatrix}0&1\\-1&0\end{pmatrix}\)</label><label><input type="radio" name="t7q4" value="c">\(\begin{pmatrix}1&0\\0&-1\end{pmatrix}\)</label>
+<p class="why">\(e_1=(1,0)\mapsto(0,1)\) je prvý stĺpec, \(e_2\mapsto(-1,0)\) druhý.</p></div>
+</div>
+
+<h3>Príklady</h3>
+<details><summary>1. (vzorová skúška VŠB) \(A(1,1,0)=(2,1,1),\;A(1,1,1)=(1,-1,1),\;A(0,1,0)=(1,2,0)\). Jadro a obraz.</summary><div>
+<p>\(A=CB^{-1}=\begin{pmatrix}1&1&-1\\-1&2&-2\\1&0&0\end{pmatrix}\), \(h=2\).</p>
+<p class="res">\(\ker A=\langle(0,1,1)\rangle\), dim 1; \(\operatorname{Im}A=\langle(2,1,1),(0,-3,1)\rangle\), dim 2 (\(1+2=3\) ✓)</p>
+<p>Rovnaký obraz dostaneš aj ako \(\langle(1,-1,1),(1,2,0)\rangle\); báza nie je jednoznačná.</p></div></details>
+<details><summary>2. Derivácia \(D:P_2\to P_2\). Matica v báze \((1,x,x^2)\), jadro, obraz.</summary><div>
+<p>\(D(1)=0,\;D(x)=1,\;D(x^2)=2x\) → stĺpce \((0,0,0),(1,0,0),(0,2,0)\).</p>
+<p class="res">\(D=\begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix}\); \(\ker D\) = konštanty (dim 1), \(\operatorname{Im}D=P_1\) (dim 2).</p></div></details>
+</section>
+
+<!-- ============ T8 ============ -->
+<section class="wk" id="t8">
+<h2><small>Týždeň 8 · zápočet 2 · skúška (príklad 3)</small>Bilineárne a kvadratické formy</h2>
+<div class="chips"><span>Predmet: LA, MA2 (Hessova matica), mechanika (energia deformácie)</span><span>Predpoklad: T1, T7</span><a class="vid" href="https://youtu.be/BftJVT92Uew">▶ VŠB video: bilineárne formy</a></div>
+
+<h3>Prehľad</h3>
+<p>Bilineárna forma \(f(x,y)\) je funkcia dvoch vektorov s výsledkom číslo, lineárna v každom argumente. Kvadratická forma \(Q(x)=f(x,x)\) je „polynóm, kde každý člen má stupeň 2“, napr. \(x_1^2+4x_1x_2+5x_2^2\). Obe sa zapisujú maticou: \(f(x,y)=x^TAy\), \(Q(x)=x^TAx\).</p>
+
+<h3>Intuícia</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> BF je funkcia <code>f(x, y)</code>, ktorá je lineárna v <code>x</code> pri pevnom <code>y</code> a naopak. Matica \(a_{ij}=f(e_i,e_j)\) je jej lookup tabuľka pre všetky dvojice bázových vektorov.</p>
+<p><b>KF</b> je „energia“: v MA2 rozhodne Hessova matica (KF druhých derivácií), či je stacionárny bod minimum, maximum alebo sedlo. V mechanike je energia pružnej deformácie kvadratická forma deformácie.</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> rôzne matice môžu dávať tú istú KF. KF „nevidí“ antisymetrickú časť matice, preto sa pre KF vždy berie <b>symetrická</b> matica.</p>
+</div>
+
+<h3>Teória</h3>
+<div class="df"><b>Matica BF:</b> koeficient pri \(x_iy_j\) ide na pozíciu \((i,j)\).</div>
+<div class="df"><b>Matica KF (symetrická):</b> koeficient pri \(x_i^2\) ide na diagonálu \((i,i)\); koeficient pri \(x_ix_j\) (\(i\neq j\)) sa <b>rozpolí</b> na pozície \((i,j)\) a \((j,i)\).</div>
+<div class="df"><b>Rozklad:</b> \(A=A_s+A_a\), \(A_s=\tfrac12(A+A^T)\) symetrická, \(A_a=\tfrac12(A-A^T)\) antisymetrická.</div>
+<div class="thm"><h4>Vety na zapamätanie</h4><ul>
+<li>Každá štvorcová matica sa dá jednoznačne rozložiť na symetrickú + antisymetrickú časť.</li>
+<li>\(x^TA_ax=0\) pre antisymetrickú \(A_a\), takže \(Q\) závisí len od \(A_s\).</li>
+<li>Pri zmene bázy (matica prechodu \(P\)) sa matica formy mení <b>kongruenciou</b>: \(A'=P^TAP\) (nie \(P^{-1}AP\) ako pri zobrazení).</li>
+</ul></div>
+
+<h3>Riešený príklad</h3>
+<div class="ex"><h4>Rozklad matice BF \(A=\begin{pmatrix}1&2&0\\4&3&-1\\2&5&0\end{pmatrix}\)</h4>
+<ol><li>\(A^T=\begin{pmatrix}1&4&2\\2&3&5\\0&-1&0\end{pmatrix}\).</li>
+<li class="res">\(A_s=\tfrac12(A+A^T)=\begin{pmatrix}1&3&1\\3&3&2\\1&2&0\end{pmatrix},\quad A_a=\tfrac12(A-A^T)=\begin{pmatrix}0&-1&-1\\1&0&-3\\1&3&0\end{pmatrix}\)</li>
+<li>Kontrola: \(A_s+A_a=A\) ✓, diagonála \(A_a\) je nulová ✓.</li></ol>
+<h4>Matica KF \(Q(x)=x_1^2-2x_1x_2+3x_2^2+4x_2x_3\)</h4>
+<p>Diagonála \((1,3,0)\); \(-2x_1x_2\to-1\) na (1,2),(2,1); \(4x_2x_3\to2\) na (2,3),(3,2). <span class="res">\(\begin{pmatrix}1&-1&0\\-1&3&2\\0&2&0\end{pmatrix}\)</span></p></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-a="b"><p class="qt">1. Symetrická matica KF \(Q=x_1^2+6x_1x_2+x_2^2\):</p>
+<label><input type="radio" name="t8q1" value="a">\(\begin{pmatrix}1&6\\0&1\end{pmatrix}\)</label><label><input type="radio" name="t8q1" value="b">\(\begin{pmatrix}1&3\\3&1\end{pmatrix}\)</label><label><input type="radio" name="t8q1" value="c">\(\begin{pmatrix}1&6\\6&1\end{pmatrix}\)</label>
+<p class="why">Zmiešaný člen sa delí dvoma. Častá chyba je (c).</p></div>
+<div class="q" data-a="c"><p class="qt">2. Antisymetrická časť matice prispieva ku kvadratickej forme</p>
+<label><input type="radio" name="t8q2" value="a">polovicou</label><label><input type="radio" name="t8q2" value="b">záporne</label><label><input type="radio" name="t8q2" value="c">nulou</label></div>
+<div class="q" data-a="a"><p class="qt">3. BF \(f(x,y)=x_1y_2-x_2y_1\) má maticu</p>
+<label><input type="radio" name="t8q3" value="a">\(\begin{pmatrix}0&1\\-1&0\end{pmatrix}\)</label><label><input type="radio" name="t8q3" value="b">\(\begin{pmatrix}0&-1\\1&0\end{pmatrix}\)</label><label><input type="radio" name="t8q3" value="c">\(\begin{pmatrix}1&0\\0&-1\end{pmatrix}\)</label>
+<p class="why">\(x_1y_2\to(1,2)\), \(x_2y_1\to(2,1)\). Je antisymetrická, takže jej KF je nulová.</p></div>
+<div class="q" data-a="b"><p class="qt">4. Prvok \(a_{ij}\) matice BF je</p>
+<label><input type="radio" name="t8q4" value="a">\(f(e_j,e_i)\)</label><label><input type="radio" name="t8q4" value="b">\(f(e_i,e_j)\)</label><label><input type="radio" name="t8q4" value="c">\(Q(e_i)\)</label></div>
+</div>
+</section>
+
+<!-- ============ T9 ============ -->
+<section class="wk" id="t9">
+<h2><small>Týždeň 9 · zápočet 2 · skúška (príklad 3)</small>Klasifikácia kvadratických foriem</h2>
+<div class="chips"><span>Predmet: LA, MA2 (extrémy funkcií viac premenných), optimalizácia</span><span>Predpoklad: T8, T11 (determinanty minorov)</span><a class="vid" href="https://youtu.be/VdlbMuWDTfU">▶ VŠB video: kvadratické formy</a></div>
+
+<h3>Prehľad</h3>
+<p>Klasifikovať KF znamená zistiť znamienko \(Q(x)\) pre všetky \(x\neq o\). Dva postupy: <b>Sylvestrovo kritérium</b> (vedúce hlavné minory) a <b>diagonalizácia kongruenciou</b> (doplnenie na štvorce / symetrická eliminácia).</p>
+
+<h3>Intuícia</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> je to invariant typu „pre každé \(x\neq o\): \(Q(x)>0\)“, teda <code>all(x =&gt; Q(x) &gt; 0)</code>. Nevieš otestovať všetky \(x\), preto potrebuješ vetu. Sylvester je test na „prefixoch“ matice: determinanty ľavých horných podmatíc \(1\times1,2\times2,\dots\)</p>
+<p><b>Geometria:</b> pozitívne definitná KF je miska (minimum), indefinitná je sedlo (pringles).</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> Sylvester spoľahlivo rozhodne len PD a ND. Ak nejaký minor vyjde 0, kritérium nerozhodne a treba diagonalizovať.</p>
+</div>
+
+<h3>Teória</h3>
+<div class="df"><b>Typy:</b> pozitívne definitná (PD): \(Q(x)>0\); pozitívne semidefinitná (PSD): \(Q(x)\ge0\) a nie PD; negatívne (semi)definitná analogicky; indefinitná: nadobúda kladné aj záporné hodnoty.</div>
+<div class="df"><b>Sylvestrovo kritérium</b> (\(D_k\) = determinant ľavej hornej \(k\times k\) podmatice symetrickej matice):<br>PD \(\iff D_1>0,D_2>0,\dots,D_n>0\).<br>ND \(\iff D_1<0,D_2>0,D_3<0,\dots\) (striedajú sa, začína mínus).</div>
+<div class="thm"><h4>Vety na zapamätanie</h4><ul>
+<li>Ak sú všetky \(D_k\neq0\) a nie je to vzor PD ani ND → <b>indefinitná</b>. Napr. \(D_2<0\) znamená vždy indefinitnú.</li>
+<li>Po diagonalizácii kongruenciou \(Q=d_1y_1^2+\dots+d_ny_n^2\): všetky \(d_i>0\) PD; \(\ge0\) s nulou PSD; rôzne znamienka indefinitná.</li>
+<li><b>Sylvestrov zákon zotrvačnosti:</b> počet kladných, záporných a nulových \(d_i\) nezávisí od spôsobu diagonalizácie.</li>
+<li>Skratka: znamienka vlastných čísel symetrickej matice dávajú to isté (T12).</li>
+</ul></div>
+
+<h3>Riešený príklad</h3>
+<div class="ex"><h4>\(Q=2x_1^2+2x_2^2+2x_3^2+2x_1x_2+2x_2x_3\)</h4>
+<ol><li>Matica \(\begin{pmatrix}2&1&0\\1&2&1\\0&1&2\end{pmatrix}\).</li>
+<li>\(D_1=2>0\), \(D_2=4-1=3>0\), \(D_3=2(4-1)-1(2-0)+0=4>0\).</li>
+<li class="res">Pozitívne definitná.</li></ol>
+<h4>Doplnenie na štvorce: \(Q=x^2+4xy+5y^2\)</h4>
+<p>\(=(x+2y)^2-4y^2+5y^2=(x+2y)^2+y^2\). Substitúcia \(u=x+2y,\;v=y\) je regulárna: \(Q=u^2+v^2\). <span class="res">PD</span> (súhlasí so Sylvestrom: \(D_1=1\), \(D_2=5-4=1\)).</p></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-a="a"><p class="qt">1. \(D_1=3,\;D_2=-3,\;D_3=-18\). KF je</p>
+<label><input type="radio" name="t9q1" value="a">indefinitná</label><label><input type="radio" name="t9q1" value="b">ND</label><label><input type="radio" name="t9q1" value="c">PD</label>
+<p class="why">\(D_2<0\) → indefinitná. (Matica \(\begin{pmatrix}3&3&3\\3&2&1\\3&1&5\end{pmatrix}\) zo vzorovej skúšky VŠB.)</p></div>
+<div class="q" data-a="b"><p class="qt">2. \(D_1<0,\;D_2>0,\;D_3<0\). KF je</p>
+<label><input type="radio" name="t9q2" value="a">PD</label><label><input type="radio" name="t9q2" value="b">ND</label><label><input type="radio" name="t9q2" value="c">indefinitná</label></div>
+<div class="q" data-a="c"><p class="qt">3. Po kongruencii vyšla diagonála \((2,0,5)\). KF je</p>
+<label><input type="radio" name="t9q3" value="a">PD</label><label><input type="radio" name="t9q3" value="b">indefinitná</label><label><input type="radio" name="t9q3" value="c">pozitívne semidefinitná</label>
+<p class="why">Žiadny záporný, ale jedna nula: \(Q\ge0\) a existuje \(x\neq o\) s \(Q(x)=0\).</p></div>
+<div class="q" data-a="a"><p class="qt">4. \(Q=x_1^2-x_2^2\) je</p>
+<label><input type="radio" name="t9q4" value="a">indefinitná</label><label><input type="radio" name="t9q4" value="b">PSD</label>
+<p class="why">\(Q(1,0)=1>0\), \(Q(0,1)=-1<0\).</p></div>
+</div>
+<details><summary>Príklad: \(Q=x_1^2+x_3^2+2x_1x_2+4x_1x_3+2x_2x_3\)</summary><div><p>Matica \(\begin{pmatrix}1&1&2\\1&0&1\\2&1&1\end{pmatrix}\), \(D_1=1\), \(D_2=0-1=-1<0\). <span class="res">Indefinitná.</span></p></div></details>
+</section>
+
+<!-- ============ T10 ============ -->
+<section class="wk" id="t10">
+<h2><small>Týždeň 10 · zápočet 2 · skúška (príklad 5)</small>Skalárny súčin a ortogonalita</h2>
+<div class="chips"><span>Predmet: LA, Spracovanie exp. dát (najmenšie štvorce), Fourierova analýza</span><span>Predpoklad: M7 skalárny súčin, T5</span><a class="vid" href="https://youtu.be/ZByX2Al65ug">▶ VŠB video: ortogonalita</a><a class="vid" href="https://youtu.be/kc6uLZ_Y_bc">▶ ortogonalita II</a></div>
+
+<h3>Prehľad</h3>
+<p>Skalárny súčin dáva priestoru geometriu: dĺžku, uhol, kolmosť. Kolmé (ortogonálne) bázy sú najpohodlnejšie, lebo súradnice sa v nich počítajú bez riešenia sústavy. Gramov-Schmidtov proces vyrobí ortogonálnu bázu z ľubovoľnej, projekcia nájde najbližší bod podpriestoru.</p>
+
+<h3>Intuícia</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> <code>dot(a,b) = a.reduce((s,x,i)=&gt;s+x*b[i],0)</code>. Ortogonálne vektory sú nezávislé „kanály“: zmena v jednom sa vôbec neprejaví v druhom.</p>
+<p><b>Gram-Schmidt = deduplikácia:</b> z každého ďalšieho vektora odčítaš tú časť, ktorá už je obsiahnutá v predchádzajúcich (projekcie). Zostane len „nová informácia“.</p>
+<p><b>Najmenšie štvorce</b> sú presne <code>polyfit</code>: preložíš priamku cez namerané body tak, aby súčet štvorcov odchýlok bol minimálny.</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> klasický GS je v počítači numericky nestabilný; v praxi sa používa modifikovaný GS alebo QR rozklad (Numerická LA).</p>
+</div>
+
+<h3>Teória</h3>
+<div class="df"><b>Skalárny súčin v \(\mathbb R^n\):</b> \(u\cdot v=\sum u_iv_i\). <b>Norma</b> \(\|u\|=\sqrt{u\cdot u}\). \(u\perp v\iff u\cdot v=0\).</div>
+<div class="df"><b>Projekcia</b> \(u\) na \(v\): \(\dfrac{u\cdot v}{v\cdot v}\,v\).</div>
+<div class="df"><b>Gram-Schmidt:</b> \(u_1=v_1\); \(u_k=v_k-\sum_{j\lt k}\dfrac{v_k\cdot u_j}{u_j\cdot u_j}u_j\). Normalizácia: \(e_k=u_k/\|u_k\|\).</div>
+<div class="df"><b>Ortogonálna projekcia</b> \(b\) na \(W=\langle w_1,\dots,w_k\rangle\): \(p=W c\), kde \(W^TWc=W^Tb\) (normálne rovnice). Rozdiel \(b-p\perp W\).</div>
+<div class="thm"><h4>Vety na zapamätanie</h4><ul>
+<li>Nenulové navzájom kolmé vektory sú LN.</li>
+<li>Cauchy-Schwarz: \(|u\cdot v|\le\|u\|\|v\|\).</li>
+<li>Ortogonálna matica: \(Q^TQ=I\), teda \(Q^{-1}=Q^T\); zachováva dĺžky a uhly; \(\det Q=\pm1\).</li>
+<li>Vektory kolmé na \(a,b,\dots\) = riešenie homogénnej sústavy s riadkami \(a,b,\dots\)</li>
+<li>Najmenšie štvorce pre \(Ax\approx b\): \(A^TA\hat x=A^Tb\).</li>
+</ul></div>
+
+<h3>Riešený príklad</h3>
+<div class="ex"><h4>Gram-Schmidt na \(v_1=(1,1,0),\;v_2=(1,0,1),\;v_3=(0,1,1)\)</h4>
+<ol><li>\(u_1=(1,1,0)\), \(u_1\cdot u_1=2\).</li>
+<li>\(u_2=v_2-\tfrac{v_2\cdot u_1}{2}u_1=(1,0,1)-\tfrac12(1,1,0)=(\tfrac12,-\tfrac12,1)\); \(u_2\cdot u_2=\tfrac32\).</li>
+<li>\(v_3\cdot u_1=1\), \(v_3\cdot u_2=\tfrac12\). \(u_3=(0,1,1)-\tfrac12(1,1,0)-\tfrac{1/2}{3/2}(\tfrac12,-\tfrac12,1)=(-\tfrac23,\tfrac23,\tfrac23)\).</li>
+<li class="res">Ortogonálna báza: \((1,1,0),\;(1,-1,2)/2,\;(-1,1,1)\cdot\tfrac23\). Kontrola: \(u_1\cdot u_3=-\tfrac23+\tfrac23=0\) ✓</li></ol>
+<h4>Priamka \(y=a+bx\) metódou najmenších štvorcov cez \((0,1),(1,2),(2,2),(3,4)\)</h4>
+<p>\(A=\begin{pmatrix}1&0\\1&1\\1&2\\1&3\end{pmatrix}\), \(A^TA=\begin{pmatrix}4&6\\6&14\end{pmatrix}\), \(A^Tb=\begin{pmatrix}9\\20\end{pmatrix}\). Riešenie: <span class="res">\(y=0{,}9+0{,}9x\)</span>.</p></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-a="c"><p class="qt">1. \(\|(1,2,2)\|=\)</p>
+<label><input type="radio" name="t10q1" value="a">5</label><label><input type="radio" name="t10q1" value="b">9</label><label><input type="radio" name="t10q1" value="c">3</label></div>
+<div class="q" data-a="a"><p class="qt">2. Matica \(Q\) je ortogonálna, ak</p>
+<label><input type="radio" name="t10q2" value="a">\(Q^TQ=I\)</label><label><input type="radio" name="t10q2" value="b">\(Q=Q^T\)</label><label><input type="radio" name="t10q2" value="c">\(\det Q=0\)</label></div>
+<div class="q" data-a="b"><p class="qt">3. Gram-Schmidt z bázy podpriestoru \(W\) vyrobí</p>
+<label><input type="radio" name="t10q3" value="a">bázu ortogonálneho doplnku \(W^\perp\)</label><label><input type="radio" name="t10q3" value="b">ortogonálnu bázu toho istého \(W\)</label><label><input type="radio" name="t10q3" value="c">vlastné vektory</label></div>
+<div class="q" data-a="a"><p class="qt">4. Projekcia \(b=(1,2,3)\) na \(\langle(1,0,1),(0,1,0)\rangle\) je</p>
+<label><input type="radio" name="t10q4" value="a">\((2,2,2)\)</label><label><input type="radio" name="t10q4" value="b">\((1,2,1)\)</label><label><input type="radio" name="t10q4" value="c">\((1,0,3)\)</label>
+<p class="why">Báza je už ortogonálna: \(\tfrac{4}{2}(1,0,1)+\tfrac21(0,1,0)=(2,2,2)\). Rozdiel \((-1,0,1)\) je kolmý na oba ✓.</p></div>
+</div>
+<details><summary>Príklad (vzorová skúška VŠB): všetky vektory v \(\mathbb R^4\) kolmé na \((1,2,3,4),(4,3,2,1),(1,1,1,1)\)</summary><div><p>Rieš \(Ax=o\) s týmito riadkami. <span class="res">\(s(1,-2,1,0)+t(2,-3,0,1)\)</span>, 2-rozmerný podpriestor.</p></div></details>
+</section>
+
+<!-- ============ T11 ============ -->
+<section class="wk" id="t11">
+<h2><small>Týždeň 11 · skúška (príklad 4)</small>Determinanty</h2>
+<div class="chips"><span>Predmet: LA, MA2 (Jacobián pri substitúcii), fyzika</span><span>Predpoklad: T2, T3</span><a class="vid" href="https://youtu.be/BftJVT92Uew">▶ VŠB video: determinanty</a></div>
+
+<h3>Prehľad</h3>
+<p>Determinant štvorcovej matice je číslo, ktoré povie, ako zobrazenie mení objem (a či prevracia orientáciu). \(\det A=0\) presne vtedy, keď \(A\) „sploští“ priestor, a teda nemá inverziu.</p>
+
+<h3>Intuícia</h3>
+<div class="idea">
+<p><b>Geometricky:</b> jednotková kocka sa zobrazí na rovnobežnosten s objemom \(|\det A|\). Znamienko mínus = zrkadlenie.</p>
+<p><b>Programátorsky:</b> Laplaceov rozvoj je rekurzia \(O(n!)\); Gaussova eliminácia \(O(n^3)\). Na skúške pri \(4\times4\) najprv vyrob nuly úpravami, potom rozvíjaj.</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> „malý determinant“ neznamená „takmer singulárna“. Mierou je číslo podmienenosti (Numerická LA).</p>
+</div>
+
+<h3>Teória</h3>
+<div class="df"><b>2×2:</b> \(ad-bc\). <b>3×3 (Sarrus):</b> súčet troch „hlavných“ diagonál mínus súčet troch „vedľajších“.</div>
+<div class="df"><b>Laplaceov rozvoj</b> podľa \(i\)-tého riadku: \(\det A=\sum_j(-1)^{i+j}a_{ij}\det M_{ij}\) (\(M_{ij}\): vynechaj riadok \(i\) a stĺpec \(j\)). Šachovnica znamienok \(+,-,+,\dots\)</div>
+<div class="thm"><h4>Vety na zapamätanie</h4><ul>
+<li>Výmena dvoch riadkov: znamienko sa zmení. Násobok riadku \(k\): \(\det\) krát \(k\). Pripočítanie násobku iného riadku: bez zmeny.</li>
+<li>\(\det(AB)=\det A\det B\), \(\det A^T=\det A\), \(\det A^{-1}=1/\det A\), \(\det(kA)=k^n\det A\).</li>
+<li>Trojuholníková matica: \(\det\) = súčin diagonály.</li>
+<li>Nulový riadok alebo dva rovnaké/úmerné riadky → \(\det=0\).</li>
+<li>Cramerovo pravidlo: \(x_i=\det A_i/\det A\) (\(A_i\): \(i\)-tý stĺpec nahradíš \(b\)).</li>
+</ul></div>
+
+<h3>Riešený príklad</h3>
+<div class="ex"><h4>\(\det\begin{pmatrix}2&0&1\\1&3&2\\1&1&4\end{pmatrix}\)</h4>
+<ol><li>Rozvoj podľa 1. riadku (je tam nula): \(2\cdot\det\begin{pmatrix}3&2\\1&4\end{pmatrix}-0+1\cdot\det\begin{pmatrix}1&3\\1&1\end{pmatrix}\).</li>
+<li>\(=2(12-2)+1(1-3)=20-2\).</li>
+<li class="res">\(\det=18\)</li></ol>
+<h4>(vzorová skúška VŠB) \(\det\begin{pmatrix}1&1&0&0\\1&0&0&0\\0&0&0&1\\0&0&1&1\end{pmatrix}\)</h4>
+<p>Bloková diagonálna: \(\det=\det\begin{pmatrix}1&1\\1&0\end{pmatrix}\cdot\det\begin{pmatrix}0&1\\1&1\end{pmatrix}=(-1)(-1)=\) <span class="res">1</span>.</p></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-a="c"><p class="qt">1. Pre \(3\times3\) maticu: \(\det(2A)=\)</p>
+<label><input type="radio" name="t11q1" value="a">\(2\det A\)</label><label><input type="radio" name="t11q1" value="b">\(6\det A\)</label><label><input type="radio" name="t11q1" value="c">\(8\det A\)</label>
+<p class="why">Každý z 3 riadkov je vynásobený 2: \(2^3\).</p></div>
+<div class="q" data-a="a"><p class="qt">2. Výmena dvoch riadkov</p>
+<label><input type="radio" name="t11q2" value="a">zmení znamienko determinantu</label><label><input type="radio" name="t11q2" value="b">determinant nezmení</label><label><input type="radio" name="t11q2" value="c">vynuluje ho</label></div>
+<div class="q" data-a="b"><p class="qt">3. \(\det A=3\), \(\det B=-2\). \(\det(AB^{-1})=\)</p>
+<label><input type="radio" name="t11q3" value="a">\(-6\)</label><label><input type="radio" name="t11q3" value="b">\(-\tfrac32\)</label><label><input type="radio" name="t11q3" value="c">\(1\)</label></div>
+<div class="q" data-a="a"><p class="qt">4. Determinant hornej trojuholníkovej matice s diagonálou \((2,-1,4)\):</p>
+<label><input type="radio" name="t11q4" value="a">\(-8\)</label><label><input type="radio" name="t11q4" value="b">\(5\)</label><label><input type="radio" name="t11q4" value="c">nedá sa určiť bez ďalších prvkov</label></div>
+</div>
+<details><summary>Príklad: \(\det\begin{pmatrix}1&2&0&1\\0&1&3&0\\2&0&1&1\\1&1&0&2\end{pmatrix}\)</summary><div><p>\(R_3-2R_1\), \(R_4-R_1\), potom rozvoj podľa 1. stĺpca a eliminácia 3×3. <span class="res">\(\det=16\)</span></p></div></details>
+</section>
+
+<!-- ============ T12 ============ -->
+<section class="wk" id="t12">
+<h2><small>Týždeň 12 · skúška (príklad 6)</small>Vlastné čísla a vlastné vektory</h2>
+<div class="chips"><span>Predmet: LA, mechanika (hlavné napätia), kmitanie, PCA, kvantová fyzika</span><span>Predpoklad: T11, M8 komplexné čísla (korene môžu byť komplexné)</span><a class="vid" href="https://youtu.be/eMKYJuUbwEU">▶ VŠB video: vlastné čísla</a></div>
+
+<h3>Prehľad</h3>
+<p>Vlastný vektor je smer, ktorý matica neotočí, len natiahne: \(Av=\lambda v\), \(v\neq o\). Číslo \(\lambda\) je vlastné číslo. Hľadajú sa z charakteristickej rovnice \(\det(A-\lambda I)=0\).</p>
+
+<h3>Intuícia</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> ak \(v\) je vlastný vektor, opakované volanie <code>A(A(A(v)))</code> je len \(\lambda^3v\). Na tom stojí power iteration a PageRank: opakované násobenie maticou skonverguje k vlastnému vektoru najväčšieho \(|\lambda|\).</p>
+<p><b>Materiálovo:</b> tenzor napätia je symetrická \(3\times3\) matica. Jeho vlastné čísla sú <b>hlavné napätia</b> a vlastné vektory smery, v ktorých nepôsobí šmykové napätie.</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> nie každá matica má dosť vlastných vektorov (napr. \(\begin{pmatrix}1&1\\0&1\end{pmatrix}\)) a reálna matica môže mať komplexné vlastné čísla (otočenie).</p>
+</div>
+
+<h3>Teória</h3>
+<div class="df"><b>Postup:</b> (1) \(\det(A-\lambda I)=0\) → \(\lambda\); (2) pre každé \(\lambda\) rieš \((A-\lambda I)v=o\); vlastné vektory = nenulové riešenia.</div>
+<div class="df"><b>Diagonalizácia:</b> ak má \(A\) \(n\) LN vlastných vektorov (stĺpce \(P\)), tak \(A=PDP^{-1}\), \(D\) = diagonála vlastných čísel.</div>
+<div class="thm"><h4>Vety na zapamätanie</h4><ul>
+<li>\(\sum\lambda_i=\operatorname{tr}A\) (súčet diagonály), \(\prod\lambda_i=\det A\). Skvelá kontrola!</li>
+<li>\(0\) je vlastné číslo \(\iff A\) je singulárna.</li>
+<li>Trojuholníková matica: vlastné čísla sú na diagonále.</li>
+<li>Vlastné vektory k rôznym \(\lambda\) sú LN; \(n\) rôznych \(\lambda\) → diagonalizovateľná.</li>
+<li>Reálna symetrická matica: všetky \(\lambda\) reálne, vlastné vektory sa dajú zvoliť ortonormálne (\(A=QDQ^T\)).</li>
+<li>Vlastný vektor je určený až na nenulový násobok: píš \(t\,v,\;t\neq0\).</li>
+</ul></div>
+
+<h3>Riešený príklad</h3>
+<div class="ex"><h4>\(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\)</h4>
+<ol><li>\(\det\begin{pmatrix}2-\lambda&1\\1&2-\lambda\end{pmatrix}=(2-\lambda)^2-1=\lambda^2-4\lambda+3=(\lambda-1)(\lambda-3)\).</li>
+<li>Kontrola: \(1+3=4=\operatorname{tr}A\), \(1\cdot3=3=\det A\) ✓.</li>
+<li>\(\lambda=1\): \(\begin{pmatrix}1&1\\1&1\end{pmatrix}v=o\Rightarrow v=t(-1,1)\). \(\lambda=3\): \(\begin{pmatrix}-1&1\\1&-1\end{pmatrix}v=o\Rightarrow v=t(1,1)\).</li>
+<li class="res">\(\lambda_1=1,\;v_1=t(-1,1)\); \(\lambda_2=3,\;v_2=t(1,1)\), \(t\neq0\). Sú kolmé (symetrická matica).</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-a="a"><p class="qt">1. \(\lambda\) je vlastné číslo \(A\) práve vtedy, keď</p>
+<label><input type="radio" name="t12q1" value="a">\(\det(A-\lambda I)=0\)</label><label><input type="radio" name="t12q1" value="b">\(\det A=\lambda\)</label><label><input type="radio" name="t12q1" value="c">\(A-\lambda I=0\)</label></div>
+<div class="q" data-a="b"><p class="qt">2. \(A=\begin{pmatrix}4&1\\2&3\end{pmatrix}\) má vlastné čísla</p>
+<label><input type="radio" name="t12q2" value="a">4 a 3</label><label><input type="radio" name="t12q2" value="b">2 a 5</label><label><input type="radio" name="t12q2" value="c">1 a 6</label>
+<p class="why">\(\lambda^2-7\lambda+10\). Súčet 7 = stopa, súčin 10 = det ✓.</p></div>
+<div class="q" data-a="c"><p class="qt">3. Reálna symetrická matica má</p>
+<label><input type="radio" name="t12q3" value="a">vždy nulové vlastné číslo</label><label><input type="radio" name="t12q3" value="b">komplexné vlastné čísla</label><label><input type="radio" name="t12q3" value="c">reálne vlastné čísla a ortogonálne vlastné vektory</label></div>
+<div class="q" data-a="a"><p class="qt">4. Môže byť nulový vektor vlastným vektorom?</p>
+<label><input type="radio" name="t12q4" value="a">nie, podľa definície \(v\neq o\)</label><label><input type="radio" name="t12q4" value="b">áno, ku každému \(\lambda\)</label></div>
+</div>
+<details><summary>Príklad: \(A=\begin{pmatrix}2&0&0\\1&3&0\\0&1&4\end{pmatrix}\)</summary><div><p>Trojuholníková → \(\lambda=2,3,4\). <span class="res">\(\lambda=2: t(2,-2,1)\); \(\lambda=3: t(0,-1,1)\); \(\lambda=4: t(0,0,1)\)</span></p></div></details>
+<details><summary>Príklad (vzorová skúška VŠB): \(A=\begin{pmatrix}0&0&0\\0&0&1\\0&1&0\end{pmatrix}\)</summary><div><p>Char. polynóm \(-\lambda^3+\lambda\). <span class="res">\(\lambda=1: t(0,1,1)\); \(\lambda=0: t(1,0,0)\); \(\lambda=-1: t(0,-1,1)\)</span></p></div></details>
+</section>
+
+<!-- ============ T13 ============ -->
+<section class="wk" id="t13">
+<h2><small>Týždeň 13 · aplikácie · skúška nanečisto</small>Aplikácie lineárnej algebry</h2>
+<div class="chips"><span>Predmet: NOM, Numerická LA, Spracovanie exp. dát, Strojové učenie</span><span>Predpoklad: všetko</span></div>
+<div class="idea">
+<p><b>Materiály (tvoj odbor):</b> mriežkové vektory kryštálu tvoria bázu, Millerove indexy sú súradnice. Tenzor napätia a deformácie sú symetrické matice, hlavné napätia sú ich vlastné čísla. Hookov zákon pre anizotropný materiál je lineárne zobrazenie (matica tuhosti \(6\times6\)).</p>
+<p><b>Výpočty:</b> metóda konečných prvkov končí obrovskou sústavou \(Kx=f\) (LU / iteračné metódy). Fit nameraných dát = najmenšie štvorce. PCA = vlastné vektory kovariančnej matice.</p>
+<p><b>Kód:</b> NumPy <code>A @ B</code> je maticový súčin, <code>A * B</code> po prvkoch; <code>np.linalg.solve(A,b)</code>, <code>np.linalg.det</code>, <code>np.linalg.eig</code>; MATLAB <code>A\b</code>.</p>
+</div>
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-a="b"><p class="qt">1. V NumPy je <code>A * B</code> pre dve 2D polia</p>
+<label><input type="radio" name="t13q1" value="a">maticový súčin</label><label><input type="radio" name="t13q1" value="b">súčin po prvkoch</label></div>
+<div class="q" data-a="a"><p class="qt">2. Hlavné napätia v bode telesa sú</p>
+<label><input type="radio" name="t13q2" value="a">vlastné čísla tenzora napätia</label><label><input type="radio" name="t13q2" value="b">jeho diagonálne prvky v ľubovoľnej sústave</label><label><input type="radio" name="t13q2" value="c">jeho determinant</label>
+<p class="why">Diagonála sa mení s otočením súradníc, vlastné čísla nie.</p></div>
+</div>
+</section>
+
+<!-- ============ Z2 ============ -->
+<style>
+.big{padding:52px 0 10px;border-bottom:2px dashed var(--line)}
+.big>h2{font-size:clamp(30px,4.4vw,42px);margin-bottom:8px}
+.lead{max-width:68ch}
+.sheet{background:var(--bg);border:1.5px solid var(--ink);border-radius:4px;padding:18px 22px;margin:16px 0;box-shadow:6px 6px 0 var(--line)}
+.sheet h3{font-size:20px;margin:0 0 6px;text-align:center}
+.sheet>ol{padding-left:24px;margin:8px 0}
+.sheet>ol>li{margin:12px 0}
+.sheet details{margin:8px 0 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.tabs button{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.var[hidden]{display:none}
+.pts{float:right;font-size:13px;color:var(--mut);font-weight:400}
+</style>
+<section class="big" id="z2">
+<h2>Príprava na 2. zápočet</h2>
+<p class="lead">1. zápočet mal 6 príkladov: Gauss, LU, podpriestor, lineárna kombinácia, súčin matíc, inverzná matica. 2. zápočet bude rovnako formulovaný, ale z neskoršieho učiva (T5–T10, prípadne determinanty a vlastné čísla). Nižšie sú tri varianty v rovnakom štýle, s riešeniami na rozbalenie. Rieš na papier, potom porovnaj.</p>
+<div class="idea" style="margin-top:12px"><p><b>Čo pravdepodobne príde:</b> lineárna (ne)závislosť a báza, súradnice v báze (aj polynómy), lineárne zobrazenie (matica, jadro, obraz, vzor), matica BF/KF a klasifikácia, Gram-Schmidt alebo kolmé vektory a projekcia, determinant 4×4. Typy z 1. zápočtu sa vrátia na skúške, ich riešenia sú v T1–T4.</p></div>
+
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-v="v1" id="tb-v1">Variant A</button>
+<button role="tab" aria-selected="false" data-v="v2" id="tb-v2">Variant B</button>
+<button role="tab" aria-selected="false" data-v="v3" id="tb-v3">Variant C</button>
+</div>
+
+<div class="sheet var" id="v1"><h3>A</h3><ol>
+<li>Rozhodněte, zda jsou vektory \(u=(1,2,1),\;v=(2,1,0),\;w=(1,-1,-1)\) lineárně nezávislé. Pokud ne, vyjádřete jeden z nich jako lineární kombinaci ostatních.
+<details><summary>Riešenie</summary><div><p>\(\det\begin{pmatrix}1&2&1\\2&1&0\\1&-1&-1\end{pmatrix}=0\) → LZ. Hľadáme \(\alpha u+\beta v+\gamma w=o\): riešenie \((1,-1,1)\).</p><p class="res">LZ: \(u-v+w=o\), teda \(w=v-u\).</p></div></details></li>
+<li>Najděte souřadnice polynomu \(p=3x^2+x+2\) vzhledem k bázi \(B=(x^2+1,\;x+1,\;x^2+x)\).
+<details><summary>Riešenie</summary><div><p>\(a(x^2+1)+b(x+1)+c(x^2+x)=(a+c)x^2+(b+c)x+(a+b)\). Teda \(a+c=3,\;b+c=1,\;a+b=2\). Súčet: \(a+b+c=3\Rightarrow a=2,b=0,c=1\).</p><p class="res">\([p]_B=(2,0,1)\)</p></div></details></li>
+<li>Lineární zobrazení \(A:\mathbb R^3\to\mathbb R^2\) je dáno předpisem \(A(x,y,z)=(x+2y-z,\;2x+4y-2z)\). Určete matici zobrazení, bázi a dimenzi jádra a oboru hodnot.
+<details><summary>Riešenie</summary><div><p>\(A=\begin{pmatrix}1&2&-1\\2&4&-2\end{pmatrix}\), 2. riadok = 2× prvý, \(h=1\). Jadro: \(x+2y-z=0\).</p><p class="res">\(\ker A=\langle(-2,1,0),(1,0,1)\rangle\), dim 2; \(\operatorname{Im}A=\langle(1,2)\rangle\), dim 1. Kontrola \(2+1=3\) ✓</p></div></details></li>
+<li>Určete hodnotu determinantu matice \(\begin{pmatrix}1&0&2&1\\2&1&0&3\\0&1&1&1\\1&2&0&1\end{pmatrix}\).
+<details><summary>Riešenie</summary><div><p>\(R_2-2R_1\), \(R_4-R_1\), rozvoj podľa 1. stĺpca, potom 3×3 Sarrusom.</p><p class="res">\(\det=-10\)</p></div></details></li>
+<li>Napište matici kvadratické formy \(Q(x)=x_1^2+4x_1x_2+2x_2^2+2x_2x_3+x_3^2\) a určete její typ (definitnost).
+<details><summary>Riešenie</summary><div><p>\(\begin{pmatrix}1&2&0\\2&2&1\\0&1&1\end{pmatrix}\); \(D_1=1\), \(D_2=2-4=-2<0\).</p><p class="res">Indefinitná.</p></div></details></li>
+<li>Pomocí Gram-Schmidtova procesu ortogonalizujte vektory \((1,0,1),(1,1,0),(0,1,1)\).
+<details><summary>Riešenie</summary><div><p>\(u_1=(1,0,1)\); \(u_2=(1,1,0)-\tfrac12(1,0,1)=(\tfrac12,1,-\tfrac12)\); \(u_3=(0,1,1)-\tfrac12u_1-\tfrac{1/2}{3/2}u_2=(-\tfrac23,\tfrac23,\tfrac23)\).</p><p class="res">\((1,0,1),\;(1,2,-1),\;(-1,1,1)\) (po vynásobení konštantami)</p></div></details></li>
+</ol></div>
+
+<div class="sheet var" id="v2" hidden><h3>B</h3><ol>
+<li>Najděte bázi a dimenzi podprostoru \(U=\{(x_1,x_2,x_3,x_4)\in\mathbb R^4\mid x_1+x_2-x_3=0,\;x_2+x_4=0\}\).
+<details><summary>Riešenie</summary><div><p>Voľné \(x_3=s,\;x_4=t\): \(x_2=-t\), \(x_1=s+t\).</p><p class="res">Báza \((1,0,1,0),(1,-1,0,1)\); \(\dim U=2\)</p></div></details></li>
+<li>Určete souřadnice vektoru \(v=(1,2,3)\) vzhledem k bázi \(F=((1,1,0),(0,1,1),(1,0,1))\).
+<details><summary>Riešenie</summary><div><p>\(a+c=1,\;a+b=2,\;b+c=3\Rightarrow a+b+c=3\).</p><p class="res">\([v]_F=(0,2,1)\)</p></div></details></li>
+<li>Lineární zobrazení \(A:\mathbb R^3\to\mathbb R^2\) je zadáno pomocí rovností \(A(1,0,1)=(1,2)\), \(A(0,1,1)=(0,1)\), \(A(1,1,0)=(1,1)\). Určete matici \(A\), \(A(1,2,3)\) a všechny vektory, které se zobrazí na \((2,3)\).
+<details><summary>Riešenie</summary><div><p>\(A=CB^{-1}=\begin{pmatrix}1&0&0\\1&0&1\end{pmatrix}\) (skontroluj na zadaných vektoroch). \(A(1,2,3)=(1,4)\). Vzor: \(x=2,\;x+z=3\), \(y\) voľné.</p><p class="res">\(A(1,2,3)=(1,4)\); vzory \((2,t,1),\;t\in\mathbb R\); \(\ker A=\langle(0,1,0)\rangle\)</p></div></details></li>
+<li>Bilineární forma je dána předpisem \(f(x,y)=x_1y_1+2x_1y_2-x_2y_1+3x_2y_3+2x_3y_1+x_3y_2+x_3y_3\). Určete její matici a rozložte ji na symetrickou a antisymetrickou část.
+<details><summary>Riešenie</summary><div><p>\(A=\begin{pmatrix}1&2&0\\-1&0&3\\2&1&1\end{pmatrix}\)</p><p class="res">\(A_s=\begin{pmatrix}1&\tfrac12&1\\\tfrac12&0&2\\1&2&1\end{pmatrix},\;A_a=\begin{pmatrix}0&\tfrac32&-1\\-\tfrac32&0&1\\1&-1&0\end{pmatrix}\)</p></div></details></li>
+<li>Rozhodněte o definitnosti kvadratické formy \(Q(x)=2x_1^2+x_2^2+3x_3^2+2x_1x_2+2x_2x_3\).
+<details><summary>Riešenie</summary><div><p>\(\begin{pmatrix}2&1&0\\1&1&1\\0&1&3\end{pmatrix}\): \(D_1=2,\;D_2=1,\;D_3=1\).</p><p class="res">Pozitívne definitná.</p></div></details></li>
+<li>Určete ortogonální projekci vektoru \(b=(1,2,3)\) do podprostoru \(W=\langle(1,1,0),(0,1,1)\rangle\).
+<details><summary>Riešenie</summary><div><p>Normálne rovnice \(\begin{pmatrix}2&1\\1&2\end{pmatrix}c=\begin{pmatrix}3\\5\end{pmatrix}\Rightarrow c=(\tfrac13,\tfrac73)\).</p><p class="res">\(p=(\tfrac13,\tfrac83,\tfrac73)\); \(b-p=(\tfrac23,-\tfrac23,\tfrac23)\perp W\) ✓</p></div></details></li>
+</ol></div>
+
+<div class="sheet var" id="v3" hidden><h3>C</h3><ol>
+<li>Rozhodněte, zda jsou polynomy \(p_1=1+x,\;p_2=x+x^2,\;p_3=1+2x+x^2\) lineárně nezávislé.
+<details><summary>Riešenie</summary><div><p class="res">LZ: \(p_3=p_1+p_2\) (determinant súradníc je 0).</p></div></details></li>
+<li>V závislosti na parametru \(a\in\mathbb R\) určete hodnost matice \(\begin{pmatrix}1&2&1\\2&a&2\\1&2&a\end{pmatrix}\).
+<details><summary>Riešenie</summary><div><p>\(\det=(a-1)(a-4)\).</p><p class="res">\(a\in\{1,4\}\): \(h=2\); inak \(h=3\).</p></div></details></li>
+<li>Určete matici zobrazení \(D:P_2\to P_2,\;D(p)=p'\) vzhledem k bázi \((1,x,x^2)\), jeho jádro a obor hodnot.
+<details><summary>Riešenie</summary><div><p class="res">\(\begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix}\); \(\ker D\) = konštanty (dim 1); \(\operatorname{Im}D=P_1\) (dim 2)</p></div></details></li>
+<li>Určete hodnotu determinantu \(\begin{pmatrix}2&1&0&0\\1&2&1&0\\0&1&2&1\\0&0&1&2\end{pmatrix}\).
+<details><summary>Riešenie</summary><div><p>Rekurencia pre trojdiagonálne matice: \(d_1=2,\;d_2=3,\;d_k=2d_{k-1}-d_{k-2}\Rightarrow d_3=4,\;d_4=5\).</p><p class="res">\(\det=5\)</p></div></details></li>
+<li>Určete definitnost kvadratické formy \(Q(x)=x_1^2+x_3^2+2x_1x_2+4x_1x_3+2x_2x_3\).
+<details><summary>Riešenie</summary><div><p>\(D_1=1,\;D_2=-1\).</p><p class="res">Indefinitná.</p></div></details></li>
+<li>(ak už boli vlastné čísla) Určete vlastní čísla a vlastní vektory matice \(\begin{pmatrix}3&0&0\\0&1&2\\0&2&1\end{pmatrix}\).
+<details><summary>Riešenie</summary><div><p class="res">\(\lambda=3\) (dvojnásobné): \(s(1,0,0)+t(0,1,1)\); \(\lambda=-1\): \(t(0,-1,1)\). Kontrola: \(3+3-1=5=\operatorname{tr}\) ✓</p></div></details></li>
+</ol></div>
+</section>
+
+<!-- ============ BIG TEST ============ -->
+<section class="big" id="test">
+<h2>Veľký test z celej látky</h2>
+<p class="lead">20 otázok naprieč všetkými týždňami. Odpovede sa vyhodnotia až po stlačení tlačidla na konci.</p>
+<div class="quiz" id="bigtest">
+<div class="q" data-a="b"><p class="qt">1. Sústava \(Ax=b\) s 5 neznámymi, \(h(A)=h(A|b)=3\). Riešení je</p><label><input type="radio" name="b1" value="a">jedno</label><label><input type="radio" name="b1" value="b">nekonečne veľa, 2 parametre</label><label><input type="radio" name="b1" value="c">žiadne</label><p class="why">\(5-3=2\) parametre.</p></div>
+<div class="q" data-a="c"><p class="qt">2. Ak \(AB=0\), potom</p><label><input type="radio" name="b2" value="a">\(A=0\) alebo \(B=0\)</label><label><input type="radio" name="b2" value="b">\(BA=0\)</label><label><input type="radio" name="b2" value="c">nevyplýva nič z toho</label><p class="why">Napr. \(A=\begin{pmatrix}1&0\\0&0\end{pmatrix},B=\begin{pmatrix}0&0\\1&0\end{pmatrix}\): \(AB=0\), ale \(BA\neq0\).</p></div>
+<div class="q" data-a="a"><p class="qt">3. Inverzia \(\begin{pmatrix}1&2\\3&4\end{pmatrix}\) je</p><label><input type="radio" name="b3" value="a">\(-\tfrac12\begin{pmatrix}4&-2\\-3&1\end{pmatrix}\)</label><label><input type="radio" name="b3" value="b">\(\begin{pmatrix}4&-2\\-3&1\end{pmatrix}\)</label><label><input type="radio" name="b3" value="c">neexistuje</label><p class="why">\(ad-bc=4-6=-2\).</p></div>
+<div class="q" data-a="b"><p class="qt">4. Množina \(\{p\in P_2: p(0)=1\}\) je podpriestor \(P_2\)?</p><label><input type="radio" name="b4" value="a">áno</label><label><input type="radio" name="b4" value="b">nie</label><p class="why">Nulový polynóm má \(p(0)=0\neq1\).</p></div>
+<div class="q" data-a="c"><p class="qt">5. \(\dim\mathbb R^{2\times3}\) (matice 2×3) je</p><label><input type="radio" name="b5" value="a">2</label><label><input type="radio" name="b5" value="b">3</label><label><input type="radio" name="b5" value="c">6</label></div>
+<div class="q" data-a="a"><p class="qt">6. Vektory \(v_1,\dots,v_n\) v \(\mathbb R^n\) tvoria bázu \(\iff\)</p><label><input type="radio" name="b6" value="a">\(\det(v_1|\dots|v_n)\neq0\)</label><label><input type="radio" name="b6" value="b">sú navzájom rôzne</label><label><input type="radio" name="b6" value="c">všetky sú nenulové</label></div>
+<div class="q" data-a="b"><p class="qt">7. Matica \(4\times6\) má hodnosť 4. Dimenzia riešení \(Ax=o\) je</p><label><input type="radio" name="b7" value="a">4</label><label><input type="radio" name="b7" value="b">2</label><label><input type="radio" name="b7" value="c">0</label></div>
+<div class="q" data-a="c"><p class="qt">8. \(A:\mathbb R^4\to\mathbb R^3\) lineárne. Môže byť prosté?</p><label><input type="radio" name="b8" value="a">áno, ak má hodnosť 3</label><label><input type="radio" name="b8" value="b">áno, vždy</label><label><input type="radio" name="b8" value="c">nie</label><p class="why">\(\dim\ker=4-h\ge1\).</p></div>
+<div class="q" data-a="a"><p class="qt">9. Lineárne zobrazenie vždy zobrazí nulový vektor na</p><label><input type="radio" name="b9" value="a">nulový vektor</label><label><input type="radio" name="b9" value="b">ľubovoľný vektor</label><label><input type="radio" name="b9" value="c">vlastný vektor</label></div>
+<div class="q" data-a="b"><p class="qt">10. Symetrická matica KF \(Q=3x_1^2-4x_1x_2+x_2^2\):</p><label><input type="radio" name="b10" value="a">\(\begin{pmatrix}3&-4\\-4&1\end{pmatrix}\)</label><label><input type="radio" name="b10" value="b">\(\begin{pmatrix}3&-2\\-2&1\end{pmatrix}\)</label><label><input type="radio" name="b10" value="c">\(\begin{pmatrix}3&-4\\0&1\end{pmatrix}\)</label></div>
+<div class="q" data-a="c"><p class="qt">11. KF z otázky 10 je</p><label><input type="radio" name="b11" value="a">PD</label><label><input type="radio" name="b11" value="b">ND</label><label><input type="radio" name="b11" value="c">indefinitná</label><p class="why">\(D_1=3\), \(D_2=3-4=-1<0\).</p></div>
+<div class="q" data-a="a"><p class="qt">12. Pri zmene bázy sa matica bilineárnej formy mení ako</p><label><input type="radio" name="b12" value="a">\(P^TAP\)</label><label><input type="radio" name="b12" value="b">\(P^{-1}AP\)</label><label><input type="radio" name="b12" value="c">\(PA\)</label></div>
+<div class="q" data-a="b"><p class="qt">13. Uhol medzi \((1,0)\) a \((1,1)\):</p><label><input type="radio" name="b13" value="a">30°</label><label><input type="radio" name="b13" value="b">45°</label><label><input type="radio" name="b13" value="c">60°</label><p class="why">\(\cos\varphi=1/\sqrt2\).</p></div>
+<div class="q" data-a="c"><p class="qt">14. Ortogonálna matica má determinant</p><label><input type="radio" name="b14" value="a">0</label><label><input type="radio" name="b14" value="b">vždy 1</label><label><input type="radio" name="b14" value="c">\(\pm1\)</label></div>
+<div class="q" data-a="a"><p class="qt">15. Ak k riadku pripočítaš 5-násobok iného riadku, determinant</p><label><input type="radio" name="b15" value="a">sa nezmení</label><label><input type="radio" name="b15" value="b">sa vynásobí 5</label><label><input type="radio" name="b15" value="c">zmení znamienko</label></div>
+<div class="q" data-a="b"><p class="qt">16. \(\det\begin{pmatrix}1&2&3\\4&5&6\\7&8&9\end{pmatrix}=\)</p><label><input type="radio" name="b16" value="a">\(-3\)</label><label><input type="radio" name="b16" value="b">0</label><label><input type="radio" name="b16" value="c">45</label><p class="why">\(R_3-R_2=R_2-R_1\), riadky sú LZ.</p></div>
+<div class="q" data-a="c"><p class="qt">17. Matica \(3\times3\) má vlastné čísla \(1,2,3\). \(\det A=\)</p><label><input type="radio" name="b17" value="a">6 a stopa 9</label><label><input type="radio" name="b17" value="b">0</label><label><input type="radio" name="b17" value="c">6 a stopa 6</label></div>
+<div class="q" data-a="a"><p class="qt">18. Ak \(Av=\lambda v\), tak \(A^2v=\)</p><label><input type="radio" name="b18" value="a">\(\lambda^2v\)</label><label><input type="radio" name="b18" value="b">\(2\lambda v\)</label><label><input type="radio" name="b18" value="c">\(\lambda v\)</label></div>
+<div class="q" data-a="b"><p class="qt">19. Matica \(\begin{pmatrix}0&-1\\1&0\end{pmatrix}\) (otočenie o 90°) má nad \(\mathbb R\)</p><label><input type="radio" name="b19" value="a">vlastné čísla \(\pm1\)</label><label><input type="radio" name="b19" value="b">žiadne reálne vlastné čísla</label><label><input type="radio" name="b19" value="c">vlastné číslo 0</label><p class="why">\(\lambda^2+1=0\Rightarrow\lambda=\pm i\). Žiadny smer sa nezachová.</p></div>
+<div class="q" data-a="c"><p class="qt">20. LU rozklad je výhodný, keď</p><label><input type="radio" name="b20" value="a">matica je singulárna</label><label><input type="radio" name="b20" value="b">chceš vlastné čísla</label><label><input type="radio" name="b20" value="c">riešiš veľa sústav s rovnakou \(A\) a rôznymi \(b\)</label></div>
+</div>
+<p style="margin-top:14px"><button id="btEval">Vyhodnotiť test</button> <button class="ghost" id="btReset">Začať znova</button></p>
+<p class="score" id="btScore" aria-live="polite"></p>
+</section>
+
+<!-- ============ EXAM SIM ============ -->
+<style>
+.timer{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:14px 0}
+.clock{font:700 clamp(34px,6vw,52px)/1 "Instrument Sans",sans-serif;font-variant-numeric:tabular-nums;color:var(--blue)}
+.self{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:15px}
+.self input{width:76px;font:16px inherit;padding:8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.th label{display:flex;gap:10px;padding:7px 8px;border-radius:8px}
+.th input{width:18px;height:18px;margin-top:4px;flex:none}
+.total{font:700 22px "Instrument Sans",sans-serif;margin-top:14px}
+</style>
+<section class="big" id="skuska">
+<h2>Simulácia skúšky (70 bodov, 105 minút)</h2>
+<p class="lead">Postavené presne podľa skutočnej skúšky z 13. 6. 2024 (nižšie v sekcii Písomky VŠB), s novými číslami. 6 výpočtových príkladov po 10 b + teoretická otázka (5 tvrdení, práve 2 pravdivé). Spusti čas, rieš na papier, potom rozbaľ riešenie a obodúj sa.</p>
+<div class="timer"><span class="clock" id="clock">105:00</span><button id="tStart">Spustiť čas</button><button class="ghost" id="tReset">Reset</button></div>
+
+<div class="sheet"><h3>Zkoušková písemka z LA, cvičná</h3><ol>
+<li>Pomocí Gaussovy eliminační metody naleznete všechna řešení soustavy: \(x_1+x_2+x_3+x_4=4\), \(x_1+2x_2-x_3+x_4=3\), \(2x_1+x_2+x_3-x_4=3\), \(x_1-x_2+2x_3+x_4=3\).<span class="pts">10 b</span>
+<details><summary>Riešenie</summary><div><p>Eliminácia vedie na plnú hodnosť (\(\det A=-9\neq0\)), riešenie je jediné.</p><p class="res">\(x=(1,1,1,1)\)</p></div></details>
+<div class="self"><label for="s1">Body:</label><input id="s1" type="number" min="0" max="10" inputmode="numeric"></div></li>
+<li>Lineární zobrazení \(A:\mathbb R^3\to\mathbb R^3\) je zadáno rovnostmi \(A(1,0,0)=(1,2,1)\), \(A(1,1,0)=(2,3,1)\), \(A(1,1,1)=(1,1,0)\). Určete všechny vektory, které se zobrazí na \(v=(2,3,1)\), a bázi jádra a oboru hodnot.<span class="pts">10 b</span>
+<details><summary>Riešenie</summary><div><p>\(A(e_1)=(1,2,1)\); \(A(e_2)=A(1,1,0)-A(1,0,0)=(1,1,0)\); \(A(e_3)=A(1,1,1)-A(1,1,0)=(-1,-2,-1)\). \(A=\begin{pmatrix}1&1&-1\\2&1&-2\\1&0&-1\end{pmatrix}\), \(h=2\).</p><p class="res">Vzory \(v\): \((1,1,0)+t(1,0,1)\); \(\ker A=\langle(1,0,1)\rangle\); \(\operatorname{Im}A=\langle(1,2,1),(1,1,0)\rangle\)</p></div></details>
+<div class="self"><label for="s2">Body:</label><input id="s2" type="number" min="0" max="10" inputmode="numeric"></div></li>
+<li>Bilineární forma \(B(x,y)=2x_1y_1+x_1y_2+x_2y_1+3x_2y_2\). Určete její matici vzhledem k bázi \(e_1=(1,1),\;e_2=(1,-1)\), ukažte, že je symetrická, napište indukovanou kvadratickou formu \(K\) a určete její definitnost.<span class="pts">10 b</span>
+<details><summary>Riešenie</summary><div><p>\(b_{ij}=B(e_i,e_j)\): \(B(e_1,e_1)=7\), \(B(e_1,e_2)=2-1+1-3=-1\), \(B(e_2,e_1)=2+1-1-3=-1\), \(B(e_2,e_2)=2-1-1+3=3\).</p><p class="res">\(\begin{pmatrix}7&-1\\-1&3\end{pmatrix}\), symetrická lebo \(B(e_1,e_2)=B(e_2,e_1)\); \(K(x)=2x_1^2+2x_1x_2+3x_2^2\); PD (\(D_1=2,\;D_2=5\))</p></div></details>
+<div class="self"><label for="s3">Body:</label><input id="s3" type="number" min="0" max="10" inputmode="numeric"></div></li>
+<li>Určete hodnotu determinantu matice \(\begin{pmatrix}1&1&1&1\\1&2&2&2\\1&2&3&3\\1&2&3&4\end{pmatrix}\).<span class="pts">10 b</span>
+<details><summary>Riešenie</summary><div><p>Od každého riadku odčítaj predchádzajúci (odspodu): vznikne horná trojuholníková matica s jednotkami na diagonále.</p><p class="res">\(\det=1\)</p></div></details>
+<div class="self"><label for="s4">Body:</label><input id="s4" type="number" min="0" max="10" inputmode="numeric"></div></li>
+<li>Naleznete všechny vektory kolmé k vektorům \(a=(1,1,1,0)\) a \(b=(0,1,1,1)\) a ortogonalizujte \(a,b\) Gram-Schmidtovým procesem.<span class="pts">10 b</span>
+<details><summary>Riešenie</summary><div><p>Rieš \(x_1+x_2+x_3=0,\;x_2+x_3+x_4=0\). GS: \(u_2=b-\tfrac23a\).</p><p class="res">\(s(0,-1,1,0)+t(1,-1,0,1)\); ortogonálne: \((1,1,1,0),\;(-2,1,1,3)\)</p></div></details>
+<div class="self"><label for="s5">Body:</label><input id="s5" type="number" min="0" max="10" inputmode="numeric"></div></li>
+<li>Ukažte, že \(\lambda=3\) je vlastním číslem matice \(\begin{pmatrix}1&2&0\\2&1&0\\0&0&3\end{pmatrix}\), a určete všechny jemu odpovídající vlastní vektory.<span class="pts">10 b</span>
+<details><summary>Riešenie</summary><div><p>\(A-3I=\begin{pmatrix}-2&2&0\\2&-2&0\\0&0&0\end{pmatrix}\), \(\det=0\) → \(\lambda=3\) je vlastné číslo. Hodnosť 1, teda 2 parametre.</p><p class="res">\(s(1,1,0)+t(0,0,1)\), \((s,t)\neq(0,0)\)</p></div></details>
+<div class="self"><label for="s6">Body:</label><input id="s6" type="number" min="0" max="10" inputmode="numeric"></div></li>
+<li>Z následujících tvrzení jsou právě dvě pravdivá. Vyberte je (10 b za obe správne, 6 b za jedno správne samotné, 4 b za jedno správne + jedno nesprávne).<span class="pts">10 b</span>
+<div class="th" id="theory">
+<label><input type="checkbox" value="a">a) Každá množina \(n\) vektorů v \(\mathbb R^n\) je bází \(\mathbb R^n\).</label>
+<label><input type="checkbox" value="b">b) Je-li soustava vektorů lineárně nezávislá, je lineárně nezávislá i každá její část.</label>
+<label><input type="checkbox" value="c">c) Hodnost matice je rovna počtu jejích nenulových řádků.</label>
+<label><input type="checkbox" value="d">d) Pro lineární zobrazení \(A:U\to V\) platí \(\dim\ker A+\dim\operatorname{Im}A=\dim U\).</label>
+<label><input type="checkbox" value="e">e) Lineární zobrazení může zobrazit nulový vektor na nenulový.</label>
+</div>
+<p class="score" id="thScore" aria-live="polite"></p>
+<details><summary>Vysvetlenie</summary><div><p>Pravdivé: <b>b, d</b>. (a) musia byť LN; (c) platí len v stupňovitom tvare; (e) \(A(o)=A(0\cdot u)=0\cdot A(u)=o\).</p></div></details></li>
+</ol>
+<p style="margin-top:12px"><button id="exEval">Spočítať body</button></p>
+<p class="total" id="exTotal" aria-live="polite"></p>
+</div>
+</section>
+
+<!-- ============ VSB PAPERS ============ -->
+<section class="big" id="vsb">
+<h2>Písomky z VŠB</h2>
+<p class="lead">Skutočná skúšková písomka z LA1 z 13. 6. 2024 (fotka od teba), plne vyriešená a overená výpočtom. Pod ňou oficiálna „skúška nanečisto“ od vyučujúcich a odkazy na typové príklady.</p>
+
+<div class="sheet"><h3>Zkoušková písemka z LA1, 13. 6. 2024</h3><ol>
+<li>Gauss: \(x_1-x_3+x_4=-1\), \(2x_1-x_2+x_4=3\), \(x_1-x_2+2x_3=4\), \(x_1-x_2+x_3-x_4=4\).
+<details><summary>Riešenie</summary><div><p>\(\det A=1\neq0\), riešenie je jediné. Kontrola v 2. rovnici: \(-2+5+0=3\) ✓.</p><p class="res">\(x=(-1,-5,0,0)\)</p></div></details></li>
+<li>\(A:\mathbb R^3\to\mathbb R^4\), \(A(-1,0,-1)=(1,1,0,1)\), \(A(0,0,1)=(3,2,-1,1)\), \(A(-1,-2,0)=(0,1,1,2)\). Všetky vektory, ktoré sa zobrazia na \(v=(-5,-1,4,3)\).
+<details><summary>Riešenie</summary><div><p>Najprv \(A(e_3)=(3,2,-1,1)\); \(A(e_1)=-A(-1,0,-1)-A(e_3)=(-4,-3,1,-2)\); \(A(e_2)=\tfrac12\big(-A(-1,-2,0)-A(e_1)\big)=(2,1,-1,0)\).</p>
+<p>\(A=\begin{pmatrix}-4&2&3\\-3&1&2\\1&-1&-1\\-2&0&1\end{pmatrix}\), \(h=2\). Sústava \(Ax=v\) je riešiteľná.</p>
+<p class="res">\(x=(-\tfrac32,-\tfrac{11}2,0)+t(1,-1,2),\;t\in\mathbb R\)</p><p>Kontrola 1. riadku: \(6-11+0=-5\) ✓; \(A(1,-1,2)=o\) ✓.</p></div></details></li>
+<li>\(B(x,y)=x_1y_1-x_2y_2-x_1y_2-x_2y_1\). Matica v báze \(e_1=(1,0),e_2=(1,1)\), symetria, indukovaná KF.
+<details><summary>Riešenie</summary><div><p>\(B(e_1,e_1)=1\); \(B(e_1,e_2)=1-0-1-0=0\); \(B(e_2,e_1)=1-0-0-1=0\); \(B(e_2,e_2)=1-1-1-1=-2\).</p><p class="res">\(\begin{pmatrix}1&0\\0&-2\end{pmatrix}\), symetrická (\(b_{12}=b_{21}\), dokonca pre všetky \(x,y\) platí \(B(x,y)=B(y,x)\)); \(K(x)=x_1^2-2x_1x_2-x_2^2\)</p><p>V súradniciach vzhľadom na bázu \((e_1,e_2)\): \(K=y_1^2-2y_2^2\), teda indefinitná.</p></div></details></li>
+<li>\(\det\begin{pmatrix}1&1&1&1\\-1&-2&0&1\\2&0&0&1\\2&3&1&0\end{pmatrix}\)
+<details><summary>Riešenie</summary><div><p>Všimni si: \(R_4=R_1-R_2\) (\((1+1,1+2,1-0,1-1)=(2,3,1,0)\)). Riadky sú LZ.</p><p class="res">\(\det=0\)</p></div></details></li>
+<li>Všetky vektory kolmé na \(a=(1,1,1,1),\;b=(2,-1,-1,2),\;c=(2,0,-1,1),\;d=(0,-1,0,1)\).
+<details><summary>Riešenie</summary><div><p>Homogénna sústava s riadkami \(a,b,c,d\), hodnosť 3.</p><p class="res">\(t(-1,1,-1,1),\;t\in\mathbb R\)</p></div></details></li>
+<li>Ukáž, že \(\lambda=0\) je vlastné číslo \(B=\begin{pmatrix}-1&0&0&1\\0&0&-1&1\\1&1&1&1\\1&0&-1&0\end{pmatrix}\), a nájdi vlastné vektory.
+<details><summary>Riešenie</summary><div><p>\(\det(B-0I)=\det B=0\), takže \(0\) je vlastné číslo. Rieš \(Bx=o\), \(h(B)=3\).</p><p class="res">\(t(1,-3,1,1),\;t\neq0\)</p><p>Kontrola 3. riadku: \(1-3+1+1=0\) ✓.</p></div></details></li>
+<li>Teória (a–e).
+<details><summary>Riešenie</summary><div><p class="res">Pravdivé a), e).</p><p>(b) súčin je definovaný, keď počet stĺpcov \(A\) = počet riadkov \(B\); (c) obor hodnôt je vždy podpriestor; (d) každý priestor má aspoň \(\{o\}\) a seba; (e) ortonormálne vektory sú nenulové a kolmé, teda LN.</p></div></details></li>
+</ol></div>
+
+<details><summary>Skúška nanečisto, VŠB (lekce 12, R. Kalus), výsledky overené</summary><div>
+<p>Formát: 6 výpočtových príkladov + 1 teória, 105 min; teória má 5 tvrdení, z nich práve 2 pravdivé.</p>
+<ol>
+<li>Sústava 4×4 → \((1,\tfrac23,\tfrac13,0)\) (riešená v T2).</li>
+<li>Zobrazenie na báze → jadro \(\langle(0,1,1)\rangle\), obraz dim 2 (riešené v T7).</li>
+<li>KF \(x_2^2+x_4^2-2x_1x_2-2x_1x_3-2x_3x_4\): indefinitná. Pozn.: vlastné čísla matice sú \(2,\sqrt2,-\sqrt2,0\), takže po diagonalizácii musia vyjsť 2 kladné, 1 záporné a 1 nulové číslo; diagonála uvedená vo vzorovom riešení tomu nezodpovedá, záver „indefinitná“ je správny.</li>
+<li>Inverzia a \(\det=1\) blokovej matice (T11).</li>
+<li>Kolmé vektory → \(s(1,-2,1,0)+t(2,-3,0,1)\); GS na \((1,1,0),(0,1,1),(0,1,0)\) → \((1,1,0),(-1,1,2),(-1,1,-1)\) (normovaný tretí je \((-1,1,-1)/\sqrt3\)).</li>
+<li>Vlastné čísla \(1,0,-1\) (T12).</li>
+<li>Teória o inverznej matici: pravdivé „inverzia existuje práve keď \(\det\neq0\)“ a „\(A^{-1}A=AA^{-1}=I\)“.</li>
+</ol></div></details>
+
+<h3 style="margin-top:22px;font-size:20px">Odkazy na oficiálne materiály</h3>
+<ul>
+<li><a href="https://homel.vsb.cz/~kal0063/vyuka/la1p/prezentace/lekce_12.pdf">Skúška nanečisto, LA (VŠB, R. Kalus)</a> – formát, okruhy, vzorová písomka s postupmi</li>
+<li><a href="https://homel.vsb.cz/~kal0063/vyuka/la1p/priklady_vzor/priklady_zaklad_1cast.pdf">Typové príklady, základ 1. časť</a> · <a href="https://homel.vsb.cz/~kal0063/vyuka/la1p/priklady_vzor/priklady_zaklad_2cast.pdf">2. časť</a> · <a href="https://homel.vsb.cz/~kal0063/vyuka/la1p/priklady_vzor/priklady_rozsirene_1cast.pdf">rozšírené 1</a> · <a href="https://homel.vsb.cz/~kal0063/vyuka/la1p/priklady_vzor/priklady_rozsirene_2cast.pdf">rozšírené 2</a></li>
+<li><a href="https://homel.vsb.cz/~kal0063/vyuka/la1p/priklady_vzor/sbirka.pdf">Zbierka neriešených príkladov</a> (odkazuje na ňu aj garant P. Beremlijski)</li>
+<li><a href="https://homel.vsb.cz/~luk76/Teaching/LA1/Prednasky/12.pdf">Skúška nanečisto, FEI (D. Lukáš)</a> – staršia verzia, má aj komplexné čísla</li>
+<li><a href="https://homel.vsb.cz/~ulc0011/souhrn_la.pdf">Súhrn zo cvičení LA (D. Ulčák, FEI)</a></li>
+<li><a href="http://mi21.vsb.cz/modul/linearni-algebra">Dostál: Lineární algebra (skriptá, MI21)</a> – povinná literatúra</li>
+</ul>
+</section>
+
+<!-- ============ RECAP ============ -->
+<section class="big" id="recap">
+<h2>Rýchly recap</h2>
+<p class="lead">Všetko podstatné na jednu obrazovku. Rozbaľ tému, prebehni algoritmus a vzorce.</p>
+<details><summary>Matice a operácie (T1)</summary><div><p>\(c_{ij}\) = \(i\)-tý riadok · \(j\)-tý stĺpec; \((m\times k)(k\times n)=m\times n\). \(AB\neq BA\). \((AB)^T=B^TA^T\).</p></div></details>
+<details><summary>Gaussova eliminácia a Frobeniova veta (T2)</summary><div><p>\((A|b)\) → stupňovitý tvar → spätný chod. Riešiteľné \(\iff h(A)=h(A|b)\); jediné riešenie ak \(=n\); inak \(n-h\) parametrov. Riadok \((0\dots0|c\neq0)\) = spor.</p></div></details>
+<details><summary>Inverzia a LU (T3)</summary><div><p>\((A|I)\to(I|A^{-1})\). 2×2: \(\tfrac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\). \((AB)^{-1}=B^{-1}A^{-1}\). LU: multiplikátory do \(L\), výsledok eliminácie je \(U\); nulový pivot → \(PA=LU\). Vždy skúška.</p></div></details>
+<details><summary>Podpriestor a lineárna kombinácia (T4)</summary><div><p>Podpriestor: \(o\in U\), uzavretý na \(+\) a \(\cdot\). Dôkaz pre všeobecné \(u,v\), protipríklad konkrétny. LK: porovnaj koeficienty → sústava.</p></div></details>
+<details><summary>LN, báza, súradnice (T5)</summary><div><p>LN \(\iff\) len triviálna LK dá \(o\) \(\iff\) hodnosť = počet vektorov (\(\det\neq0\) pre \(n\) vektorov v \(\mathbb R^n\)). Súradnice: rieš \(\sum\alpha_ib_i=v\).</p></div></details>
+<details><summary>Dimenzia a hodnosť (T6)</summary><div><p>\(\dim\mathbb R^n=n\), \(\dim P_n=n+1\). \(h(A)=h(A^T)\). Riešenia \(Ax=o\): dim \(n-h\). \(Ax=b\): \(x_p\) + jadro.</p></div></details>
+<details><summary>Lineárne zobrazenia (T7)</summary><div><p>Stĺpce matice = obrazy bázových vektorov. Zadané na báze: \(A=CB^{-1}\) alebo dopočítaj \(A(e_i)\) z linearity. \(\dim\ker+\dim\operatorname{Im}=\dim U\). Vzor \(w\): rieš \(Ax=w\).</p></div></details>
+<details><summary>BF a KF (T8)</summary><div><p>\(a_{ij}=f(e_i,e_j)\) (aj v inej báze!). KF: \(x_i^2\)→diagonála, \(x_ix_j\)→polovica na obe miesta. \(A_s=\tfrac12(A+A^T)\), \(A_a=\tfrac12(A-A^T)\). Indukovaná KF \(K(x)=B(x,x)\).</p></div></details>
+<details><summary>Klasifikácia KF (T9)</summary><div><p>Sylvester: všetky \(D_k>0\) PD; \(-,+,-,\dots\) ND; \(D_2<0\) indefinitná; nula → diagonalizuj (doplnenie na štvorce). Znamienka diagonály = znamienka vlastných čísel.</p></div></details>
+<details><summary>Ortogonalita (T10)</summary><div><p>Kolmé na \(a,b,\dots\) = jadro matice s riadkami \(a,b,\dots\). GS: \(u_k=v_k-\sum\tfrac{v_k\cdot u_j}{u_j\cdot u_j}u_j\). Projekcia: \(W^TWc=W^Tb\), \(p=Wc\). LSQ: \(A^TA\hat x=A^Tb\).</p></div></details>
+<details><summary>Determinanty (T11)</summary><div><p>Sarrus pre 3×3; 4×4: nuly úpravami + Laplace. Výmena riadkov: \(-\); násobok riadku: \(\times k\); pripočítanie: bez zmeny. Úmerné riadky → 0. \(\det AB=\det A\det B\).</p></div></details>
+<details><summary>Vlastné čísla (T12)</summary><div><p>\(\det(A-\lambda I)=0\), potom \((A-\lambda I)v=o\), \(v\neq o\). Kontrola: \(\sum\lambda=\operatorname{tr}A\), \(\prod\lambda=\det A\). „Ukáž, že \(\lambda\) je vlastné číslo“ = ukáž \(\det(A-\lambda I)=0\).</p></div></details>
+<details><summary>Teoretická otázka: časté pasce</summary><div><ul>
+<li>Súčin \(AB\) je definovaný, keď stĺpce \(A\) = riadky \(B\) (nie „rovnaký typ“).</li>
+<li>Jadro a obraz lineárneho zobrazenia sú vždy podpriestory.</li>
+<li>Každý priestor má podpriestory \(\{o\}\) a seba.</li>
+<li>Ortonormálne (aj nenulové ortogonálne) vektory sú LN.</li>
+<li>Regulárna = má inverziu (nie singulárna).</li>
+<li>Hodnosť = počet nenulových riadkov <i>v stupňovitom tvare</i>.</li>
+</ul></div></details>
+
+<h3 style="margin-top:26px;font-size:22px">Videá, kde je látka dobre a intuitívne vysvetlená</h3>
+<details open><summary>Česky: prednášky LA z VŠB (D. Lukáš), presne tento predmet</summary><div><ol>
+<li><a href="https://youtu.be/smD11h-rxf0">Sústavy lineárnych rovníc</a></li>
+<li><a href="https://youtu.be/MisTs4uvWKg">Gaussova eliminácia</a></li>
+<li><a href="https://youtu.be/WR3jV-9IAuo">Maticový počet, inverzná matica 1</a> · <a href="https://youtu.be/F1mBjgR_6vQ">2</a></li>
+<li><a href="https://youtu.be/iZBZZi2QUOs">Vektorové priestory</a></li>
+<li><a href="https://youtu.be/eh6RswbhUqY">Báza a riešiteľnosť sústav</a></li>
+<li><a href="https://youtu.be/N85FLL8NoMg">Lineárne zobrazenia</a></li>
+<li><a href="https://youtu.be/BftJVT92Uew">Bilineárne formy, determinanty</a></li>
+<li><a href="https://youtu.be/VdlbMuWDTfU">Kvadratické formy</a></li>
+<li><a href="https://youtu.be/ZByX2Al65ug">Ortogonalita</a> · <a href="https://youtu.be/kc6uLZ_Y_bc">Ortogonalita II</a></li>
+<li><a href="https://youtu.be/eMKYJuUbwEU">Vlastné čísla a vektory</a></li>
+</ol><p>Zoznam je zo stránky predmetu (homel.vsb.cz/~kal0063). Odkazy na tieto videá sú aj pri každom týždni.</p></div></details>
+<details open><summary>Anglicky: najlepšia intuícia</summary><div><ul>
+<li><a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab"><b>3Blue1Brown: Essence of Linear Algebra</b></a> – asi 3 hodiny animácií. Matica ako transformácia, determinant ako zmena plochy, vlastné vektory. Pozri ako prvé, ideálne pred T7, T11 a T12. Nie je to náhrada cvičení, počítať sa tam nenaučíš.</li>
+<li><a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"><b>MIT 18.06, Gilbert Strang</b></a> – kompletný kurz s prednáškami a zadaniami. Výborný pre elimináciu, LU, 4 základné podpriestory, projekcie a najmenšie štvorce.</li>
+<li><a href="https://www.khanacademy.org/math/linear-algebra"><b>Khan Academy: Linear Algebra</b></a> – pomalé, krok za krokom; dobré na jadro, obraz, Gram-Schmidt a vlastné čísla, keď niečo nesedí.</li>
+</ul></div></details>
+</section>
+
+</main>
+
+<style>
+footer{padding:28px 0 40px;color:var(--mut);font-size:14px}
+</style>
+<footer class="wrap"><p>Riešenia príkladov sú overené počítačovým výpočtom. Poradie tém podľa sylabu LA 470-2205 (VŠB-TUO); zdroje: stránky Katedry aplikovanej matematiky VŠB a tvoje zadania.</p></footer>
+
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'},options:{enableMenu:false}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+<script>
+{
+  const big=document.getElementById('bigtest');
+  const mark=(q,show)=>{
+    const sel=q.querySelector('input:checked');const a=q.dataset.a;
+    q.querySelectorAll('label').forEach(l=>{l.classList.remove('ok','bad');const v=l.querySelector('input').value;
+      if(show&&v===a)l.classList.add('ok');if(show&&sel&&v===sel.value&&v!==a)l.classList.add('bad');});
+    q.classList.toggle('done',show);return sel&&sel.value===a;
+  };
+  document.querySelectorAll('.q').forEach(q=>{
+    if(big.contains(q))return;
+    q.addEventListener('change',()=>mark(q,true));
+  });
+  const qs=[...big.querySelectorAll('.q')];
+  document.getElementById('btEval').addEventListener('click',()=>{
+    let n=0;qs.forEach(q=>{if(mark(q,true))n++;});
+    const s=document.getElementById('btScore');
+    s.textContent=n+' / '+qs.length+' správne ('+Math.round(n/qs.length*100)+' %). '+(n>=16?'Výborne, teória sedí.':n>=11?'Dobrý základ, prejdi si týždne s chybami.':'Vráť sa k týždňom, kde si chyboval, a skús znova.');
+  });
+  document.getElementById('btReset').addEventListener('click',()=>{
+    qs.forEach(q=>{q.querySelectorAll('input').forEach(i=>i.checked=false);mark(q,false);});
+    document.getElementById('btScore').textContent='';
+  });
+  document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+    document.querySelectorAll('.var').forEach(v=>v.hidden=v.id!==b.dataset.v);
+  }));
+  let left=105*60,tm=null;const clock=document.getElementById('clock'),ts=document.getElementById('tStart');
+  const show=()=>{clock.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');};
+  ts.addEventListener('click',()=>{
+    if(tm){clearInterval(tm);tm=null;ts.textContent='Pokračovať';return;}
+    ts.textContent='Pauza';tm=setInterval(()=>{if(left>0){left--;show();}else{clearInterval(tm);tm=null;clock.textContent='Čas!';}},1000);
+  });
+  document.getElementById('tReset').addEventListener('click',()=>{clearInterval(tm);tm=null;left=105*60;show();ts.textContent='Spustiť čas';});
+  const thScore=()=>{
+    const sel=[...document.querySelectorAll('#theory input:checked')].map(i=>i.value);
+    const good=sel.filter(v=>v==='b'||v==='d').length;
+    if(sel.length===2&&good===2)return 10;if(sel.length===1&&good===1)return 6;if(sel.length===2&&good===1)return 4;return 0;
+  };
+  document.querySelectorAll('#theory input').forEach(i=>i.addEventListener('change',()=>{
+    const sel=document.querySelectorAll('#theory input:checked').length;
+    document.getElementById('thScore').textContent=sel?'Zatiaľ by si mal '+thScore()+' b z teórie.':'';
+  }));
+  document.getElementById('exEval').addEventListener('click',()=>{
+    let s=0;for(let i=1;i<=6;i++){const v=Math.max(0,Math.min(10,Number(document.getElementById('s'+i).value)||0));s+=v;}
+    const t=thScore();s+=t;
+    document.getElementById('exTotal').textContent='Spolu '+s+' / 70 (teória '+t+' b). '+(s>=21?'Skúšku by si spravil (min. 21). Spolu so zápočtom potrebuješ 51.':'Pod minimom 21 bodov. Zameraj sa na príklady, kde si stratil najviac.');
+  });
+}
+</script>
+</body>
+</html>
