@@ -1,0 +1,88 @@
+<div class="chips"><span>Opora: kapitola 14</span><span>Zkouška: popiš strukturu slitiny s daným obsahem C</span><span>Předpoklad: diagram Fe-C</span></div>
+
+<h3>Přehled</h3>
+<p>Všechny oceli a bílé litiny mají při pokojové teplotě tytéž dvě fáze, ferit a cementit. Vlastnosti se však liší podle toho, <b>jak jsou uspořádané</b>. Tato kapitola sleduje chladnutí jednotlivých skupin a pojmenovává, co z nich uvidíš v mikroskopu.</p>
+
+<h3>Intuice</h3>
+<div class="idea">
+<p><b>Číslování cementitu je pořadí vzniku:</b> primární z taveniny, sekundární z austenitu, terciární z feritu. Je to stále tatáž fáze, jen vznikla jindy a jinde.</p>
+<p><b>Perlit</b> je jako překližka: tenké vrstvy měkkého feritu a tvrdého cementitu se střídají.</p>
+<p class="warn"><b>Kde analogie selhává:</b> v překližce jsou vrstvy slepené dodatečně, lamely perlitu rostou naráz vedle sebe z jednoho zrna austenitu.</p>
+</div>
+
+<h3>Teorie: strukturní složky</h3>
+<div class="scroll"><table>
+<tr><th>Složka</th><th>Co to je</th><th>Vlastnosti a tvar</th></tr>
+<tr><td>ferit α</td><td>tuhý roztok C ve Fe α (KSC)</td><td>měkký, tvárný</td></tr>
+<tr><td>austenit γ</td><td>tuhý roztok C ve Fe γ (KPC)</td><td>tvárný, v rovnovážné soustavě jen nad 727 °C</td></tr>
+<tr><td>cementit</td><td>Fe₃C</td><td>tvrdý, křehký</td></tr>
+<tr><td>perlit</td><td>eutektoid: 89 % feritu a 11 % cementitu</td><td>lamely, dobrá pevnost</td></tr>
+<tr><td>ledeburit</td><td>eutektikum: 52 % austenitu a 48 % cementitu</td><td>cementitová matrice s ostrůvky austenitu, tvrdý a křehký</td></tr>
+<tr><td>transformovaný ledeburit</td><td>ledeburit pod 727 °C</td><td>austenit v něm se změnil na perlit</td></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>Cementit</th><th>Z čeho a kdy</th><th>Ve kterých slitinách</th><th>Kde ho spolehlivě rozeznáš</th></tr>
+<tr><td>primární</td><td>z taveniny, nad 1147 °C</td><td>nadeutektické litiny</td><td>tam, velké desky</td></tr>
+<tr><td>eutektický</td><td>při 1147 °C, součást ledeburitu</td><td>všechny bílé litiny</td><td>matrice ledeburitu</td></tr>
+<tr><td>sekundární</td><td>z austenitu mezi 1147 a 727 °C</td><td>litiny a nadeutektoidní oceli</td><td>jen nadeutektoidní oceli, síť po hranicích zrn</td></tr>
+<tr><td>eutektoidní</td><td>při 727 °C, součást perlitu</td><td>vše nad 0,02 % C</td><td>lamely v perlitu</td></tr>
+<tr><td>terciární</td><td>z feritu pod 727 °C</td><td>v zásadě všechny</td><td>jen oceli pod 0,02 % C</td></tr>
+</table></div>
+
+<h3>Teorie: oceli</h3>
+<figure class="drawing" data-n="struktury-oceli"><figcaption>Struktury ocelí po pomalém ochlazení. Čím víc uhlíku, tím víc perlitu.</figcaption></figure>
+<div class="df"><b>Pod 0,02 % C:</b> austenit se celý změní na ferit, při dalším chladnutí se na hranicích zrn vyloučí trocha terciárního cementitu. Perlit nevznikne.</div>
+<div class="df"><b>Podeutektoidní (0,02 až 0,765 % C):</b> nejprve se z austenitu vylučuje proeutektoidní ferit. Zbylý austenit se obohatí na 0,765 % C a při 727 °C se změní na perlit.</div>
+<div class="df"><b>Eutektoidní (0,765 % C):</b> všechen austenit se změní na perlit.</div>
+<div class="df"><b>Nadeutektoidní (0,765 až 2,14 % C):</b> z austenitu se nejprve vyloučí sekundární cementit po hranicích zrn, zbytek se změní na perlit. Kvůli souvislé síti cementitu je ocel křehká.</div>
+<figure class="phase" data-d="fe-c-ocel" data-c="0.4" data-t="700" data-parts><figcaption>Ocelová část diagramu ve strukturním popisu. Změň složení a sleduj podíl perlitu.</figcaption></figure>
+
+<h3>Teorie: bílé litiny</h3>
+<figure class="drawing" data-n="struktury-liatin"><figcaption>Struktury bílých litin při pokojové teplotě.</figcaption></figure>
+<div class="df"><b>Podeutektická (2,14 až 4,3 % C):</b> z taveniny roste proeutektický austenit, zbytek ztuhne jako ledeburit. Pod 727 °C jsou z něj větší oblasti perlitu a transformovaný ledeburit.</div>
+<div class="df"><b>Eutektická (4,3 % C):</b> celá ztuhne jako ledeburit, výsledek je transformovaný ledeburit.</div>
+<div class="df"><b>Nadeutektická (4,3 až 6,687 % C):</b> nejprve roste primární cementit, zbytek je transformovaný ledeburit.</div>
+<div class="thm"><h4>Tabulka k zapamatování</h4>
+<div class="scroll"><table>
+<tr><th>% C</th><th>Název</th><th>Struktura při pokojové teplotě</th></tr>
+<tr><td>pod 0,02</td><td>podeutektoidní ocel</td><td>ferit + terciární cementit</td></tr>
+<tr><td>0,02 až 0,765</td><td>podeutektoidní ocel</td><td>ferit + perlit</td></tr>
+<tr><td>0,765</td><td>eutektoidní ocel</td><td>perlit</td></tr>
+<tr><td>0,765 až 2,14</td><td>nadeutektoidní ocel</td><td>perlit + sekundární cementit</td></tr>
+<tr><td>2,14 až 4,3</td><td>podeutektická bílá litina</td><td>perlit + transformovaný ledeburit</td></tr>
+<tr><td>4,3</td><td>eutektická bílá litina</td><td>transformovaný ledeburit</td></tr>
+<tr><td>4,3 až 6,687</td><td>nadeutektická bílá litina</td><td>primární cementit + transformovaný ledeburit</td></tr>
+</table></div></div>
+
+<h3>Řešený příklad</h3>
+<div class="ex"><h4>Co se děje v litině se 3 % C od taveniny po pokojovou teplotu</h4>
+<ol><li>Pod likvidem (asi 1291 °C) rostou krystaly austenitu. Jejich složení jde po solidu k 2,14 %, tavenina po likvidu k 4,3 % C.</li>
+<li>1147 °C: zbylá tavenina ztuhne jako ledeburit (austenit a cementit).</li>
+<li>1147 až 727 °C: z austenitu se vylučuje sekundární cementit. V mikroskopu se spojí s cementitem ledeburitu a nerozeznáš ho.</li>
+<li>727 °C: všechen austenit, proeutektický i ledeburitický, má 0,765 % C a změní se na perlit.</li>
+<li>Pod 727 °C vznikne nepatrně terciárního cementitu.</li>
+<li class="res">Struktura: perlit + transformovaný ledeburit. Fáze: ferit a cementit.</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="a"><p class="qt">Matrici ledeburitu tvoří</p>
+<label><input type="radio" value="a">cementit</label><label><input type="radio" value="b">ferit</label><label><input type="radio" value="c">austenit</label></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">V mikroskopu vidíš perlit a tenkou světlou síť po hranicích zrn. Slitina je</p>
+<label><input type="radio" value="a">podeutektoidní ocel s 0,6 % C</label><label><input type="radio" value="b">eutektická litina</label><label><input type="radio" value="c">nadeutektoidní ocel</label>
+<p class="why">Síť je sekundární cementit. Těsně pod 0,765 % C může síť tvořit i ferit, rozhodne tvrdost nebo leptání.</p></div>
+<div class="q" data-id="q3" data-a="b"><p class="qt">Sekundární cementit vzniká</p>
+<label><input type="radio" value="a">z taveniny</label><label><input type="radio" value="b">z austenitu, protože v něm s teplotou klesá rozpustnost uhlíku</label><label><input type="radio" value="c">z feritu pod 727 °C</label></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Je perlit fáze?</p>
+<label><input type="radio" value="a">Ano, má stálé složení 0,765 % C.</label><label><input type="radio" value="b">Ne, je to směs dvou fází, strukturní složka.</label><label><input type="radio" value="c">Ano, ale jen pod 727 °C.</label></div>
+<div class="q" data-id="q5" data-a="a"><p class="qt">Primární cementit najdeš v litině s obsahem uhlíku</p>
+<label><input type="radio" value="a">5 %</label><label><input type="radio" value="b">4 %</label><label><input type="radio" value="c">3 %</label></div>
+<div class="q" data-id="q6" data-a="c"><p class="qt">Proč transformovaný ledeburit, a ne ledeburit?</p>
+<label><input type="radio" value="a">Cementit se rozpadl na grafit.</label><label><input type="radio" value="b">Roztavil se a znovu ztuhl.</label><label><input type="radio" value="c">Austenit v něm se při 727 °C změnil na perlit.</label></div>
+</div>
+
+<h3>Příklady</h3>
+<details><summary>Seřaď podle tvrdosti po pomalém ochlazení: 0,1 %, 0,45 %, 0,765 %, 4,3 % C</summary><div><p>S uhlíkem roste podíl tvrdého cementitu.</p><p class="res">0,1 &lt; 0,45 &lt; 0,765 &lt; 4,3 % C. Tažnost a houževnatost jdou opačně.</p></div></details>
+<details><summary>Proč se plechy na hluboké tažení dělají s velmi malým obsahem uhlíku?</summary><div><p>Struktura je téměř čistý ferit, KSC, měkký a tvárný.</p><p class="res">Cementit by tváření omezoval a iniciovaly by se na něm trhliny.</p></div></details>
+<details><summary>Proč jsou bílé litiny vhodné na koule do mlýnů, ale ne na hřebíky?</summary><div><p>Matrici tvoří cementit.</p><p class="res">Jsou tvrdé a odolávají opotřebení, ale křehké a nedají se tvářet.</p></div></details>
+<details><summary>Může terciární cementit vzniknout v oceli s 0,4 % C?</summary><div><p>Ve feritu klesá rozpustnost i zde.</p><p class="res">Ano, ale je ho málo a nerozeznáš ho od cementitu v perlitu.</p></div></details>
+<details><summary>Nakresli a popiš strukturu oceli s 0,6 % C při 750 °C a při 20 °C</summary><div><p>Ferit se při 0,6 % C začíná vylučovat asi při 760 °C.</p><p class="res">750 °C: austenit s prvními zrny feritu na hranicích. 20 °C: perlit s malým podílem feritu na bývalých hranicích austenitu (asi 22 %).</p></div></details>

@@ -1,0 +1,73 @@
+<div class="chips"><span>Přednáška 1</span><span>V opoře Nauka o materiálu I toto téma není</span></div>
+
+<h3>Přehled</h3>
+<p>Nauka o materiálech hledá souvislost <b>složení → výroba → struktura → vlastnosti → použití</b>. Nejdůležitější článek je struktura: při stejném chemickém složení ji umíme změnit zpracováním a s ní i vlastnosti. Proto se předmět většinu semestru věnuje tomu, jaké fáze v materiálu vzniknou a jak vypadají pod mikroskopem.</p>
+
+<h3>Intuice</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> chemické složení je rozhraní, struktura je implementace. Ocel s 0,765 % C je po pomalém ochlazení perlit, po rychlém martenzit. Rozhraní je stejné, chování úplně jiné.</p>
+<p class="warn"><b>Kde analogie selhává:</b> v kódu rozhraní chování nemění. Tady složení samo ovlivní vlastnosti i to, které struktury jsou vůbec možné.</p>
+</div>
+
+<h3>Teorie</h3>
+<div class="scroll"><table>
+<tr><th>Skupina</th><th>Vazba</th><th>Typické vlastnosti</th><th>Příklady</th></tr>
+<tr><td>Kovy</td><td>kovová</td><td>pevné a houževnaté, vodivé, dají se tvářet</td><td>oceli, litiny, dural, mosaz</td></tr>
+<tr><td>Keramika</td><td>iontová, kovalentní</td><td>tvrdá, žáruvzdorná, křehká, izolant</td><td>Al₂O₃, ZrO₂, SiC, cihla, porcelán</td></tr>
+<tr><td>Polymery</td><td>kovalentní v řetězci, slabá mezi řetězci</td><td>lehké, poddajné, citlivé na teplotu</td><td>PE, PVC, epoxid, pryž</td></tr>
+<tr><td>Kompozity</td><td>podle složek</td><td>spojují výhody složek, často závisí na směru</td><td>sklolaminát, uhlíková vlákna v epoxidu</td></tr>
+</table></div>
+<div class="df"><b>Kovová vazba.</b> Kationty ve společném „oblaku“ valenčních elektronů. Není směrová, atomy se mohou vůči sobě posouvat, proto jsou kovy tvárné a vodivé.</div>
+<div class="df"><b>Kovalentní vazba.</b> Sousední atomy sdílejí elektrony. Je silná a směrová (v diamantu úhel 109,5°), posun atomů ji musí přetrhnout.</div>
+<div class="df"><b>Iontová vazba.</b> Jeden atom elektrony odevzdá, druhý přijme a ionty se přitahují. Při posunu o jednu polohu se k sobě dostanou stejné náboje.</div>
+<div class="df"><b>Slabé vazby</b> (van der Waalsovy, vodíkové můstky) mají asi o řád menší energii. V konstrukčních materiálech drží pohromadě hlavně řetězce polymerů.</div>
+<div class="scroll"><table>
+<tr><th>Úroveň struktury</th><th>Velikost</th><th>Čím se pozoruje</th><th>Co je vidět</th></tr>
+<tr><td>makrostruktura</td><td>milimetry</td><td>okem, lupou</td><td>svar, vlákna dřeva, póry</td></tr>
+<tr><td>mikrostruktura</td><td>desítky až stovky µm</td><td>světelný mikroskop</td><td>zrna, perlit, grafit</td></tr>
+<tr><td>submikrostruktura</td><td>desítky až stovky nm</td><td>elektronový mikroskop</td><td>jemné částice, dislokace</td></tr>
+<tr><td>atomová stavba</td><td>desetiny nm</td><td>rentgenová difrakce, TEM s vysokým rozlišením</td><td>krystalová mřížka</td></tr>
+</table></div>
+<div class="df"><b>Metalografie</b> zkoumá strukturu kovů na vyleštěné a naleptané ploše, na metalografickém výbrusu.</div>
+<figure class="drawing" data-n="zrna"><figcaption>Výbrus polykrystalu v mikroskopu: zrna a jejich hranice. Tenké čáry ukazují, že mřížka má v každém zrnu jiný směr.</figcaption></figure>
+<div class="thm"><h4>Příprava výbrusu</h4><ul>
+<li><b>Odběr a řezání</b> s chlazením, aby teplo nezměnilo strukturu.</li>
+<li><b>Zalití</b> do pryskyřice, aby se vzorek dal držet a nezaoblily se hrany.</li>
+<li><b>Broušení</b> pod vodou na stále jemnějších papírech. Při každé výměně otoč vzorek o 90° a brus, dokud nezmizí staré rýhy.</li>
+<li><b>Leštění</b> na plátně s diamantovou pastou nebo suspenzí do zrcadlového lesku.</li>
+<li><b>Pozorování bez leptání:</b> je vidět grafit, póry, trhliny a vměstky.</li>
+<li><b>Leptání:</b> činidlo naruší hranice zrn a různé fáze různě silně. Na oceli se běžně používá nital, roztok kyseliny dusičné v etanolu.</li>
+</ul></div>
+<div class="thm"><h4>Mikroskopy</h4><ul>
+<li><b>Světelný:</b> pracuje s odraženým světlem, rozliší asi 0,2 µm. Omezuje ho vlnová délka světla.</li>
+<li><b>Rastrovací elektronový (SEM):</b> paprsek přechází po povrchu. Rozliší jednotky nm a má velkou hloubku ostrosti, proto je vhodný i na lomové plochy. Detektor rentgenového záření (EDX) zjistí chemické složení místa.</li>
+<li><b>Transmisní elektronový (TEM):</b> elektrony procházejí fólií tlustou kolem 100 nm. Jsou vidět dislokace a jemné částice.</li>
+<li><b>Rentgenová difrakce:</b> z úhlů odrazu určí typ mřížky, mřížkový parametr a přítomné fáze.</li>
+</ul></div>
+
+<h3>Řešený příklad</h3>
+<div class="ex"><h4>Střední velikost zrna lineární metodou</h4>
+<ol><li>Na snímku se zvětšením 200× nakreslíš úsečku dlouhou 100 mm. Ve skutečnosti měří \(L=\frac{100}{200}=0{,}5\) mm \(=500\) µm.</li>
+<li>Úsečka protne 20 zrn, \(N=20\).</li>
+<li>Střední délka úseku \(\bar l=\frac LN=\frac{500}{20}\) µm.</li>
+<li class="res">\(\bar l=25\) µm. V praxi se měří více úseček a v různých směrech.</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">Proč se výbrus leptá?</p>
+<label><input type="radio" value="a">aby byl hladší</label><label><input type="radio" value="b">aby se zviditelnily hranice zrn a jednotlivé fáze</label><label><input type="radio" value="c">aby se odstranily póry</label></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">Chceš vidět dislokace. Co použiješ?</p>
+<label><input type="radio" value="a">lupu</label><label><input type="radio" value="b">světelný mikroskop</label><label><input type="radio" value="c">transmisní elektronový mikroskop</label></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Která vazba umožňuje, aby byl materiál tvárný a zároveň dobře vodivý?</p>
+<label><input type="radio" value="a">kovová</label><label><input type="radio" value="b">iontová</label><label><input type="radio" value="c">kovalentní</label></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Dva vzorky mají stejné chemické složení, ale různou tvrdost. Je to možné?</p>
+<label><input type="radio" value="a">Ne, složení určuje vlastnosti jednoznačně.</label><label><input type="radio" value="b">Ano, mohly být jinak zpracované a mají jinou strukturu.</label><label><input type="radio" value="c">Jen u polymerů.</label></div>
+<div class="q" data-id="q5" data-a="a"><p class="qt">Grafit v litině se nejlépe pozoruje na výbrusu, který je</p>
+<label><input type="radio" value="a">vyleštěný a nenaleptaný</label><label><input type="radio" value="b">jen nahrubo obroušený</label><label><input type="radio" value="c">silně naleptaný</label></div>
+</div>
+
+<h3>Příklady</h3>
+<details><summary>Zařaď do skupin: porcelán, mosaz, pneumatika, sklolaminát, SiC, teflon</summary><div><p>Rozhoduje hlavní složka a vazba. Pneumatika je pryž plněná sazemi a vyztužená kordem, proto ji lze brát i jako kompozit.</p><p class="res">Keramika: porcelán, SiC. Kov: mosaz. Polymer: teflon. Kompozit: sklolaminát, pneumatika.</p></div></details>
+<details><summary>Proč elektronový mikroskop rozliší menší detaily než světelný?</summary><div><p>Rozlišení je omezené vlnovou délkou použitého záření.</p><p class="res">Viditelné světlo má 400 až 700 nm, urychlené elektrony řádově tisíciny nm.</p></div></details>
+<details><summary>Na snímku se zvětšením 500× má zrno průměr 15 mm. Jaké je ve skutečnosti?</summary><div><p>\(d=\frac{15\ \mathrm{mm}}{500}=0{,}03\) mm.</p><p class="res">30 µm</p></div></details>
+<details><summary>Proč se při výměně brusného papíru vzorek otočí o 90°?</summary><div><p>Nové rýhy jsou kolmé na staré a ty se dají rozeznat.</p><p class="res">Když zmizí všechny rýhy ze starého směru, víš, že můžeš jít na jemnější papír.</p></div></details>

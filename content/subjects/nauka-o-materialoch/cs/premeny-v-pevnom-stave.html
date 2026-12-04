@@ -1,0 +1,83 @@
+<div class="chips"><span>Opora: kapitoly 10, 11 a 12</span><span>Program 3: složitější binární diagramy</span><span>Předpoklad: eutektická a peritektická reakce</span></div>
+
+<h3>Přehled</h3>
+<p>Když složky mění mřížku i v pevném stavu, přibudou reakce bez taveniny: <b>eutektoidní</b> a <b>peritektoidní</b>. Někdy vznikne uprostřed diagramu fáze, která nepatří k žádné čisté složce, <b>intermediární fáze</b>. I nejsložitější diagram se potom čte stejným postupem: najdi jednofázové oblasti, zbytek doplníš.</p>
+
+<h3>Intuice</h3>
+<div class="idea">
+<p><b>Názvy:</b> koncovka <b>-oidní</b> znamená „totéž, ale bez taveniny“. Eutekt- je rozpad jedné fáze na dvě, peritekt- spojení dvou do jedné.</p>
+<p><b>Programátorsky:</b> jednofázové oblasti jsou proměnné, které stačí pojmenovat. Dvoufázové se dají odvodit: v každé je směs sousedů zleva a zprava.</p>
+<p class="warn"><b>Kde analogie selhává:</b> vodorovná čára nemusí být reakce tří fází. Může to být i přeměna modifikace sloučeniny.</p>
+</div>
+
+<h3>Teorie: reakce v pevném stavu</h3>
+<div class="df"><b>Nutná podmínka:</b> aspoň jedna složka má fázovou přeměnu v pevném stavu.</div>
+<div class="df"><b>Eutektoidní reakce:</b> \(\gamma_E\to\alpha_C+\beta_D\). Produkt se nazývá <b>eutektoid</b>.</div>
+<figure class="phase" data-d="eutektoid" data-c="30" data-t="560"><figcaption>Eutektoidní reakce při 500 °C. Vypadá jako eutektická, jen místo taveniny je nahoře tuhý roztok γ.</figcaption></figure>
+<div class="df"><b>Peritektoidní reakce:</b> \(\gamma_D+\alpha_C\to\beta_P\). Protože musí proběhnout jen difuzí v tuhých fázích, v praxi se téměř nikdy nedostane do rovnováhy.</div>
+<figure class="phase" data-d="peritektoid" data-c="45" data-t="700"><figcaption>Peritektoidní reakce při 650 °C.</figcaption></figure>
+<div class="scroll"><table>
+<tr><th>Reakce</th><th>Zápis při chladnutí</th><th>Tavenina</th><th>Čáry u vodorovné úsečky</th></tr>
+<tr><td>eutektická</td><td>\(\mathrm{tav}\to\alpha+\beta\)</td><td>ano</td><td>V shora</td></tr>
+<tr><td>eutektoidní</td><td>\(\gamma\to\alpha+\beta\)</td><td>ne</td><td>V shora</td></tr>
+<tr><td>peritektická</td><td>\(\mathrm{tav}+\alpha\to\beta\)</td><td>ano</td><td>obrácené V zdola nebo kolmice</td></tr>
+<tr><td>peritektoidní</td><td>\(\gamma+\alpha\to\beta\)</td><td>ne</td><td>obrácené V zdola nebo kolmice</td></tr>
+</table></div>
+<figure class="drawing" data-n="ciary-reakcii"><figcaption>Podle tvaru čar poznáš reakci dřív, než znáš názvy fází.</figcaption></figure>
+
+<h3>Teorie: intermediární fáze</h3>
+<div class="df"><b>Intermediární fáze</b> svou oblastí nepřiléhá k žádné čisté složce. Má jinou mřížku než obě. Vzniká, když je vazba A-B silnější než A-A a B-B.</div>
+<div class="scroll"><table>
+<tr><th>Dělení</th><th>Druhy</th></tr>
+<tr><td>podle rozsahu složení</td><td>charakter <b>tuhého roztoku</b> (širší interval) nebo <b>chemické sloučeniny</b> (svislá čára, A<sub>m</sub>B<sub>n</sub>)</td></tr>
+<tr><td>podle vnitřní stavby</td><td>elektrochemické, elektronové, určené velikostním faktorem</td></tr>
+<tr><td>podle vzniku</td><td>peritektickou nebo peritektoidní reakcí, nebo v lokálním maximu likvidu</td></tr>
+</table></div>
+<figure class="phase" data-d="zlucenina-peritekticka" data-c="60" data-t="700"><figcaption>Sloučenina A<sub>m</sub>B<sub>n</sub>, která vzniká peritektickou reakcí.</figcaption></figure>
+<figure class="phase" data-d="faza-v-maxime" data-c="60" data-t="600"><figcaption>Fáze γ s lokálním maximem na likvidu. Diagram se dá rozdělit na dvě eutektické soustavy vedle sebe.</figcaption></figure>
+<div class="thm"><h4>Vnitřní stavba</h4><ul>
+<li><b>Elektrochemické sloučeniny:</b> silně elektronegativní s elektropozitivním prvkem, často iontová vazba, úzký interval složení. Mg-Si, Mg-Sn, Mg-Pb.</li>
+<li><b>Elektronové sloučeniny:</b> daný poměr valenčních elektronů a atomů: 3/2, 7/4 nebo 21/13. Mřížka je kubická nebo hexagonální. Všechny tři jsou v soustavě Cu-Zn.</li>
+<li><b>Intersticiální sloučeniny:</b> přechodový kov s malým atomem (C, N, H), například karbidy a nitridy.</li>
+<li><b>Lavesovy fáze:</b> AB₂, atomy se velikostí liší asi o 20 až 30 %. MgCu₂, MgZn₂.</li>
+</ul></div>
+
+<h3>Teorie: postup u složitého diagramu</h3>
+<div class="df"><b>1. Modifikace složek.</b> Spočítej teploty, při kterých se křivky setkávají na ose čisté složky. Nejvyšší je tuhnutí, ostatní přeměny.</div>
+<div class="df"><b>2. Jednofázové oblasti.</b> Tavenina nad likvidem, primární tuhé roztoky u os, potom intermediární fáze uprostřed. Dvoufázové oblasti jsou směsi sousedů.</div>
+<div class="df"><b>3. Reakce.</b> Pro každou vodorovnou čáru urči typ podle tvaru a zapiš rovnici.</div>
+<div class="df"><b>4. Křivka chladnutí.</b> Svislá čára slitiny a v každém průsečíku změna: jedna fáze nebo stálý poměr konvexní, vznik nové fáze konkávní, reakce prodleva.</div>
+<div class="df"><b>5. Fázové složení v bodě.</b> Vodorovná čára k hranicím oblasti a pákové pravidlo.</div>
+
+<h3>Řešený příklad</h3>
+<div class="ex"><h4>Obecný diagram jako v opoře</h4>
+<ol><li>A má dvě modifikace, B také: na každé ose se křivky setkají dvakrát.</li>
+<li>Primární tuhé roztoky: α a β u A, γ a δ u B. Intermediární fáze: ε (tuhý roztok) a A<sub>m</sub>B<sub>n</sub> (sloučenina, dvě modifikace).</li>
+<li>Reakce shora: \(\mathrm{tav}+\alpha\to\varepsilon\) peritektická, \(\mathrm{tav}+\gamma\to\delta\) peritektická, \(\alpha+\beta\to(A_mB_n)_2\) peritektoidní, \(\mathrm{tav}\to\varepsilon+\delta\) eutektická, \(\alpha\to(A_mB_n)_2+\varepsilon\) eutektoidní.</li>
+<li>Poslední vodorovná čára \((A_mB_n)_2\to(A_mB_n)_1\) není reakce tří fází, ale přeměna sloučeniny.</li>
+<li class="res">Slitina s 58 % B: tav, tav → α, prodleva tav + α → ε, tav → ε, chladne ε, ε → δ.</li></ol></div>
+<figure class="phase" data-d="zlozity" data-c="58" data-t="960"><figcaption>Diagram k řešenému příkladu. Ověř si popis i pro jiná složení.</figcaption></figure>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">Při které reakci vznikne ze dvou tuhých fází jedna tuhá?</p>
+<label><input type="radio" value="a">eutektoidní</label><label><input type="radio" value="b">peritektoidní</label><label><input type="radio" value="c">peritektické</label></div>
+<div class="q" data-id="q2" data-a="a"><p class="qt">V čem se shoduje eutektická a eutektoidní reakce?</p>
+<label><input type="radio" value="a">Z jedné fáze vznikne směs dvou.</label><label><input type="radio" value="b">Obě potřebují taveninu.</label><label><input type="radio" value="c">Produkt je jedna fáze.</label></div>
+<div class="q" data-id="q3" data-a="c"><p class="qt">Intermediární fáze je v diagramu nakreslená jako svislá čára. Znamená to, že</p>
+<label><input type="radio" value="a">existuje jen při jedné teplotě</label><label><input type="radio" value="b">je to primární tuhý roztok</label><label><input type="radio" value="c">má charakter chemické sloučeniny se stálým složením</label></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Poměr valenčních elektronů a atomů v CuZn (Cu 1, Zn 2) je</p>
+<label><input type="radio" value="a">7/4</label><label><input type="radio" value="b">3/2</label><label><input type="radio" value="c">21/13</label>
+<p class="why">\(\frac{1+2}2\). CuZn₃ dá \(\frac{1+6}4=\frac74\), Cu₅Zn₈ dá \(\frac{5+16}{13}=\frac{21}{13}\).</p></div>
+<div class="q" data-id="q5" data-a="a"><p class="qt">Na ose čisté složky B se křivky setkají při třech teplotách. Kolik má modifikací v pevném stavu?</p>
+<label><input type="radio" value="a">3</label><label><input type="radio" value="b">2</label><label><input type="radio" value="c">4</label></div>
+</div>
+
+<h3>Příklady</h3>
+<p>Úloha je postavená podle cvičení z konce 12. kapitoly opory. Diagram je záměrně bez popisů.</p>
+<figure class="phase" data-d="uloha" data-c="73" data-t="915" data-bare><figcaption>Popiš oblasti na papír, až potom rozbal řešení.</figcaption></figure>
+<details><summary>Kolik modifikací mají složky A a B?</summary><div><p>Na ose A se křivky setkají jednou (1220 °C), na ose B dvakrát (1180 a 570 °C).</p><p class="res">A jednu, B dvě.</p></div></details>
+<details><summary>Které intermediární fáze jsou v diagramu?</summary><div><p>Hledej oblasti a svislé čáry, které se nedotýkají os.</p><p class="res">Dvě sloučeniny (8 % B a 67 % B, v aplikaci X a Y) a jeden tuhý roztok kolem 57 % B (γ).</p></div></details>
+<details><summary>Pojmenuj a zapiš reakce</summary><div><p>1150 °C: tav + A → X, peritektická. 990 °C: tav + β → Y, peritektická. 840 °C: tav + Y → γ, peritektická.</p><p class="res">680 °C: Y + β → δ, peritektoidní. 640 °C: tav → X + γ, eutektická.</p></div></details>
+<details><summary>Popiš chladnutí slitiny s 88 % B</summary><div><p>Tavenina, od 1150 °C tav → β, od 1026 °C jen β, od 840 °C β → Y.</p><p class="res">Při 680 °C prodleva Y + β → δ, potom β → δ a od 627 °C chladne δ.</p></div></details>
+<details><summary>Urči fázové složení v bodě 73 % B a 915 °C</summary><div><p>Sousedé: Y má 67,0 % B, β má 86,4 % B. \(w_Y=\frac{86{,}4-73}{86{,}4-67}\).</p><p class="res">69,1 % Y a 30,9 % β</p></div></details>

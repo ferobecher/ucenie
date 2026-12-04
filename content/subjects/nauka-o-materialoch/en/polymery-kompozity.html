@@ -1,0 +1,90 @@
+<div class="chips"><span>Based on the course text Progresivní materiály</span><span>The course text Nauka o materiálu I does not cover this topic</span></div>
+
+<h3>Overview</h3>
+<p>Polymers are long chains. A strong covalent bond holds within a chain, weak forces or cross-links hold between chains. <b>The number of cross-links</b> decides whether you get a thermoplastic, an elastomer or a thermoset. A composite joins two materials: the <b>reinforcement</b> carries the load, the <b>matrix</b> holds it together and transfers the force.</p>
+
+<h3>Intuition</h3>
+<div class="idea">
+<p><b>Spaghetti:</b> cooked, they slide over each other (thermoplastic). Stuck together in a few places, they can be stretched and go back (elastomer). Completely stuck, they are a stiff cake (thermoset).</p>
+<p><b>In programming terms:</b> a linear chain is a linked list, a branched one a tree, a cross-linked one a graph with cycles.</p>
+<p><b>A composite</b> is object composition: each component has a clear role, and the interface between them matters too.</p>
+<p class="warn"><b>Where the analogy breaks:</b> chains move with heat. At low temperature they freeze and even rubber is as brittle as glass.</p>
+</div>
+
+<h3>Theory: polymers</h3>
+<figure class="drawing" data-n="retazce"><figcaption>Kinds of chains. The covalent cross-links are red.</figcaption></figure>
+<div class="scroll"><table>
+<tr><th></th><th>Thermoplastics</th><th>Elastomers</th><th>Thermosets</th></tr>
+<tr><td>chains</td><td>linear, branched</td><td>lightly cross-linked, about 0.5 to 2 % of sites</td><td>densely cross-linked</td></tr>
+<tr><td>structure</td><td>amorphous or partly crystalline</td><td>mostly amorphous</td><td>only amorphous</td></tr>
+<tr><td>when heated</td><td>soften, can be shaped again</td><td>do not flow</td><td>do not soften, decompose in the end</td></tr>
+<tr><td>are used</td><td>mostly below \(T_g\)</td><td>above \(T_g\)</td><td>in the glassy state</td></tr>
+<tr><td>modulus \(E\)</td><td>on the order of 10² to 10³ MPa</td><td>units to tens of MPa</td><td>10³ MPa and more</td></tr>
+<tr><td>examples</td><td>PE, PP, PVC, PS, PMMA, PA, PTFE</td><td>natural rubber, polybutadiene</td><td>Bakelite, epoxy, polyester</td></tr>
+</table></div>
+<div class="df"><b>The glass transition temperature \(T_g\)</b> separates the glassy state (stiff, brittle) from the rubbery one (compliant). Above it thermoplastics go on to viscous flow, which is used in production.</div>
+<figure class="plot" data-x="-100..200" data-y="0..4" data-f="1.75+1.55/(1+exp((x-95)/7))-1.6/(1+exp((185-x)/8)) | blue | \(\text{thermoplastic}\); 0.6+2.6/(1+exp((x+65)/6)) | green | \(\text{elastomer}\); 3.6-0.0006*(x+100) | red | \(\text{thermoset}\)" data-v="20"><figcaption>Sketch: the x axis is temperature in °C, the y axis \(\log_{10}E\) (E in MPa). The dashed line is room temperature. There the elastomer is already above \(T_g\), the thermoplastic still below it.</figcaption></figure>
+<div class="df"><b>Crystallinity.</b> On slow cooling regular unbranched chains fold into ordered regions. In PE the crystalline fraction can reach 90 %. Higher crystallinity means higher stiffness and strength.</div>
+<div class="df"><b>Vulcanisation:</b> with heat, sulphur joins rubber chains by cross-links. Ageing of rubber in light and air adds more links, and the rubber hardens and cracks.</div>
+<div class="df"><b>Side groups.</b> A bulkier side group hinders the motion of the chain: polystyrene with its benzene ring is stiffer than polyethylene. PVC has polar molecules, so the forces between chains are stronger.</div>
+<div class="df"><b>A copolymer</b> has more kinds of mers in its chain. ABS combines the strength of acrylonitrile and styrene with the toughness of butadiene.</div>
+
+<h3>Theory: composites</h3>
+<div class="df"><b>A composite</b> is made by artificially joining at least two chemically and physically different components; there is more than 5 % of reinforcement and the resulting properties differ from those of the components. <b>The matrix</b> is continuous, <b>the reinforcement</b> is harder, stronger and usually discontinuous. An alloy in which a hard phase precipitated by itself is not a composite.</div>
+<figure class="drawing" data-n="kompozity"><figcaption>Geometry of the reinforcement. Long parallel fibres give the highest strength, but only in one direction.</figcaption></figure>
+<div class="scroll"><table>
+<tr><th>Division</th><th>Kinds</th><th>Examples</th></tr>
+<tr><td>by reinforcement</td><td>particulate</td><td>rubber with carbon black, Al with SiC particles</td></tr>
+<tr><td></td><td>fibrous (short, long fibres, fabric)</td><td>fibreglass, carbon fibres in epoxy</td></tr>
+<tr><td></td><td>laminated and hybrid</td><td>layered boards</td></tr>
+<tr><td>by matrix</td><td>polymer</td><td>epoxy, polyester, PP</td></tr>
+<tr><td></td><td>metallic</td><td>Al, Mg, Ti</td></tr>
+<tr><td></td><td>ceramic and carbon</td><td>SiC, carbon-carbon (brakes, up to about 2000 °C)</td></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>Fibre</th><th>Density [kg·m⁻³]</th><th>\(E\) [GPa]</th><th>\(R_m\) [MPa]</th></tr>
+<tr><td>glass</td><td>2500</td><td>70 to 80</td><td>2500 to 4500</td></tr>
+<tr><td>carbon</td><td>1800</td><td>180 to 400</td><td>1900 to 3500</td></tr>
+<tr><td>Kevlar 49</td><td>1450</td><td>130</td><td>3600</td></tr>
+<tr><td>steel for comparison</td><td>7850</td><td>210</td><td>400 to 2000</td></tr>
+</table></div>
+<div class="thm"><h4>Formulas and sentences</h4><ul>
+<li><b>Rule of mixtures along the fibres</b> (equal strain): \(E=V_fE_f+V_mE_m\).</li>
+<li><b>Across the fibres</b> (equal stress): \(\frac1E=\frac{V_f}{E_f}+\frac{V_m}{E_m}\).</li>
+<li><b>Critical fibre length:</b> \(l_c=\frac{d\,R_{mV}}{\tau}\), where \(\tau\) is the shear strength of the interface. Callister has \(2\tau\) in the denominator. A shorter fibre is pulled out before it breaks.</li>
+<li>A thin fibre is stronger than a thick piece of the same glass, because only small flaws fit into it.</li>
+<li>Composites win in specific strength \(\frac{R_m}\rho\) and stiffness \(\frac E\rho\), not in absolute strength.</li>
+</ul></div>
+
+<h3>Worked example</h3>
+<div class="ex"><h4>Epoxy with 60 vol. % carbon fibres (\(E_m=3\) GPa, \(E_f=230\) GPa)</h4>
+<ol><li>Along: \(E=0.6\cdot230+0.4\cdot3=139.2\) GPa.</li>
+<li>Across: \(\frac1E=\frac{0.6}{230}+\frac{0.4}3=0.1359\), \(E=7.4\) GPa.</li>
+<li class="res">139 GPa and 7.4 GPa. The same material is 19 times stiffer in one direction.</li></ol></div>
+<div class="ex"><h4>Density of the composite and specific modulus</h4>
+<ol><li>\(\rho=0.6\cdot1800+0.4\cdot1250=1580\ \mathrm{kg\cdot m^{-3}}\).</li>
+<li>\(\frac E\rho=\frac{139.2}{1580}=0.088\), steel \(\frac{210}{7850}=0.027\ \mathrm{GPa\cdot m^3\cdot kg^{-1}}\).</li>
+<li class="res">For the same mass it is about 3.3 times stiffer than steel along the fibres.</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="c"><p class="qt">Which polymer can be melted and shaped again?</p>
+<label><input type="radio" value="a">Bakelite</label><label><input type="radio" value="b">vulcanised rubber</label><label><input type="radio" value="c">polypropylene</label></div>
+<div class="q" data-id="q2" data-a="a"><p class="qt">Rubber turns brittle in liquid nitrogen because</p>
+<label><input type="radio" value="a">its temperature falls below \(T_g\)</label><label><input type="radio" value="b">its cross-links break up</label><label><input type="radio" value="c">it crystallises completely</label></div>
+<div class="q" data-id="q3" data-a="b"><p class="qt">The chains of a thermoplastic are held together mainly by</p>
+<label><input type="radio" value="a">covalent cross-links</label><label><input type="radio" value="b">weak intermolecular forces</label><label><input type="radio" value="c">ionic bonds</label></div>
+<div class="q" data-id="q4" data-a="c"><p class="qt">What is the matrix in fibreglass?</p>
+<label><input type="radio" value="a">glass fibres</label><label><input type="radio" value="b">air in the pores</label><label><input type="radio" value="c">polymer resin</label></div>
+<div class="q" data-id="q5" data-a="b"><p class="qt">Pearlite contains hard lamellae in soft ferrite. Is it a composite?</p>
+<label><input type="radio" value="a">Yes, it has two components.</label><label><input type="radio" value="b">No, the components were not joined artificially, they formed by a transformation.</label><label><input type="radio" value="c">Yes, a particulate one.</label></div>
+<div class="q" data-id="q6" data-a="a"><p class="qt">A composite with long parallel fibres is</p>
+<label><input type="radio" value="a">anisotropic</label><label><input type="radio" value="b">isotropic</label><label><input type="radio" value="c">amorphous</label></div>
+</div>
+
+<h3>Examples</h3>
+<details><summary>Classify: PET bottle, car tyre, handle of an old pan, Kevlar vest</summary><div><p>Cross-linking and reinforcement decide.</p><p class="res">Thermoplastic, elastomer filled with carbon black (composite), thermoset, polymer fibres.</p></div></details>
+<details><summary>Polyester with 40 vol. % glass fibres: \(E_m=3\), \(E_f=75\) GPa. Modulus along and across?</summary><div><p>\(0.4\cdot75+0.6\cdot3=31.8\), \(\left(\frac{0.4}{75}+\frac{0.6}3\right)^{-1}\).</p><p class="res">31.8 GPa and 4.9 GPa</p></div></details>
+<details><summary>Critical length: \(d=10\) µm, \(R_{mV}=3000\) MPa, \(\tau=30\) MPa</summary><div><p>\(\frac{0.01\cdot3000}{30}\)</p><p class="res">1 mm, 0.5 mm by Callister's formula</p></div></details>
+<details><summary>Why does a PMMA headlight need \(T_g\) around 110 °C?</summary><div><p>In the sun and next to the bulb it heats up well above room temperature.</p><p class="res">It has to stay in the glassy state, otherwise it would soften and deform.</p></div></details>
+<details><summary>What percentage of the load do the fibres carry in the composite from the worked example loaded along the fibres?</summary><div><p>The strain is the same, the forces are in the ratio \(V_fE_f:V_mE_m=138:1.2\).</p><p class="res">99 %</p></div></details>

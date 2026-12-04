@@ -1,0 +1,80 @@
+<div class="chips"><span>Course text: chapters 13 and 14</span><span>You need to be able to draw the diagram from memory</span><span>Needs: eutectic, peritectic, eutectoid reaction</span></div>
+
+<h3>Overview</h3>
+<p>The iron-carbon system is the basis of steels and cast irons. Carbon that does not fit into iron forms either <b>cementite</b> Fe₃C (metastable system) or <b>graphite</b> (stable system). This chapter is about the metastable one: three crystal forms of iron, three reactions and eight important concentrations.</p>
+
+<h3>Intuition</h3>
+<div class="idea">
+<p><b>A jigsaw:</b> the diagram is three familiar pictures put together. A small peritectic reaction top left, the eutectic one in the middle, the eutectoid one at the bottom. You know all of them from previous chapters.</p>
+<p><b>Why steel can be hardened:</b> austenite has big holes and dissolves up to 2.14 % C, ferrite only 0.02 %. On cooling the carbon has to go somewhere, and the cooling rate decides whether it manages to.</p>
+<p class="warn"><b>Where the analogy breaks:</b> “metastable” does not mean that cementite will fall apart in a moment. At room temperature it lasts practically forever.</p>
+</div>
+
+<h3>Theory: pure iron</h3>
+<div class="df"><b>Iron:</b> atomic number 26, solidifies at 1536 °C, density 7.874 g·cm⁻³, \(E=204\) GPa, \(R_m\) 180 to 250 MPa, yield strength 80 to 140 MPa, elongation around 50 %. It is soft and ductile.</div>
+<div class="scroll"><table>
+<tr><th>Crystal form</th><th>Temperatures</th><th>Lattice</th><th>Solid solution of carbon</th><th>Maximum solubility of C</th></tr>
+<tr><td>Fe δ</td><td>1536 to 1392 °C</td><td>bcc</td><td>δ-ferrite</td><td>0.10 % at 1499 °C</td></tr>
+<tr><td>Fe γ</td><td>1392 to 911 °C</td><td>fcc</td><td>austenite</td><td>2.14 % at 1147 °C</td></tr>
+<tr><td>Fe α</td><td>below 911 °C</td><td>bcc</td><td>ferrite</td><td>0.02 % at 727 °C</td></tr>
+</table></div>
+<div class="df"><b>Solid solutions</b> of carbon in iron are interstitial, so solubility is always limited.</div>
+<div class="df"><b>Cementite Fe₃C</b> is an intermediate phase that behaves like a compound, 6.687 % C, orthorhombic lattice, very hard and brittle.</div>
+
+<h3>Theory: diagram and reactions</h3>
+<figure class="phase" data-d="fe-c" data-c="0.4" data-t="740"><figcaption>Metastable Fe-Fe₃C diagram. Switch to the structural description and compare the names of the regions.</figcaption></figure>
+<div class="scroll"><table>
+<tr><th>Reaction</th><th>Temperature</th><th>Equation</th><th>Range</th><th>Product</th></tr>
+<tr><td>peritectic</td><td>1499 °C</td><td>\(\mathrm{L}_{0.51}+\delta_{0.10}\to\gamma_{0.16}\)</td><td>0.10 to 0.51 % C</td><td>austenite</td></tr>
+<tr><td>eutectic</td><td>1147 °C</td><td>\(\mathrm{L}_{4.3}\to\gamma_{2.14}+\mathrm{Fe_3C}\)</td><td>2.14 to 6.687 % C</td><td>ledeburite</td></tr>
+<tr><td>eutectoid</td><td>727 °C</td><td>\(\gamma_{0.765}\to\alpha_{0.02}+\mathrm{Fe_3C}\)</td><td>0.02 to 6.687 % C</td><td>pearlite</td></tr>
+</table></div>
+<figure class="phase" data-d="fe-c-peritektikum" data-c="0.3" data-t="1505"><figcaption>Detail of the top left corner with the peritectic reaction.</figcaption></figure>
+<div class="df"><b>Steels</b> are alloys without the eutectic reaction, they have less than about 2 % C. Hypoeutectoid steels have less than 0.765 %, hypereutectoid ones more.</div>
+<div class="df"><b>Cast irons</b> have more than about 2 % C, usually at most 5 %, and the eutectic reaction does happen in them. Hypoeutectic ones have less than 4.3 %, hypereutectic ones more. Cast irons with cementite are called <b>white</b>.</div>
+<div class="df"><b>The phase description</b> names only phases (melt, δ, γ, α, Fe₃C). <b>The structural description</b> adds the constituents visible under the microscope: pearlite, ledeburite, the kinds of cementite. It captures the link to properties more precisely.</div>
+<div class="thm"><h4>Numbers you need to know</h4><ul>
+<li>Concentrations: 0.02 – 0.10 – 0.16 – 0.51 – 0.765 – 2.14 – 4.3 – 6.687 % C.</li>
+<li>Reaction temperatures: 1499, 1147, 727 °C. Iron: 1536, 1392, 911 °C.</li>
+<li>Below 727 °C there are only two phases in the whole diagram: ferrite and cementite (with a very small C content only ferrite).</li>
+<li>On cooling from 1147 to 727 °C the solubility of carbon in austenite falls from 2.14 to 0.765 %.</li>
+</ul></div>
+
+<h3>Worked example</h3>
+<div class="ex"><h4>Cooling curve of steel with 0.4 % C</h4>
+<ol><li>Above the liquidus (about 1507 °C) the melt cools.</li>
+<li>δ-ferrite precipitates, thermal arrest at 1499 °C: \(\mathrm{L}+\delta\to\gamma\). Since 0.4 lies between 0.16 and 0.51, all δ-ferrite is used up and melt remains.</li>
+<li>The remaining melt solidifies to austenite, which then cools.</li>
+<li>From about 790 °C ferrite precipitates from austenite, and the austenite is enriched in carbon up to 0.765 %.</li>
+<li>Second thermal arrest at 727 °C: \(\gamma\to\alpha+\mathrm{Fe_3C}\), pearlite forms.</li>
+<li class="res">Two thermal arrests. Below 727 °C the phases are ferrite and cementite, the structure is ferrite and pearlite.</li></ol></div>
+<div class="ex"><h4>How to draw the diagram from memory</h4>
+<ol><li>Axes: 0 to 6.687 % C, 0 to 1600 °C. Mark 911, 1392 and 1536 °C on the iron axis.</li>
+<li>Three horizontal segments: 727 °C (0.02 to 6.687), 1147 °C (2.14 to 6.687), 1499 °C (0.10 to 0.51).</li>
+<li>Points on the segments: 0.765 at 727 °C, 4.3 at 1147 °C, 0.16 at 1499 °C.</li>
+<li>Connect: liquidus 1536 → (0.51; 1499) → (4.3; 1147) → up to the right. Austenite: (0.16; 1499) → (2.14; 1147) → (0.765; 727) → 911 and 1392 → (0.16; 1499).</li>
+<li class="res">Add δ-ferrite and ferrite at the axis and name the single-phase regions, then the two-phase ones.</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">Which crystal forms of iron have the same lattice?</p>
+<label><input type="radio" value="a">γ and α</label><label><input type="radio" value="b">δ and α</label><label><input type="radio" value="c">δ and γ</label></div>
+<div class="q" data-id="q2" data-a="a"><p class="qt">The product of the eutectic reaction in the metastable system is called</p>
+<label><input type="radio" value="a">ledeburite</label><label><input type="radio" value="b">pearlite</label><label><input type="radio" value="c">cementite</label></div>
+<div class="q" data-id="q3" data-a="c"><p class="qt">An alloy with 1.2 % C is</p>
+<label><input type="radio" value="a">hypoeutectoid steel</label><label><input type="radio" value="b">hypoeutectic cast iron</label><label><input type="radio" value="c">hypereutectoid steel</label></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">At what temperature and C content is the most carbon dissolved in austenite?</p>
+<label><input type="radio" value="a">727 °C, 0.765 %</label><label><input type="radio" value="b">1147 °C, 2.14 %</label><label><input type="radio" value="c">1147 °C, 4.3 %</label></div>
+<div class="q" data-id="q5" data-a="a"><p class="qt">Which reaction happens in steel with 0.05 % C at 1499 °C?</p>
+<label><input type="radio" value="a">none, the alloy solidifies as δ-ferrite</label><label><input type="radio" value="b">peritectic</label><label><input type="radio" value="c">eutectic</label>
+<p class="why">The peritectic segment starts only at 0.10 % C.</p></div>
+<div class="q" data-id="q6" data-a="c"><p class="qt">What distinguishes the stable and the metastable Fe-C system?</p>
+<label><input type="radio" value="a">the crystal forms of iron</label><label><input type="radio" value="b">the amount of carbon</label><label><input type="radio" value="c">the form of carbon above the solubility limit: graphite or cementite</label></div>
+</div>
+
+<h3>Examples</h3>
+<details><summary>Check from atomic masses that Fe₃C contains about 6.69 % C</summary><div><p>\(\frac{12.01}{3\cdot55.85+12.01}=\frac{12.01}{179.56}\)</p><p class="res">6.69 %</p></div></details>
+<details><summary>Which phases does an alloy with 3 % C have at 1200, 900 and 20 °C?</summary><div><p>Read the regions in the diagram.</p><p class="res">1200 °C melt and austenite, 900 °C austenite and cementite, 20 °C ferrite and cementite.</p></div></details>
+<details><summary>How many degrees of freedom does an alloy with 0.765 % C have at 800 °C and at 727 °C during the transformation?</summary><div><p>800 °C: one phase, \(v=2+1-1=2\). 727 °C: three phases, \(v=2+1-3=0\).</p><p class="res">2 and 0</p></div></details>
+<details><summary>At 0.3 % C: which phase is used up completely in the peritectic reaction?</summary><div><p>0.3 lies between P (0.16) and the melt (0.51).</p><p class="res">δ-ferrite. Austenite and melt remain.</p></div></details>
+<details><summary>Classify: car body sheet (0.02 % C), rail (0.7 % C), mill ball (up to 5 % C)</summary><div><p>The limits are 0.765 and about 2 % C.</p><p class="res">The sheet and the rail are hypoeutectoid steels, the ball is cast iron.</p></div></details>

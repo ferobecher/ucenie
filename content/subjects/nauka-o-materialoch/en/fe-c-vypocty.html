@@ -1,0 +1,70 @@
+<div class="chips"><span>Course text: chapter 14</span><span>A frequent test problem</span><span>Needs: lever rule, Fe-C structures</span></div>
+
+<h3>Overview</h3>
+<p>Calculations in the Fe-C system are the lever rule with fixed numbers. The key question is whether they ask about <b>phases</b> (ferrite, cementite) or about <b>structural constituents</b> (pearlite, ledeburite, the kinds of cementite). That decides the ends of the lever.</p>
+
+<h3>Intuition</h3>
+<div class="idea">
+<p><b>Trick for structure:</b> go back to just <b>above</b> the reaction temperature. What will be pearlite is austenite with 0.765 % C just above 727 °C. What will be ledeburite is melt with 4.3 % C just above 1147 °C.</p>
+<p class="warn"><b>Where the analogy breaks:</b> for cast irons one calculation is not enough, the reactions follow each other and each changes only its own part of the alloy.</p>
+</div>
+
+<h3>Theory</h3>
+<div class="df"><b>Phase composition below 727 °C</b> for any content \(c\) % C (we take the solubility in ferrite as 0.02 %): \[w_{\mathrm{Fe_3C}}=\frac{c-0.02}{6.687-0.02},\qquad w_\alpha=\frac{6.687-c}{6.687-0.02}\]</div>
+<div class="df"><b>Hypoeutectoid steel, structure:</b> \[w_P=\frac{c-0.02}{0.765-0.02},\qquad w_\alpha=\frac{0.765-c}{0.765-0.02}\]</div>
+<div class="df"><b>Hypereutectoid steel, structure:</b> \[w_{II}=\frac{c-0.765}{6.687-0.765},\qquad w_P=\frac{6.687-c}{6.687-0.765}\]</div>
+<div class="df"><b>Hypoeutectic white cast iron:</b> ledeburite \(w_L=\frac{c-2.14}{4.3-2.14}\), the rest is proeutectic austenite with 2.14 % C. By 727 °C it splits into secondary cementite, \(\frac{2.14-0.765}{6.687-0.765}=23.2\ \%\), and austenite that will become pearlite, \(76.8\ \%\).</div>
+<div class="df"><b>Hypereutectic white cast iron:</b> primary cementite \(w_I=\frac{c-4.3}{6.687-4.3}\), the rest is ledeburite.</div>
+<figure class="phase" data-d="fe-c" data-c="3" data-t="700" data-parts><figcaption>Checking your results: set the composition and read the fractions of constituents in the structural description.</figcaption></figure>
+<div class="thm"><h4>Procedure</h4><ul>
+<li>Write down the composition and classify it (steel or cast iron, hypo- or hyper-).</li>
+<li>Decide: phases or structure? At what temperature?</li>
+<li>Draw a lever with three numbers. The numerator is the arm from the other end.</li>
+<li>Calculate both parts and check that they add up to 100 %.</li>
+<li>Sanity check: at 0.4 % C pearlite should be around one half.</li>
+</ul></div>
+
+<h3>Worked example</h3>
+<div class="ex"><h4>Composition of ledeburite just below 1147 °C (example from the course text)</h4>
+<ol><li>Alloy 4.3 % C, phases austenite (2.14 %) and cementite (6.687 %).</li>
+<li>\(w_\gamma=\frac{6.687-4.3}{6.687-2.14}=\frac{2.387}{4.547}=0.525\).</li>
+<li class="res">About 52 % austenite and 48 % cementite</li></ol></div>
+<div class="ex"><h4>Composition of pearlite just below 727 °C (example from the course text)</h4>
+<ol><li>Alloy 0.765 % C, phases ferrite (0.02 %) and cementite.</li>
+<li>\(w_\alpha=\frac{6.687-0.765}{6.687-0.02}=\frac{5.922}{6.667}=0.888\).</li>
+<li class="res">About 89 % ferrite and 11 % cementite</li></ol></div>
+<div class="ex"><h4>Steel with 0.4 % C: phases and structure</h4>
+<ol><li>Phases: \(w_{\mathrm{Fe_3C}}=\frac{0.38}{6.667}=5.7\ \%\), ferrite 94.3 %.</li>
+<li>Structure: \(w_P=\frac{0.38}{0.745}=51.0\ \%\), proeutectoid ferrite 49.0 %.</li>
+<li>Check: ferrite in pearlite \(0.510\cdot88.8=45.3\ \%\) and \(45.3+49.0=94.3\ \%\).</li>
+<li class="res">94.3 % ferrite and 5.7 % cementite, in the structure 49 % ferrite and 51 % pearlite</li></ol></div>
+<div class="ex"><h4>White cast iron with 3 % C</h4>
+<ol><li>Just above 1147 °C: \(w_L=\frac{3-2.14}{2.16}=39.8\ \%\) melt, which will become ledeburite. Austenite makes up 60.2 %.</li>
+<li>Secondary cementite precipitates from austenite: \(0.602\cdot0.232=14.0\ \%\).</li>
+<li>The rest of the austenite turns into pearlite: \(60.2-14.0=46.2\ \%\).</li>
+<li class="res">39.8 % transformed ledeburite, 46.2 % pearlite, 14.0 % secondary cementite</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">The fraction of pearlite in steel with 0.2 % C is about</p>
+<label><input type="radio" value="a">3 %</label><label><input type="radio" value="b">24 %</label><label><input type="radio" value="c">76 %</label>
+<p class="why">\(\frac{0.18}{0.745}\).</p></div>
+<div class="q" data-id="q2" data-a="a"><p class="qt">Which ends of the lever do you use for secondary cementite in steel with 1.2 % C?</p>
+<label><input type="radio" value="a">0.765 and 6.687</label><label><input type="radio" value="b">0.02 and 6.687</label><label><input type="radio" value="c">2.14 and 4.3</label></div>
+<div class="q" data-id="q3" data-a="c"><p class="qt">In cast iron with 5 % C the fraction of primary cementite is</p>
+<label><input type="radio" value="a">70.7 %</label><label><input type="radio" value="b">74.7 %</label><label><input type="radio" value="c">29.3 %</label>
+<p class="why">\(\frac{0.7}{2.387}\). Total cementite below 727 °C is 74.7 %.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">In the structure of a steel you see 80 % pearlite and 20 % ferrite (by mass). The carbon content is about</p>
+<label><input type="radio" value="a">0.80 %</label><label><input type="radio" value="b">0.62 %</label><label><input type="radio" value="c">0.15 %</label>
+<p class="why">\(0.8\cdot0.765+0.2\cdot0.02=0.616\).</p></div>
+<div class="q" data-id="q5" data-a="a"><p class="qt">How much austenite is in steel with 0.4 % C just above 727 °C?</p>
+<label><input type="radio" value="a">51 %, as much as pearlite later</label><label><input type="radio" value="b">100 %</label><label><input type="radio" value="c">5.7 %</label></div>
+</div>
+
+<h3>Examples</h3>
+<details><summary>Steel with 1.2 % C: structure and phases</summary><div><p>\(w_{II}=\frac{0.435}{5.922}=7.3\ \%\), pearlite 92.7 %. Phases: \(w_{\mathrm{Fe_3C}}=\frac{1.18}{6.667}=17.7\ \%\).</p><p class="res">7.3 % secondary cementite and 92.7 % pearlite. Phases 82.3 % ferrite and 17.7 % cementite.</p></div></details>
+<details><summary>Steel with 0.3 % C just above and just below 1499 °C</summary><div><p>Above: δ (0.10) and melt (0.51): \(w_\delta=\frac{0.21}{0.41}=51.2\ \%\). Below: austenite (0.16) and melt (0.51): \(w_\gamma=\frac{0.21}{0.35}=60\ \%\).</p><p class="res">51.2 % δ and 48.8 % melt, then 60 % austenite and 40 % melt</p></div></details>
+<details><summary>How much tertiary cementite can form at most in steel with 0.02 % C?</summary><div><p>At room temperature the solubility in ferrite is almost zero: \(\frac{0.02}{6.687}\).</p><p class="res">0.3 %</p></div></details>
+<details><summary>How much cementite in total is in cast iron with 3 % C below 727 °C? Check it from the structure.</summary><div><p>Directly \(\frac{2.98}{6.667}=44.7\ \%\). From the structure: secondary 14.0 + in pearlite \(46.2\cdot0.112=5.2\) + in transformed ledeburite \(39.8\cdot\frac{4.28}{6.667}=25.6\).</p><p class="res">44.7 % and 44.8 %, the difference comes from rounding.</p></div></details>
+<details><summary>In 1 t of steel with 0.765 % C, how many kg of carbon are in ferrite and how many in cementite?</summary><div><p>Ferrite \(888\cdot0.0002=0.18\) kg, cementite \(112\cdot0.06687=7.5\) kg.</p><p class="res">About 0.18 kg and 7.5 kg, together 7.65 kg after rounding.</p></div></details>
+<details><summary>What C content does a hypoeutectic cast iron with equal amounts of ledeburite and proeutectic austenite just below 1147 °C have?</summary><div><p>The alloy is in the middle of the lever: \(\frac{2.14+4.3}2\).</p><p class="res">3.22 % C</p></div></details>

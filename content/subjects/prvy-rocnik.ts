@@ -6,27 +6,6 @@ import { ch, credit, exam, type SubjectContent } from "./helpers";
  * Keď predmet narastie, presuň ho do vlastného priečinka ako linearna-algebra.
  */
 export const firstYear: Record<string, SubjectContent> = {
-  "nauka-o-materialoch": {
-    about: "Prečo majú materiály také vlastnosti, aké majú: kryštály, fázové diagramy, sústava železo-uhlík a hlavné skupiny materiálov.",
-    weekly: true,
-    chapters: [
-      ch("uvod", "Úvod do štúdia materiálov", "druhy materiálov; metódy štúdia štruktúry; základy metalografie"),
-      ch("mechanicke-vlastnosti", "Úžitkové a mechanické vlastnosti", "ťahová skúška; skúšky tvrdosti; Charpyho skúška rázom v ohybe"),
-      ch("krystalografia", "Kryštalografia, poruchy a difúzia", "kryštálové mriežky; roviny a smery; poruchy stavby; základy difúzie"),
-      ch("termodynamika", "Termodynamika a tuhnutie", "sústava, zložka, fáza; Gibbsov zákon fáz; homogénna a heterogénna nukleácia; kritická veľkosť zárodku"),
-      ch("binarne-diagramy", "Binárne diagramy: neobmedzená rozpustnosť", "likvidus a solidus; pákové pravidlo; krivky chladnutia"),
-      ch("eutektikum-peritektikum", "Eutektická a peritektická reakcia", "eutektická reakcia; peritektická reakcia; obmedzená rozpustnosť"),
-      ch("premeny-v-pevnom-stave", "Eutektoidná reakcia a zložitejšie diagramy", "eutektoidná a peritektoidná reakcia; intermediárne fázy; čítanie zložitých diagramov"),
-      ch("fe-c-diagram", "Metastabilný diagram Fe-C", "dôležité body a teploty; základné reakcie; fázový a štruktúrny opis"),
-      ch("fe-c-struktury", "Štruktúry v sústave Fe-C", "ferit, austenit, cementit; perlit a ledeburit; podeutektoidné a nadeutektoidné ocele"),
-      ch("fe-c-vypocty", "Výpočty v sústave Fe-C", "fázové zloženie; štruktúrne zloženie; pákové pravidlo v praxi"),
-      ch("liatiny-premeny", "Stabilná sústava Fe-C a premeny austenitu", "grafitické liatiny; perlit a ferit; bainit; martenzit"),
-      ch("kovy-keramika", "Kovy a keramika", "ocele a liatiny; zliatiny Al, Cu a Ni; pórovitá a technická keramika"),
-      ch("polymery-kompozity", "Polyméry a kompozity", "termoplasty, reaktoplasty, elastoméry; delenie podľa výstuže; delenie podľa matrice"),
-    ],
-    assessments: [credit(30), exam(70)],
-    min: { zápočet: 15, skúška: 36 },
-  },
   "uvod-do-programovania": {
     about: "Základy programovania v Pythone a MATLABe, od prvého skriptu po grafy a jednoduché používateľské rozhranie.",
     chapters: [

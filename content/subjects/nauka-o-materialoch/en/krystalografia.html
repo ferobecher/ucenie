@@ -1,0 +1,101 @@
+<div class="chips"><span>Course text: chapters 2, 3 and 4</span><span>Program 2: crystallography</span><span>Used in: Fe-C, diffusion, austenite transformations</span></div>
+
+<h3>Overview</h3>
+<p>Metals and most ceramics are crystals: atoms vibrate around regularly repeated <b>lattice points</b>. Two lattices matter most in this course, <b>body-centred cubic</b> (bcc) and <b>face-centred cubic</b> (fcc). The difference between them explains why austenite dissolves a hundred times more carbon than ferrite and why steels can be hardened. Real crystals have defects, which make diffusion and forming possible.</p>
+
+<h3>Intuition</h3>
+<div class="idea">
+<p><b>In programming terms:</b> the unit cell is a tile and the crystal is a three-dimensional loop that lays it side by side. Describe a few atoms and you get the whole crystal.</p>
+<p><b>A dislocation</b> is like a ruck in a carpet. Moving the whole carpet at once is hard, pushing the ruck from one side to the other is easy.</p>
+<p class="warn"><b>Where the analogy breaks:</b> a dislocation cannot be smoothed out by hand, and a metal contains a huge number of them that get in each other's way.</p>
+</div>
+
+<h3>Theory: lattices</h3>
+<div class="df"><b>The unit cell</b> is the basic building unit of a lattice. Repeating it gives the crystal, and its symmetry must match the symmetry of the crystal. A primitive cell has atoms only at its corners, centred cells have them elsewhere too.</div>
+<div class="df"><b>An amorphous substance</b> (glass, many polymers) has no regular long-range order.</div>
+<p>There are 7 crystal systems and 14 Bravais lattices. The cubic system has a primitive, a body-centred and a face-centred cell; the triclinic, hexagonal and rhombohedral systems have only a primitive one.</p>
+<figure class="drawing" data-n="mriezky"><figcaption>Types of centring shown on a cube. A base-centred cell does not occur in the cubic system, it would break its symmetry.</figcaption></figure>
+<div class="scroll"><table>
+<tr><th></th><th>bcc</th><th>fcc</th></tr>
+<tr><td>atoms per cell</td><td>\(8\cdot\frac18+1=2\)</td><td>\(8\cdot\frac18+6\cdot\frac12=4\)</td></tr>
+<tr><td>coordination number</td><td>8</td><td>12</td></tr>
+<tr><td>atoms touch</td><td>along the body diagonal, \(a\sqrt3=4R\)</td><td>along the face diagonal, \(a\sqrt2=4R\)</td></tr>
+<tr><td>packing factor</td><td>\(\frac{\pi\sqrt3}8=0.68\)</td><td>\(\frac{\pi\sqrt2}6=0.74\)</td></tr>
+<tr><td>diffusion</td><td>easier</td><td>harder</td></tr>
+<tr><td>solubility of small atoms</td><td>very small, the holes are small</td><td>larger, the octahedral holes are big</td></tr>
+<tr><td>examples</td><td>Fe α, Fe δ, Cr, W</td><td>Fe γ, Al, Cu, Ni</td></tr>
+</table></div>
+<figure class="drawing" data-n="dotyk"><figcaption>Where the atoms touch. The green diagonal has length \(4R\).</figcaption></figure>
+<div class="df"><b>Holes.</b> An octahedral hole is surrounded by 6 atoms, a tetrahedral one by 4. Without stretching the lattice, an octahedral hole fits a sphere of radius \(0.155R\) in bcc and \(0.414R\) in fcc.</div>
+<div class="df"><b>A single crystal</b> is one crystal, <b>a polycrystal</b> consists of many small crystals, <b>grains</b>. Grains in metals are usually tens of µm in size.</div>
+<div class="df"><b>Solid solution.</b> In a <b>substitutional</b> one, atoms of the admixture replace atoms of the base element, and solubility may even be unlimited. In an <b>interstitial</b> one, small atoms (H, C, N) sit in the holes, and solubility is always limited.</div>
+<figure class="drawing" data-n="roztoky"><figcaption>Two kinds of solid solutions.</figcaption></figure>
+
+<h3>Theory: planes and directions</h3>
+<div class="df"><b>The direction \([uvw]\)</b> is the vector from the origin to the point \((u,v,w)\) in multiples of the edges, reduced to the smallest integers. <b>The plane \((hkl)\)</b> has Miller indices: intercepts on the axes, their reciprocals, smallest integers. A parallel axis has intercept \(\infty\) and index 0. A negative index is written with a bar above.</div>
+<figure class="cell" data-h="1,1,0" data-u="1,1,1"><figcaption>Change the plane and the direction; the calculations hold for a cubic lattice. A plane that would pass through the origin is drawn shifted into the cell.</figcaption></figure>
+<div class="thm"><h4>Formulas for a cubic lattice</h4><ul>
+<li>The direction \([hkl]\) is perpendicular to the plane \((hkl)\).</li>
+<li>Angle between two directions: \(\cos\varphi=\dfrac{u_1u_2+v_1v_2+w_1w_2}{\sqrt{u_1^2+v_1^2+w_1^2}\,\sqrt{u_2^2+v_2^2+w_2^2}}\). For two planes use their indices.</li>
+<li>A direction lies in a plane if \(hu+kv+lw=0\).</li>
+<li>Distance between neighbouring planes: \(d_{hkl}=\dfrac a{\sqrt{h^2+k^2+l^2}}\).</li>
+<li>Most densely packed: in bcc the planes \(\{110\}\) and directions \(\langle111\rangle\), in fcc the planes \(\{111\}\) and directions \(\langle110\rangle\). That is where slip happens.</li>
+</ul></div>
+
+<h3>Theory: lattice defects</h3>
+<div class="df"><b>Point:</b> a vacancy is an empty lattice point, an interstitial is an atom in a position between lattice points (a hole). These are <b>equilibrium</b> defects. Fraction of vacancies \(n=e^{-E_V/kT}\), \(k=1.38\cdot10^{-23}\ \mathrm{J\cdot K^{-1}}\). Just below the solidification temperature it is about \(10^{-4}\). An interstitial needs several times more energy to form, so there are far fewer of them.</div>
+<figure class="drawing" data-n="bodove-poruchy"><figcaption>Point defects.</figcaption></figure>
+<div class="df"><b>Line:</b> dislocations. An <b>edge</b> dislocation is the edge of an inserted half-plane of atoms, around a <b>screw</b> dislocation the atoms form a helix, and real ones are mostly <b>mixed</b>. They are <b>non-equilibrium</b> defects, their equilibrium concentration would be zero. They make plastic deformation possible, so in metals they are rather useful.</div>
+<figure class="drawing" data-n="dislokacie"><figcaption>Edge and screw dislocation.</figcaption></figure>
+<figure class="drawing" data-n="sklz"><figcaption>Plastic deformation by motion of an edge dislocation: only one row of bonds moves at a time.</figcaption></figure>
+<div class="df"><b>Planar:</b> mainly grain boundaries. They are non-equilibrium defects, they slow dislocations and speed up diffusion. A finer grain means better mechanical properties. <b>Volume:</b> pores and foreign particles.</div>
+
+<h3>Theory: diffusion</h3>
+<div class="df"><b>Diffusion</b> in a solid is the motion of atoms through the lattice, usually from a place with a higher concentration to a place with a lower one.</div>
+<figure class="drawing" data-n="difuzia"><figcaption>The first three mechanisms are for substitutional atoms, the last one for small interstitial atoms.</figcaption></figure>
+<div class="thm"><h4>Sentences to remember</h4><ul>
+<li><b>Vacancy</b> diffusion needs the least energy, but it is limited by the number of vacancies. According to the course text, cyclic exchange may occur more often; direct exchange needs the most energy.</li>
+<li><b>Interstitial</b> diffusion is the easiest: the atoms are small and there are plenty of free holes.</li>
+<li>The rate grows exponentially with temperature: \(D=D_0\,e^{-Q/RT}\) [m²·s⁻¹], \(R=8.314\ \mathrm{J\cdot mol^{-1}\cdot K^{-1}}\), temperature in kelvins.</li>
+<li>At the same temperature diffusion is faster in bcc than in fcc, because bcc is less densely packed.</li>
+</ul></div>
+
+<h3>Worked example</h3>
+<div class="ex"><h4>Packing factor of bcc</h4>
+<ol><li>Two atoms per cell, volume \(2\cdot\frac43\pi R^3\).</li>
+<li>From contact along the body diagonal \(R=\frac{a\sqrt3}4\).</li>
+<li>\(\frac{\frac83\pi\left(\frac{a\sqrt3}4\right)^3}{a^3}=\frac83\pi\cdot\frac{3\sqrt3}{64}=\frac{\pi\sqrt3}8\).</li>
+<li class="res">\(0.68\), that is 68 % of the volume.</li></ol></div>
+<div class="ex"><h4>Radius of the octahedral hole in fcc and bcc (problem from the course text)</h4>
+<ol><li>fcc: the hole is in the middle of an edge, along the edge \(2R+2r=a\) and \(a=\frac{4R}{\sqrt2}=2\sqrt2R\).</li>
+<li>\(r=\sqrt2R-R=0.414R\).</li>
+<li>bcc: the hole is in the middle of a face, the nearest atom is in the centre of the cell at a distance \(\frac a2\). So \(R+r=\frac a2\) and \(a=\frac{4R}{\sqrt3}\).</li>
+<li class="res">fcc \(r=0.414R\), bcc \(r=\frac{2R}{\sqrt3}-R=0.155R\). That is why austenite dissolves up to 2.14 % C and ferrite only 0.02 %.</li></ol></div>
+<div class="ex"><h4>Angle between the directions \([110]\) and \([111]\)</h4>
+<ol><li>Dot product \(1+1+0=2\), lengths \(\sqrt2\) and \(\sqrt3\).</li>
+<li class="res">\(\cos\varphi=\frac2{\sqrt6}\), \(\varphi=35.3°\)</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="c"><p class="qt">The coordination number of the fcc lattice is</p>
+<label><input type="radio" value="a">6</label><label><input type="radio" value="b">8</label><label><input type="radio" value="c">12</label></div>
+<div class="q" data-id="q2" data-a="b"><p class="qt">A plane cuts the axes at \(x=a\), \(y=2a\) and is parallel to the axis \(z\). Its indices are</p>
+<label><input type="radio" value="a">\((120)\)</label><label><input type="radio" value="b">\((210)\)</label><label><input type="radio" value="c">\((12\infty)\)</label>
+<p class="why">Reciprocals \(1,\frac12,0\), multiplied by two.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Which defect is an equilibrium one?</p>
+<label><input type="radio" value="a">a vacancy</label><label><input type="radio" value="b">a dislocation</label><label><input type="radio" value="c">a grain boundary</label></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Why does austenite dissolve more carbon than ferrite although fcc is denser?</p>
+<label><input type="radio" value="a">It has more holes and more vacancies.</label><label><input type="radio" value="b">It has less free space, but the individual octahedral holes are bigger.</label><label><input type="radio" value="c">Carbon replaces iron in it.</label></div>
+<div class="q" data-id="q5" data-a="a"><p class="qt">Plastic deformation of metals is made possible mainly by</p>
+<label><input type="radio" value="a">motion of dislocations</label><label><input type="radio" value="b">motion of vacancies</label><label><input type="radio" value="c">grain growth</label></div>
+<div class="q" data-id="q6" data-a="c"><p class="qt">What diffuses most easily in iron?</p>
+<label><input type="radio" value="a">nickel</label><label><input type="radio" value="b">iron itself</label><label><input type="radio" value="c">hydrogen</label></div>
+</div>
+
+<h3>Examples</h3>
+<details><summary>Density of α iron: \(a=0.2866\) nm, \(M=55.85\) g·mol⁻¹</summary><div><p>Two atoms per cell: \(\rho=\frac{2\cdot55.85}{6.022\cdot10^{23}\cdot\left(2.866\cdot10^{-8}\right)^3}\).</p><p class="res">\(7.88\ \mathrm{g\cdot cm^{-3}}\), tables give 7.874.</p></div></details>
+<details><summary>Atomic radius of copper (fcc, \(a=0.3615\) nm)</summary><div><p>\(R=\frac{a\sqrt2}4\)</p><p class="res">\(0.128\) nm</p></div></details>
+<details><summary>Fraction of vacancies for \(E_V=0.9\) eV at 300 K and 1350 K (1 eV = 1.602·10⁻¹⁹ J)</summary><div><p>\(n=e^{-E_V/kT}\), exponents \(-34.8\) and \(-7.74\).</p><p class="res">About \(8\cdot10^{-16}\) and \(4\cdot10^{-4}\). Close to solidification about one lattice point in 2300 is empty.</p></div></details>
+<details><summary>Angle between the planes \((111)\) and \((11\bar1)\)</summary><div><p>\(\cos\varphi=\frac{1+1-1}{\sqrt3\sqrt3}=\frac13\)</p><p class="res">\(70.5°\)</p></div></details>
+<details><summary>Does the direction \([1\bar10]\) lie in the plane \((111)\)?</summary><div><p>\(1\cdot1+1\cdot(-1)+1\cdot0=0\)</p><p class="res">Yes. In fcc this is the densest direction in the densest plane, that is a slip system.</p></div></details>
+<details><summary>Diffusion of carbon at 900 °C: ferrite \(D_0=6.2\cdot10^{-7}\), \(Q=80\) kJ·mol⁻¹, austenite \(D_0=2.3\cdot10^{-5}\), \(Q=148\) kJ·mol⁻¹</summary><div><p>\(T=1173\) K. Ferrite \(6.2\cdot10^{-7}\cdot e^{-8.20}=1.7\cdot10^{-10}\), austenite \(2.3\cdot10^{-5}\cdot e^{-15.18}=5.9\cdot10^{-12}\ \mathrm{m^2\cdot s^{-1}}\).</p><p class="res">In ferrite it is about 29 times faster.</p></div></details>

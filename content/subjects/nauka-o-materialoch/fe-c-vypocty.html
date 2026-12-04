@@ -1,0 +1,70 @@
+<div class="chips"><span>Opora: kapitola 14</span><span>Častá písomková úloha</span><span>Predpoklad: pákové pravidlo, štruktúry Fe-C</span></div>
+
+<h3>Prehľad</h3>
+<p>Výpočty v sústave Fe-C sú pákové pravidlo s pevnými číslami. Rozhodujúca je otázka: pýtajú sa na <b>fázy</b> (ferit, cementit), alebo na <b>štruktúrne zložky</b> (perlit, ledeburit, druhy cementitu)? Podľa toho vyberieš konce páky.</p>
+
+<h3>Intuícia</h3>
+<div class="idea">
+<p><b>Trik na štruktúru:</b> vráť sa tesne <b>nad</b> teplotu reakcie. Čo bude perlit, je tesne nad 727 °C austenit s 0,765 % C. Čo bude ledeburit, je tesne nad 1147 °C tavenina so 4,3 % C.</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> pri liatinách jeden výpočet nestačí, reakcie idú za sebou a každá mení len svoju časť zliatiny.</p>
+</div>
+
+<h3>Teória</h3>
+<div class="df"><b>Fázové zloženie pod 727 °C</b> pre ľubovoľný obsah \(c\) % C (rozpustnosť vo ferite berieme 0,02 %): \[w_{\mathrm{Fe_3C}}=\frac{c-0{,}02}{6{,}687-0{,}02},\qquad w_\alpha=\frac{6{,}687-c}{6{,}687-0{,}02}\]</div>
+<div class="df"><b>Podeutektoidná oceľ, štruktúra:</b> \[w_P=\frac{c-0{,}02}{0{,}765-0{,}02},\qquad w_\alpha=\frac{0{,}765-c}{0{,}765-0{,}02}\]</div>
+<div class="df"><b>Nadeutektoidná oceľ, štruktúra:</b> \[w_{II}=\frac{c-0{,}765}{6{,}687-0{,}765},\qquad w_P=\frac{6{,}687-c}{6{,}687-0{,}765}\]</div>
+<div class="df"><b>Podeutektická biela liatina:</b> ledeburit \(w_L=\frac{c-2{,}14}{4{,}3-2{,}14}\), zvyšok je proeutektický austenit s 2,14 % C. Ten sa do 727 °C rozdelí na sekundárny cementit, \(\frac{2{,}14-0{,}765}{6{,}687-0{,}765}=23{,}2\ \%\), a austenit, z ktorého bude perlit, \(76{,}8\ \%\).</div>
+<div class="df"><b>Nadeutektická biela liatina:</b> primárny cementit \(w_I=\frac{c-4{,}3}{6{,}687-4{,}3}\), zvyšok je ledeburit.</div>
+<figure class="phase" data-d="fe-c" data-c="3" data-t="700" data-parts><figcaption>Kontrola výpočtov: nastav zloženie, v štruktúrnom opise prečítaš podiely zložiek.</figcaption></figure>
+<div class="thm"><h4>Postup</h4><ul>
+<li>Zapíš zloženie a zaraď ho (oceľ alebo liatina, pod- alebo nad-).</li>
+<li>Rozhodni: fázy, alebo štruktúra? Pri ktorej teplote?</li>
+<li>Nakresli páku s tromi číslami. V čitateli je rameno od druhého konca.</li>
+<li>Spočítaj obe časti a skontroluj súčet 100 %.</li>
+<li>Kontrola rozumom: pri 0,4 % C má byť perlitu okolo polovice.</li>
+</ul></div>
+
+<h3>Riešený príklad</h3>
+<div class="ex"><h4>Zloženie ledeburitu tesne pod 1147 °C (príklad z opory)</h4>
+<ol><li>Zliatina 4,3 % C, fázy austenit (2,14 %) a cementit (6,687 %).</li>
+<li>\(w_\gamma=\frac{6{,}687-4{,}3}{6{,}687-2{,}14}=\frac{2{,}387}{4{,}547}=0{,}525\).</li>
+<li class="res">Asi 52 % austenitu a 48 % cementitu</li></ol></div>
+<div class="ex"><h4>Zloženie perlitu tesne pod 727 °C (príklad z opory)</h4>
+<ol><li>Zliatina 0,765 % C, fázy ferit (0,02 %) a cementit.</li>
+<li>\(w_\alpha=\frac{6{,}687-0{,}765}{6{,}687-0{,}02}=\frac{5{,}922}{6{,}667}=0{,}888\).</li>
+<li class="res">Asi 89 % feritu a 11 % cementitu</li></ol></div>
+<div class="ex"><h4>Oceľ s 0,4 % C: fázy aj štruktúra</h4>
+<ol><li>Fázy: \(w_{\mathrm{Fe_3C}}=\frac{0{,}38}{6{,}667}=5{,}7\ \%\), feritu 94,3 %.</li>
+<li>Štruktúra: \(w_P=\frac{0{,}38}{0{,}745}=51{,}0\ \%\), proeutektoidného feritu 49,0 %.</li>
+<li>Kontrola: ferit v perlite \(0{,}510\cdot88{,}8=45{,}3\ \%\) a \(45{,}3+49{,}0=94{,}3\ \%\).</li>
+<li class="res">94,3 % feritu a 5,7 % cementitu, v štruktúre 49 % feritu a 51 % perlitu</li></ol></div>
+<div class="ex"><h4>Biela liatina s 3 % C</h4>
+<ol><li>Tesne nad 1147 °C: \(w_L=\frac{3-2{,}14}{2{,}16}=39{,}8\ \%\) taveniny, z nej bude ledeburit. Austenitu je 60,2 %.</li>
+<li>Z austenitu sa vylúči sekundárny cementit: \(0{,}602\cdot0{,}232=14{,}0\ \%\).</li>
+<li>Zvyšok austenitu sa zmení na perlit: \(60{,}2-14{,}0=46{,}2\ \%\).</li>
+<li class="res">39,8 % transformovaného ledeburitu, 46,2 % perlitu, 14,0 % sekundárneho cementitu</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">Podiel perlitu v oceli s 0,2 % C je asi</p>
+<label><input type="radio" value="a">3 %</label><label><input type="radio" value="b">24 %</label><label><input type="radio" value="c">76 %</label>
+<p class="why">\(\frac{0{,}18}{0{,}745}\).</p></div>
+<div class="q" data-id="q2" data-a="a"><p class="qt">Ktoré konce páky použiješ pre obsah sekundárneho cementitu v oceli s 1,2 % C?</p>
+<label><input type="radio" value="a">0,765 a 6,687</label><label><input type="radio" value="b">0,02 a 6,687</label><label><input type="radio" value="c">2,14 a 4,3</label></div>
+<div class="q" data-id="q3" data-a="c"><p class="qt">V liatine s 5 % C je primárneho cementitu</p>
+<label><input type="radio" value="a">70,7 %</label><label><input type="radio" value="b">74,7 %</label><label><input type="radio" value="c">29,3 %</label>
+<p class="why">\(\frac{0{,}7}{2{,}387}\). Všetkého cementitu je pod 727 °C 74,7 %.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">V štruktúre ocele vidíš 80 % perlitu a 20 % feritu (hmotnostne). Obsah uhlíka je asi</p>
+<label><input type="radio" value="a">0,80 %</label><label><input type="radio" value="b">0,62 %</label><label><input type="radio" value="c">0,15 %</label>
+<p class="why">\(0{,}8\cdot0{,}765+0{,}2\cdot0{,}02=0{,}616\).</p></div>
+<div class="q" data-id="q5" data-a="a"><p class="qt">Koľko austenitu je v oceli s 0,4 % C tesne nad 727 °C?</p>
+<label><input type="radio" value="a">51 %, toľko ako neskôr perlitu</label><label><input type="radio" value="b">100 %</label><label><input type="radio" value="c">5,7 %</label></div>
+</div>
+
+<h3>Príklady</h3>
+<details><summary>Oceľ s 1,2 % C: štruktúra aj fázy</summary><div><p>\(w_{II}=\frac{0{,}435}{5{,}922}=7{,}3\ \%\), perlit 92,7 %. Fázy: \(w_{\mathrm{Fe_3C}}=\frac{1{,}18}{6{,}667}=17{,}7\ \%\).</p><p class="res">7,3 % sekundárneho cementitu a 92,7 % perlitu. Fázy 82,3 % feritu a 17,7 % cementitu.</p></div></details>
+<details><summary>Oceľ s 0,3 % C tesne nad a tesne pod 1499 °C</summary><div><p>Nad: δ (0,10) a tavenina (0,51): \(w_\delta=\frac{0{,}21}{0{,}41}=51{,}2\ \%\). Pod: austenit (0,16) a tavenina (0,51): \(w_\gamma=\frac{0{,}21}{0{,}35}=60\ \%\).</p><p class="res">51,2 % δ a 48,8 % taveniny, potom 60 % austenitu a 40 % taveniny</p></div></details>
+<details><summary>Koľko terciárneho cementitu môže najviac vzniknúť v oceli s 0,02 % C?</summary><div><p>Pri izbovej teplote je rozpustnosť vo ferite skoro nulová: \(\frac{0{,}02}{6{,}687}\).</p><p class="res">0,3 %</p></div></details>
+<details><summary>Koľko všetkého cementitu je v liatine s 3 % C pod 727 °C? Over zo štruktúry.</summary><div><p>Priamo \(\frac{2{,}98}{6{,}667}=44{,}7\ \%\). Zo štruktúry: sekundárny 14,0 + v perlite \(46{,}2\cdot0{,}112=5{,}2\) + v transformovanom ledeburite \(39{,}8\cdot\frac{4{,}28}{6{,}667}=25{,}6\).</p><p class="res">44,7 % a 44,8 %, rozdiel je zo zaokrúhľovania.</p></div></details>
+<details><summary>Z 1 t ocele s 0,765 % C: koľko kg uhlíka je vo ferite a koľko v cementite?</summary><div><p>Ferit \(888\cdot0{,}0002=0{,}18\) kg, cementit \(112\cdot0{,}06687=7{,}5\) kg.</p><p class="res">Asi 0,18 kg a 7,5 kg, spolu 7,65 kg po zaokrúhlení.</p></div></details>
+<details><summary>Aký obsah C má podeutektická liatina s rovnakým množstvom ledeburitu a proeutektického austenitu tesne pod 1147 °C?</summary><div><p>Zliatina je v strede páky: \(\frac{2{,}14+4{,}3}2\).</p><p class="res">3,22 % C</p></div></details>

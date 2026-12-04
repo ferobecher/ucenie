@@ -1,0 +1,73 @@
+<div class="chips"><span>Lecture 1</span><span>The course text Nauka o materiálu I does not cover this topic</span></div>
+
+<h3>Overview</h3>
+<p>Materials science looks for the link <b>composition → processing → structure → properties → use</b>. The most important link is structure: with the same chemical composition we can change it by processing, and the properties change with it. That is why most of the semester is about which phases form in a material and what they look like under the microscope.</p>
+
+<h3>Intuition</h3>
+<div class="idea">
+<p><b>In programming terms:</b> chemical composition is the interface, structure is the implementation. Steel with 0.765 % C is pearlite after slow cooling and martensite after fast cooling. Same interface, completely different behaviour.</p>
+<p class="warn"><b>Where the analogy breaks:</b> in code the interface does not change behaviour. Here composition itself affects the properties and decides which structures are possible at all.</p>
+</div>
+
+<h3>Theory</h3>
+<div class="scroll"><table>
+<tr><th>Group</th><th>Bond</th><th>Typical properties</th><th>Examples</th></tr>
+<tr><td>Metals</td><td>metallic</td><td>strong and tough, conductive, can be formed</td><td>steels, cast irons, duralumin, brass</td></tr>
+<tr><td>Ceramics</td><td>ionic, covalent</td><td>hard, heat resistant, brittle, insulating</td><td>Al₂O₃, ZrO₂, SiC, brick, porcelain</td></tr>
+<tr><td>Polymers</td><td>covalent in the chain, weak between chains</td><td>light, compliant, sensitive to temperature</td><td>PE, PVC, epoxy, rubber</td></tr>
+<tr><td>Composites</td><td>depends on the components</td><td>combine the advantages of their components, often depend on direction</td><td>fibreglass, carbon fibres in epoxy</td></tr>
+</table></div>
+<div class="df"><b>Metallic bond.</b> Cations in a shared “cloud” of valence electrons. It has no direction and atoms can move past each other, so metals are ductile and conductive.</div>
+<div class="df"><b>Covalent bond.</b> Neighbouring atoms share electrons. It is strong and directional (109.5° in diamond), so moving the atoms has to break it.</div>
+<div class="df"><b>Ionic bond.</b> One atom gives up electrons, the other takes them, and the ions attract each other. A shift by one position brings equal charges together.</div>
+<div class="df"><b>Weak bonds</b> (van der Waals, hydrogen bonds) have about ten times less energy. In structural materials they mainly hold polymer chains together.</div>
+<div class="scroll"><table>
+<tr><th>Structural level</th><th>Size</th><th>Observed with</th><th>What you see</th></tr>
+<tr><td>macrostructure</td><td>millimetres</td><td>naked eye, magnifying glass</td><td>welds, wood fibres, pores</td></tr>
+<tr><td>microstructure</td><td>tens to hundreds of µm</td><td>light microscope</td><td>grains, pearlite, graphite</td></tr>
+<tr><td>submicrostructure</td><td>tens to hundreds of nm</td><td>electron microscope</td><td>fine particles, dislocations</td></tr>
+<tr><td>atomic structure</td><td>tenths of nm</td><td>X-ray diffraction, high-resolution TEM</td><td>crystal lattice</td></tr>
+</table></div>
+<div class="df"><b>Metallography</b> studies the structure of metals on a polished and etched surface, the metallographic section.</div>
+<figure class="drawing" data-n="zrna"><figcaption>Section of a polycrystal under the microscope: grains and their boundaries. The thin lines show that the lattice has a different orientation in each grain.</figcaption></figure>
+<div class="thm"><h4>Preparing a section</h4><ul>
+<li><b>Sampling and cutting</b> with cooling, so that heat does not change the structure.</li>
+<li><b>Mounting</b> in resin, so that the sample can be held and its edges are not rounded.</li>
+<li><b>Grinding</b> under water on finer and finer papers. With each change turn the sample by 90° and grind until the old scratches disappear.</li>
+<li><b>Polishing</b> on cloth with diamond paste or suspension to a mirror finish.</li>
+<li><b>Observation without etching:</b> graphite, pores, cracks and inclusions are visible.</li>
+<li><b>Etching:</b> the reagent attacks grain boundaries and different phases to a different degree. Steel is usually etched with nital, a solution of nitric acid in ethanol.</li>
+</ul></div>
+<div class="thm"><h4>Microscopes</h4><ul>
+<li><b>Light:</b> works with reflected light and resolves about 0.2 µm. It is limited by the wavelength of light.</li>
+<li><b>Scanning electron (SEM):</b> the beam moves over the surface. It resolves a few nm and has a large depth of field, so it also suits fracture surfaces. An X-ray detector (EDX) gives the chemical composition of a spot.</li>
+<li><b>Transmission electron (TEM):</b> electrons pass through a foil about 100 nm thick. Dislocations and fine particles are visible.</li>
+<li><b>X-ray diffraction:</b> reflection angles give the lattice type, the lattice parameter and the phases present.</li>
+</ul></div>
+
+<h3>Worked example</h3>
+<div class="ex"><h4>Mean grain size by the linear intercept method</h4>
+<ol><li>On a picture with 200× magnification you draw a line 100 mm long. Its real length is \(L=\frac{100}{200}=0.5\) mm \(=500\) µm.</li>
+<li>The line crosses 20 grains, \(N=20\).</li>
+<li>Mean intercept length \(\bar l=\frac LN=\frac{500}{20}\) µm.</li>
+<li class="res">\(\bar l=25\) µm. In practice more lines in different directions are measured.</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">Why is a section etched?</p>
+<label><input type="radio" value="a">to make it smoother</label><label><input type="radio" value="b">to reveal grain boundaries and individual phases</label><label><input type="radio" value="c">to remove pores</label></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">You want to see dislocations. What do you use?</p>
+<label><input type="radio" value="a">a magnifying glass</label><label><input type="radio" value="b">light microscope</label><label><input type="radio" value="c">transmission electron microscope</label></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Which bond lets a material be ductile and a good conductor at the same time?</p>
+<label><input type="radio" value="a">metallic</label><label><input type="radio" value="b">ionic</label><label><input type="radio" value="c">covalent</label></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Two samples have the same chemical composition but different hardness. Is that possible?</p>
+<label><input type="radio" value="a">No, composition determines the properties uniquely.</label><label><input type="radio" value="b">Yes, they may have been processed differently and have a different structure.</label><label><input type="radio" value="c">Only in polymers.</label></div>
+<div class="q" data-id="q5" data-a="a"><p class="qt">Graphite in cast iron is best observed on a section that is</p>
+<label><input type="radio" value="a">polished and not etched</label><label><input type="radio" value="b">only roughly ground</label><label><input type="radio" value="c">heavily etched</label></div>
+</div>
+
+<h3>Examples</h3>
+<details><summary>Sort into groups: porcelain, brass, car tyre, fibreglass, SiC, Teflon</summary><div><p>The main component and the bond decide. A tyre is rubber filled with carbon black and reinforced with cord, so it can also be seen as a composite.</p><p class="res">Ceramics: porcelain, SiC. Metal: brass. Polymer: Teflon. Composite: fibreglass, tyre.</p></div></details>
+<details><summary>Why does an electron microscope resolve smaller details than a light microscope?</summary><div><p>Resolution is limited by the wavelength of the radiation used.</p><p class="res">Visible light has 400 to 700 nm, accelerated electrons have thousandths of a nm.</p></div></details>
+<details><summary>On a picture with 500× magnification a grain is 15 mm wide. How big is it in reality?</summary><div><p>\(d=\frac{15\ \mathrm{mm}}{500}=0.03\) mm.</p><p class="res">30 µm</p></div></details>
+<details><summary>Why is the sample turned by 90° when the grinding paper is changed?</summary><div><p>The new scratches are perpendicular to the old ones, so the old ones can be recognised.</p><p class="res">When all scratches in the old direction are gone, you know you can move to a finer paper.</p></div></details>

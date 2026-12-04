@@ -1,0 +1,90 @@
+<div class="chips"><span>Podle opory Progresivní materiály</span><span>V opoře Nauka o materiálu I toto téma není</span></div>
+
+<h3>Přehled</h3>
+<p>Polymery jsou dlouhé řetězce. V řetězci drží pevná kovalentní vazba, mezi řetězci slabé síly nebo příčné vazby. <b>Počet příčných vazeb</b> rozhodne, zda dostaneš termoplast, elastomer nebo reaktoplast. Kompozit spojuje dva materiály: <b>výztuž</b> nese zátěž, <b>matrice</b> ji drží pohromadě a přenáší sílu.</p>
+
+<h3>Intuice</h3>
+<div class="idea">
+<p><b>Špagety:</b> uvařené se po sobě kloužou (termoplast). Na pár místech slepené se dají natáhnout a vrátí se (elastomer). Úplně slepené jsou tuhý koláč (reaktoplast).</p>
+<p><b>Programátorsky:</b> jednoduchý řetězec je spojový seznam, rozvětvený strom, zesíťovaný graf s cykly.</p>
+<p><b>Kompozit</b> je skládání objektů: každá složka má jasnou úlohu a rozhoduje i rozhraní mezi nimi.</p>
+<p class="warn"><b>Kde analogie selhává:</b> řetězce se tepelně hýbou. Při nízké teplotě zamrznou a i pryž je křehká jako sklo.</p>
+</div>
+
+<h3>Teorie: polymery</h3>
+<figure class="drawing" data-n="retazce"><figcaption>Druhy řetězců. Červené jsou příčné kovalentní vazby.</figcaption></figure>
+<div class="scroll"><table>
+<tr><th></th><th>Termoplasty</th><th>Elastomery</th><th>Reaktoplasty</th></tr>
+<tr><td>řetězce</td><td>jednoduché, rozvětvené</td><td>slabě zesíťované, asi 0,5 až 2 % míst</td><td>hustě zesíťované</td></tr>
+<tr><td>stavba</td><td>amorfní nebo částečně krystalické</td><td>převážně amorfní</td><td>jen amorfní</td></tr>
+<tr><td>po zahřátí</td><td>měknou, dají se znovu tvarovat</td><td>netečou</td><td>neměknou, nakonec se rozloží</td></tr>
+<tr><td>používají se</td><td>většinou pod \(T_g\)</td><td>nad \(T_g\)</td><td>ve skelném stavu</td></tr>
+<tr><td>modul \(E\)</td><td>řádově 10² až 10³ MPa</td><td>jednotky až desítky MPa</td><td>10³ MPa a více</td></tr>
+<tr><td>příklady</td><td>PE, PP, PVC, PS, PMMA, PA, PTFE</td><td>přírodní kaučuk, polybutadien</td><td>bakelit, epoxid, polyester</td></tr>
+</table></div>
+<div class="df"><b>Teplota skelného přechodu \(T_g\)</b> odděluje skelný stav (tuhý, křehký) od kaučukovitého (poddajný). Nad ním přejdou termoplasty až do viskózního tečení, toho se využívá při výrobě.</div>
+<figure class="plot" data-x="-100..200" data-y="0..4" data-f="1.75+1.55/(1+exp((x-95)/7))-1.6/(1+exp((185-x)/8)) | blue | \(\text{termoplast}\); 0.6+2.6/(1+exp((x+65)/6)) | green | \(\text{elastomer}\); 3.6-0.0006*(x+100) | red | \(\text{reaktoplast}\)" data-v="20"><figcaption>Schéma: na ose x teplota v °C, na ose y \(\log_{10}E\) (E v MPa). Čárkovaná čára je pokojová teplota. Elastomer je při ní už nad \(T_g\), termoplast ještě pod ním.</figcaption></figure>
+<div class="df"><b>Krystalinita.</b> Pravidelné nerozvětvené řetězce se při pomalém chladnutí skládají do uspořádaných oblastí. Podíl krystalické části může u PE dosáhnout 90 %. Vyšší krystalinita znamená vyšší tuhost a pevnost.</div>
+<div class="df"><b>Vulkanizace:</b> síra za tepla spojí řetězce kaučuku příčnými můstky. Stárnutí pryže na světle a vzduchu přidává další vazby, pryž tvrdne a praská.</div>
+<div class="df"><b>Boční skupiny.</b> Složitější boční skupina brání pohybu řetězce: polystyren s benzenovým jádrem je tužší než polyethylen. PVC má polární molekuly, proto silnější síly mezi řetězci.</div>
+<div class="df"><b>Kopolymer</b> má v řetězci víc druhů merů. ABS spojuje pevnost akrylonitrilu a styrenu s houževnatostí butadienu.</div>
+
+<h3>Teorie: kompozity</h3>
+<div class="df"><b>Kompozit</b> vznikne umělým spojením aspoň dvou chemicky a fyzikálně odlišných složek, výztuže je víc než 5 % a výsledné vlastnosti se liší od vlastností složek. <b>Matrice</b> je spojitá, <b>výztuž</b> je tvrdší, pevnější a zpravidla nespojitá. Slitina, ve které se tvrdá fáze vyloučila sama, kompozit není.</div>
+<figure class="drawing" data-n="kompozity"><figcaption>Geometrie výztuže. Dlouhá rovnoběžná vlákna dávají největší pevnost, ale jen v jednom směru.</figcaption></figure>
+<div class="scroll"><table>
+<tr><th>Dělení</th><th>Druhy</th><th>Příklady</th></tr>
+<tr><td>podle výztuže</td><td>částicové</td><td>pryž se sazemi, Al s částicemi SiC</td></tr>
+<tr><td></td><td>vláknové (krátká, dlouhá vlákna, tkanina)</td><td>sklolaminát, uhlíková vlákna v epoxidu</td></tr>
+<tr><td></td><td>lamelární a hybridní</td><td>vrstvené desky</td></tr>
+<tr><td>podle matrice</td><td>polymerní</td><td>epoxid, polyester, PP</td></tr>
+<tr><td></td><td>kovová</td><td>Al, Mg, Ti</td></tr>
+<tr><td></td><td>keramická a uhlíková</td><td>SiC, uhlík-uhlík (brzdy, do asi 2000 °C)</td></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>Vlákno</th><th>Hustota [kg·m⁻³]</th><th>\(E\) [GPa]</th><th>\(R_m\) [MPa]</th></tr>
+<tr><td>skleněné</td><td>2500</td><td>70 až 80</td><td>2500 až 4500</td></tr>
+<tr><td>uhlíkové</td><td>1800</td><td>180 až 400</td><td>1900 až 3500</td></tr>
+<tr><td>Kevlar 49</td><td>1450</td><td>130</td><td>3600</td></tr>
+<tr><td>ocel pro srovnání</td><td>7850</td><td>210</td><td>400 až 2000</td></tr>
+</table></div>
+<div class="thm"><h4>Vzorce a věty</h4><ul>
+<li><b>Pravidlo směsí podél vláken</b> (stejná deformace): \(E=V_fE_f+V_mE_m\).</li>
+<li><b>Kolmo na vlákna</b> (stejné napětí): \(\frac1E=\frac{V_f}{E_f}+\frac{V_m}{E_m}\).</li>
+<li><b>Kritická délka vlákna:</b> \(l_c=\frac{d\,R_{mV}}{\tau}\), kde \(\tau\) je smyková pevnost rozhraní. Callister má ve jmenovateli \(2\tau\). Kratší vlákno se vytrhne dřív, než se zlomí.</li>
+<li>Tenké vlákno je pevnější než hrubý kus téhož skla, protože se do něj vejdou jen malé vady.</li>
+<li>Kompozity vyhrávají v měrné pevnosti \(\frac{R_m}\rho\) a tuhosti \(\frac E\rho\), ne v absolutní pevnosti.</li>
+</ul></div>
+
+<h3>Řešený příklad</h3>
+<div class="ex"><h4>Epoxid s 60 obj. % uhlíkových vláken (\(E_m=3\) GPa, \(E_f=230\) GPa)</h4>
+<ol><li>Podél: \(E=0{,}6\cdot230+0{,}4\cdot3=139{,}2\) GPa.</li>
+<li>Kolmo: \(\frac1E=\frac{0{,}6}{230}+\frac{0{,}4}3=0{,}1359\), \(E=7{,}4\) GPa.</li>
+<li class="res">139 GPa a 7,4 GPa. Tentýž materiál je v jednom směru 19krát tužší.</li></ol></div>
+<div class="ex"><h4>Hustota kompozitu a měrný modul</h4>
+<ol><li>\(\rho=0{,}6\cdot1800+0{,}4\cdot1250=1580\ \mathrm{kg\cdot m^{-3}}\).</li>
+<li>\(\frac E\rho=\frac{139{,}2}{1580}=0{,}088\), ocel \(\frac{210}{7850}=0{,}027\ \mathrm{GPa\cdot m^3\cdot kg^{-1}}\).</li>
+<li class="res">Při stejné hmotnosti je podél vláken asi 3,3krát tužší než ocel.</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="c"><p class="qt">Který polymer se dá roztavit a znovu vytvarovat?</p>
+<label><input type="radio" value="a">bakelit</label><label><input type="radio" value="b">vulkanizovaná pryž</label><label><input type="radio" value="c">polypropylen</label></div>
+<div class="q" data-id="q2" data-a="a"><p class="qt">Pryž v tekutém dusíku zkřehne, protože</p>
+<label><input type="radio" value="a">její teplota klesne pod \(T_g\)</label><label><input type="radio" value="b">se rozpadnou příčné vazby</label><label><input type="radio" value="c">úplně vykrystalizuje</label></div>
+<div class="q" data-id="q3" data-a="b"><p class="qt">Řetězce termoplastu drží při sobě hlavně</p>
+<label><input type="radio" value="a">kovalentní příčné vazby</label><label><input type="radio" value="b">slabé mezimolekulové síly</label><label><input type="radio" value="c">iontové vazby</label></div>
+<div class="q" data-id="q4" data-a="c"><p class="qt">Co je ve sklolaminátu matrice?</p>
+<label><input type="radio" value="a">skleněná vlákna</label><label><input type="radio" value="b">vzduch v pórech</label><label><input type="radio" value="c">polymerní pryskyřice</label></div>
+<div class="q" data-id="q5" data-a="b"><p class="qt">Perlit obsahuje tvrdé lamely v měkkém feritu. Je to kompozit?</p>
+<label><input type="radio" value="a">Ano, má dvě složky.</label><label><input type="radio" value="b">Ne, složky nebyly uměle spojené, vznikly přeměnou.</label><label><input type="radio" value="c">Ano, částicový.</label></div>
+<div class="q" data-id="q6" data-a="a"><p class="qt">Kompozit s rovnoběžnými dlouhými vlákny je</p>
+<label><input type="radio" value="a">anizotropní</label><label><input type="radio" value="b">izotropní</label><label><input type="radio" value="c">amorfní</label></div>
+</div>
+
+<h3>Příklady</h3>
+<details><summary>Zařaď: PET láhev, pneumatika, rukojeť staré pánve, kevlarová vesta</summary><div><p>Rozhoduje zesíťování a výztuž.</p><p class="res">Termoplast, elastomer plněný sazemi (kompozit), reaktoplast, polymerní vlákna.</p></div></details>
+<details><summary>Polyester se 40 obj. % skleněných vláken: \(E_m=3\), \(E_f=75\) GPa. Modul podél a kolmo?</summary><div><p>\(0{,}4\cdot75+0{,}6\cdot3=31{,}8\), \(\left(\frac{0{,}4}{75}+\frac{0{,}6}3\right)^{-1}\).</p><p class="res">31,8 GPa a 4,9 GPa</p></div></details>
+<details><summary>Kritická délka: \(d=10\) µm, \(R_{mV}=3000\) MPa, \(\tau=30\) MPa</summary><div><p>\(\frac{0{,}01\cdot3000}{30}\)</p><p class="res">1 mm, podle Callisterova vzorce 0,5 mm</p></div></details>
+<details><summary>Proč světlomet z PMMA potřebuje \(T_g\) kolem 110 °C?</summary><div><p>Na slunci a u žárovky se zahřeje vysoko nad pokojovou teplotu.</p><p class="res">Musí zůstat ve skelném stavu, jinak by změkl a zdeformoval se.</p></div></details>
+<details><summary>Kolik procent zátěže nesou vlákna podélně namáhaného kompozitu z řešeného příkladu?</summary><div><p>Deformace je stejná, síly jsou v poměru \(V_fE_f:V_mE_m=138:1{,}2\).</p><p class="res">99 %</p></div></details>

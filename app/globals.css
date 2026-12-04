@@ -47,6 +47,7 @@ input, textarea, select { accent-color: var(--blue); caret-color: var(--blue) }
 .skip { position: absolute; left: 16px; top: -60px; z-index: 20; background: var(--blue); color: var(--on-blue); padding: 10px 16px }
 .skip:focus { top: 8px }
 .scroll { overflow-x: auto }
+.scroll + .scroll { margin-top: 18px }
 
 /* Kostra */
 .wrap { max-width: 860px; margin: 0 auto; padding-inline: max(4vw, 16px) }
@@ -596,7 +597,7 @@ tbody th { padding-top: 20px; font: 700 1.05rem var(--head) }
 }
 
 /* Grafy v kapitolách (Mafs) */
-.plot { margin: 22px 0; --p-blue: var(--blue); --p-red: var(--red); --p-green: var(--green); --p-amber: var(--amber); --p-gray: var(--mut) }
+.plot { margin: 22px 0; --p-blue: var(--blue); --p-red: var(--red); --p-green: var(--green); --p-amber: var(--amber); --p-violet: light-dark(#7a3fb0, #c79bf2); --p-gray: var(--mut) }
 .plot-body { min-height: 362px }
 .plot-body.tools { min-height: 428px }
 .plot .MafsView { border: 1px solid var(--line); border-radius: 12px; font-family: var(--font-body), system-ui, sans-serif; touch-action: pan-y; --mafs-bg: var(--bg); --mafs-fg: var(--ink); --mafs-line-color: var(--grid); --mafs-origin-color: var(--edge) }
@@ -611,4 +612,46 @@ tbody th { padding-top: 20px; font: 700 1.05rem var(--head) }
 .plot-key i { width: 22px; border-top: 3px solid }
 .plot-key i.dash { border-top-style: dashed }
 .plot .swatch { width: 14px; height: 4px; border-radius: 2px }
-.plot figcaption { margin-top: 8px; color: var(--mut) }
+.plot figcaption, .drawing figcaption { margin-top: 8px; color: var(--mut) }
+
+/* Rovnovážne diagramy, kryštálová bunka a schémy */
+.phase-grid { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); gap: 12px }
+.phase-grid.bare { grid-template-columns: minmax(0, 1fr) }
+.phase svg, .cell svg, .drawing svg { display: block; width: 100%; height: auto; font-family: var(--font-body), system-ui, sans-serif }
+.phase svg text { font-size: 13px; fill: var(--mut); user-select: none }
+.phase svg .tag { fill: var(--ink); font-weight: 600; font-size: inherit; paint-order: stroke; stroke: var(--bg); stroke-width: 3px }
+.phase svg .el { fill: var(--ink); font-weight: 700 }
+.phase-map { cursor: crosshair; touch-action: pan-y }
+.phase .grid { stroke: var(--grid) }
+.phase .frame { fill: none; stroke: var(--edge); stroke-width: 1.5 }
+.phase .edge { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round }
+.phase .alloy { fill: none; stroke: var(--edge); stroke-dasharray: 5 5 }
+.phase .tie { stroke: var(--blue); stroke-width: 3 }
+.phase .dot { fill: var(--blue); stroke: var(--bg); stroke-width: 2.5 }
+.phase .cool { fill: none; stroke: var(--blue); stroke-width: 2.6; stroke-linecap: round }
+.phase .cool.grow { stroke: var(--green) }
+.phase .cool.hold { stroke: var(--red) }
+.phase-out { margin-top: 6px }
+.phase-out p, .phase-out ul { margin: 6px 0 }
+.phase-out ul { padding: 0; list-style: none }
+.phase-out li i { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50% }
+.phase-bar { display: flex; gap: 2px; height: 10px; overflow: hidden; border-radius: 5px }
+.phase-bar i { display: block }
+.cell-grid { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 8px 28px; align-items: center }
+.cell svg text { font-size: 17px; fill: var(--mut) }
+.cell .edges, .cell .back { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round }
+.cell .back { stroke: var(--edge); stroke-dasharray: 5 5 }
+.cell .face { fill: var(--blue); fill-opacity: .25; stroke: var(--blue); stroke-width: 2; stroke-linejoin: round }
+.cell .vec { fill: none; stroke: var(--red); stroke-width: 3.5 }
+.cell .vechead { fill: var(--red) }
+.miller { display: inline-flex; flex-wrap: wrap; gap: 8px; margin: 0 20px 12px 0; padding: 0; border: 0 }
+.miller legend { padding: 0; margin-bottom: 4px; font-weight: 600 }
+.miller select { min-width: 60px; min-height: 44px; padding: 4px 8px; border: 1px solid var(--edge); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit }
+.cell-out p { margin: 6px 0 }
+.drawing { margin: 22px 0 }
+.drawing svg { margin-inline: auto }
+.drawing svg.wide { min-width: 560px }
+.drawing:has(svg.wide) { overflow-x: auto }
+.drawing svg text { font-size: 15px; fill: var(--ink) }
+.drawing svg .mut { fill: var(--mut) }
+@media (max-width: 680px) { .phase-grid, .cell-grid { grid-template-columns: minmax(0, 1fr) } .phase-cool { max-width: 340px } }

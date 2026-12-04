@@ -6,6 +6,8 @@ import { ChevronLeft, ChevronRight } from "@/components/icons";
 import Link from "@/components/Link";
 import { NotesSection } from "@/components/notes/NotesSection";
 import { Plot } from "@/components/Plot";
+import { Phase } from "@/components/Phase";
+import { Cell } from "@/components/Cell";
 import { Quiz } from "@/components/Quiz";
 import { Variants } from "@/components/Variants";
 import { Videos } from "@/components/Videos";
@@ -35,6 +37,8 @@ const render = (b: Block, i: number, key: string) => {
   switch (b.type) {
     case "html": return <div key={i} dangerouslySetInnerHTML={{ __html: b.html }} />;
     case "plot": return <Plot key={i} spec={b.spec} />;
+    case "phase": return <Phase key={i} spec={b.spec} />;
+    case "cell": return <Cell key={i} spec={b.spec} />;
     case "quiz": return <Quiz key={i} chapter={key} questions={b.questions} batch={b.batch} />;
     case "variants": return <Variants key={i} variants={b.variants} />;
     case "exam": return <Exam key={i} chapter={key} minutes={b.minutes} pass={b.pass} items={b.items} />;
@@ -68,7 +72,7 @@ export default async function Page({ params }: Props) {
       <Rail subject={predmet} name={name(lang, sub.name)} chapters={info.chapters} extras={info.extras} current={kapitola} />
       <article className="page">
         <p className="crumbs"><Link href={`/predmet/${predmet}`}>{name(lang, sub.name)}</Link></p>
-        <h1>{title}</h1>
+        <h1>{title.replace("Fe-C", "Fe\u2011C")}</h1>
         {chapter && <p className="mut">{(info.weekly ? t.chapter.week : t.chapter.chapter)(at + 1)}{chapter.note && `. ${chapter.note}`}</p>}
         {blocks && list && <p><a href="#video">{t.video.title}</a></p>}
         {blocks && !isTranslated(lang, predmet, kapitola) && <p className="idea">{t.chapter.notTranslated}</p>}

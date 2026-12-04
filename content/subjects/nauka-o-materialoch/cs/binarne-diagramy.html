@@ -1,0 +1,68 @@
+<div class="chips"><span>Opora: kapitoly 6 a 7</span><span>Předpoklad: Gibbsův zákon fází, tuhé roztoky</span><span>Pákové pravidlo použiješ všude</span></div>
+
+<h3>Přehled</h3>
+<p>Čisté kovy se v praxi používají zřídka, většina materiálů má složek víc. Chování oceli se dá odvodit z dvousložkové soustavy Fe-C, mosazi z Cu-Zn, duralu z Al-Cu, keramiky ze ZrO₂ a CaO. <b>Rovnovážný (fázový) diagram</b> má na vodorovné ose složení, na svislé teplotu a ukazuje, které fáze jsou v rovnováze. Nejjednodušší je u složek, které se v sobě rozpouštějí neomezeně.</p>
+
+<h3>Intuice</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> diagram je tabulka <code>phases(composition, temperature)</code>. Najdeš bod a přečteš, které fáze existují. Ve dvoufázové oblasti vedeš bodem vodorovnou čáru, její konce řeknou složení fází.</p>
+<p><b>Pákové pravidlo</b> je houpačka. Slitina je osa, fáze sedí na koncích. Která fáze je blíž k ose, té je víc.</p>
+<p class="warn"><b>Kde analogie selhává:</b> diagram platí pro rovnováhu, tedy velmi pomalé chladnutí. Čas v něm není, při rychlém ochlazení najdeš v materiálu něco jiného.</p>
+</div>
+
+<h3>Teorie</h3>
+<div class="df"><b>Podmínky neomezené rozpustnosti v pevném stavu:</b> stejný typ mřížky a přibližně stejná velikost atomů. Splňují je například dvojice Ni-Cu a Au-Ag.</div>
+<div class="df"><b>Likvidus</b> je křivka, nad kterou je jen tavenina. <b>Solidus</b> je křivka, pod kterou je jen tuhá fáze. Mezi nimi je dvoufázová oblast.</div>
+<div class="scroll"><table>
+<tr><th>Oblast</th><th>Fáze</th><th>Stupně volnosti \(v=n+1-f\)</th></tr>
+<tr><td>nad likvidem</td><td>tavenina</td><td>2</td></tr>
+<tr><td>mezi likvidem a solidem</td><td>tavenina + tuhý roztok α</td><td>1</td></tr>
+<tr><td>pod solidem</td><td>tuhý roztok α</td><td>2</td></tr>
+</table></div>
+<figure class="phase" data-d="ni-cu" data-c="40" data-t="1300"><figcaption>Soustava Ni-Cu. Modrý bod se dá táhnout. Červený konec vodorovné čáry je složení taveniny, modrý složení tuhého roztoku.</figcaption></figure>
+<div class="df"><b>Křivka chladnutí.</b> Dokud chladne jedna fáze, je podle terminologie opory <b>konvexní</b>. V intervalu tuhnutí se uvolňuje teplo, chladnutí se zpomalí a křivka je <b>konkávní</b>. Prodleva tu není, protože \(v=1\).</div>
+<div class="df"><b>Složení fází při tuhnutí.</b> Složení taveniny se mění po likvidu, složení tuhého roztoku po solidu. První krystaly mají víc složky s vyšší teplotou tuhnutí.</div>
+<div class="df"><b>Odmíšení (segregace).</b> Ve skutečnosti difuze nestihne vyrovnat složení krystalů. Střed zrna je jiný než okraj, což je spíše škodlivé, protože tam mohou vzniknout nežádoucí fáze. Zmírní ho dlouhé homogenizační žíhání.</div>
+<div class="df"><b>Pákové pravidlo.</b> Slitina má \(c\) % složky B. Při dané teplotě má tuhý roztok složení \(c_\alpha\) a tavenina \(c_{tav}\). Z bilance hmotnosti \(m=m_\alpha+m_{tav}\) a \(mc=m_\alpha c_\alpha+m_{tav}c_{tav}\) vyjdou hmotnostní zlomky \[w_\alpha=\frac{c_{tav}-c}{c_{tav}-c_\alpha},\qquad w_{tav}=\frac{c-c_\alpha}{c_{tav}-c_\alpha}\]</div>
+<div class="thm"><h4>Věty k zapamatování</h4><ul>
+<li>V čitateli je vždy <b>protilehlé</b> rameno: pro α vzdálenost slitiny od taveniny.</li>
+<li>Součet zlomků je 1. Druhý zlomek počítej zvlášť jako kontrolu.</li>
+<li>Pravidlo platí jen ve dvoufázové oblasti. Při třech fázích ho použij těsně nad nebo těsně pod reakcí.</li>
+<li>Nepleť si <b>obsah složky ve fázi</b> (z osy x) a <b>podíl fáze ve slitině</b> (z pákového pravidla).</li>
+</ul></div>
+
+<h3>Řešený příklad</h3>
+<div class="ex"><h4>Ni se 40 % Cu při 1300 °C (příklad z opory)</h4>
+<ol><li>Bod leží mezi likvidem a solidem, fáze jsou α a tavenina.</li>
+<li>Vodorovná čára při 1300 °C: solidus 35 % Cu, likvidus 54 % Cu.</li>
+<li>\(w_\alpha=\frac{54-40}{54-35}=\frac{14}{19}=0{,}737\).</li>
+<li>\(w_{tav}=\frac{40-35}{54-35}=\frac5{19}=0{,}263\).</li>
+<li class="res">73,7 % tuhého roztoku α s 35 % Cu a 26,3 % taveniny s 54 % Cu</li></ol></div>
+<div class="ex"><h4>Popis křivky chladnutí téže slitiny</h4>
+<ol><li>Nad likvidem (asi 1355 °C) chladne tavenina, křivka je konvexní.</li>
+<li>Mezi 1355 °C a 1279 °C se vylučuje α, křivka je konkávní.</li>
+<li>Pod 1279 °C chladne tuhý roztok α, křivka je konvexní.</li>
+<li class="res">Dva zlomy, žádná prodleva.</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">Na osách rovnovážného diagramu dvousložkové soustavy je</p>
+<label><input type="radio" value="a">teplota a čas</label><label><input type="radio" value="b">teplota a chemické složení</label><label><input type="radio" value="c">tlak a teplota</label></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">Slitina má 30 % B. Při dané teplotě má α 20 % B a tavenina 60 % B. Podíl taveniny je</p>
+<label><input type="radio" value="a">75 %</label><label><input type="radio" value="b">50 %</label><label><input type="radio" value="c">25 %</label>
+<p class="why">\(\frac{30-20}{60-20}=0{,}25\).</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Kolik oblastí má diagram s neomezenou rozpustností v kapalném i pevném stavu?</p>
+<label><input type="radio" value="a">3</label><label><input type="radio" value="b">4</label><label><input type="radio" value="c">6</label></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Proč slitina Ni-Cu tuhne v intervalu teplot, a čistá měď při jedné teplotě?</p>
+<label><input type="radio" value="a">Slitina má víc nečistot.</label><label><input type="radio" value="b">U dvou složek a dvou fází zůstává jeden stupeň volnosti.</label><label><input type="radio" value="c">Měď se nedá podchladit.</label></div>
+<div class="q" data-id="q5" data-a="a"><p class="qt">Při ochlazování ve dvoufázové oblasti se obsah mědi v tavenině soustavy Ni-Cu</p>
+<label><input type="radio" value="a">zvyšuje</label><label><input type="radio" value="b">nemění</label><label><input type="radio" value="c">snižuje</label>
+<p class="why">Jde po likvidu směrem k čisté mědi. Obsah mědi v α roste také, dohromady slitina zůstává stejná.</p></div>
+</div>
+
+<h3>Příklady</h3>
+<details><summary>Ni s 22 % Cu při 1400 °C: solidus 13 % Cu, likvidus 26 % Cu (úloha z opory, hodnoty podle našeho diagramu)</summary><div><p>\(w_\alpha=\frac{26-22}{26-13}=\frac4{13}\), \(w_{tav}=\frac{22-13}{13}=\frac9{13}\).</p><p class="res">30,8 % α a 69,2 % taveniny</p></div></details>
+<details><summary>Kolik mědi je v 10 kg slitiny se 40 % Cu při 1300 °C v tavenině a kolik v tuhém roztoku?</summary><div><p>Tavenina \(2{,}63\) kg s 54 % Cu, α \(7{,}37\) kg s 35 % Cu.</p><p class="res">1,42 kg a 2,58 kg, dohromady 4 kg, což sedí.</p></div></details>
+<details><summary>Při které teplotě je ve slitině se 40 % Cu přesně polovina taveniny?</summary><div><p>Slitina musí být ve středu vodorovné čáry: \(c_\alpha+c_{tav}=80\). Vyzkoušej v diagramu posuvníkem.</p><p class="res">Asi 1319 °C.</p></div></details>
+<details><summary>Měď má teplotu tuhnutí 1084 °C, nikl 1453 °C. Čeho je víc ve středu zrna litého monelu?</summary><div><p>První krystaly jsou bohatší na složku s vyšší teplotou tuhnutí.</p><p class="res">Niklu. Okraj zrna je bohatší na měď.</p></div></details>
+<details><summary>Proč Cu a Pb nevytvoří neomezený tuhý roztok, i když mají obě mřížku KPC?</summary><div><p>Poloměr atomu mědi je 0,128 nm, olova 0,175 nm.</p><p class="res">Není splněna druhá podmínka, atomy se velikostí liší o více než třetinu.</p></div></details>

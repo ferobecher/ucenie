@@ -33,3 +33,21 @@ Farby: `blue`, `red`, `green`, `amber`, `gray`. Funkcie: `sin cos tg cotg arcsin
 | `free` | nič | vlastná funkcia, f′ a f″, posúvanie a približovanie |
 
 Preklad kapitoly musí mať rovnaké `data-f`. Desatinná čiarka alebo bodka sa riadi jazykom sama.
+
+## Diagramy, bunky a obrázky
+
+Okrem grafov sú v kapitolách ešte tri druhy obrázkov. Aj tie musia byť na najvyššej úrovni súboru a majú `figcaption`.
+
+```html
+<figure class="phase" data-d="fe-c" data-c="0.4" data-t="740"><figcaption>Popis</figcaption></figure>
+<figure class="cell" data-h="1,1,0" data-u="1,1,1"><figcaption>Popis</figcaption></figure>
+<figure class="drawing" data-n="zrna"><figcaption>Popis</figcaption></figure>
+```
+
+| Trieda | Čo to je | Atribúty |
+|---|---|---|
+| `phase` | rovnovážny diagram s ťahateľným bodom, pákou a krivkou chladnutia | `data-d` diagram z `lib/phase.ts`, `data-c` zloženie v %, `data-t` teplota, `data-parts` začne štruktúrnym opisom, `data-bare` bez popisov a krivky |
+| `cell` | kubická bunka s rovinou a smerom | `data-h` indexy roviny, `data-u` indexy smeru |
+| `drawing` | nehybná kresba z `lib/drawings.ts`, texty sú v `i18n/drawings.ts` | `data-n` názov kresby |
+
+Nový diagram pridaj do `diagrams` v `lib/phase.ts`: hranice fáz sú body `[teplota, zloženie]`, podiely aj krivku chladnutia z nich dopočíta kód. Pri vymyslených hodnotách nastav, že ide o model, stránka to potom pod diagramom napíše.

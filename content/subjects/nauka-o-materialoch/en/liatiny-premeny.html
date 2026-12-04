@@ -1,0 +1,94 @@
+<div class="chips"><span>Course text: chapters 15 and 16</span><span>Needs: metastable diagram, diffusion</span></div>
+
+<h3>Overview</h3>
+<p>The cooling rate decides what forms from austenite and melt. With plenty of carbon and <b>very slow</b> cooling the system takes the stable path and precipitates <b>graphite</b>: graphitic cast irons form. When austenite is cooled <b>faster and faster</b>, diffusion stops keeping up and <b>bainite</b> or <b>martensite</b> forms instead of pearlite.</p>
+
+<h3>Intuition</h3>
+<div class="idea">
+<p><b>A time limit:</b> atoms want to move to favourable places. If it is slow, both iron and carbon make it (pearlite), if it is faster, only small carbon does (bainite), and if it is very fast, nobody does (martensite).</p>
+<p><b>Shear</b> is like a whole row of people moving half a step at once. Nobody overtakes, everybody keeps their neighbours, but the shape changes.</p>
+<p class="warn"><b>Where the analogy breaks:</b> martensite is not “unfinished pearlite”. It is a different phase that forms instantly when the temperature drops below a limit, not by waiting.</p>
+</div>
+
+<h3>Theory: the stable system</h3>
+<div class="df"><b>Conditions:</b> a carbon content above about 2 % and very slow cooling. Carbon above the solubility limit is <b>graphite</b>: hexagonal, soft, 100 % C.</div>
+<figure class="phase" data-d="fe-grafit" data-c="3.5" data-t="1000"><figcaption>Stable iron-graphite diagram. The right edge is cut off, graphite lies at 100 % C.</figcaption></figure>
+<div class="scroll"><table>
+<tr><th></th><th>Metastable (Fe₃C)</th><th>Stable (graphite)</th></tr>
+<tr><td>eutectic temperature</td><td>1147 °C</td><td>1153 °C</td></tr>
+<tr><td>eutectic concentration</td><td>4.3 % C</td><td>4.26 % C</td></tr>
+<tr><td>maximum solubility of C in γ</td><td>2.14 %</td><td>2.11 %</td></tr>
+<tr><td>product of the eutectic reaction</td><td>ledeburite</td><td>graphite eutectic</td></tr>
+<tr><td>eutectoid temperature</td><td>727 °C</td><td>738 °C</td></tr>
+<tr><td>eutectoid concentration</td><td>0.765 % C</td><td>0.69 % C</td></tr>
+<tr><td>product of the eutectoid reaction</td><td>pearlite</td><td>graphite eutectoid</td></tr>
+</table></div>
+<div class="df"><b>Reactions:</b> \(\mathrm{L}_{4.26}\to\gamma_{2.11}+\mathrm{graphite}\) and \(\gamma_{0.69}\to\alpha_{0.02}+\mathrm{graphite}\).</div>
+<div class="df"><b>Combined course.</b> The eutectoid reaction runs at a lower temperature and only by diffusion in the solid state; to follow the stable path it would need cooling at around 2 °C per hour. So graphite often forms from melt according to the stable diagram and pearlite according to the metastable one. The matrix is then ferritic, pearlitic or mixed.</div>
+<figure class="drawing" data-n="grafit"><figcaption>Shape of graphite in cast irons. Stress concentrates at the edge of a flake as at a sharp notch.</figcaption></figure>
+<div class="scroll"><table>
+<tr><th>Cast iron</th><th>Graphite</th><th>How it forms</th><th>Properties</th></tr>
+<tr><td>grey</td><td>flakes</td><td>slow cooling</td><td>low strength and toughness, easy to cast and machine, damps vibrations</td></tr>
+<tr><td>ductile</td><td>nodules</td><td>hundredths of a percent of Mg are added to the melt</td><td>strength and toughness close to steel</td></tr>
+<tr><td>malleable</td><td>clusters</td><td>white cast iron is annealed for several hours at about 950 °C, cementite decomposes</td><td>tougher than grey</td></tr>
+</table></div>
+
+<h3>Theory: transformations of austenite</h3>
+<div class="df"><b>Isothermal cooling</b> has three stages: quick cooling to a chosen temperature, holding at it, and final cooling. <b>Continuous (anisothermal)</b> cooling means that the temperature falls steadily.</div>
+<figure class="drawing" data-n="ochladzovanie"><figcaption>Left isothermal, right continuous cooling from a temperature above 727 °C. The same colour means the same product.</figcaption></figure>
+<figure class="drawing" data-n="produkty-premeny"><figcaption>Sketches of structures: lamellar pearlite, bainite needles with cementite particles, martensite needles in retained austenite.</figcaption></figure>
+<div class="scroll"><table>
+<tr><th></th><th>Pearlite</th><th>Bainite</th><th>Martensite</th></tr>
+<tr><td>cooling</td><td>slow, holding around 600 °C</td><td>medium, around 450 °C</td><td>fast, around 200 °C</td></tr>
+<tr><td>what diffuses</td><td>Fe and C</td><td>only C</td><td>nothing</td></tr>
+<tr><td>how it forms</td><td>ferrite and cementite by diffusion</td><td>ferrite by shear, cementite by diffusion</td><td>by shear</td></tr>
+<tr><td>phases</td><td>ferrite + cementite</td><td>ferrite + cementite</td><td>one, supersaturated solid solution α′</td></tr>
+<tr><td>incubation period</td><td>yes</td><td>yes</td><td>no</td></tr>
+<tr><td>strength and hardness</td><td>lowest</td><td>medium</td><td>highest</td></tr>
+<tr><td>toughness</td><td>highest</td><td>medium</td><td>lowest</td></tr>
+</table></div>
+<div class="df"><b>The incubation period</b> is the time during which the transformation is not visible yet. Nuclei of critical size form in it.</div>
+<figure class="drawing" data-n="inkubacia"><figcaption>Transformation to pearlite at a constant 600 °C.</figcaption></figure>
+<div class="df"><b>Martensite</b> is a supersaturated solid solution of carbon in α iron and forms by shear. The trapped carbon stretches the lattice, so it is body-centred <b>tetragonal</b>, the more so the more carbon there is.</div>
+<div class="df"><b>The temperatures \(M_S\) and \(M_f\).</b> Below \(M_S\) martensite starts to form, below \(M_f\) the transformation ends. An example of a relation from the course text (mass %, result in °C): \[M_S=561-474\,\%\mathrm{C}-33\,\%\mathrm{Mn}-17\,\%\mathrm{Cr}-17\,\%\mathrm{Ni}-21\,\%\mathrm{Mo}-11\,\%\mathrm{Si}\]</div>
+<div class="df"><b>Retained austenite</b> is the part of austenite that did not transform even below \(M_f\). It grows with carbon content.</div>
+<div class="thm"><h4>Sentences to remember</h4><ul>
+<li>The graphite eutectic is not ledeburite and the graphite eutectoid is not pearlite.</li>
+<li>Shear: a joint shift of many atoms over a distance smaller than the lattice parameter.</li>
+<li>Martensite forms inside austenite grains, and grain boundaries stop its needles.</li>
+<li>Hardened steel is tempered at once (heated to a lower temperature) to make it less brittle. Tempering is no longer part of this chapter of the course text.</li>
+</ul></div>
+
+<h3>Worked example</h3>
+<div class="ex"><h4>How much graphite is in cast iron with 3.5 % C?</h4>
+<ol><li>Just below 1153 °C: austenite (2.11 %) and graphite (100 %): \(\frac{3.5-2.11}{100-2.11}=1.4\ \%\).</li>
+<li>Just below 738 °C with a fully stable course: \(\frac{3.5-0.02}{100-0.02}=3.5\ \%\).</li>
+<li>By volume: the density of graphite is about 2.2, of ferrite 7.87 g·cm⁻³. \(\frac{3.48/2.2}{3.48/2.2+96.52/7.87}=0.114\).</li>
+<li class="res">3.5 % of the mass but about 11 % of the volume. That is why the shape of graphite affects the properties so strongly.</li></ol></div>
+<div class="ex"><h4>Temperature \(M_S\) of steel with 0.4 % C, 0.7 % Mn, 1 % Cr, 0.2 % Mo and 0.3 % Si</h4>
+<ol><li>\(561-474\cdot0.4-33\cdot0.7-17\cdot1-21\cdot0.2-11\cdot0.3\)</li>
+<li>\(561-189.6-23.1-17-4.2-3.3\)</li>
+<li class="res">\(M_S\approx324\) °C</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">In ductile cast iron graphite has the shape of</p>
+<label><input type="radio" value="a">flakes</label><label><input type="radio" value="b">nodules</label><label><input type="radio" value="c">clusters</label></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">The product of the eutectic reaction in the stable system is</p>
+<label><input type="radio" value="a">ledeburite</label><label><input type="radio" value="b">pearlite</label><label><input type="radio" value="c">graphite eutectic</label></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Which transformation has no incubation period?</p>
+<label><input type="radio" value="a">martensitic</label><label><input type="radio" value="b">pearlitic</label><label><input type="radio" value="c">bainitic</label></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">When bainite forms,</p>
+<label><input type="radio" value="a">both phases form by diffusion</label><label><input type="radio" value="b">ferrite forms by shear and cementite by diffusion</label><label><input type="radio" value="c">a single phase forms</label></div>
+<div class="q" data-id="q5" data-a="c"><p class="qt">When the carbon content of steel rises, the temperature \(M_S\)</p>
+<label><input type="radio" value="a">rises</label><label><input type="radio" value="b">does not change</label><label><input type="radio" value="c">falls, and more retained austenite is left after quenching</label></div>
+<div class="q" data-id="q6" data-a="a"><p class="qt">Malleable cast iron is made by</p>
+<label><input type="radio" value="a">annealing white cast iron</label><label><input type="radio" value="b">adding magnesium to the melt</label><label><input type="radio" value="c">quenching grey cast iron</label></div>
+</div>
+
+<h3>Examples</h3>
+<details><summary>How can cast iron have both graphite and pearlite in its structure?</summary><div><p>There are two reactions and each can follow a different diagram.</p><p class="res">The melt solidified in the stable way (austenite + graphite), the austenite transformed in the metastable way to pearlite.</p></div></details>
+<details><summary>\(M_S\) of bearing steel with 1 % C, 0.3 % Mn, 1.5 % Cr, 0.25 % Si</summary><div><p>\(561-474-9.9-25.5-2.75\)</p><p class="res">About 49 °C. The transformation does not finish at room temperature and a lot of retained austenite is left.</p></div></details>
+<details><summary>Why is the tensile strength of grey cast iron low but its compressive strength much higher?</summary><div><p>A graphite flake behaves like a crack.</p><p class="res">Tension opens the crack, compression closes it.</p></div></details>
+<details><summary>Why is martensite with 0.02 % C only slightly hard?</summary><div><p>Hardness comes from trapped carbon, which distorts the lattice and slows dislocations.</p><p class="res">With such a small content there is nothing to trap, the lattice stays almost cubic.</p></div></details>
+<details><summary>Suggest how to get pearlite, bainite and martensite from steel with 0.765 % C</summary><div><p>Always start by heating above 727 °C, for example to 780 °C, to form austenite.</p><p class="res">Pearlite: slowly in air, or holding at 600 °C. Bainite: quickly to 450 °C and holding. Martensite: very fast, for example into water.</p></div></details>

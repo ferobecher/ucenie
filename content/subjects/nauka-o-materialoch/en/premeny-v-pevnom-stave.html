@@ -1,0 +1,83 @@
+<div class="chips"><span>Course text: chapters 10, 11 and 12</span><span>Program 3: more complex binary diagrams</span><span>Needs: eutectic and peritectic reaction</span></div>
+
+<h3>Overview</h3>
+<p>When the components change their lattice in the solid state too, reactions without melt appear: the <b>eutectoid</b> and the <b>peritectoid</b> one. Sometimes a phase that belongs to neither pure component forms in the middle of the diagram, an <b>intermediate phase</b>. Even the most complex diagram is then read in the same way: find the single-phase regions and fill in the rest.</p>
+
+<h3>Intuition</h3>
+<div class="idea">
+<p><b>Names:</b> the ending <b>-oid</b> means “the same, but without melt”. Eutect- is one phase splitting into two, peritect- is two joining into one.</p>
+<p><b>In programming terms:</b> single-phase regions are variables you only have to name. Two-phase regions can be derived: each one is a mixture of its neighbours on the left and on the right.</p>
+<p class="warn"><b>Where the analogy breaks:</b> a horizontal line need not be a reaction of three phases. It can also be a compound changing its crystal form.</p>
+</div>
+
+<h3>Theory: reactions in the solid state</h3>
+<div class="df"><b>Necessary condition:</b> at least one component has a phase transformation in the solid state.</div>
+<div class="df"><b>Eutectoid reaction:</b> \(\gamma_E\to\alpha_C+\beta_D\). The product is called a <b>eutectoid</b>.</div>
+<figure class="phase" data-d="eutektoid" data-c="30" data-t="560"><figcaption>Eutectoid reaction at 500 °C. It looks like a eutectic one, only the top is the solid solution γ instead of melt.</figcaption></figure>
+<div class="df"><b>Peritectoid reaction:</b> \(\gamma_D+\alpha_C\to\beta_P\). Since it has to run by diffusion in solid phases alone, in practice it almost never reaches equilibrium.</div>
+<figure class="phase" data-d="peritektoid" data-c="45" data-t="700"><figcaption>Peritectoid reaction at 650 °C.</figcaption></figure>
+<div class="scroll"><table>
+<tr><th>Reaction</th><th>Equation on cooling</th><th>Melt</th><th>Lines at the horizontal segment</th></tr>
+<tr><td>eutectic</td><td>\(\mathrm{L}\to\alpha+\beta\)</td><td>yes</td><td>V from above</td></tr>
+<tr><td>eutectoid</td><td>\(\gamma\to\alpha+\beta\)</td><td>no</td><td>V from above</td></tr>
+<tr><td>peritectic</td><td>\(\mathrm{L}+\alpha\to\beta\)</td><td>yes</td><td>inverted V or a vertical line from below</td></tr>
+<tr><td>peritectoid</td><td>\(\gamma+\alpha\to\beta\)</td><td>no</td><td>inverted V or a vertical line from below</td></tr>
+</table></div>
+<figure class="drawing" data-n="ciary-reakcii"><figcaption>The shape of the lines tells you the reaction before you know the names of the phases.</figcaption></figure>
+
+<h3>Theory: intermediate phases</h3>
+<div class="df"><b>The region of an intermediate phase</b> does not adjoin any pure component. Its lattice differs from both. It forms when the A-B bond is stronger than A-A and B-B.</div>
+<div class="scroll"><table>
+<tr><th>Division</th><th>Kinds</th></tr>
+<tr><td>by composition range</td><td>like a <b>solid solution</b> (a wider interval) or like a <b>chemical compound</b> (a vertical line, A<sub>m</sub>B<sub>n</sub>)</td></tr>
+<tr><td>by internal structure</td><td>electrochemical, electron, determined by the size factor</td></tr>
+<tr><td>by origin</td><td>by a peritectic or peritectoid reaction, or at a local maximum of the liquidus</td></tr>
+</table></div>
+<figure class="phase" data-d="zlucenina-peritekticka" data-c="60" data-t="700"><figcaption>The compound A<sub>m</sub>B<sub>n</sub>, which forms by a peritectic reaction.</figcaption></figure>
+<figure class="phase" data-d="faza-v-maxime" data-c="60" data-t="600"><figcaption>Phase γ with a local maximum on the liquidus. The diagram can be split into two eutectic systems side by side.</figcaption></figure>
+<div class="thm"><h4>Internal structure</h4><ul>
+<li><b>Electrochemical compounds:</b> a strongly electronegative element with an electropositive one, often an ionic bond, a narrow composition range. Mg-Si, Mg-Sn, Mg-Pb.</li>
+<li><b>Electron compounds:</b> a given ratio of valence electrons to atoms: 3/2, 7/4 or 21/13. The lattice is cubic or hexagonal. All three occur in the Cu-Zn system.</li>
+<li><b>Interstitial compounds:</b> a transition metal with a small atom (C, N, H), for example carbides and nitrides.</li>
+<li><b>Laves phases:</b> AB₂, the atoms differ in size by about 20 to 30 %. MgCu₂, MgZn₂.</li>
+</ul></div>
+
+<h3>Theory: how to read a complex diagram</h3>
+<div class="df"><b>1. Crystal forms of the components.</b> Count the temperatures at which curves meet on the axis of a pure component. The highest is solidification, the others are transformations.</div>
+<div class="df"><b>2. Single-phase regions.</b> Melt above the liquidus, primary solid solutions at the axes, then intermediate phases in the middle. Two-phase regions are mixtures of neighbours.</div>
+<div class="df"><b>3. Reactions.</b> For each horizontal line find the type from its shape and write the equation.</div>
+<div class="df"><b>4. Cooling curve.</b> Draw the vertical line of the alloy; each intersection is a change: one phase or a constant ratio is convex, formation of a new phase is concave, a reaction is a thermal arrest.</div>
+<div class="df"><b>5. Phase composition at a point.</b> A horizontal line to the borders of the region and the lever rule.</div>
+
+<h3>Worked example</h3>
+<div class="ex"><h4>A general diagram as in the course text</h4>
+<ol><li>A has two crystal forms, and so does B: on each axis the curves meet twice.</li>
+<li>Primary solid solutions: α and β at A, γ and δ at B. Intermediate phases: ε (solid solution) and A<sub>m</sub>B<sub>n</sub> (compound, two forms).</li>
+<li>Reactions from the top: \(\mathrm{L}+\alpha\to\varepsilon\) peritectic, \(\mathrm{L}+\gamma\to\delta\) peritectic, \(\alpha+\beta\to(A_mB_n)_2\) peritectoid, \(\mathrm{L}\to\varepsilon+\delta\) eutectic, \(\alpha\to(A_mB_n)_2+\varepsilon\) eutectoid.</li>
+<li>The last horizontal line \((A_mB_n)_2\to(A_mB_n)_1\) is not a reaction of three phases but a transformation of the compound.</li>
+<li class="res">Alloy with 58 % B: L, L → α, thermal arrest L + α → ε, L → ε, ε cools, ε → δ.</li></ol></div>
+<figure class="phase" data-d="zlozity" data-c="58" data-t="960"><figcaption>Diagram for the worked example. Check the description for other compositions too.</figcaption></figure>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">In which reaction do two solid phases form one solid phase?</p>
+<label><input type="radio" value="a">eutectoid</label><label><input type="radio" value="b">peritectoid</label><label><input type="radio" value="c">peritectic</label></div>
+<div class="q" data-id="q2" data-a="a"><p class="qt">What do the eutectic and eutectoid reactions have in common?</p>
+<label><input type="radio" value="a">One phase gives a mixture of two.</label><label><input type="radio" value="b">Both need melt.</label><label><input type="radio" value="c">The product is a single phase.</label></div>
+<div class="q" data-id="q3" data-a="c"><p class="qt">An intermediate phase is drawn in the diagram as a vertical line. This means that</p>
+<label><input type="radio" value="a">it exists at one temperature only</label><label><input type="radio" value="b">it is a primary solid solution</label><label><input type="radio" value="c">it is like a chemical compound with a constant composition</label></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">The ratio of valence electrons to atoms in CuZn (Cu 1, Zn 2) is</p>
+<label><input type="radio" value="a">7/4</label><label><input type="radio" value="b">3/2</label><label><input type="radio" value="c">21/13</label>
+<p class="why">\(\frac{1+2}2\). CuZn₃ gives \(\frac{1+6}4=\frac74\), Cu₅Zn₈ gives \(\frac{5+16}{13}=\frac{21}{13}\).</p></div>
+<div class="q" data-id="q5" data-a="a"><p class="qt">On the axis of the pure component B the curves meet at three temperatures. How many crystal forms does it have in the solid state?</p>
+<label><input type="radio" value="a">3</label><label><input type="radio" value="b">2</label><label><input type="radio" value="c">4</label></div>
+</div>
+
+<h3>Examples</h3>
+<p>The problem follows the exercise at the end of chapter 12 of the course text. The diagram has no labels on purpose.</p>
+<figure class="phase" data-d="uloha" data-c="73" data-t="915" data-bare><figcaption>Label the regions on paper first, then open the solutions.</figcaption></figure>
+<details><summary>How many crystal forms do the components A and B have?</summary><div><p>On the A axis the curves meet once (1220 °C), on the B axis twice (1180 and 570 °C).</p><p class="res">A has one, B has two.</p></div></details>
+<details><summary>Which intermediate phases are in the diagram?</summary><div><p>Look for regions and vertical lines that do not touch the axes.</p><p class="res">Two compounds (8 % B and 67 % B, called X and Y in the app) and one solid solution around 57 % B (γ).</p></div></details>
+<details><summary>Name and write down the reactions</summary><div><p>1150 °C: L + A → X, peritectic. 990 °C: L + β → Y, peritectic. 840 °C: L + Y → γ, peritectic.</p><p class="res">680 °C: Y + β → δ, peritectoid. 640 °C: L → X + γ, eutectic.</p></div></details>
+<details><summary>Describe the cooling of an alloy with 88 % B</summary><div><p>Melt, from 1150 °C L → β, from 1026 °C only β, from 840 °C β → Y.</p><p class="res">At 680 °C a thermal arrest Y + β → δ, then β → δ, and from 627 °C δ cools.</p></div></details>
+<details><summary>Find the phase composition at 73 % B and 915 °C</summary><div><p>Neighbours: Y has 67.0 % B, β has 86.4 % B. \(w_Y=\frac{86.4-73}{86.4-67}\).</p><p class="res">69.1 % Y and 30.9 % β</p></div></details>

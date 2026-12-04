@@ -1,0 +1,74 @@
+<div class="chips"><span>Course text: chapters 1 and 5</span><span>Used in: all phase diagrams</span></div>
+
+<h3>Overview</h3>
+<p>Thermodynamics says <b>which phases</b> should exist at a given temperature and composition and which processes can run on their own. The Gibbs phase rule explains why a pure metal solidifies at a single temperature. Real solidification, however, starts only <b>below</b> that temperature, with undercooling, because a nucleus of the new phase has to pay for its surface.</p>
+
+<h3>Intuition</h3>
+<div class="idea">
+<p><b>A ball on hilly ground:</b> in the deepest pit it is stable, on a peak unstable. In a shallower pit it is metastable: until somebody pushes it, it stays there, although it would be lower elsewhere. In programming terms these are a local and a global minimum.</p>
+<p><b>A nucleus</b> is like a new company: the surface is the fixed cost, the volume is the profit. A small one goes bankrupt, above a certain size it grows by itself.</p>
+<p class="warn"><b>Where the analogy breaks:</b> a ball has one coordinate, a system changes the composition, arrangement and amount of phases all at once. And a metastable state can last practically forever, cementite in steel is the proof.</p>
+</div>
+
+<h3>Theory: basic terms</h3>
+<div class="df"><b>A system</b> is a part of matter separated from its surroundings by boundaries. <b>Components</b> are its basic constituents, pure elements or compounds. By the number of components a system is unary (H₂O), binary (Fe-C), ternary (Fe-Ni-Cr) or multicomponent.</div>
+<div class="df"><b>A phase</b> is a homogeneous part of the system separated from the others by an interface. Water with ice is one component and two phases.</div>
+<div class="df"><b>State quantities:</b> pressure \(p\), volume \(V\), temperature \(T\), internal energy \(U\), entropy \(S\), Helmholtz free energy \(F\), enthalpy \(H\) and <b>Gibbs energy \(G\)</b> (called free enthalpy in the course text). At constant pressure \(G\) is enough to judge stability.</div>
+<figure class="drawing" data-n="stavy"><figcaption>1 stable state (lowest \(G\)), 2 unstable, 3 metastable (only a local minimum).</figcaption></figure>
+<div class="df"><b>A spontaneous process</b> from the initial state p to the final state k can happen only if \(\Delta G_{p\to k}=G_k-G_p&lt;0\).</div>
+<div class="df"><b>An equilibrium process</b> runs infinitely slowly through equilibrium states only. Real processes merely come close to it.</div>
+<div class="df"><b>Gibbs phase rule.</b> \(v=n+2-f\), where \(n\) is the number of components, \(f\) the number of phases and \(v\) the number of degrees of freedom, that is, quantities you can change independently without changing the number of phases. At constant pressure: \[v=n+1-f\]</div>
+<div class="scroll"><table>
+<tr><th>At constant pressure</th><th>1 phase</th><th>2 phases</th><th>3 phases</th></tr>
+<tr><td>one component</td><td>\(v=1\)</td><td>\(v=0\), solidification at constant temperature</td><td>impossible</td></tr>
+<tr><td>two components</td><td>\(v=2\)</td><td>\(v=1\), solidification range</td><td>\(v=0\), reaction at constant temperature</td></tr>
+</table></div>
+
+<h3>Theory: solidification of one component</h3>
+<div class="df"><b>A cooling curve</b> shows temperature against time during natural cooling. At the solidification temperature \(A_L\to A_S\) it has, in theory, a horizontal <b>thermal arrest</b>: the heat released balances the heat removed as long as both phases are present and \(v=0\).</div>
+<figure class="phase" data-d="fe-c" data-c="0" data-t="1536"><figcaption>Cooling curve of pure iron (composition 0 % C). Three thermal arrests: solidification at 1536 °C and two transformations in the solid state.</figcaption></figure>
+<div class="df"><b>Undercooling</b> \(\Delta T\) is the difference between the theoretical and the real solidification temperature. It is necessary because the new surface needs the energy \(E_S=\gamma S\), where \(\gamma\) is the surface tension.</div>
+<div class="df"><b>Stages of solidification:</b> formation of nuclei (nucleation) and their growth.</div>
+<div class="df"><b>Change of Gibbs energy when a spherical nucleus</b> of radius \(r\) forms: \[\Delta G=\tfrac43\pi r^3\,\Delta G^*+4\pi r^2\gamma\] \(\Delta G^*\) is the change per unit volume, negative below the solidification temperature. The first term is the gain from the volume, the second the loss on the surface.</div>
+<figure class="plot" data-x="0..2.2" data-y="-3..3" data-param="s: 0.6..1.6 = 1" data-f="3x^2 | red | dash | \(4\pi r^2\gamma\); -2*s*x^3 | green | dash | \(\frac43\pi r^3\Delta G^*\); 3x^2-2*s*x^3 | blue | \(\Delta G\)"><figcaption>The slider \(s\) is undercooling in relative units. The larger it is, the lower the peak of the blue curve and the smaller the critical radius.</figcaption></figure>
+<div class="df"><b>A nucleus of critical size</b> is already able to grow spontaneously. From the condition \(\frac{d\Delta G}{dr}=0\): \[r_{crit}=-\frac{2\gamma}{\Delta G^*}\] \(\Delta G^*\) is roughly proportional to undercooling, so the course text writes \(r_{crit}\approx\frac{2\gamma}{\Delta T}\).</div>
+<figure class="drawing" data-n="nukleacia"><figcaption>In heterogeneous nucleation part of the surface already exists.</figcaption></figure>
+<div class="df"><b>Homogeneous nucleation:</b> nuclei form directly in the melt. <b>Heterogeneous nucleation:</b> they use foreign surfaces, container walls or solid particles. Surface energy is saved, less undercooling is enough and the critical size is smaller. It prevails in practice.</div>
+<div class="df"><b>Polymorphism</b> (<b>allotropy</b> for pure elements) means that one substance occurs in several crystal forms: Fe (δ, γ, α), Ti, ZrO₂. The transformation in the solid state runs by diffusion in the solid and also needs undercooling.</div>
+<div class="thm"><h4>Sentences to remember</h4><ul>
+<li>The stable state has the lowest \(G\), a metastable one only a local minimum.</li>
+<li>At constant pressure at most \(n+1\) phases can be in equilibrium: 2 for one component, 3 for two.</li>
+<li>More undercooling ⇒ smaller critical nucleus ⇒ more nuclei ⇒ finer grain.</li>
+</ul></div>
+
+<h3>Worked example</h3>
+<div class="ex"><h4>Deriving the critical radius</h4>
+<ol><li>\(\frac{d\Delta G}{dr}=4\pi r^2\Delta G^*+8\pi r\gamma\).</li>
+<li>Set it equal to zero and divide by \(4\pi r\): \(r\,\Delta G^*+2\gamma=0\).</li>
+<li class="res">\(r_{crit}=-\frac{2\gamma}{\Delta G^*}\). Since \(\Delta G^*&lt;0\), the radius comes out positive.</li></ol></div>
+<div class="ex"><h4>In numbers</h4>
+<ol><li>\(\gamma=0.2\ \mathrm{J\cdot m^{-2}}\), \(\Delta G^*=-2\cdot10^7\ \mathrm{J\cdot m^{-3}}\) (chosen values).</li>
+<li>\(r_{crit}=\frac{2\cdot0.2}{2\cdot10^7}=2\cdot10^{-8}\) m.</li>
+<li class="res">20 nm. With twice the undercooling \(\Delta G^*\) would be about twice as large and the radius 10 nm.</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">A closed container holds water, ice and water vapour. How many components and phases are there?</p>
+<label><input type="radio" value="a">3 components, 1 phase</label><label><input type="radio" value="b">1 component, 3 phases</label><label><input type="radio" value="c">1 component, 1 phase</label></div>
+<div class="q" data-id="q2" data-a="a"><p class="qt">How many degrees of freedom does a two-component system with three phases have at constant pressure?</p>
+<label><input type="radio" value="a">0</label><label><input type="radio" value="b">1</label><label><input type="radio" value="c">2</label></div>
+<div class="q" data-id="q3" data-a="c"><p class="qt">Why does solidification not start exactly at the theoretical temperature?</p>
+<label><input type="radio" value="a">The thermometer lags behind.</label><label><input type="radio" value="b">The melt is impure.</label><label><input type="radio" value="c">Forming the surface of the nuclei needs energy, and only undercooling provides it.</label></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">A nucleus smaller than the critical one</p>
+<label><input type="radio" value="a">grows spontaneously</label><label><input type="radio" value="b">tends to dissolve, because growth would raise \(\Delta G\)</label><label><input type="radio" value="c">cannot form</label></div>
+<div class="q" data-id="q5" data-a="a"><p class="qt">Fine solid particles are added to the melt before casting. The result is</p>
+<label><input type="radio" value="a">more nuclei and a finer grain</label><label><input type="radio" value="b">more undercooling and a coarser grain</label><label><input type="radio" value="c">no change</label>
+<p class="why">This procedure is called inoculation.</p></div>
+</div>
+
+<h3>Examples</h3>
+<details><summary>Diamond at room temperature and pressure: stable, unstable or metastable?</summary><div><p>Graphite has the lower Gibbs energy, but rebuilding the bonds needs a lot of energy.</p><p class="res">Metastable.</p></div></details>
+<details><summary>Prove that a pure substance at constant pressure cannot have three phases in equilibrium</summary><div><p>\(v=1+1-3=-1\)</p><p class="res">A negative number of degrees of freedom makes no sense. The triple point of water exists only at one particular pressure.</p></div></details>
+<details><summary>How does the critical radius change when undercooling grows from 10 °C to 50 °C?</summary><div><p>\(r_{crit}\approx\frac{2\gamma}{\Delta T}\), the radius is inversely proportional to undercooling.</p><p class="res">It falls to one fifth.</p></div></details>
+<details><summary>Why is the critical nucleus at a wall smaller for the same undercooling?</summary><div><p>Part of its surface is replaced by the wall, which already exists.</p><p class="res">Surface energy is saved. For the same curvature fewer atoms are enough, a spherical cap instead of a whole sphere.</p></div></details>
+<details><summary>Which transformations happen in pure iron cooling from 1600 °C?</summary><div><p>Each of them has \(v=0\), so there is a thermal arrest.</p><p class="res">1536 °C melt → Fe δ, 1392 °C Fe δ → Fe γ, 911 °C Fe γ → Fe α.</p></div></details>

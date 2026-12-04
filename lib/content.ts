@@ -7,6 +7,9 @@ import { subjectContent } from "@/content/subjects";
 import { videos } from "@/content/videos";
 import type { Lang } from "@/i18n";
 import { outline } from "@/i18n/outlines";
+import type { CellSpec } from "@/components/Cell";
+import { drawing } from "./drawings";
+import { parsePhase, type PhaseSpec } from "./phase";
 import { parsePlot, type PlotSpec } from "./plot";
 
 /**
@@ -19,6 +22,8 @@ export type Block =
   | { type: "html"; html: string }
   | { type: "quiz"; batch: boolean; questions: Question[] }
   | { type: "plot"; spec: PlotSpec }
+  | { type: "phase"; spec: PhaseSpec }
+  | { type: "cell"; spec: CellSpec }
   | { type: "variants"; variants: { name: string; html: string }[] }
   | { type: "exam"; minutes: number; pass: number; items: ExamItem[] };
 
@@ -36,6 +41,8 @@ const shape = (blocks: Block[]) =>
     b.type === "quiz" ? b.questions.map((q) => [q.id, q.correct, q.options.map((o) => o.value)])
     : b.type === "exam" ? [b.minutes, b.pass, b.items.map((i) => [i.max, i.theory?.correct, i.theory?.options.map((o) => o.value)])]
     : b.type === "plot" ? b.spec.f.map((f) => f.e)
+    : b.type === "phase" ? [b.spec.d, b.spec.c, b.spec.t]
+    : b.type === "cell" ? [b.spec.h, b.spec.u]
     : b.type === "variants" ? b.variants.length : "html"));
 
 /** Kapitola v danom jazyku. Keď preklad chýba, vráti slovenský originál. */
@@ -58,7 +65,7 @@ export function chapterBlocks(lang: Lang, subject: string, chapter: string): Blo
     if (inline !== undefined && tex.includes("\\begin")) html = `<span class="mx-scroll">${html}</span>`;
     math.push(html);
     return `@@M${math.length - 1}@@`;
-  });
+  }).replace(/(\d) (?=°C|%)/g, "$1&nbsp;").replace(/% (?=[A-Z][a-z]?\b)/g, "%&nbsp;");
   const fill = (s: string) => s.replace(/@@M(\d+)@@/g, (_, i) => math[+i]).trim();
 
   const options = (el: HTMLElement) =>
@@ -91,6 +98,7 @@ export function chapterBlocks(lang: Lang, subject: string, chapter: string): Blo
 
   const blocks: Block[] = [];
   let buffer = "";
+  const caption = (el: HTMLElement) => { const c = el.querySelector("figcaption"); return c ? fill(c.innerHTML) : undefined; };
   const flush = () => {
     if (buffer.trim()) blocks.push({ type: "html", html: fill(buffer) });
     buffer = "";
@@ -103,13 +111,28 @@ export function chapterBlocks(lang: Lang, subject: string, chapter: string): Blo
     } else if (el?.classList.contains("plot")) {
       flush();
       try {
-        const spec = parsePlot((k) => el.getAttribute(`data-${k}`)), caption = el.querySelector("figcaption");
-        if (caption) spec.caption = fill(caption.innerHTML);
+        const spec = parsePlot((k) => el.getAttribute(`data-${k}`));
+        spec.caption = caption(el);
         for (const x of spec.f) if (x.label) x.label = fill(x.label);
         blocks.push({ type: "plot", spec });
       } catch (e) {
         throw new Error(`${where}: graf ${(e as Error).message}`);
       }
+    } else if (el?.classList.contains("phase")) {
+      flush();
+      blocks.push({ type: "phase", spec: { ...parsePhase((k) => el.getAttribute(`data-${k}`)), caption: caption(el) } });
+    } else if (el?.classList.contains("cell")) {
+      flush();
+      const index = (k: string) => {
+        const v = el.getAttribute(`data-${k}`)?.split(",").map(Number);
+        if (v && (v.length !== 3 || v.some((n) => !Number.isInteger(n) || Math.abs(n) > 3))) throw new Error(`${where}: data-${k} majú byť tri celé čísla od -3 do 3`);
+        return v as CellSpec["h"];
+      };
+      blocks.push({ type: "cell", spec: { h: index("h"), u: index("u"), caption: caption(el) } });
+    } else if (el?.classList.contains("drawing")) {
+      const svg = drawing(el.getAttribute("data-n") ?? "", lang), text = el.querySelector("figcaption")?.toString() ?? "";
+      if (!svg) throw new Error(`${where}: neznámy obrázok ${el.getAttribute("data-n")}`);
+      buffer += `<figure class="drawing">${svg}${text}</figure>`;
     } else if (el?.classList.contains("variants")) {
       flush();
       blocks.push({ type: "variants", variants: el.querySelectorAll(".sheet").map((s) => ({ name: s.getAttribute("data-name") ?? "", html: fill(s.innerHTML) })) });

@@ -1,0 +1,101 @@
+<div class="chips"><span>Opora: kapitoly 2, 3 a 4</span><span>Program 2: krystalografie</span><span>Použiješ v: Fe-C, difuzi, přeměnách austenitu</span></div>
+
+<h3>Přehled</h3>
+<p>Kovy a většina keramiky jsou krystaly: atomy kmitají kolem pravidelně opakovaných <b>uzlových bodů</b>. Pro tento předmět jsou nejdůležitější dvě mřížky, <b>kubická prostorově centrovaná</b> (KSC) a <b>kubická plošně centrovaná</b> (KPC). Rozdíl mezi nimi vysvětluje, proč se v austenitu rozpustí stokrát víc uhlíku než ve feritu a proč se oceli dají kalit. Skutečné krystaly mají poruchy, které umožňují difuzi a tváření.</p>
+
+<h3>Intuice</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> elementární buňka je dlaždice a krystal je trojrozměrný cyklus, který ji klade vedle sebe. Popíšeš pár atomů a dostaneš celý krystal.</p>
+<p><b>Dislokace</b> je jako záhyb na koberci. Posunout celý koberec naráz je těžké, protlačit záhyb z jedné strany na druhou lehké.</p>
+<p class="warn"><b>Kde analogie selhává:</b> dislokace se nedá vyhladit rukou a v kovu jich je obrovské množství, navzájem si překážejí.</p>
+</div>
+
+<h3>Teorie: mřížky</h3>
+<div class="df"><b>Elementární buňka</b> je základní stavební jednotka mřížky. Jejím opakováním vznikne krystal a její symetrie musí odpovídat symetrii krystalu. Prostá buňka má atomy jen ve vrcholech, složené i jinde.</div>
+<div class="df"><b>Amorfní látka</b> (sklo, mnohé polymery) pravidelné uspořádání na velkou vzdálenost nemá.</div>
+<p>Existuje 7 krystalových soustav a 14 Bravaisových mřížek. Kubická soustava má prostou, prostorově a plošně centrovanou buňku, trojklonná, hexagonální a romboedrická jen prostou.</p>
+<figure class="drawing" data-n="mriezky"><figcaption>Typy centrování ukázané na krychli. Bazálně centrovaná buňka se v kubické soustavě nevyskytuje, porušila by její symetrii.</figcaption></figure>
+<div class="scroll"><table>
+<tr><th></th><th>KSC</th><th>KPC</th></tr>
+<tr><td>atomy na buňku</td><td>\(8\cdot\frac18+1=2\)</td><td>\(8\cdot\frac18+6\cdot\frac12=4\)</td></tr>
+<tr><td>koordinační číslo</td><td>8</td><td>12</td></tr>
+<tr><td>atomy se dotýkají</td><td>v tělesové úhlopříčce, \(a\sqrt3=4R\)</td><td>ve stěnové úhlopříčce, \(a\sqrt2=4R\)</td></tr>
+<tr><td>míra zaplnění</td><td>\(\frac{\pi\sqrt3}8=0{,}68\)</td><td>\(\frac{\pi\sqrt2}6=0{,}74\)</td></tr>
+<tr><td>difuze</td><td>snazší</td><td>obtížnější</td></tr>
+<tr><td>rozpustnost malých atomů</td><td>velmi malá, dutiny jsou malé</td><td>větší, oktaedrické dutiny jsou velké</td></tr>
+<tr><td>příklady</td><td>Fe α, Fe δ, Cr, W</td><td>Fe γ, Al, Cu, Ni</td></tr>
+</table></div>
+<figure class="drawing" data-n="dotyk"><figcaption>Kde se atomy dotýkají. Zelená úhlopříčka má délku \(4R\).</figcaption></figure>
+<div class="df"><b>Dutiny.</b> Oktaedrická dutina má kolem sebe 6 atomů, tetraedrická 4. Do oktaedrické dutiny se bez roztažení mřížky vejde koule s poloměrem \(0{,}155R\) v KSC a \(0{,}414R\) v KPC.</div>
+<div class="df"><b>Monokrystal</b> je jeden krystal, <b>polykrystal</b> se skládá z mnoha malých krystalů, <b>zrn</b>. Zrna v kovech mívají desítky µm.</div>
+<div class="df"><b>Tuhý roztok.</b> V <b>substitučním</b> atomy příměsi nahrazují atomy základního prvku, rozpustnost může být i neomezená. V <b>intersticiálním</b> sedí malé atomy (H, C, N) v dutinách, rozpustnost je vždy omezená.</div>
+<figure class="drawing" data-n="roztoky"><figcaption>Dva druhy tuhých roztoků.</figcaption></figure>
+
+<h3>Teorie: roviny a směry</h3>
+<div class="df"><b>Směr \([uvw]\)</b> je vektor z počátku do bodu \((u,v,w)\) v násobcích hran, upravený na nejmenší celá čísla. <b>Rovina \((hkl)\)</b> má Millerovy indexy: úseky na osách, jejich převrácené hodnoty, nejmenší celá čísla. Rovnoběžná osa má úsek \(\infty\) a index 0. Záporný index se píše s čárkou nahoře.</div>
+<figure class="cell" data-h="1,1,0" data-u="1,1,1"><figcaption>Mění se rovina i směr, výpočty platí pro kubickou mřížku. Rovina, která by procházela počátkem, je nakreslená posunutá do buňky.</figcaption></figure>
+<div class="thm"><h4>Vzorce pro kubickou mřížku</h4><ul>
+<li>Směr \([hkl]\) je kolmý na rovinu \((hkl)\).</li>
+<li>Úhel dvou směrů: \(\cos\varphi=\dfrac{u_1u_2+v_1v_2+w_1w_2}{\sqrt{u_1^2+v_1^2+w_1^2}\,\sqrt{u_2^2+v_2^2+w_2^2}}\). Pro dvě roviny dosaď jejich indexy.</li>
+<li>Směr leží v rovině, pokud \(hu+kv+lw=0\).</li>
+<li>Vzdálenost sousedních rovin: \(d_{hkl}=\dfrac a{\sqrt{h^2+k^2+l^2}}\).</li>
+<li>Nejhustěji obsazené: v KSC roviny \(\{110\}\) a směry \(\langle111\rangle\), v KPC roviny \(\{111\}\) a směry \(\langle110\rangle\). Tam probíhá skluz.</li>
+</ul></div>
+
+<h3>Teorie: poruchy mřížky</h3>
+<div class="df"><b>Bodové:</b> vakance je neobsazený uzlový bod, interstice je atom v meziuzlové poloze (dutině). Jsou to <b>rovnovážné</b> poruchy. Podíl vakancí \(n=e^{-E_V/kT}\), \(k=1{,}38\cdot10^{-23}\ \mathrm{J\cdot K^{-1}}\). Těsně pod teplotou tuhnutí je to asi \(10^{-4}\). Interstice potřebuje na vznik několikrát víc energie, je jich mnohem méně.</div>
+<figure class="drawing" data-n="bodove-poruchy"><figcaption>Bodové poruchy.</figcaption></figure>
+<div class="df"><b>Čárové:</b> dislokace. <b>Hranová</b> je okraj vložené atomové poloroviny, kolem <b>šroubové</b> jsou atomy uspořádané do šroubovice, ve skutečnosti jsou nejčastěji <b>smíšené</b>. Jsou <b>nerovnovážné</b>, jejich rovnovážná koncentrace by byla nulová. Umožňují plastickou deformaci, proto jsou v kovech spíše užitečné.</div>
+<figure class="drawing" data-n="dislokacie"><figcaption>Hranová a šroubová dislokace.</figcaption></figure>
+<figure class="drawing" data-n="sklz"><figcaption>Plastická deformace pohybem hranové dislokace: naráz se přesouvá jen jedna řada vazeb.</figcaption></figure>
+<div class="df"><b>Plošné:</b> hlavně hranice zrn. Jsou nerovnovážné, brzdí dislokace a usnadňují difuzi. Jemnější zrno znamená lepší mechanické vlastnosti. <b>Objemové:</b> póry a cizí částice.</div>
+
+<h3>Teorie: difuze</h3>
+<div class="df"><b>Difuze</b> v tuhé látce je pohyb atomů mřížkou, zpravidla z místa s vyšší koncentrací na místo s nižší.</div>
+<figure class="drawing" data-n="difuzia"><figcaption>První tři mechanismy jsou pro substituční atomy, poslední pro malé intersticiální.</figcaption></figure>
+<div class="thm"><h4>Věty k zapamatování</h4><ul>
+<li><b>Vakanční</b> difuze je energeticky nejméně náročná, ale omezuje ji počet vakancí. Podle opory se cyklická výměna může uplatnit častěji, přímá výměna je energeticky nejnáročnější.</li>
+<li><b>Intersticiální</b> je nejsnazší: atomy jsou malé a volných dutin je dost.</li>
+<li>Rychlost roste s teplotou exponenciálně: \(D=D_0\,e^{-Q/RT}\) [m²·s⁻¹], \(R=8{,}314\ \mathrm{J\cdot mol^{-1}\cdot K^{-1}}\), teplota v kelvinech.</li>
+<li>V KSC je difuze při stejné teplotě rychlejší než v KPC, protože je méně zaplněná.</li>
+</ul></div>
+
+<h3>Řešený příklad</h3>
+<div class="ex"><h4>Míra zaplnění KSC</h4>
+<ol><li>Dva atomy na buňku, objem \(2\cdot\frac43\pi R^3\).</li>
+<li>Z dotyku v tělesové úhlopříčce \(R=\frac{a\sqrt3}4\).</li>
+<li>\(\frac{\frac83\pi\left(\frac{a\sqrt3}4\right)^3}{a^3}=\frac83\pi\cdot\frac{3\sqrt3}{64}=\frac{\pi\sqrt3}8\).</li>
+<li class="res">\(0{,}68\), tedy 68 % objemu.</li></ol></div>
+<div class="ex"><h4>Poloměr oktaedrické dutiny v KPC a KSC (úloha z opory)</h4>
+<ol><li>KPC: dutina je ve středu hrany, na hraně platí \(2R+2r=a\) a \(a=\frac{4R}{\sqrt2}=2\sqrt2R\).</li>
+<li>\(r=\sqrt2R-R=0{,}414R\).</li>
+<li>KSC: dutina je ve středu stěny, nejbližší atom je ve středu buňky ve vzdálenosti \(\frac a2\). Tedy \(R+r=\frac a2\) a \(a=\frac{4R}{\sqrt3}\).</li>
+<li class="res">KPC \(r=0{,}414R\), KSC \(r=\frac{2R}{\sqrt3}-R=0{,}155R\). Proto austenit rozpustí až 2,14 % C a ferit jen 0,02 %.</li></ol></div>
+<div class="ex"><h4>Úhel směrů \([110]\) a \([111]\)</h4>
+<ol><li>Skalární součin \(1+1+0=2\), délky \(\sqrt2\) a \(\sqrt3\).</li>
+<li class="res">\(\cos\varphi=\frac2{\sqrt6}\), \(\varphi=35{,}3°\)</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="c"><p class="qt">Koordinační číslo mřížky KPC je</p>
+<label><input type="radio" value="a">6</label><label><input type="radio" value="b">8</label><label><input type="radio" value="c">12</label></div>
+<div class="q" data-id="q2" data-a="b"><p class="qt">Rovina protíná osy v \(x=a\), \(y=2a\) a s osou \(z\) je rovnoběžná. Její indexy jsou</p>
+<label><input type="radio" value="a">\((120)\)</label><label><input type="radio" value="b">\((210)\)</label><label><input type="radio" value="c">\((12\infty)\)</label>
+<p class="why">Převrácené hodnoty \(1,\frac12,0\), vynásobené dvěma.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Která porucha je rovnovážná?</p>
+<label><input type="radio" value="a">vakance</label><label><input type="radio" value="b">dislokace</label><label><input type="radio" value="c">hranice zrna</label></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Proč se v austenitu rozpustí víc uhlíku než ve feritu, když je KPC hustší?</p>
+<label><input type="radio" value="a">Má víc dutin i vakancí.</label><label><input type="radio" value="b">Má méně volného místa, ale jednotlivé oktaedrické dutiny jsou větší.</label><label><input type="radio" value="c">Uhlík v něm nahrazuje železo.</label></div>
+<div class="q" data-id="q5" data-a="a"><p class="qt">Plastickou deformaci kovů umožňuje hlavně</p>
+<label><input type="radio" value="a">pohyb dislokací</label><label><input type="radio" value="b">pohyb vakancí</label><label><input type="radio" value="c">růst zrn</label></div>
+<div class="q" data-id="q6" data-a="c"><p class="qt">Nejsnáze difunduje v železe</p>
+<label><input type="radio" value="a">nikl</label><label><input type="radio" value="b">samotné železo</label><label><input type="radio" value="c">vodík</label></div>
+</div>
+
+<h3>Příklady</h3>
+<details><summary>Hustota železa α: \(a=0{,}2866\) nm, \(M=55{,}85\) g·mol⁻¹</summary><div><p>Dva atomy na buňku: \(\rho=\frac{2\cdot55{,}85}{6{,}022\cdot10^{23}\cdot\left(2{,}866\cdot10^{-8}\right)^3}\).</p><p class="res">\(7{,}88\ \mathrm{g\cdot cm^{-3}}\), tabulky uvádějí 7,874.</p></div></details>
+<details><summary>Poloměr atomu mědi (KPC, \(a=0{,}3615\) nm)</summary><div><p>\(R=\frac{a\sqrt2}4\)</p><p class="res">\(0{,}128\) nm</p></div></details>
+<details><summary>Podíl vakancí při \(E_V=0{,}9\) eV a teplotě 300 K a 1350 K (1 eV = 1,602·10⁻¹⁹ J)</summary><div><p>\(n=e^{-E_V/kT}\), exponenty \(-34{,}8\) a \(-7{,}74\).</p><p class="res">Asi \(8\cdot10^{-16}\) a \(4\cdot10^{-4}\). Blízko tuhnutí je prázdný asi každý 2300. uzel.</p></div></details>
+<details><summary>Úhel rovin \((111)\) a \((11\bar1)\)</summary><div><p>\(\cos\varphi=\frac{1+1-1}{\sqrt3\sqrt3}=\frac13\)</p><p class="res">\(70{,}5°\)</p></div></details>
+<details><summary>Leží směr \([1\bar10]\) v rovině \((111)\)?</summary><div><p>\(1\cdot1+1\cdot(-1)+1\cdot0=0\)</p><p class="res">Ano. V KPC je to nejhustší směr v nejhustší rovině, tedy skluzový systém.</p></div></details>
+<details><summary>Difuze uhlíku při 900 °C: ferit \(D_0=6{,}2\cdot10^{-7}\), \(Q=80\) kJ·mol⁻¹, austenit \(D_0=2{,}3\cdot10^{-5}\), \(Q=148\) kJ·mol⁻¹</summary><div><p>\(T=1173\) K. Ferit \(6{,}2\cdot10^{-7}\cdot e^{-8{,}20}=1{,}7\cdot10^{-10}\), austenit \(2{,}3\cdot10^{-5}\cdot e^{-15{,}18}=5{,}9\cdot10^{-12}\ \mathrm{m^2\cdot s^{-1}}\).</p><p class="res">Ve feritu je asi 29krát rychlejší.</p></div></details>

@@ -88,6 +88,20 @@ export const cs: Dict = {
     freeHint: "Například x^2*exp(-x), ln(x)/x, abs(x-1), sqrt(4-x^2), arctg(x). Graf se dá posouvat a přibližovat.", freeBad: "Tomuto předpisu nerozumím. Zkontroluj závorky a názvy funkcí.",
   },
 
+  phase: {
+    mass: "hmotnostní",
+    L: "tav", G: "grafit", comp: "Složení", temp: "Teplota", one: "jedna fáze", two: "dvě fáze", of: (x: string) => `% ${x}`, has: "obsahuje", share: "podíl",
+    curve: "Křivka chladnutí", curveOf: (c: string) => `Křivka chladnutí slitiny s ${c}`, time: "čas", model: "Hodnoty v tomto diagramu jsou vymyšlené, důležitý je tvar.", hint: "Táhni bod v diagramu nebo posuvníky.",
+    structure: "Struktura při pokojové teplotě", phasesView: "Fázový popis", partsView: "Strukturní popis",
+    parts: { ferrite: "ferit", pearlite: "perlit", cementite1: "primární cementit", cementite2: "sekundární cementit", ledeburite: "transformovaný ledeburit" },
+    short: { ferrite: "α", pearlite: "perlit", cementite1: "(Fe₃C)ᴵ", cementite2: "(Fe₃C)ᴵᴵ", ledeburite: "trans. ledeburit", ledeburite0: "ledeburit" },
+  },
+
+  cell: {
+    plane: "Rovina", dir: "Směr", none: "Vyber aspoň jeden index různý od nuly.", cuts: "Úseky na osách", parallel: "rovnoběžná", dist: "Mezirovinná vzdálenost", inPlane: "Směr leží v rovině.", normal: "Směr je na rovinu kolmý.",
+    angle: "Úhel mezi směrem a normálou roviny", vector: "Vektor v buňce",
+  },
+
   quiz: {
     attempts: (last, best, max) => `Poslední pokus ${last}/${max}, nejlepší ${best}/${max}.`,
     ok: "správně", bad: "špatně", check: "Vyhodnotit test", retry: "Zkusit znovu",

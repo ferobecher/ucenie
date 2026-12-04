@@ -1,0 +1,68 @@
+<div class="chips"><span>Course text: chapters 6 and 7</span><span>Needs: Gibbs phase rule, solid solutions</span><span>You will use the lever rule everywhere</span></div>
+
+<h3>Overview</h3>
+<p>Pure metals are rarely used in practice, most materials have more components. The behaviour of steel can be derived from the two-component system Fe-C, brass from Cu-Zn, duralumin from Al-Cu, ceramics from ZrO₂ and CaO. <b>An equilibrium (phase) diagram</b> has composition on the horizontal axis and temperature on the vertical one, and it shows which phases are in equilibrium. It is simplest for components that dissolve in each other without limit.</p>
+
+<h3>Intuition</h3>
+<div class="idea">
+<p><b>In programming terms:</b> the diagram is a table <code>phases(composition, temperature)</code>. Find the point and read which phases exist. In a two-phase region draw a horizontal line through the point; its ends give the composition of the phases.</p>
+<p><b>The lever rule</b> is a seesaw. The alloy is the pivot, the phases sit at the ends. The phase closer to the pivot is the one there is more of.</p>
+<p class="warn"><b>Where the analogy breaks:</b> the diagram holds for equilibrium, that is for very slow cooling. It contains no time, so after fast cooling you find something else in the material.</p>
+</div>
+
+<h3>Theory</h3>
+<div class="df"><b>Conditions for unlimited solubility in the solid state:</b> the same lattice type and roughly the same atomic size. The pairs Ni-Cu and Au-Ag, for example, meet them.</div>
+<div class="df"><b>Liquidus</b> is the curve above which there is only melt. <b>Solidus</b> is the curve below which there is only solid. Between them lies a two-phase region.</div>
+<div class="scroll"><table>
+<tr><th>Region</th><th>Phases</th><th>Degrees of freedom \(v=n+1-f\)</th></tr>
+<tr><td>above the liquidus</td><td>melt</td><td>2</td></tr>
+<tr><td>between the liquidus and the solidus</td><td>melt + solid solution α</td><td>1</td></tr>
+<tr><td>below the solidus</td><td>solid solution α</td><td>2</td></tr>
+</table></div>
+<figure class="phase" data-d="ni-cu" data-c="40" data-t="1300"><figcaption>The Ni-Cu system. The blue point can be dragged. The red end of the horizontal line is the composition of the melt, the blue end that of the solid solution.</figcaption></figure>
+<div class="df"><b>Cooling curve.</b> While a single phase is cooling, the curve is <b>convex</b> in the terminology of the course text. In the solidification range heat is released, cooling slows down and the curve is <b>concave</b>. There is no thermal arrest here, because \(v=1\).</div>
+<div class="df"><b>Composition of phases during solidification.</b> The melt composition follows the liquidus, the solid solution composition follows the solidus. The first crystals contain more of the component with the higher solidification temperature.</div>
+<div class="df"><b>Segregation (coring).</b> In reality diffusion does not manage to even out the composition of the crystals. The centre of a grain differs from its edge, which is rather harmful because unwanted phases can form there. Long homogenisation annealing reduces it.</div>
+<div class="df"><b>Lever rule.</b> The alloy has \(c\) % of component B. At the given temperature the solid solution has composition \(c_\alpha\) and the melt \(c_{L}\). The mass balance \(m=m_\alpha+m_{L}\) and \(mc=m_\alpha c_\alpha+m_{L}c_{L}\) gives the mass fractions \[w_\alpha=\frac{c_{L}-c}{c_{L}-c_\alpha},\qquad w_{L}=\frac{c-c_\alpha}{c_{L}-c_\alpha}\]</div>
+<div class="thm"><h4>Sentences to remember</h4><ul>
+<li>The numerator is always the <b>opposite</b> arm: for α it is the distance of the alloy from the melt.</li>
+<li>The fractions add up to 1. Calculate the second one separately as a check.</li>
+<li>The rule holds only in a two-phase region. With three phases use it just above or just below the reaction.</li>
+<li>Do not confuse <b>the content of a component in a phase</b> (from the x axis) with <b>the fraction of a phase in the alloy</b> (from the lever rule).</li>
+</ul></div>
+
+<h3>Worked example</h3>
+<div class="ex"><h4>Ni with 40 % Cu at 1300 °C (example from the course text)</h4>
+<ol><li>The point lies between the liquidus and the solidus, the phases are α and melt.</li>
+<li>Horizontal line at 1300 °C: solidus 35 % Cu, liquidus 54 % Cu.</li>
+<li>\(w_\alpha=\frac{54-40}{54-35}=\frac{14}{19}=0.737\).</li>
+<li>\(w_{L}=\frac{40-35}{54-35}=\frac5{19}=0.263\).</li>
+<li class="res">73.7 % of solid solution α with 35 % Cu and 26.3 % of melt with 54 % Cu</li></ol></div>
+<div class="ex"><h4>Describing the cooling curve of the same alloy</h4>
+<ol><li>Above the liquidus (about 1355 °C) the melt cools, the curve is convex.</li>
+<li>Between 1355 °C and 1279 °C α precipitates, the curve is concave.</li>
+<li>Below 1279 °C the solid solution α cools, the curve is convex.</li>
+<li class="res">Two breaks, no thermal arrest.</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">The axes of the equilibrium diagram of a two-component system show</p>
+<label><input type="radio" value="a">temperature and time</label><label><input type="radio" value="b">temperature and chemical composition</label><label><input type="radio" value="c">pressure and temperature</label></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">An alloy has 30 % B. At the given temperature α has 20 % B and the melt 60 % B. The fraction of melt is</p>
+<label><input type="radio" value="a">75 %</label><label><input type="radio" value="b">50 %</label><label><input type="radio" value="c">25 %</label>
+<p class="why">\(\frac{30-20}{60-20}=0.25\).</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">How many regions does a diagram with unlimited solubility in the liquid and solid state have?</p>
+<label><input type="radio" value="a">3</label><label><input type="radio" value="b">4</label><label><input type="radio" value="c">6</label></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Why does a Ni-Cu alloy solidify over a range of temperatures and pure copper at a single one?</p>
+<label><input type="radio" value="a">The alloy has more impurities.</label><label><input type="radio" value="b">With two components and two phases one degree of freedom remains.</label><label><input type="radio" value="c">Copper cannot be undercooled.</label></div>
+<div class="q" data-id="q5" data-a="a"><p class="qt">During cooling in the two-phase region the copper content of the melt in the Ni-Cu system</p>
+<label><input type="radio" value="a">increases</label><label><input type="radio" value="b">does not change</label><label><input type="radio" value="c">decreases</label>
+<p class="why">It follows the liquidus towards pure copper. The copper content of α grows too, while the alloy as a whole stays the same.</p></div>
+</div>
+
+<h3>Examples</h3>
+<details><summary>Ni with 22 % Cu at 1400 °C: solidus 13 % Cu, liquidus 26 % Cu (problem from the course text, values from our diagram)</summary><div><p>\(w_\alpha=\frac{26-22}{26-13}=\frac4{13}\), \(w_{L}=\frac{22-13}{13}=\frac9{13}\).</p><p class="res">30.8 % α and 69.2 % melt</p></div></details>
+<details><summary>How much copper in 10 kg of an alloy with 40 % Cu at 1300 °C is in the melt and how much in the solid solution?</summary><div><p>Melt \(2.63\) kg with 54 % Cu, α \(7.37\) kg with 35 % Cu.</p><p class="res">1.42 kg and 2.58 kg, together 4 kg, which fits.</p></div></details>
+<details><summary>At what temperature is exactly half of an alloy with 40 % Cu melt?</summary><div><p>The alloy must be in the middle of the horizontal line: \(c_\alpha+c_{L}=80\). Try it in the diagram with the slider.</p><p class="res">About 1319 °C.</p></div></details>
+<details><summary>Copper solidifies at 1084 °C, nickel at 1453 °C. Which one is there more of in the centre of a grain of cast Monel?</summary><div><p>The first crystals are richer in the component with the higher solidification temperature.</p><p class="res">Nickel. The edge of the grain is richer in copper.</p></div></details>
+<details><summary>Why do Cu and Pb not form an unlimited solid solution although both have the fcc lattice?</summary><div><p>The atomic radius of copper is 0.128 nm, that of lead 0.175 nm.</p><p class="res">The second condition is not met, the atoms differ in size by more than a third.</p></div></details>

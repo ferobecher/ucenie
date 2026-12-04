@@ -11,10 +11,11 @@ Stránka je v troch jazykoch: `/sk`, `/cs`, `/en`. Originál je slovenský, osta
 - `content/plan.ts`: semestre a predmety podľa študijného plánu v Edisone.
 - `content/calendar.ts`: školský harmonogram. Každý rok doplniť nový. Dátumy výučby a skúškového sú v `content/plan.ts` (`teaching`, `exams`).
 - `content/subjects/prvy-rocnik.ts`: osnovy a hodnotenie predmetov, ktoré ešte nemajú obsah.
-- `content/subjects/<predmet>/index.ts`: osnova predmetu, ktorý už obsah má (vzor: `linearna-algebra`, s grafmi `matematicka-analyza-1`).
+- `content/subjects/<predmet>/index.ts`: osnova predmetu, ktorý už obsah má (vzor: `linearna-algebra`, s grafmi `matematicka-analyza-1`, s diagramami a kresbami `nauka-o-materialoch`).
 - `content/subjects/<predmet>/<kapitola>.html`: obsah kapitoly. Keď súbor existuje, kapitola sa sama prepne z osnovy na obsah.
 - `content/subjects/<predmet>/cs/` a `en/`: preklady kapitol s rovnakým názvom súboru. Keď preklad chýba, zobrazí sa slovenská kapitola s poznámkou.
 - `content/GRAFY.md`: ako napísať graf do kapitoly. Kreslí ich `components/PlotView.tsx` (Mafs), sťahuje sa až pri grafe.
+- `lib/phase.ts` a `components/Phase.tsx`: fázové diagramy s pákovým pravidlom. `components/Cell.tsx`: roviny a smery v kubickej bunke. `lib/drawings.ts`: nehybné kresby (SVG), ich texty sú v `i18n/drawings.ts`. Použitie je v `content/GRAFY.md`.
 - `content/videos.ts`: videá ku kapitolám, prvé je hlavné.
 - `i18n/sk.ts`, `cs.ts`, `en.ts`: texty stránky. `names.ts`: názvy predmetov, termínov a hodnotení. `outlines-cs.ts`, `outlines-en.ts`: preložené osnovy.
 - `next.config.ts`: adresy bez jazyka presmeruje podľa cookie `lang`, potom podľa jazyka prehliadača.
@@ -64,7 +65,7 @@ Obvyklé poradie: Prehľad, Intuícia, Teória, Vety na zapamätanie, Riešený 
 </div>
 ```
 
-`quiz`, `variants`, `exam` a graf (`figure.plot`, pozri `content/GRAFY.md`) musia byť na najvyššej úrovni súboru. Vzor variantov: `zapocet-2.html`, vzor skúšky s časovačom: `simulacia-skusky.html`.
+`quiz`, `variants`, `exam` a obrázky (`figure` s triedou `plot`, `phase`, `cell` alebo `drawing`, pozri `content/GRAFY.md`) musia byť na najvyššej úrovni súboru. Vzor variantov: `zapocet-2.html`, vzor skúšky s časovačom: `simulacia-skusky.html`.
 
 ## Na čo si dať pozor
 

@@ -1,0 +1,86 @@
+<div class="chips"><span>Opora: kapitoly 8 a 9</span><span>Predpoklad: pákové pravidlo</span><span>Použiješ v: Fe-C (ledeburit, 1499 °C)</span></div>
+
+<h3>Prehľad</h3>
+<p>Keď sa zložky v pevnom stave rozpúšťajú len <b>obmedzene</b>, objaví sa v diagrame vodorovná čiara. Na nej sú v rovnováhe tri fázy, \(v=0\) a prebieha reakcia pri stálej teplote. Pri <b>eutektickej</b> sa tavenina rozpadne na dve tuhé fázy, pri <b>peritektickej</b> sa tavenina spojí s tuhou fázou do jednej novej.</p>
+
+<h3>Intuícia</h3>
+<div class="idea">
+<p><b>Eutektikum:</b> jeden sa rozdelí na dvoch, <code>L → α + β</code>. Soľ na ceste robí to isté: zmes tuhne pri nižšej teplote než čisté zložky.</p>
+<p><b>Peritektikum:</b> dvaja sa zlúčia do jedného, <code>L + α → β</code>. Je to recept s pevným pomerom surovín. Čoho je viac, než treba, to ostane.</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> peritektická reakcia sa v praxi často nedokončí. Nová fáza β obalí zrná α a ďalšie atómy musia cez ňu difundovať.</p>
+</div>
+
+<h3>Teória: eutektická reakcia</h3>
+<div class="df"><b>Primárne tuhé roztoky</b> α a β sa primykajú k čistým zložkám A a B a majú ich mriežku. <b>Krivka solvus</b> (zmena rozpustnosti) ukazuje, ako s teplotou klesá rozpustnosť v pevnom stave.</div>
+<div class="df"><b>Eutektikála</b> je vodorovná úsečka CD medzi najväčšou rozpustnosťou B v α (bod C) a najväčšou rozpustnosťou A v β (bod D). Na nej leží <b>eutektický bod E</b>. \[\mathrm{tav}_E\to\alpha_C+\beta_D\]</div>
+<div class="df"><b>Eutektikum</b> je produkt tejto reakcie, zmes dvoch fáz, ktoré vznikli z taveniny spoločne. Nie je to jedna fáza.</div>
+<figure class="phase" data-d="pb-sn" data-c="50" data-t="200"><figcaption>Sústava Pb-Sn. Eutektická teplota 183 °C, body C 18 %, E 62 %, D 97,5 % Sn. Skús zloženia 10, 62 a 90 %.</figcaption></figure>
+<div class="scroll"><table>
+<tr><th>Zliatina</th><th>Čo sa deje pri chladnutí</th><th>Krivka chladnutia</th></tr>
+<tr><td>eutektická, \(c=E\)</td><td>všetka tavenina sa pri 183 °C zmení na eutektikum</td><td>jedna prodleva, najdlhšia</td></tr>
+<tr><td>medzi C a E</td><td>najprv α, zvyšná tavenina dosiahne zloženie E a zmení sa na eutektikum</td><td>konkávny úsek a prodleva</td></tr>
+<tr><td>medzi E a D</td><td>najprv β, potom eutektikum</td><td>konkávny úsek a prodleva</td></tr>
+<tr><td>mimo CD</td><td>eutektická reakcia neprebehne, zliatina stuhne ako tuhý roztok a pod solvom sa môže vylúčiť druhá fáza</td><td>dva konkávne úseky, bez prodlevy</td></tr>
+</table></div>
+<p>Keď sa zložky v pevnom stave nerozpúšťajú vôbec, eutektikála siaha od čistej A po čistú B a reakcia je \(\mathrm{tav}_E\to A+B\).</p>
+<figure class="phase" data-d="eutektikum-bez-rozpustnosti" data-c="20" data-t="600"><figcaption>Nulová rozpustnosť v pevnom stave.</figcaption></figure>
+
+<h3>Teória: peritektická reakcia</h3>
+<div class="df"><b>Peritektická reakcia:</b> \[\mathrm{tav}_D+\alpha_C\to\beta_P\] Peritektická teplota leží medzi teplotami tuhnutia čistých zložiek.</div>
+<div class="df"><b>Peritektický pomer</b> je pomer množstva taveniny a tuhej fázy v zliatine so zložením P tesne nad peritektickou teplotou, \(\frac{m_{tav}}{m_\alpha}=\frac{CP}{PD}\). Pri ňom sa spotrebujú obe východiskové fázy bez zvyšku.</div>
+<figure class="phase" data-d="peritektikum" data-c="30" data-t="690"><figcaption>Peritektický diagram. Porovnaj zloženia 30 % (ostane α), 45 % (bod P) a 60 % (ostane tavenina).</figcaption></figure>
+<div class="scroll"><table>
+<tr><th>Zloženie</th><th>Čo sa spotrebuje celé</th><th>Čo ostane po reakcii</th></tr>
+<tr><td>presne P</td><td>tavenina aj α</td><td>len β</td></tr>
+<tr><td>medzi C a P</td><td>tavenina</td><td>β a prebytočná α</td></tr>
+<tr><td>medzi P a D</td><td>α</td><td>β a prebytočná tavenina, ktorá ďalej tuhne na β</td></tr>
+</table></div>
+<figure class="phase" data-d="pt-re" data-c="50" data-t="1000"><figcaption>Sústava Pt-Re. Peritektická teplota 2450 °C, tavenina 42 %, P (α) 46 %, tuhý roztok β 54 % Re. Tu reakciou vzniká α: tav + β → α.</figcaption></figure>
+<div class="thm"><h4>Vety na zapamätanie</h4><ul>
+<li>Eutektická: z jednej kvapalnej fázy dve tuhé. Peritektická: z kvapalnej a tuhej jedna tuhá.</li>
+<li>Eutektická teplota je v okolí najnižšia teplota tuhnutia.</li>
+<li>Obe reakcie majú \(v=0\), teda na krivke chladnutia prodlevu.</li>
+<li>Fázové zloženie (α, β) a štruktúrne zloženie (primárna α, eutektikum) sú dva rôzne opisy toho istého.</li>
+</ul></div>
+
+<h3>Riešený príklad</h3>
+<div class="ex"><h4>Fázové zloženie eutektika Pb-Sn pri 183 °C</h4>
+<ol><li>Zliatina má 62 % Sn, α má 18 % a β 97,5 % Sn.</li>
+<li>\(w_\alpha=\frac{97{,}5-62}{97{,}5-18}=\frac{35{,}5}{79{,}5}=0{,}447\).</li>
+<li class="res">44,7 % α a 55,3 % β</li></ol></div>
+<div class="ex"><h4>Zliatina Pb s 50 % Sn (príklad z opory)</h4>
+<ol><li>Likvidus je asi pri 220 °C, prvé kryštály α majú okolo 15 % Sn.</li>
+<li>Tesne nad 183 °C: \(w_{tav}=\frac{50-18}{62-18}=0{,}727\), \(w_\alpha=0{,}273\).</li>
+<li>Všetka tavenina má zloženie E a zmení sa na eutektikum.</li>
+<li>Fázy tesne pod 183 °C: \(w_\alpha=\frac{97{,}5-50}{97{,}5-18}=0{,}597\), \(w_\beta=0{,}403\).</li>
+<li class="res">Štruktúra: 27,3 % primárnej α a 72,7 % eutektika. Fázy: 59,7 % α a 40,3 % β. Kontrola: \(0{,}273+0{,}727\cdot0{,}447=0{,}598\).</li></ol></div>
+<div class="ex"><h4>Pt so 40 % a s 50 % Re pri 1000 °C (úloha z opory, hodnoty podľa nášho diagramu)</h4>
+<ol><li>Pri 1000 °C má α 39,0 % Re a β 59,5 % Re.</li>
+<li>40 % Re: \(w_\alpha=\frac{59{,}5-40}{59{,}5-39{,}0}=0{,}95\).</li>
+<li>50 % Re: \(w_\alpha=\frac{59{,}5-50}{59{,}5-39{,}0}=0{,}46\).</li>
+<li class="res">40 % Re: asi 95 % α a 5 % β. 50 % Re: asi 46 % α a 54 % β.</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="c"><p class="qt">Prečo prebieha eutektická reakcia dvojzložkovej sústavy pri stálej teplote?</p>
+<label><input type="radio" value="a">Je to exotermická reakcia.</label><label><input type="radio" value="b">Tavenina je podchladená.</label><label><input type="radio" value="c">V rovnováhe sú tri fázy a sústava nemá stupeň voľnosti.</label></div>
+<div class="q" data-id="q2" data-a="b"><p class="qt">V ktorej zliatine Pb-Sn vôbec neprebehne eutektická reakcia?</p>
+<label><input type="radio" value="a">50 % Sn</label><label><input type="radio" value="b">10 % Sn</label><label><input type="radio" value="c">90 % Sn</label>
+<p class="why">10 % je menej než najväčšia rozpustnosť 18 %.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Zliatina má zloženie medzi C a P. Po peritektickej reakcii v nej je</p>
+<label><input type="radio" value="a">β a zvyšok α</label><label><input type="radio" value="b">β a zvyšok taveniny</label><label><input type="radio" value="c">len β</label></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Eutektikum je</p>
+<label><input type="radio" value="a">jedna fáza so stálym zložením</label><label><input type="radio" value="b">zmes dvoch tuhých fáz</label><label><input type="radio" value="c">tavenina s najnižšou teplotou</label></div>
+<div class="q" data-id="q5" data-a="c"><p class="qt">Spájka má tuhnúť naraz pri jednej teplote. Vyberieš zliatinu s obsahom Sn</p>
+<label><input type="radio" value="a">18 %</label><label><input type="radio" value="b">40 %</label><label><input type="radio" value="c">62 %</label></div>
+<div class="q" data-id="q6" data-a="a"><p class="qt">Peritektický bod leží na úsečke CD tak, že \(CP=10\) a \(PD=30\). V zliatine P tesne nad reakciou je</p>
+<label><input type="radio" value="a">25 % taveniny a 75 % α</label><label><input type="radio" value="b">75 % taveniny a 25 % α</label><label><input type="radio" value="c">50 % a 50 %</label>
+<p class="why">\(w_{tav}=\frac{CP}{CD}=\frac{10}{40}\).</p></div>
+</div>
+
+<h3>Príklady</h3>
+<details><summary>Pb s 10 % Sn pri 20 °C (úloha z opory)</summary><div><p>V našom diagrame má pri 20 °C α asi 3 % Sn a β skoro 100 % Sn: \(w_\beta=\frac{10-3}{100-3}\).</p><p class="res">Asi 7 % β a 93 % α. Štruktúra nemá eutektikum, β sa vylúčila z tuhého roztoku.</p></div></details>
+<details><summary>Pb s 90 % Sn pri 20 °C (úloha z opory)</summary><div><p>\(w_\alpha=\frac{100-90}{100-3}\)</p><p class="res">Asi 10 % α a 90 % β.</p></div></details>
+<details><summary>Koľko eutektika má Pb s 30 % Sn tesne pod 183 °C?</summary><div><p>\(\frac{30-18}{62-18}=\frac{12}{44}\)</p><p class="res">27,3 %, zvyšok je primárna α.</p></div></details>
+<details><summary>Mikroskop ukáže 60 % eutektika a 40 % primárnej β v zliatine Pb-Sn. Aké má zloženie?</summary><div><p>Hmotnostne: \(c=0{,}6\cdot62+0{,}4\cdot97{,}5\).</p><p class="res">76,2 % Sn. Predpokladáme, že podiely sú hmotnostné, zo snímky by boli objemové.</p></div></details>
+<details><summary>Opíš chladnutie peritektickej zliatiny so 60 % B z nášho diagramu</summary><div><p>Likvidus 783 °C, peritektická teplota 700 °C, koniec tuhnutia 597 °C.</p><p class="res">Tavenina (konvexná), tav → α (konkávna), tav + α → β (prodleva, spotrebuje sa α), tav → β (konkávna), β (konvexná).</p></div></details>

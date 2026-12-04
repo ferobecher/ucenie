@@ -86,6 +86,20 @@ export const en: Dict = {
     freeHint: "For example x^2*exp(-x), ln(x)/x, abs(x-1), sqrt(4-x^2), arctg(x). You can move and zoom the graph.", freeBad: "I cannot read this formula. Check the brackets and function names.",
   },
 
+  phase: {
+    mass: "by weight",
+    L: "L", G: "graphite", comp: "Composition", temp: "Temperature", one: "one phase", two: "two phases", of: (x: string) => `% ${x}`, has: "contains", share: "amount",
+    curve: "Cooling curve", curveOf: (c: string) => `Cooling curve of the alloy with ${c}`, time: "time", model: "The values in this diagram are made up, the shape is what matters.", hint: "Drag the point in the diagram or use the sliders.",
+    structure: "Structure at room temperature", phasesView: "Phase description", partsView: "Structural description",
+    parts: { ferrite: "ferrite", pearlite: "pearlite", cementite1: "primary cementite", cementite2: "secondary cementite", ledeburite: "transformed ledeburite" },
+    short: { ferrite: "α", pearlite: "pearlite", cementite1: "(Fe₃C)ᴵ", cementite2: "(Fe₃C)ᴵᴵ", ledeburite: "trans. ledeburite", ledeburite0: "ledeburite" },
+  },
+
+  cell: {
+    plane: "Plane", dir: "Direction", none: "Pick at least one index other than zero.", cuts: "Intercepts on the axes", parallel: "parallel", dist: "Interplanar spacing", inPlane: "The direction lies in the plane.", normal: "The direction is perpendicular to the plane.",
+    angle: "Angle between the direction and the plane normal", vector: "Vector in the cell",
+  },
+
   quiz: {
     attempts: (last, best, max) => `Last attempt ${last}/${max}, best ${best}/${max}.`,
     ok: "correct", bad: "wrong", check: "Check the test", retry: "Try again",

@@ -1,0 +1,84 @@
+<div class="chips"><span>Program 1: vyhodnotenie mechanických vlastností</span><span>V opore Nauka o materiálu I táto téma nie je</span></div>
+
+<h3>Prehľad</h3>
+<p>Mechanické skúšky premieňajú otázku „vydrží to?“ na čísla. <b>Ťahová skúška</b> dá medzu klzu, pevnosť, ťažnosť a zúženie. <b>Skúšky tvrdosti</b> sú rýchle a súčiastku takmer nepoškodia. <b>Charpyho skúška</b> ukáže, či je materiál húževnatý aj pri náraze, s vrubom a v mraze. Výsledky nie sú absolútne, platia pre podmienky skúšky, preto sú skúšky normované.</p>
+
+<h3>Intuícia</h3>
+<div class="idea">
+<p><b>Pevnosť</b> je otázka sily: aké napätie materiál znesie. <b>Húževnatosť</b> je otázka energie: koľko práce treba na jeho zlomenie. Sklenené vlákno je veľmi pevné, ale krehké. Mäkká oceľ je slabšia, zato sa pred zlomením dlho ťahá.</p>
+<p><b>Medza klzu \(R_{p0{,}2}\)</b> je dohoda. Keď prechod do plastickej deformácie nie je ostrý, hranicou je napätie, po ktorom ostane 0,2 % trvalej deformácie.</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> pevnosť a húževnatosť nie sú vždy proti sebe. Zjemnenie zrna zvýši obe.</p>
+</div>
+
+<h3>Teória</h3>
+<div class="df"><b>Úžitkové vlastnosti</b> rozhodujú pri používaní: fyzikálne (hustota, vodivosť), mechanické, chemické a odolnosť proti degradácii (únava, korózia, opotrebenie). <b>Technologické vlastnosti</b> rozhodujú pri výrobe: tvárniteľnosť, zvariteľnosť, zlievateľnosť, obrobiteľnosť.</div>
+<div class="df"><b>Izotropný</b> materiál má vlastnosti vo všetkých smeroch rovnaké, <b>anizotropný</b> rôzne. Polykryštál s náhodne natočenými zrnami je navonok izotropný, valcovaný plech, drevo alebo kompozit s dlhými vláknami nie.</div>
+<h3>Ťahová skúška</h3>
+<div class="df"><b>Skúšobná tyč</b> má prierez \(S_0\) a meranú dĺžku \(L_0\). Krátka tyč \(L_0=5{,}65\sqrt{S_0}\), pri kruhu \(5d_0\). Dlhá \(L_0=11{,}3\sqrt{S_0}\), pri kruhu \(10d_0\).</div>
+<div class="df"><b>Zmluvné napätie</b> \(R=\frac F{S_0}\), <b>skutočné napätie</b> \(\sigma=\frac FS\) s okamžitým prierezom, <b>pomerné predĺženie</b> \(\varepsilon=\frac{\Delta L}{L_0}\). Platí \(1\ \mathrm{MPa}=1\ \mathrm{N/mm^2}\).</div>
+<figure class="drawing" data-n="tahovy-diagram"><figcaption>Vľavo mäkká oceľ s hornou a dolnou medzou klzu, vpravo materiál bez výraznej medze klzu. Priamka pre zmluvnú medzu klzu je rovnobežná s pružnou časťou. Krížik je lom.</figcaption></figure>
+<div class="thm"><h4>Čo sa z diagramu určí</h4><ul>
+<li><b>Hookov zákon</b> v pružnej oblasti: \(\sigma=E\varepsilon\). Modul \(E\) je sklon priamky, pri oceli asi 210 GPa.</li>
+<li><b>Medza klzu:</b> horná \(R_{eH}\), dolná \(R_{eL}\), prípadne zmluvná \(R_{p0{,}2}\). S ňou počíta konštruktér.</li>
+<li><b>Medza pevnosti:</b> \(R_m=\frac{F_{max}}{S_0}\). Od tohto bodu sa tvorí krčok.</li>
+<li><b>Ťažnosť:</b> \(A=\frac{L_u-L_0}{L_0}\cdot100\ \%\). \(A_5\) a \(A_{10}\) sa nedajú priamo porovnať.</li>
+<li><b>Zúženie (kontrakcia):</b> \(Z=\frac{S_0-S_u}{S_0}\cdot100\ \%\).</li>
+</ul></div>
+<h3>Skúšky tvrdosti</h3>
+<div class="df"><b>Tvrdosť</b> je odpor materiálu proti vnikaniu cudzieho telesa.</div>
+<figure class="drawing" data-n="tvrdost"><figcaption>Brinell a Vickers merajú veľkosť vtlačku po odľahčení, Rockwell jeho hĺbku.</figcaption></figure>
+<div class="scroll"><table>
+<tr><th>Metóda</th><th>Teleso</th><th>Výpočet (\(F\) v N, rozmery v mm)</th><th>Na čo</th></tr>
+<tr><td>Brinell HBW</td><td>guľôčka zo spekaného karbidu</td><td>\(\dfrac{0{,}102\cdot2F}{\pi D\left(D-\sqrt{D^2-d^2}\right)}\)</td><td>mäkšie a hrubozrnné materiály, liatina</td></tr>
+<tr><td>Vickers HV</td><td>diamantový štvorboký ihlan, 136°</td><td>\(\dfrac{0{,}1891\,F}{u^2}\)</td><td>všetko, aj tenké vrstvy a jednotlivé zrná</td></tr>
+<tr><td>Rockwell HRC</td><td>diamantový kužeľ, 120°</td><td>\(100-\dfrac h{0{,}002}\)</td><td>kalené ocele, rýchla kontrola</td></tr>
+</table></div>
+<p>Pre nelegované ocele platí približný odhad \(R_m\approx3{,}5\cdot\mathrm{HBW}\) (v MPa).</p>
+<h3>Charpyho skúška rázom v ohybe</h3>
+<div class="df"><b>Nárazová práca</b> \(K\) [J] je energia, ktorú kyvadlové kladivo spotrebuje na prerazenie tyče 10 × 10 × 55 mm s vrubom V (2 mm, 45°) alebo U. <b>Vrubová húževnatosť</b> \(KC=\frac K{S_0}\) [J·cm⁻²], kde \(S_0\) je plocha pod vrubom.</div>
+<figure class="drawing" data-n="charpy"><figcaption>Kladivo udiera na stranu oproti vrubu.</figcaption></figure>
+<div class="df"><b>Tranzitná teplota</b> oddeľuje húževnaté a krehké správanie. Prechod majú kovy s mriežkou kubickou priestorovo centrovanou, napríklad bežné ocele. Kovy s plošne centrovanou mriežkou (Al, Cu, austenitické ocele) ho nemajú. Konštrukcia má pracovať nad ňou.</div>
+<div class="thm"><h4>Vety na zapamätanie</h4><ul>
+<li>Plastická deformácia kovov je pohyb dislokácií. Čo ho brzdí, zvyšuje medzu klzu.</li>
+<li>Štyri spôsoby spevnenia: plastická deformácia za studena, zjemnenie zrna, jemné častice (precipitáty), cudzie atómy v mriežke.</li>
+<li>Zjemnenie zrna: prírastok medze klzu \(\Delta R_e=k\,d^{-1/2}\) (Hallov-Petchov vzťah).</li>
+<li>Krehkému lomu pomáha vrub, nízka teplota a rýchle zaťaženie.</li>
+</ul></div>
+
+<h3>Riešený príklad</h3>
+<div class="ex"><h4>Vyhodnotenie ťahovej skúšky (ako v Programe 1)</h4>
+<p>Krátka kruhová tyč \(d_0=10\) mm, \(F_{eH}=27{,}5\) kN, \(F_{eL}=19{,}7\) kN, \(F_{max}=29{,}1\) kN, po pretrhnutí \(L_u=72{,}2\) mm a \(d_u=4{,}9\) mm.</p>
+<ol><li>\(L_0=5d_0=50\) mm, \(S_0=\frac{\pi\cdot10^2}4=78{,}54\ \mathrm{mm^2}\).</li>
+<li>\(R_{eH}=\frac{27\,500}{78{,}54}=350\) MPa, \(R_{eL}=\frac{19\,700}{78{,}54}=251\) MPa.</li>
+<li>\(R_m=\frac{29\,100}{78{,}54}=371\) MPa.</li>
+<li>\(A_5=\frac{72{,}2-50}{50}\cdot100=44{,}4\ \%\).</li>
+<li>\(S_u=\frac{\pi\cdot4{,}9^2}4=18{,}86\ \mathrm{mm^2}\), \(Z=\frac{78{,}54-18{,}86}{78{,}54}\cdot100=76\ \%\).</li>
+<li class="res">\(R_{eH}=350\) MPa, \(R_{eL}=251\) MPa, \(R_m=371\) MPa, \(A_5=44{,}4\ \%\), \(Z=76\ \%\): mäkká, veľmi tvárna oceľ.</li></ol></div>
+<div class="ex"><h4>Vrubová húževnatosť</h4>
+<ol><li>Tyč s V-vrubom, \(K=121\) J. Plocha pod vrubom \(10\cdot(10-2)=80\ \mathrm{mm^2}=0{,}8\ \mathrm{cm^2}\).</li>
+<li class="res">\(KCV=\frac{121}{0{,}8}=151\ \mathrm{J\cdot cm^{-2}}\)</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">Medza pevnosti sa počíta z najväčšej sily a</p>
+<label><input type="radio" value="a">prierezu v krčku</label><label><input type="radio" value="b">počiatočného prierezu \(S_0\)</label><label><input type="radio" value="c">meranej dĺžky</label></div>
+<div class="q" data-id="q2" data-a="a"><p class="qt">Ktorá veličina hovorí o tuhosti materiálu?</p>
+<label><input type="radio" value="a">modul pružnosti \(E\)</label><label><input type="radio" value="b">ťažnosť \(A\)</label><label><input type="radio" value="c">nárazová práca \(K\)</label></div>
+<div class="q" data-id="q3" data-a="c"><p class="qt">Tvrdosť tenkej nitridovanej vrstvy odmeriaš metódou</p>
+<label><input type="radio" value="a">Brinell</label><label><input type="radio" value="b">Rockwell C</label><label><input type="radio" value="c">Vickers s malým zaťažením</label>
+<p class="why">Vtlačok musí byť oveľa plytší než vrstva.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Bežná konštrukčná oceľ je pri 20 °C húževnatá. Pri −60 °C môže byť</p>
+<label><input type="radio" value="a">ešte húževnatejšia</label><label><input type="radio" value="b">krehká, lebo má tranzitnú teplotu</label><label><input type="radio" value="c">rovnaká, teplota nemá vplyv</label></div>
+<div class="q" data-id="q5" data-a="a"><p class="qt">Prečo je skutočné napätie pri plastickej deformácii väčšie než zmluvné?</p>
+<label><input type="radio" value="a">Prierez sa zmenšuje, ale \(R\) počíta so \(S_0\).</label><label><input type="radio" value="b">Sila sa meria inak.</label><label><input type="radio" value="c">Mení sa modul pružnosti.</label></div>
+<div class="q" data-id="q6" data-a="c"><p class="qt">Vtlačok kužeľa má hĺbku 0,08 mm. Tvrdosť je</p>
+<label><input type="radio" value="a">40 HRC</label><label><input type="radio" value="b">80 HRC</label><label><input type="radio" value="c">60 HRC</label>
+<p class="why">\(100-\frac{0{,}08}{0{,}002}=60\).</p></div>
+</div>
+
+<h3>Príklady</h3>
+<details><summary>Brinell: guľôčka \(D=10\) mm, \(F=29\,420\) N, vtlačok \(d=4\) mm</summary><div><p>\(\sqrt{100-16}=9{,}165\), menovateľ \(\pi\cdot10\cdot0{,}835=26{,}23\), čitateľ \(0{,}102\cdot58\,840=6002\).</p><p class="res">229 HBW, odhad pevnosti asi 800 MPa.</p></div></details>
+<details><summary>Vickers: \(F=294{,}2\) N, priemerná uhlopriečka \(u=0{,}5\) mm</summary><div><p>\(\frac{0{,}1891\cdot294{,}2}{0{,}25}\)</p><p class="res">223 HV30</p></div></details>
+<details><summary>Oceľová tyč dlhá 2 m s prierezom 100 mm² nesie 21 kN. O koľko sa predĺži?</summary><div><p>\(\sigma=\frac{21\,000}{100}=210\) MPa, \(\varepsilon=\frac{210}{210\,000}=0{,}001\).</p><p class="res">2 mm, ak je medza klzu vyššia než 210 MPa.</p></div></details>
+<details><summary>Zrno sa zmenší zo 64 µm na 16 µm. Čo sa stane s príspevkom hraníc k medzi klzu?</summary><div><p>\(d^{-1/2}\): pomer je \(\sqrt{\frac{64}{16}}=2\).</p><p class="res">Zdvojnásobí sa. Na dvojnásobok treba zrno zmenšiť štyrikrát.</p></div></details>
+<details><summary>Prečo sa keramika skúša ohybom alebo tlakom, a nie ťahom?</summary><div><p>Je krehká, citlivá na povrchové chyby a v čeľustiach ťahového stroja sa ľahko zlomí.</p><p class="res">V tlaku sa trhliny zatvárajú, pevnosť v tlaku je preto asi 10 až 15-krát väčšia než v ťahu.</p></div></details>

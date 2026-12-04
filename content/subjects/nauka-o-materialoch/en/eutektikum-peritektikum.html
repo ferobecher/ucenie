@@ -1,0 +1,86 @@
+<div class="chips"><span>Course text: chapters 8 and 9</span><span>Needs: lever rule</span><span>Used in: Fe-C (ledeburite, 1499 °C)</span></div>
+
+<h3>Overview</h3>
+<p>When the components dissolve in each other in the solid state only to a <b>limited</b> extent, a horizontal line appears in the diagram. On it three phases are in equilibrium, \(v=0\), and a reaction runs at constant temperature. In the <b>eutectic</b> one the melt splits into two solid phases, in the <b>peritectic</b> one the melt joins a solid phase to form a new one.</p>
+
+<h3>Intuition</h3>
+<div class="idea">
+<p><b>Eutectic:</b> one splits into two, <code>L → α + β</code>. Salt on a road does the same: the mixture solidifies at a lower temperature than the pure components.</p>
+<p><b>Peritectic:</b> two merge into one, <code>L + α → β</code>. It is a recipe with a fixed ratio of ingredients. Whatever there is too much of is left over.</p>
+<p class="warn"><b>Where the analogy breaks:</b> in practice the peritectic reaction often does not finish. The new phase β coats the α grains and further atoms have to diffuse through it.</p>
+</div>
+
+<h3>Theory: eutectic reaction</h3>
+<div class="df"><b>Primary solid solutions</b> α and β adjoin the pure components A and B and have their lattices. <b>The solvus curve</b> shows how solubility in the solid state falls with temperature.</div>
+<div class="df"><b>The eutectic line</b> is the horizontal segment CD between the maximum solubility of B in α (point C) and the maximum solubility of A in β (point D). <b>The eutectic point E</b> lies on it. \[\mathrm{L}_E\to\alpha_C+\beta_D\]</div>
+<div class="df"><b>The eutectic</b> is the product of this reaction, a mixture of two phases that formed from the melt together. It is not a single phase.</div>
+<figure class="phase" data-d="pb-sn" data-c="50" data-t="200"><figcaption>The Pb-Sn system. Eutectic temperature 183 °C, points C 18 %, E 62 %, D 97.5 % Sn. Try the compositions 10, 62 and 90 %.</figcaption></figure>
+<div class="scroll"><table>
+<tr><th>Alloy</th><th>What happens on cooling</th><th>Cooling curve</th></tr>
+<tr><td>eutectic, \(c=E\)</td><td>all melt turns into eutectic at 183 °C</td><td>one thermal arrest, the longest</td></tr>
+<tr><td>between C and E</td><td>first α, then the remaining melt reaches composition E and turns into eutectic</td><td>a concave part and a thermal arrest</td></tr>
+<tr><td>between E and D</td><td>first β, then eutectic</td><td>a concave part and a thermal arrest</td></tr>
+<tr><td>outside CD</td><td>there is no eutectic reaction, the alloy solidifies as a solid solution and the second phase may precipitate below the solvus</td><td>two concave parts, no thermal arrest</td></tr>
+</table></div>
+<p>When the components do not dissolve in each other in the solid state at all, the eutectic line runs from pure A to pure B and the reaction is \(\mathrm{L}_E\to A+B\).</p>
+<figure class="phase" data-d="eutektikum-bez-rozpustnosti" data-c="20" data-t="600"><figcaption>Zero solubility in the solid state.</figcaption></figure>
+
+<h3>Theory: peritectic reaction</h3>
+<div class="df"><b>Peritectic reaction:</b> \[\mathrm{L}_D+\alpha_C\to\beta_P\] The peritectic temperature lies between the solidification temperatures of the pure components.</div>
+<div class="df"><b>The peritectic ratio</b> is the ratio of melt to solid phase in an alloy of composition P just above the peritectic temperature, \(\frac{m_{L}}{m_\alpha}=\frac{CP}{PD}\). At this ratio both starting phases are used up without a remainder.</div>
+<figure class="phase" data-d="peritektikum" data-c="30" data-t="690"><figcaption>Peritectic diagram. Compare the compositions 30 % (α remains), 45 % (point P) and 60 % (melt remains).</figcaption></figure>
+<div class="scroll"><table>
+<tr><th>Composition</th><th>What is used up completely</th><th>What remains after the reaction</th></tr>
+<tr><td>exactly P</td><td>both melt and α</td><td>only β</td></tr>
+<tr><td>between C and P</td><td>melt</td><td>β and excess α</td></tr>
+<tr><td>between P and D</td><td>α</td><td>β and excess melt, which goes on solidifying to β</td></tr>
+</table></div>
+<figure class="phase" data-d="pt-re" data-c="50" data-t="1000"><figcaption>The Pt-Re system. Peritectic temperature 2450 °C, melt 42 %, P (α) 46 %, solid solution β 54 % Re. Here the reaction forms α: L + β → α.</figcaption></figure>
+<div class="thm"><h4>Sentences to remember</h4><ul>
+<li>Eutectic: one liquid phase gives two solids. Peritectic: a liquid and a solid give one solid.</li>
+<li>The eutectic temperature is the lowest solidification temperature in its neighbourhood.</li>
+<li>Both reactions have \(v=0\), so there is a thermal arrest on the cooling curve.</li>
+<li>Phase composition (α, β) and structural composition (primary α, eutectic) are two different descriptions of the same thing.</li>
+</ul></div>
+
+<h3>Worked example</h3>
+<div class="ex"><h4>Phase composition of the Pb-Sn eutectic at 183 °C</h4>
+<ol><li>The alloy has 62 % Sn, α has 18 % and β 97.5 % Sn.</li>
+<li>\(w_\alpha=\frac{97.5-62}{97.5-18}=\frac{35.5}{79.5}=0.447\).</li>
+<li class="res">44.7 % α and 55.3 % β</li></ol></div>
+<div class="ex"><h4>Pb alloy with 50 % Sn (example from the course text)</h4>
+<ol><li>The liquidus is at about 220 °C, the first α crystals have around 15 % Sn.</li>
+<li>Just above 183 °C: \(w_{L}=\frac{50-18}{62-18}=0.727\), \(w_\alpha=0.273\).</li>
+<li>All the melt has composition E and turns into eutectic.</li>
+<li>Phases just below 183 °C: \(w_\alpha=\frac{97.5-50}{97.5-18}=0.597\), \(w_\beta=0.403\).</li>
+<li class="res">Structure: 27.3 % primary α and 72.7 % eutectic. Phases: 59.7 % α and 40.3 % β. Check: \(0.273+0.727\cdot0.447=0.598\).</li></ol></div>
+<div class="ex"><h4>Pt with 40 % and with 50 % Re at 1000 °C (problem from the course text, values from our diagram)</h4>
+<ol><li>At 1000 °C α has 39.0 % Re and β 59.5 % Re.</li>
+<li>40 % Re: \(w_\alpha=\frac{59.5-40}{59.5-39.0}=0.95\).</li>
+<li>50 % Re: \(w_\alpha=\frac{59.5-50}{59.5-39.0}=0.46\).</li>
+<li class="res">40 % Re: about 95 % α and 5 % β. 50 % Re: about 46 % α and 54 % β.</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="c"><p class="qt">Why does the eutectic reaction of a two-component system run at constant temperature?</p>
+<label><input type="radio" value="a">It is an exothermic reaction.</label><label><input type="radio" value="b">The melt is undercooled.</label><label><input type="radio" value="c">Three phases are in equilibrium and the system has no degree of freedom.</label></div>
+<div class="q" data-id="q2" data-a="b"><p class="qt">In which Pb-Sn alloy does the eutectic reaction not happen at all?</p>
+<label><input type="radio" value="a">50 % Sn</label><label><input type="radio" value="b">10 % Sn</label><label><input type="radio" value="c">90 % Sn</label>
+<p class="why">10 % is less than the maximum solubility of 18 %.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">An alloy has a composition between C and P. After the peritectic reaction it contains</p>
+<label><input type="radio" value="a">β and the rest of α</label><label><input type="radio" value="b">β and the rest of the melt</label><label><input type="radio" value="c">only β</label></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">The eutectic is</p>
+<label><input type="radio" value="a">a single phase of constant composition</label><label><input type="radio" value="b">a mixture of two solid phases</label><label><input type="radio" value="c">the melt with the lowest temperature</label></div>
+<div class="q" data-id="q5" data-a="c"><p class="qt">A solder should solidify all at once at one temperature. You choose an alloy with an Sn content of</p>
+<label><input type="radio" value="a">18 %</label><label><input type="radio" value="b">40 %</label><label><input type="radio" value="c">62 %</label></div>
+<div class="q" data-id="q6" data-a="a"><p class="qt">The peritectic point lies on the segment CD so that \(CP=10\) and \(PD=30\). Just above the reaction alloy P contains</p>
+<label><input type="radio" value="a">25 % melt and 75 % α</label><label><input type="radio" value="b">75 % melt and 25 % α</label><label><input type="radio" value="c">50 % and 50 %</label>
+<p class="why">\(w_{L}=\frac{CP}{CD}=\frac{10}{40}\).</p></div>
+</div>
+
+<h3>Examples</h3>
+<details><summary>Pb with 10 % Sn at 20 °C (problem from the course text)</summary><div><p>In our diagram at 20 °C α has about 3 % Sn and β almost 100 % Sn: \(w_\beta=\frac{10-3}{100-3}\).</p><p class="res">About 7 % β and 93 % α. The structure has no eutectic, β precipitated from the solid solution.</p></div></details>
+<details><summary>Pb with 90 % Sn at 20 °C (problem from the course text)</summary><div><p>\(w_\alpha=\frac{100-90}{100-3}\)</p><p class="res">About 10 % α and 90 % β.</p></div></details>
+<details><summary>How much eutectic does Pb with 30 % Sn have just below 183 °C?</summary><div><p>\(\frac{30-18}{62-18}=\frac{12}{44}\)</p><p class="res">27.3 %, the rest is primary α.</p></div></details>
+<details><summary>The microscope shows 60 % eutectic and 40 % primary β in a Pb-Sn alloy. What is its composition?</summary><div><p>By mass: \(c=0.6\cdot62+0.4\cdot97.5\).</p><p class="res">76.2 % Sn. We assume mass fractions; from a picture they would be volume fractions.</p></div></details>
+<details><summary>Describe the cooling of the peritectic alloy with 60 % B from our diagram</summary><div><p>Liquidus 783 °C, peritectic temperature 700 °C, end of solidification 597 °C.</p><p class="res">Melt (convex), L → α (concave), L + α → β (thermal arrest, α is used up), L → β (concave), β (convex).</p></div></details>

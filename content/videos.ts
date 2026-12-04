@@ -11,6 +11,8 @@ const khan = (id: string, title: string, length: string): Video => ({ id, title,
 const isibalo = (id: string, title: string, length: string): Video => ({ id, title, author: "Isibalo", length, lang: "cs" });
 const valasek = (id: string, title: string, length: string): Video => ({ id, title, author: "Marek Valášek", length, lang: "cs" });
 const ohnisko = (id: string, title: string, length: string): Video => ({ id, title, author: "Ohnisko", length, lang: "cs" });
+const sparks = (id: string, title: string, length: string): Video => ({ id, title, author: "Taylor Sparks", length, lang: "en" });
+const science = (id: string, title: string, length: string): Video => ({ id, title, author: "MaterialsScience2000", length, lang: "en" });
 
 export const videos: Record<string, Video[] | undefined> = {
   "linearna-algebra/matice": [
@@ -138,5 +140,66 @@ export const videos: Record<string, Video[] | undefined> = {
     isibalo("Q14Jc5pCrh0", "Úvod o nevlastním integrálu", "5:16"),
     isibalo("zx28NUEKjVU", "Nevlastní integrály z neohraničených funkcí", "16:47"),
     khan("qv7DM5Ph0vU", "Introduction to improper integrals", "3:52"),
+  ],
+  "nauka-o-materialoch/uvod": [
+    science("UuHofNW40Yw", "Metallography Part II: Microscopic Techniques", "11:31"),
+    { id: "ok42dVq2CU0", title: "Metallography Sample Preparation", author: "Carol Handwerker", length: "12:47", lang: "en" },
+  ],
+  "nauka-o-materialoch/mechanicke-vlastnosti": [
+    science("D8U4G5kcpcM", "Tensile Test", "8:59"),
+    { id: "Yh1c_mlJLtY", title: "Tahová zkouška, laboratoř", author: "ÚMVI, VUT Brno", length: "9:50", lang: "cs" },
+    science("RJXJpeH78iU", "Brinell Hardness Test", "3:06"),
+    science("7Z90OZ7C2jI", "Vickers Hardness Test", "2:33"),
+    science("tpGhqQvftAo", "Charpy Impact Test", "4:57"),
+  ],
+  "nauka-o-materialoch/krystalografia": [
+    { id: "HCWwRh5CXYU", title: "Simple Cubic, Body Centered Cubic, Face Centered Cubic", author: "The Organic Chemistry Tutor", length: "17:22", lang: "en" },
+    { id: "JS9ysbgr0BE", title: "Working with Crystallographic Planes and Miller Indices", author: "Scott Ramsay", length: "8:20", lang: "en" },
+    { id: "cpvTwYAUeA8", title: "Dislocations and Plastic Deformation", author: "LearnChemE", length: "4:04", lang: "en" },
+    { id: "jMiFjoyKshc", title: "Diffusion: Introduction", author: "Introduction to Materials Science and Engineering", length: "14:11", lang: "en" },
+  ],
+  "nauka-o-materialoch/termodynamika": [
+    sparks("27Tv5lHkY2U", "Homogeneous nucleation", "7:47"),
+    sparks("2Jh7h0jra-0", "Heterogeneous nucleation", "5:47"),
+    { id: "uyYxyTKEIzg", title: "Homogeneous nucleation (solidification of metal melts)", author: "tec-science", length: "21:29", lang: "en" },
+  ],
+  "nauka-o-materialoch/binarne-diagramy": [
+    { id: "huvtkdn_keY", title: "How to use phase diagrams and the lever rule to understand metal alloys", author: "Billy Wu", length: "23:25", lang: "en" },
+    sparks("aesNbQv_cNA", "Using the lever rule to determine phase fraction", "5:12"),
+  ],
+  "nauka-o-materialoch/eutektikum-peritektikum": [
+    { id: "h5dwpTqacqc", title: "Eutectic Calculations and Lever Rule", author: "MaterialsConcepts", length: "16:42", lang: "en" },
+    sparks("idILXpL0LLw", "The binary eutectic phase diagram", "5:45"),
+    { id: "J_tNiBY4TDQ", title: "Reading Phase Diagrams: peritectic phase diagram", author: "Beckman WSU Official", length: "9:49", lang: "en" },
+    sparks("ItSM8weRZzE", "The peritectic reaction", "2:20"),
+  ],
+  "nauka-o-materialoch/premeny-v-pevnom-stave": [
+    { id: "vD9vX7lHJpc", title: "Eutectic, Eutectoid, Peritectic, and Peritectoid Invariant Points", author: "Joshua Paul Steimel", length: "10:37", lang: "en" },
+  ],
+  "nauka-o-materialoch/fe-c-diagram": [
+    { id: "HdlCehVdNc4", title: "The Iron Carbon Phase Diagram, Part 1", author: "Welt der Werkstoffe", length: "16:51", lang: "en" },
+    { id: "xrbYrcPSoo8", title: "Diagram železo-uhlík (Fe-Fe3C)", author: "WebMaxi CZ", length: "11:53", lang: "cs" },
+    sparks("oQlI2LF4nQQ", "The steel phase diagram", "9:33"),
+  ],
+  "nauka-o-materialoch/fe-c-struktury": [
+    { id: "70J34Da8oVo", title: "Formation of Ferrite, Cementite and Pearlite in Eutectoid Steel", author: "Engineers Academy", length: "12:08", lang: "en" },
+    { id: "FE40FawJDkg", title: "Microstructure of Steel", author: "James Sword Engineering", length: "9:41", lang: "en" },
+  ],
+  "nauka-o-materialoch/fe-c-vypocty": [
+    sparks("fjqeEYhaXcI", "Steel phase diagram cooling and Lever Rule example problem", "7:28"),
+    { id: "Cq6Ym5_OvEg", title: "Iron-carbon (Steel) Phase Diagram w/ Pro-Eutectoid Step", author: "Engineering and Design Solutions", length: "16:44", lang: "en" },
+  ],
+  "nauka-o-materialoch/liatiny-premeny": [
+    { id: "VRBpqM6ESrg", title: "Understanding Steels and Heat Treatment", author: "The Efficient Engineer", length: "24:35", lang: "en" },
+    sparks("P4FFlpsJ8No", "Using TTT diagrams to predict the microstructures of steel", "16:23"),
+    { id: "GPuX9WncHfE", title: "Types of Cast Iron and Their Differences", author: "James Sword Engineering", length: "8:09", lang: "en" },
+  ],
+  "nauka-o-materialoch/kovy-keramika": [
+    { id: "7lM-Y4XndsE", title: "How to make metal stronger by heat treating, alloying and strain hardening", author: "Billy Wu", length: "15:25", lang: "en" },
+    { id: "fsTUDSrXt84", title: "Precipitation Hardening", author: "Material Science Oregon Tech", length: "2:53", lang: "en" },
+  ],
+  "nauka-o-materialoch/polymery-kompozity": [
+    { id: "04K0bLwCDdM", title: "The Incredible Properties of Composite Materials", author: "The Efficient Engineer", length: "23:36", lang: "en" },
+    { id: "lNS7TwWmlrg", title: "Thermosets and Thermoplastics", author: "Fantastic Plastics!", length: "5:18", lang: "en" },
   ],
 };

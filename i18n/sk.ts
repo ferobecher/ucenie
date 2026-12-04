@@ -87,6 +87,20 @@ export const sk = {
     freeHint: "Napríklad x^2*exp(-x), ln(x)/x, abs(x-1), sqrt(4-x^2), arctg(x). Graf sa dá posúvať a približovať.", freeBad: "Tomuto predpisu nerozumiem. Skontroluj zátvorky a názvy funkcií.",
   },
 
+  phase: {
+    mass: "hmotnostné",
+    L: "tav", G: "grafit", comp: "Zloženie", temp: "Teplota", one: "jedna fáza", two: "dve fázy", of: (x: string) => `% ${x}`, has: "obsahuje", share: "podiel",
+    curve: "Krivka chladnutia", curveOf: (c: string) => `Krivka chladnutia zliatiny s ${c}`, time: "čas", model: "Hodnoty v tomto diagrame sú vymyslené, dôležitý je tvar.", hint: "Ťahaj bod v diagrame alebo posuvníky.",
+    structure: "Štruktúra pri izbovej teplote", phasesView: "Fázový opis", partsView: "Štruktúrny opis",
+    parts: { ferrite: "ferit", pearlite: "perlit", cementite1: "primárny cementit", cementite2: "sekundárny cementit", ledeburite: "transformovaný ledeburit" } as Record<string, string>,
+    short: { ferrite: "α", pearlite: "perlit", cementite1: "(Fe₃C)ᴵ", cementite2: "(Fe₃C)ᴵᴵ", ledeburite: "trans. ledeburit", ledeburite0: "ledeburit" } as Record<string, string>,
+  },
+
+  cell: {
+    plane: "Rovina", dir: "Smer", none: "Vyber aspoň jeden index rôzny od nuly.", cuts: "Úseky na osiach", parallel: "rovnobežná", dist: "Medzirovinná vzdialenosť", inPlane: "Smer leží v rovine.", normal: "Smer je na rovinu kolmý.",
+    angle: "Uhol medzi smerom a normálou roviny", vector: "Vektor v bunke",
+  },
+
   quiz: {
     attempts: (last: number, best: number, max: number) => `Posledný pokus ${last}/${max}, najlepší ${best}/${max}.`,
     ok: "správne", bad: "nesprávne", check: "Vyhodnotiť test", retry: "Skúsiť znova",
