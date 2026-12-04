@@ -1,4 +1,4 @@
-<div class="chips"><span>Program 1: vyhodnocení mechanických vlastností</span><span>V opoře Nauka o materiálu I toto téma není</span></div>
+<div class="chips"><span>Program 1: vyhodnocení mechanických vlastností</span><span><a href="/predmet/nauka-o-materialoch/cvicenie-mechanicke-skusky">Zadání a postup Programu 1</a></span></div>
 
 <h3>Přehled</h3>
 <p>Mechanické zkoušky převádějí otázku „vydrží to?“ na čísla. <b>Tahová zkouška</b> dá mez kluzu, pevnost, tažnost a zúžení. <b>Zkoušky tvrdosti</b> jsou rychlé a součástku téměř nepoškodí. <b>Charpyho zkouška</b> ukáže, zda je materiál houževnatý i při rázu, s vrubem a v mrazu. Výsledky nejsou absolutní, platí pro podmínky zkoušky, proto jsou zkoušky normované.</p>
@@ -13,17 +13,21 @@
 <h3>Teorie</h3>
 <div class="df"><b>Užitné vlastnosti</b> rozhodují při používání: fyzikální (hustota, vodivost), mechanické, chemické a odolnost proti degradaci (únava, koroze, opotřebení). <b>Technologické vlastnosti</b> rozhodují při výrobě: tvařitelnost, svařitelnost, slévatelnost, obrobitelnost.</div>
 <div class="df"><b>Izotropní</b> materiál má vlastnosti ve všech směrech stejné, <b>anizotropní</b> různé. Polykrystal s náhodně natočenými zrny je navenek izotropní, válcovaný plech, dřevo nebo kompozit s dlouhými vlákny ne.</div>
+<div class="df"><b>Zkoušky</b> se dělí na statické (tah, tvrdost), dynamické (Charpy) a cyklické (únava). <b>Základní vlastnosti</b> jsou pružnost, pevnost, plasticita a houževnatost, tvrdost je odvozená.</div>
 <h3>Tahová zkouška</h3>
 <div class="df"><b>Zkušební tyč</b> má průřez \(S_0\) a měřenou délku \(L_0\). Krátká tyč \(L_0=5{,}65\sqrt{S_0}\), u kruhu \(5d_0\). Dlouhá \(L_0=11{,}3\sqrt{S_0}\), u kruhu \(10d_0\).</div>
 <div class="df"><b>Smluvní napětí</b> \(R=\frac F{S_0}\), <b>skutečné napětí</b> \(\sigma=\frac FS\) s okamžitým průřezem, <b>poměrné prodloužení</b> \(\varepsilon=\frac{\Delta L}{L_0}\). Platí \(1\ \mathrm{MPa}=1\ \mathrm{N/mm^2}\).</div>
 <figure class="drawing" data-n="tahovy-diagram"><figcaption>Vlevo měkká ocel s horní a dolní mezí kluzu, vpravo materiál bez výrazné meze kluzu. Přímka pro smluvní mez kluzu je rovnoběžná s pružnou částí. Křížek je lom.</figcaption></figure>
+<div class="df"><b>Čtyři úseky:</b> pružná deformace (vratná) → rovnoměrná plastická (dislokace se pohybují a přibývají) → nerovnoměrná (krček, kolem oxidů a karbidů vznikají dutiny) → spojení dutin a lom. V křehkém materiálu se místo dutin šíří trhlina.</div>
 <div class="thm"><h4>Co se z diagramu určí</h4><ul>
 <li><b>Hookeův zákon</b> v pružné oblasti: \(\sigma=E\varepsilon\). Modul \(E\) je sklon přímky, u oceli asi 210 GPa.</li>
 <li><b>Mez kluzu:</b> horní \(R_{eH}\), dolní \(R_{eL}\), případně smluvní \(R_{p0{,}2}\). S ní počítá konstruktér.</li>
 <li><b>Mez pevnosti:</b> \(R_m=\frac{F_{max}}{S_0}\). Od tohoto bodu se tvoří krček.</li>
-<li><b>Tažnost:</b> \(A=\frac{L_u-L_0}{L_0}\cdot100\ \%\). \(A_5\) a \(A_{10}\) se nedají přímo srovnat.</li>
+<li><b>Tažnost:</b> \(A=\frac{L_u-L_0}{L_0}\cdot100\ \%\). \(A_5\) a \(A_{10}\) se nedají přímo srovnat. Čím kratší tyč, tím větší tažnost, protože krček tvoří její větší část.</li>
 <li><b>Zúžení (kontrakce):</b> \(Z=\frac{S_0-S_u}{S_0}\cdot100\ \%\).</li>
 </ul></div>
+<figure class="plot" data-x="0..32" data-y="0..2000" data-f="1800*(1-exp(-2.2x)) | red | 0..3 | \(1\); 500*(1-exp(-0.6x))-0.25x^2 | blue | 0..28 | \(2\); 300*(1-exp(-1.2x))-0.5x^2 | green | 0..14 | \(3\); 30*(1-exp(-x)) | amber | 0..32 | \(4\)" data-p="3,1797 | red; 28,304 | blue; 14,202 | green"><figcaption>Schematicky: 1 zakalená ocel, 2 konstrukční ocel, 3 slitina hliníku, 4 termoplast. Na ose x je prodloužení v %, na ose y napětí v MPa. Plocha pod křivkou je práce potřebná k přetržení.</figcaption></figure>
+<p>Nižší teplota a rychlejší tažení zvýší pevnost a sníží tažnost. U ocelí s obsahem uhlíku roste pevnost a tvrdost, klesá plasticita a houževnatost, \(R_m\) je od 350 do 2000 MPa.</p>
 <h3>Zkoušky tvrdosti</h3>
 <div class="df"><b>Tvrdost</b> je odpor materiálu proti vnikání cizího tělesa.</div>
 <figure class="drawing" data-n="tvrdost"><figcaption>Brinell a Vickers měří velikost vtisku po odlehčení, Rockwell jeho hloubku.</figcaption></figure>
@@ -33,11 +37,22 @@
 <tr><td>Vickers HV</td><td>diamantový čtyřboký jehlan, 136°</td><td>\(\dfrac{0{,}1891\,F}{u^2}\)</td><td>všechno, i tenké vrstvy a jednotlivá zrna</td></tr>
 <tr><td>Rockwell HRC</td><td>diamantový kužel, 120°</td><td>\(100-\dfrac h{0{,}002}\)</td><td>kalené oceli, rychlá kontrola</td></tr>
 </table></div>
-<p>Pro nelegované oceli platí přibližný odhad \(R_m\approx3{,}5\cdot\mathrm{HBW}\) (v MPa).</p>
+<div class="thm"><h4>Podmínky, aby měření platilo</h4><ul>
+<li>Brinell: \(0{,}24D&lt;d&lt;0{,}6D\), výdrž 10 až 15 s, vzorek tlustý aspoň osm hloubek vtisku, vtisky aspoň \(3d\) od sebe a \(2{,}5d\) od okraje.</li>
+<li>Vickers: vzorek tlustý aspoň 1,5 úhlopříčky. Makrotvrdost od HV5, pod HV0,2 mikrotvrdost. Měří se jím i průběh tvrdosti přes cementovanou vrstvu nebo svar.</li>
+<li>Rockwell: nejdřív předběžné zatížení, potom přídavné. Hloubka se měří po jeho odlehčení.</li>
+<li>Odrazové metody (Shore, Leeb) jsou rychlé a přenosné, ale méně přesné.</li></ul></div>
+<p>Z tvrdosti se dá odhadnout pevnost: \(R_m\approx3\cdot\mathrm{HV}\) až \(3{,}5\cdot\mathrm{HBW}\) (v MPa). Zápis <b>210 HBW 2,5/187,5/20</b> znamená hodnotu, průměr kuličky, zatížení v kp a výdrž v sekundách.</p>
 <h3>Charpyho zkouška rázem v ohybu</h3>
 <div class="df"><b>Nárazová práce</b> \(K\) [J] je energie, kterou kyvadlové kladivo spotřebuje na přeražení tyče 10 × 10 × 55 mm s vrubem V (2 mm, 45°) nebo U. <b>Vrubová houževnatost</b> \(KC=\frac K{S_0}\) [J·cm⁻²], kde \(S_0\) je plocha pod vrubem.</div>
 <figure class="drawing" data-n="charpy"><figcaption>Kladivo udeří na stranu proti vrubu.</figcaption></figure>
 <div class="df"><b>Tranzitní teplota</b> odděluje houževnaté a křehké chování. Přechod mají kovy s mřížkou kubickou prostorově centrovanou, například běžné oceli. Kovy s plošně centrovanou mřížkou (Al, Cu, austenitické oceli) ho nemají. Konstrukce má pracovat nad ní.</div>
+<div class="df"><b>Jak se určí:</b> teplota, při které \(KV=27\) J, nebo při které je práce uprostřed mezi horní a dolní úrovní, nebo při které je na lomu 50 % křehké plochy, \(PKL=\frac{S_{KL}}{S_0}\cdot100\ \%\).</div>
+<figure class="plot" data-x="-120..140" data-y="0..240" data-f="10+200/(1+exp(-(x-a)/9)) | blue | \(\mathrm{KSC}\); 205+0.05x | green | \(\mathrm{KPC}\); 12+0.03x | amber | \(\mathrm{liatina}\); 27 | gray | dash" data-param="a: -60..90 = 0"><figcaption>Posouvej tranzitní teplotu oceli (a). Na ose x je teplota ve °C, na ose y nárazová práce v J, čárkovaná úroveň je 27 J. Křivky jsou schematické.</figcaption></figure>
+<div class="scroll"><table>
+<tr><th>Posune přechod níž (lepší)</th><th>Posune přechod výš (horší)</th></tr>
+<tr><td>mangan, jemné zrno, tupější vrub, vysokopopuštěný martenzit</td><td>uhlík, fosfor, hrubé zrno, ostrý vrub</td></tr>
+</table></div>
 <div class="thm"><h4>Věty k zapamatování</h4><ul>
 <li>Plastická deformace kovů je pohyb dislokací. Co ho brzdí, zvyšuje mez kluzu.</li>
 <li>Čtyři způsoby zpevnění: plastická deformace za studena, zjemnění zrna, jemné částice (precipitáty), cizí atomy v mřížce.</li>

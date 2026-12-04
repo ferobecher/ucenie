@@ -1,4 +1,4 @@
-<div class="chips"><span>Podľa opory Progresivní materiály</span><span>V opore Nauka o materiálu I táto téma nie je</span></div>
+<div class="chips"><span>Prednáška Polyméry a kompozity</span><span>Pravidlo zmesí a kritická dĺžka sú doplnok z opory Progresivní materiály</span></div>
 
 <h3>Prehľad</h3>
 <p>Polyméry sú dlhé reťazce. V reťazci drží pevná kovalentná väzba, medzi reťazcami slabé sily alebo priečne spoje. <b>Počet priečnych spojov</b> rozhodne, či dostaneš termoplast, elastomér alebo reaktoplast. Kompozit spája dva materiály: <b>výstuž</b> nesie záťaž, <b>matrica</b> ju drží pokope a prenáša silu.</p>
@@ -22,15 +22,18 @@
 <tr><td>modul \(E\)</td><td>rádovo 10² až 10³ MPa</td><td>jednotky až desiatky MPa</td><td>10³ MPa a viac</td></tr>
 <tr><td>príklady</td><td>PE, PP, PVC, PS, PMMA, PA, PTFE</td><td>prírodný kaučuk, polybutadién</td><td>bakelit, epoxid, polyester</td></tr>
 </table></div>
+<div class="df"><b>Výroba.</b> Pri <b>adičnej polymerizácii</b> sa otvorí dvojitá väzba a méry sa pripájajú bez vedľajšieho produktu (PE). Pri <b>polykondenzácii</b> sa odštiepi malá molekula, napríklad voda (bakelit). Reťazec má molekulovú hmotnosť 10⁴ až 10⁶ a uhol C-C-C 109,5°. Oblasti sú teda štyri: sklená, prechodová, kaučukovitá a viskózny tok. \(T_g\) zvyšuje väčšia molekulová hmotnosť, vetvenie, kryštalinita a zložité bočné skupiny.</div>
 <div class="df"><b>Teplota skleného prechodu \(T_g\)</b> oddeľuje sklený stav (tuhý, krehký) od kaučukovitého (poddajný). Nad ním prejdú termoplasty až do viskózneho tečenia, to sa využíva pri výrobe.</div>
 <figure class="plot" data-x="-100..200" data-y="0..4" data-f="1.75+1.55/(1+exp((x-95)/7))-1.6/(1+exp((185-x)/8)) | blue | \(\text{termoplast}\); 0.6+2.6/(1+exp((x+65)/6)) | green | \(\text{elastomér}\); 3.6-0.0006*(x+100) | red | \(\text{reaktoplast}\)" data-v="20"><figcaption>Schéma: na osi x teplota v °C, na osi y \(\log_{10}E\) (E v MPa). Čiarkovaná čiara je izbová teplota. Elastomér je pri nej už nad \(T_g\), termoplast ešte pod ním.</figcaption></figure>
 <div class="df"><b>Kryštalinita.</b> Pravidelné nerozvetvené reťazce sa pri pomalom chladnutí skladajú do usporiadaných oblastí. Podiel kryštalickej časti môže pri PE dosiahnuť 90 %. Vyššia kryštalinita znamená vyššiu tuhosť a pevnosť.</div>
+<div class="df"><b>Takticita</b> je usporiadanie bočných skupín pozdĺž reťazca. Pravidelný reťazec sa poskladá ľahšie.</div>
+<figure class="drawing" data-n="takticita"><figcaption>Modrý je reťazec, červené sú bočné skupiny.</figcaption></figure>
 <div class="df"><b>Vulkanizácia:</b> síra za tepla spojí reťazce kaučuku priečnymi mostíkmi. Starnutie gumy na svetle a vzduchu pridáva ďalšie spoje, guma tvrdne a praská.</div>
 <div class="df"><b>Bočné skupiny.</b> Zložitejšia bočná skupina bráni pohybu reťazca: polystyrén s benzénovým jadrom je tuhší než polyetylén. PVC má polárne molekuly, preto silnejšie sily medzi reťazcami.</div>
 <div class="df"><b>Kopolymér</b> má v reťazci viac druhov mérov. ABS spája pevnosť akrylonitrilu a styrénu s húževnatosťou butadiénu.</div>
 
 <h3>Teória: kompozity</h3>
-<div class="df"><b>Kompozit</b> vznikne umelým spojením aspoň dvoch chemicky a fyzikálne odlišných zložiek, výstuže je viac než 5 % a výsledné vlastnosti sa líšia od vlastností zložiek. <b>Matrica</b> je spojitá, <b>výstuž</b> je tvrdšia, pevnejšia a spravidla nespojitá. Zliatina, v ktorej sa tvrdá fáza vylúčila sama, kompozit nie je.</div>
+<div class="df"><b>Kompozit</b> vznikne umelým spojením aspoň dvoch chemicky a fyzikálne odlišných zložiek, výstuže je viac než 5 % a výsledné vlastnosti sa líšia od vlastností zložiek. <b>Matrica</b> je spojitá, <b>výstuž</b> je tvrdšia, pevnejšia a spravidla nespojitá. Zliatina, v ktorej sa tvrdá fáza vylúčila sama, kompozit nie je. Nie je ním ani drevo alebo kosť, lebo nevznikli umelo. Nové vlastnosti, ktoré nemá žiadna zložka sama, sa volajú synergický efekt.</div>
 <figure class="drawing" data-n="kompozity"><figcaption>Geometria výstuže. Dlhé rovnobežné vlákna dávajú najväčšiu pevnosť, ale len v jednom smere.</figcaption></figure>
 <div class="scroll"><table>
 <tr><th>Delenie</th><th>Druhy</th><th>Príklady</th></tr>
@@ -48,6 +51,7 @@
 <tr><td>Kevlar 49</td><td>1450</td><td>130</td><td>3600</td></tr>
 <tr><td>oceľ na porovnanie</td><td>7850</td><td>210</td><td>400 až 2000</td></tr>
 </table></div>
+<p>Sklenené vlákna sa ťahajú z taveniny cez platinové trysky, uhlíkové vznikajú pyrolýzou PAN, aramidové zvlákňovaním. Boeing 787 tvoria z 50 % kompozity, 20 % hliník, 15 % titán a 10 % oceľ.</p>
 <div class="thm"><h4>Vzorce a vety</h4><ul>
 <li><b>Pravidlo zmesí pozdĺž vlákien</b> (rovnaká deformácia): \(E=V_fE_f+V_mE_m\).</li>
 <li><b>Kolmo na vlákna</b> (rovnaké napätie): \(\frac1E=\frac{V_f}{E_f}+\frac{V_m}{E_m}\).</li>

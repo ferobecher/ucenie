@@ -1,0 +1,45 @@
+<div class="chips"><span>Cvičení k Programu 2</span><span>Předpoklad: <a href="/predmet/nauka-o-materialoch/krystalografia">Krystalografie</a></span></div>
+<p>Čtyři typy výpočtů, které se na cvičení dělají s mřížkou: zaplnění, hustota, dutiny a tepelně aktivované děje.</p>
+
+<h3>Míra zaplnění</h3>
+<p>Objem atomů v buňce dělený objemem buňky: \(f=\dfrac{N\cdot\frac43\pi R^3}{a^3}\).</p>
+<ol>
+<li>Spočítej atomy: vrchol je společný osmi buňkám, stěna dvěma.</li>
+<li>Najdi směr, ve kterém se atomy dotýkají, a vyjádři \(R\) pomocí \(a\).</li>
+<li>Dosaď, \(a\) se vykrátí.</li>
+</ol>
+<figure class="drawing" data-n="dotyk"><figcaption>Dotyk atomů: v KSC na tělesové, v KPC na stěnové úhlopříčce.</figcaption></figure>
+<div class="ex"><h4>KPC (fcc)</h4><ol>
+<li>\(N=8\cdot\frac18+6\cdot\frac12=4\)</li>
+<li>\(a\sqrt2=4R\), tedy \(R=\frac{a\sqrt2}4\)</li>
+<li>\(f=\frac{4\cdot\frac43\pi\left(\frac{a\sqrt2}4\right)^3}{a^3}=\frac{\pi\sqrt2}6\)</li>
+<li class="res">\(f=0{,}74\), tedy 74 %</li>
+</ol></div>
+<details><summary>Udělej totéž pro KSC (bcc)</summary><div><p>\(N=8\cdot\frac18+1=2\), \(a\sqrt3=4R\), \(f=\frac{2\cdot\frac43\pi\left(\frac{a\sqrt3}4\right)^3}{a^3}=\frac{\pi\sqrt3}8\).</p><p class="res">68 %</p></div></details>
+<details><summary>A pro prostou kubickou mřížku</summary><div><p>\(N=1\), atomy se dotýkají na hraně, \(a=2R\). \(f=\frac{\frac43\pi R^3}{8R^3}=\frac\pi6\).</p><p class="res">52 %</p></div></details>
+
+<h3>Hustota z mřížky</h3>
+<p>\(\rho=\dfrac{N\cdot M}{N_A\cdot a^3}\), kde \(N_A=6{,}022\cdot10^{23}\ \mathrm{mol^{-1}}\) a \(M\) je v kg·mol⁻¹.</p>
+<div class="ex"><h4>Stříbro: KPC, \(R=1{,}44\cdot10^{-10}\) m, \(M=107{,}88\) g·mol⁻¹</h4><ol>
+<li>\(a=\frac{4R}{\sqrt2}=4{,}073\cdot10^{-10}\) m</li>
+<li>\(\rho=\frac{4\cdot0{,}10788}{6{,}022\cdot10^{23}\cdot\left(4{,}073\cdot10^{-10}\right)^3}\)</li>
+<li class="res">\(\rho\approx10\,600\ \mathrm{kg\cdot m^{-3}}\)</li>
+</ol></div>
+<details><summary>Železo α: KSC, \(a=2{,}866\cdot10^{-10}\) m, \(M=55{,}85\) g·mol⁻¹. Jaká je hustota?</summary><div><p>\(\rho=\frac{2\cdot0{,}05585}{6{,}022\cdot10^{23}\cdot\left(2{,}866\cdot10^{-10}\right)^3}\)</p><p class="res">asi 7880 kg·m⁻³, v tabulkách 7874</p></div></details>
+
+<h3>Velikost oktaedrické dutiny</h3>
+<div class="ex"><h4>Jak velký atom se vejde do železa, \(R=1{,}24\cdot10^{-10}\) m?</h4><ol>
+<li>KPC: dutina je ve středu hrany, \(a=2R+2r\), odtud \(r=\frac a2\left(1-\frac{\sqrt2}2\right)\). \(a=3{,}51\cdot10^{-10}\) m.</li>
+<li>KSC: dutina je ve středu stěny, \(\frac a2=R+r\), odtud \(r=\frac a2\left(1-\frac{\sqrt3}2\right)\). \(a=2{,}86\cdot10^{-10}\) m.</li>
+<li class="res">KPC \(r=0{,}51\cdot10^{-10}\) m, KSC \(r=0{,}19\cdot10^{-10}\) m</li>
+</ol></div>
+<div class="scroll"><table><tr><th>Atom</th><th>H</th><th>N</th><th>O</th><th>C</th><th>B</th></tr><tr><td>poloměr [10⁻¹⁰ m]</td><td>0,28</td><td>0,56</td><td>0,60</td><td>0,70</td><td>0,85</td></tr></table></div>
+<p>Uhlík se bez roztažení mřížky nevejde ani do jedné. V KPC je však třeba roztáhnout mnohem méně, proto austenit rozpustí až 2,14 % C a ferit jen 0,02 %.</p>
+
+<h3>Vakance a difuze</h3>
+<p>Oba děje mají stejný tvar, \(e^{-E/RT}\). Teplota je v kelvinech, \(R=8{,}314\ \mathrm{J\cdot mol^{-1}\cdot K^{-1}}\), energie v J·mol⁻¹.</p>
+<figure class="plot" data-x="600..1400" data-y="0..10" data-param="a: 80..160 = 120" data-f="exp(-a*1000/8.314*(1/(x+273)-1/1273)) | blue | \(D(t)/D(1000\,°\mathrm C)\)" data-p="1000,1 | green"><figcaption>Kolikrát je difuze rychlejší než při 1000 °C. Na ose x je teplota ve °C, jeden dílek svisle je 2. Posuvník a je aktivační energie v kJ·mol⁻¹. Větší energie znamená strmější křivku.</figcaption></figure>
+<details><summary>Jaký je podíl vakancí v mědi těsně pod 1083 °C, když je třeba 83 kJ·mol⁻¹?</summary><div><p>\(T=1356\) K, \(c=e^{-\frac{83\,000}{8{,}314\cdot1356}}\).</p><p class="res">\(6{,}35\cdot10^{-4}\), tedy asi jedno z 1600 míst je prázdné</p></div></details>
+<details><summary>Uhlík v austenitu má aktivační energii 150,734 kJ·mol⁻¹. Kolikrát se zvýší \(D\) z 1000 na 1100 °C?</summary><div><p>\(\frac{D_2}{D_1}=e^{-\frac{150\,734}{8{,}314}\left(\frac1{1373}-\frac1{1273}\right)}\), konstanta \(D_0\) se vykrátí.</p><p class="res">asi 2,8krát</p></div></details>
+<details><summary>Za jaký čas se antimon dostane do středu germaniové destičky tlusté 0,2 mm? \(D=2\cdot10^{-15}\ \mathrm{m^2\cdot s^{-1}}\)</summary><div><p>Cvičení používá \(x=\sqrt{2Dt}\), \(x=0{,}1\) mm. \(t=\frac{x^2}{2D}=\frac{10^{-8}}{4\cdot10^{-15}}=2{,}5\cdot10^6\) s.</p><p class="res">asi 29 dní. Přednáška odhaduje \(x=\sqrt{Dt}\), pak vyjde dvojnásobek. Oba vztahy jsou odhady řádu.</p></div></details>
+<details><summary>Jak dlouho prochází vodík 1 mm tlustou ocelí, když \(D=10^{-10}\) (KSC) a \(10^{-18}\ \mathrm{m^2\cdot s^{-1}}\) (KPC)?</summary><div><p>\(t=\frac{x^2}D=\frac{10^{-6}}{10^{-10}}=10^4\) s, resp. \(10^{12}\) s.</p><p class="res">KSC asi 2,8 hodiny, KPC desítky tisíc let</p></div></details>

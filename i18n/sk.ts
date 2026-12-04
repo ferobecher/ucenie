@@ -103,6 +103,21 @@ export const sk = {
     structure: "Štruktúra pri izbovej teplote", phasesView: "Fázový opis", partsView: "Štruktúrny opis",
     parts: { ferrite: "ferit", pearlite: "perlit", cementite1: "primárny cementit", cementite2: "sekundárny cementit", ledeburite: "transformovaný ledeburit" } as Record<string, string>,
     short: { ferrite: "α", pearlite: "perlit", cementite1: "(Fe₃C)ᴵ", cementite2: "(Fe₃C)ᴵᴵ", ledeburite: "trans. ledeburit", ledeburite0: "ledeburit" } as Record<string, string>,
+    hide: "Skryť riešenie", show: "Ukázať riešenie", reactions: "Reakcie", fillHint: "Diagram s očíslovanými oblasťami na doplnenie", check: "Skontrolovať", again: "Odznova", score: (a: number, b: number) => `${a} z ${b} správne`,
+    kinds: { eutectic: "eutektická", peritectic: "peritektická", eutectoid: "eutektoidná", peritectoid: "peritektoidná", modification: "zmena modifikácie" },
+  },
+
+  tasks: {
+    version: "Zadanie", elongation: "predĺženie", parallel: "Rovnobežka", hit: "Prechádza bodom lomu.", miss: "Posuň ju do bodu lomu.",
+    tensileAlt: (n: number) => `Ťahový diagram ${n}, sila podľa predĺženia`, tensileNote: "Krivka je odmeraná z obrázka v zadaní, ΔL sa preto môže od tvojho odčítania líšiť o niekoľko stotín milimetra.",
+    dirs: "Nakresli smery, urči ich veľkosť a uhol prvého a tretieho", planes: "Nakresli roviny a urči uhol s rovinou (001)", parallels: "Nájdi dva rôznobežné smery rovnobežné s rovinou", anyOther: "Správny je každý smer, pre ktorý vyjde nula.",
+    ira: {
+      alt: "Diagram izotermického rozpadu austenitu eutektoidnej ocele", time: "čas [s], logaritmická stupnica", start: "začiatok", end: "koniec", temp: "Teplota výdrže", hold: "Výdrž",
+      kinds: { pearlite: "perlit", upper: "horný bainit", lower: "dolný bainit", martensite: "martenzit" },
+      below: "Pod Ms vzniká martenzit hneď, bez čakania. Jeho množstvo závisí od teploty, nie od času.", none: "Premena ešte nezačala. Po dochladení vznikne martenzit a trocha zvyškového austenitu.",
+      all: (k: string) => `Premena sa skončila: ${k}.`, part: (k: string) => `Časť austenitu sa zmenila na ${k}, zvyšok po dochladení na martenzit.`, between: (a: string, b: string) => `Pri tejto teplote premena trvá od ${a} do ${b}.`,
+    },
+    pearlite: { alt: "Feriticko-perlitická štruktúra s mriežkou 10 × 10 čiar, perlit je tmavý", count: (a: number, b: number) => `Na perlit padlo ${a} z ${b} priesečníkov`, real: (x: string) => `Skutočný podiel plochy na obrázku je ${x} %. Viac bodov by dalo presnejší odhad.` },
   },
 
   cell: {

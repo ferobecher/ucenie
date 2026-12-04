@@ -376,6 +376,45 @@ const draw: Record<string, (w: Words) => string> = {
     const weak = chain(16) + chain(56) + chain(96) + [26, 66, 106, 146].map((x) => path(`M${x} 34V50M${x} 74V90`, R, 2, "none", 'stroke-dasharray="2 5"')).join("");
     return svg(740, 168, [[w.metallic, metal], [w.ionic, salt], [w.covalent, cov], [w.weak, weak]].map(([t, g], i) => move(16 + i * 186, 4, g + text(76, 152, t))).join(""), true);
   },
+  "bainit-martenzit": (w) => {
+    const r = 78, base = (c: string) => path(d(circle(r), true), I, 2.2, soft(c, 26));
+    const row = (y: number) => Math.sqrt(Math.max(0, (r - 8) ** 2 - y * y));
+    const upper = base(G) + [-54, -36, -18, 0, 18, 36, 54].map((y) => { const x = row(y); return path(needle(0, y, 2 * x, 0, 15), I, 1, soft(B, 42)); }).join("") + [-45, -27, -9, 9, 27, 45].map((y) => path(`M${n(-row(y) + 14)} ${y}H${n(row(y) - 14)}`, A, 3.4, "none", 'stroke-dasharray="15 9"')).join("");
+    const plates: [number, number, number, number][] = [[-14, -30, 96, .3], [18, 26, 104, .3], [-40, 34, 56, 1.3], [44, -26, 54, 1.5]];
+    const lower = base(G) + plates.map(([x, y, L, a]) => path(needle(x, y, L, a, 20), I, 1, soft(B, 42)) + Array.from({ length: Math.floor(L / 11) - 1 }, (_, i) => {
+      const u = (i - (Math.floor(L / 11) - 2) / 2) * 10, px = x + u * Math.cos(a), py = y + u * Math.sin(a), b = a + 1.05, q = 5 * (1 - (2 * Math.abs(u)) / L);
+      return path(d([[px - q * Math.cos(b), py - q * Math.sin(b)], [px + q * Math.cos(b), py + q * Math.sin(b)]]), A, 2.4);
+    }).join("")).join("");
+    const packets = cells(r, 74, 8).map((p, i) => path(d(p, true), I, 2, soft(R, 34)) + lamellae(p, [.5, 1.6, 2.5][i % 3], 6, I, 1.1)).join("");
+    const lens: [number, number, number, number][] = [[0, -6, 138, .55], [-30, 36, 66, 1.7], [30, 34, 72, 2.4], [-38, -30, 62, 2.3], [26, -42, 66, 1.5], [52, -2, 46, .2], [-58, 8, 40, .1]];
+    const plate = base(G) + lens.map(([x, y, L, a]) => path(needle(x, y, L, a, 15), I, 1, soft(R, 42)) + path(d([[x - Math.cos(a) * L * .4, y - Math.sin(a) * L * .4], [x + Math.cos(a) * L * .4, y + Math.sin(a) * L * .4]]), I, 1)).join("");
+    return svg(740, 218, [[w.upper, w.between, upper], [w.lower, w.within, lower], [w.lath, w.lathC, packets], [w.plate, w.plateC, plate]].map(([a, b, g], i) => move(92 + i * 185, 84, g + rim(r) + text(0, 106, a) + text(0, 127, b, "middle", M, 13))).join(""), true);
+  },
+  legury: (w) => {
+    const ax = arrow([24, 150], [24, 8]) + arrow([24, 150], [164, 150]) + text(160, 168, w.element, "end", M, 13), lab = (x: number, y: number, t: string) => text(x, y, t, "middle", I, 16);
+    const dots = ball(24, 46, 3, I) + ball(24, 102, 3, I) + text(18, 50, "A₄", "end", M, 12) + text(18, 106, "A₃", "end", M, 12);
+    const g = (p: string) => path(p, "none", 0, soft(G, 30)), l = (p: string) => path(p, G, 2.4);
+    const items = [
+      [w.open, "Ni, Mn, Co", g("M24 46Q80 34 130 12H156V148H120Q80 128 24 102Z") + l("M24 46Q80 34 130 12M24 102Q80 128 120 148") + lab(92, 82, "γ")],
+      [w.openLim, "C, N, Cu, Zn", g("M24 46Q70 38 116 26Q104 72 78 124Q52 116 24 102Z") + l("M24 46Q70 38 116 26Q104 72 78 124Q52 116 24 102") + path("M78 124H156M116 26H156", M, 1.6) + lab(66, 80, "γ")],
+      [w.loop, "Cr, Si, Al, W, P, Ti", g("M24 46Q112 52 112 74Q112 98 24 102Z") + l("M24 46Q112 52 112 74Q112 98 24 102") + lab(60, 80, "γ") + lab(138, 80, "α")],
+      [w.loopLim, "B, S, Zr, Ta", g("M24 46Q60 52 84 62Q72 84 66 92Q50 98 24 102Z") + l("M24 46Q60 52 84 62Q72 84 66 92Q50 98 24 102") + path("M84 62H156M66 92H156", M, 1.6) + lab(50, 80, "γ")],
+    ];
+    return svg(740, 214, items.map(([a, b, c], i) => move(6 + i * 186, 0, c + ax + dots + text(92, 190, a, "middle", I, 14) + text(92, 209, b, "middle", M, 13))).join(""), true);
+  },
+  precipitaty: (w) => {
+    const line = (p: string) => path(p, R, 2.6);
+    const half = (x: number, y: number) => path(`M${x - 13} ${y}A13 13 0 0 1 ${x + 13} ${y}Z`, A, 2, soft(A, 45)) + move(8, 0, path(`M${x - 13} ${y}A13 13 0 0 0 ${x + 13} ${y}Z`, A, 2, soft(A, 45)));
+    const cutting = [50, 120, 190, 260].map((x) => half(x, 70)).join("") + line("M10 34Q155 24 300 34") + line("M10 112Q155 122 300 112") + arrow([155, 44], [155, 60]) + arrow([155, 84], [155, 102]);
+    const big = [70, 155, 240], loop = (x: number) => `<circle cx="${x}" cy="74" r="27" style="fill:none;stroke:${R};stroke-width:2.2"/>`;
+    const bypass = big.map((x) => ball(x, 74, 19, A) + loop(x)).join("") + line("M10 24Q30 24 42 40Q70 18 98 40Q112 60 127 40Q155 18 183 40Q198 60 212 40Q240 18 268 40Q280 24 300 24") + line("M10 124Q155 134 300 124") + arrow([27, 60], [27, 100]);
+    return svg(720, 190, move(10, 0, cutting + text(155, 156, w.cutting) + text(155, 178, w.cuttingC, "middle", M, 13)) + move(390, 0, bypass + text(155, 156, w.bypass) + text(155, 178, w.bypassC, "middle", M, 13)), true);
+  },
+  takticita: (w) => {
+    const c = (side: (i: number) => number) => path(`M8 52H212`, B, 3) + Array.from({ length: 7 }, (_, i) => { const x = 20 + i * 30, k = side(i); return path(`M${x} 52V${52 - 24 * k}`, I, 2) + ball(x, 52, 5, B) + ball(x, 52 - 30 * k, 8, R); }).join("");
+    const at7 = [1, 1, -1, 1, -1, -1, 1];
+    return svg(720, 140, [[w.iso, w.crystal, c(() => 1)], [w.syndio, w.crystal, c((i) => (i % 2 ? -1 : 1))], [w.atactic, w.amorphous, c((i) => at7[i])]].map(([a, b, g], i) => move(10 + i * 240, 0, g + text(110, 114, a) + text(110, 134, b, "middle", M, 13))).join(""), true);
+  },
 };
 
 export const drawing = (id: string, lang: Lang) => draw[id]?.(words[lang]);

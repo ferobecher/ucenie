@@ -104,6 +104,21 @@ export const cs: Dict = {
     structure: "Struktura při pokojové teplotě", phasesView: "Fázový popis", partsView: "Strukturní popis",
     parts: { ferrite: "ferit", pearlite: "perlit", cementite1: "primární cementit", cementite2: "sekundární cementit", ledeburite: "transformovaný ledeburit" },
     short: { ferrite: "α", pearlite: "perlit", cementite1: "(Fe₃C)ᴵ", cementite2: "(Fe₃C)ᴵᴵ", ledeburite: "trans. ledeburit", ledeburite0: "ledeburit" },
+    hide: "Skrýt řešení", show: "Ukázat řešení", reactions: "Reakce", fillHint: "Diagram s očíslovanými oblastmi k doplnění", check: "Zkontrolovat", again: "Znovu", score: (a, b) => `${a} z ${b} správně`,
+    kinds: { eutectic: "eutektická", peritectic: "peritektická", eutectoid: "eutektoidní", peritectoid: "peritektoidní", modification: "změna modifikace" },
+  },
+
+  tasks: {
+    version: "Zadání", elongation: "prodloužení", parallel: "Rovnoběžka", hit: "Prochází bodem lomu.", miss: "Posuň ji do bodu lomu.",
+    tensileAlt: (n) => `Tahový diagram ${n}, síla podle prodloužení`, tensileNote: "Křivka je odměřená z obrázku v zadání, ΔL se proto může od tvého odečtu lišit o několik setin milimetru.",
+    dirs: "Sestroj směry, urči jejich velikost a úhel prvního a třetího", planes: "Sestroj roviny a urči úhel s rovinou (001)", parallels: "Najdi dva různoběžné směry rovnoběžné s rovinou", anyOther: "Správný je každý směr, pro který vyjde nula.",
+    ira: {
+      alt: "Diagram izotermického rozpadu austenitu eutektoidní oceli", time: "čas [s], logaritmická stupnice", start: "začátek", end: "konec", temp: "Teplota výdrže", hold: "Výdrž",
+      kinds: { pearlite: "perlit", upper: "horní bainit", lower: "spodní bainit", martensite: "martenzit" },
+      below: "Pod Ms vzniká martenzit hned, bez čekání. Jeho množství závisí na teplotě, ne na čase.", none: "Přeměna ještě nezačala. Po dochlazení vznikne martenzit a trochu zbytkového austenitu.",
+      all: (k) => `Přeměna skončila: ${k}.`, part: (k) => `Část austenitu se změnila na ${k}, zbytek po dochlazení na martenzit.`, between: (a, b) => `Při této teplotě přeměna trvá od ${a} do ${b}.`,
+    },
+    pearlite: { alt: "Feriticko-perlitická struktura s mřížkou 10 × 10 čar, perlit je tmavý", count: (a, b) => `Na perlit padlo ${a} z ${b} průsečíků`, real: (x) => `Skutečný podíl plochy na obrázku je ${x} %. Víc bodů by dalo přesnější odhad.` },
   },
 
   cell: {

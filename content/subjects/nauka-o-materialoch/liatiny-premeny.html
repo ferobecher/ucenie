@@ -1,4 +1,4 @@
-<div class="chips"><span>Opora: kapitoly 15 a 16</span><span>Predpoklad: metastabilný diagram, difúzia</span></div>
+<div class="chips"><span>Prednáška 5, opora 15 a 16</span><span>Predpoklad: metastabilný diagram, difúzia</span></div>
 
 <h3>Prehľad</h3>
 <p>Čo z austenitu a taveniny vznikne, rozhoduje rýchlosť chladnutia. Keď je veľa uhlíka a chladne sa <b>veľmi pomaly</b>, sústava ide stabilnou cestou a vylúči <b>grafit</b>: vzniknú grafitické liatiny. Keď sa austenit ochladzuje <b>čoraz rýchlejšie</b>, difúzia prestáva stíhať a namiesto perlitu vznikne <b>bainit</b> alebo <b>martenzit</b>.</p>
@@ -43,15 +43,22 @@
 <tr><td>difunduje</td><td>Fe aj C</td><td>len C</td><td>nič</td></tr>
 <tr><td>vzniká</td><td>ferit aj cementit difúziou</td><td>ferit smykom, cementit difúziou</td><td>smykom</td></tr>
 <tr><td>fázy</td><td>ferit + cementit</td><td>ferit + cementit</td><td>jedna, presýtený tuhý roztok α′</td></tr>
-<tr><td>inkubačná perióda</td><td>áno</td><td>áno</td><td>nie</td></tr>
+<tr><td>inkubačná perióda</td><td>áno</td><td>áno</td><td>nie</td></tr><tr><td>kde vznikajú zárodky</td><td>na hraniciach zŕn austenitu</td><td>horný na hraniciach, dolný aj vnútri</td><td>vnútri zŕn</td></tr><tr><td>merný objem</td><td>najmenší</td><td>stredný</td><td>najväčší</td></tr>
 <tr><td>pevnosť a tvrdosť</td><td>najnižšia</td><td>stredná</td><td>najvyššia</td></tr>
 <tr><td>húževnatosť</td><td>najvyššia</td><td>stredná</td><td>najnižšia</td></tr>
 </table></div>
 <div class="df"><b>Inkubačná perióda</b> je čas, po ktorý premena ešte neprebieha viditeľne. Vtedy vznikajú zárodky kritickej veľkosti.</div>
 <figure class="drawing" data-n="inkubacia"><figcaption>Premena na perlit pri stálej teplote 600 °C.</figcaption></figure>
-<div class="df"><b>Martenzit</b> je presýtený tuhý roztok uhlíka v železe α, vzniká smykom. Uväznený uhlík mriežku natiahne, preto je <b>tetragonálna</b> priestorovo centrovaná, tým viac, čím je uhlíka viac.</div>
-<div class="df"><b>Teploty \(M_S\) a \(M_f\).</b> Pod \(M_S\) začne martenzit vznikať, pod \(M_f\) premena končí. Príklad vzťahu z opory (hmotnostné %, výsledok v °C): \[M_S=561-474\,\%\mathrm{C}-33\,\%\mathrm{Mn}-17\,\%\mathrm{Cr}-17\,\%\mathrm{Ni}-21\,\%\mathrm{Mo}-11\,\%\mathrm{Si}\]</div>
-<div class="df"><b>Zvyškový austenit</b> je časť austenitu, ktorá sa nezmenila ani pod \(M_f\). S obsahom uhlíka ho pribúda.</div>
+<div class="df"><b>Horný bainit</b> vzniká pri vyššej teplote, cementit sa vylúči <b>medzi</b> ihlicami feritu. Je menej húževnatý a zvyčajne nežiaduci. <b>Dolný bainit</b> vzniká pri nižšej teplote, cementit je v drobných časticiach <b>vnútri</b> ihlíc. Má lepšiu kombináciu pevnosti a húževnatosti.</div>
+<figure class="drawing" data-n="bainit-martenzit"><figcaption>Dva druhy bainitu a dva druhy martenzitu. Čiara v strede dosky je miesto, od ktorého rástla.</figcaption></figure>
+<div class="df"><b>Martenzit</b> je presýtený tuhý roztok uhlíka v železe α, vzniká smykom. Uväznený uhlík mriežku natiahne, preto je <b>tetragonálna</b> priestorovo centrovaná, tým viac, čím je uhlíka viac. Platí \(\frac ca=1+0{,}045\cdot\%\mathrm C\). Do asi 0,5 % C je <b>laťkový</b> (veľa dislokácií), od asi 0,6 % C <b>doskový</b> (dvojčatá), medzi tým zmiešaný.</div>
+<div class="df"><b>Teploty \(M_S\) a \(M_f\).</b> Pod \(M_S\) začne martenzit vznikať, pod \(M_f\) premena končí. Vzťah z prednášky (hmotnostné %, výsledok v °C): \[M_S=539-423\,\%\mathrm{C}-30{,}4\,\%\mathrm{Mn}-17{,}7\,\%\mathrm{Ni}-12{,}1\,\%\mathrm{Cr}-11\,\%\mathrm{Si}-7{,}5\,\%\mathrm{Mo}\] Opora uvádza iný odhad, začína sa \(561-474\,\%\mathrm C\). Použi ten, ktorý je v zadaní.</div>
+<figure class="plot" data-x="0..1.4" data-y="-100..600" data-f="539-423x-30.4a | red | \(M_S\); 20 | gray | dash | \(20\,°\mathrm C\)" data-param="a: 0..3 = 0.7"><figcaption>Na osi x je % C, na osi y teplota v °C, posuvník a je % Mn. Keď \(M_S\) klesne k izbovej teplote, po kalení ostane veľa austenitu.</figcaption></figure>
+<div class="df"><b>Zvyškový austenit</b> je časť austenitu, ktorá sa nezmenila ani pod \(M_f\). S obsahom uhlíka ho pribúda. Martenzit má väčší merný objem, posledné kúsky austenitu preto zovrie a ďalej sa nezmenia.</div>
+<h3>Diagramy IRA a ARA</h3>
+<div class="df"><b>IRA</b> je diagram izotermického, <b>ARA</b> anizotermického rozpadu austenitu. Os x je logaritmus času, os y teplota. Krivky s indexom s ukazujú začiatok a f koniec premeny na perlit (P), bainit (B) a martenzit (M). Každý diagram platí len pre jednu oceľ a jedny podmienky austenitizácie.</div>
+<figure class="task" data-n="ira"><figcaption>IRA diagram eutektoidnej ocele 1080. Nastav teplotu a čas výdrže, potom sa vzorka prudko ochladí.</figcaption></figure>
+<p>V praxi sa chladne plynule, preto sa častejšie používa ARA. Číta sa po krivke chladnutia zľava doprava a pri každej krivke býva aj podiel zložiek a výsledná tvrdosť.</p>
 <div class="thm"><h4>Vety na zapamätanie</h4><ul>
 <li>Grafitické eutektikum nie je ledeburit a grafitický eutektoid nie je perlit.</li>
 <li>Smyk: spoločný posun mnohých atómov na vzdialenosť menšiu než mriežkový parameter.</li>
@@ -66,9 +73,9 @@
 <li>Objemovo: grafit má hustotu asi 2,2, ferit 7,87 g·cm⁻³. \(\frac{3{,}48/2{,}2}{3{,}48/2{,}2+96{,}52/7{,}87}=0{,}114\).</li>
 <li class="res">3,5 % hmotnosti, ale asi 11 % objemu. Preto tvar grafitu tak silno ovplyvní vlastnosti.</li></ol></div>
 <div class="ex"><h4>Teplota \(M_S\) ocele s 0,4 % C, 0,7 % Mn, 1 % Cr, 0,2 % Mo a 0,3 % Si</h4>
-<ol><li>\(561-474\cdot0{,}4-33\cdot0{,}7-17\cdot1-21\cdot0{,}2-11\cdot0{,}3\)</li>
-<li>\(561-189{,}6-23{,}1-17-4{,}2-3{,}3\)</li>
-<li class="res">\(M_S\approx324\) °C</li></ol></div>
+<ol><li>\(539-423\cdot0{,}4-30{,}4\cdot0{,}7-12{,}1\cdot1-7{,}5\cdot0{,}2-11\cdot0{,}3\)</li>
+<li>\(539-169{,}2-21{,}3-12{,}1-1{,}5-3{,}3\)</li>
+<li class="res">\(M_S\approx332\) °C</li></ol></div>
 
 <h3>Mini-test</h3>
 <div class="quiz">
@@ -88,7 +95,7 @@
 
 <h3>Príklady</h3>
 <details><summary>Ako môže mať liatina v štruktúre grafit aj perlit naraz?</summary><div><p>Reakcie sú dve a každá môže ísť podľa iného diagramu.</p><p class="res">Tavenina stuhla stabilne (austenit + grafit), austenit sa premenil metastabilne na perlit.</p></div></details>
-<details><summary>\(M_S\) ložiskovej ocele s 1 % C, 0,3 % Mn, 1,5 % Cr, 0,25 % Si</summary><div><p>\(561-474-9{,}9-25{,}5-2{,}75\)</p><p class="res">Asi 49 °C. Premena sa pri izbovej teplote nedokončí, ostane veľa zvyškového austenitu.</p></div></details>
+<details><summary>\(M_S\) ložiskovej ocele s 1 % C, 0,3 % Mn, 1,5 % Cr, 0,25 % Si</summary><div><p>\(539-423-9{,}1-18{,}2-2{,}8\)</p><p class="res">Asi 86 °C. Premena sa pri izbovej teplote nedokončí, ostane veľa zvyškového austenitu.</p></div></details>
 <details><summary>Prečo má sivá liatina nízku pevnosť v ťahu, ale v tlaku oveľa väčšiu?</summary><div><p>Lupienok grafitu sa správa ako trhlina.</p><p class="res">Ťah trhlinu otvára, tlak ju zatvára.</p></div></details>
 <details><summary>Prečo má martenzit s 0,02 % C len malú tvrdosť?</summary><div><p>Tvrdosť dáva uväznený uhlík, ktorý deformuje mriežku a brzdí dislokácie.</p><p class="res">Pri takom malom obsahu niet čo uväzniť, mriežka ostane takmer kubická.</p></div></details>
 <details><summary>Navrhni postup, ktorým z ocele s 0,765 % C dostaneš perlit, bainit a martenzit</summary><div><p>Najprv vždy ohrev nad 727 °C, napríklad na 780 °C, aby vznikol austenit.</p><p class="res">Perlit: pomaly na vzduchu alebo výdrž pri 600 °C. Bainit: rýchlo na 450 °C a výdrž. Martenzit: prudko, napríklad do vody.</p></div></details>

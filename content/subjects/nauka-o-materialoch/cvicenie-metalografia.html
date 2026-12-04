@@ -1,0 +1,38 @@
+<div class="chips"><span>Laboratórne cvičenie</span><span>Predpoklad: <a href="/predmet/nauka-o-materialoch/uvod">Úvod do štúdia materiálov</a></span></div>
+<p>Kvantitatívna metalografia mení obrázok štruktúry na číslo: koľko je tam perlitu a aké veľké je zrno. Z podielu perlitu sa dá odhadnúť obsah uhlíka.</p>
+
+<h3>Podiel štruktúrnej zložky</h3>
+<p>Podiel na ploche výbrusu sa rovná podielu v objeme. Merať ho možno tromi spôsobmi.</p>
+<div class="scroll"><table><tr><th>Metóda</th><th>Čo sa robí</th><th>Podiel</th></tr>
+<tr><td>plošná</td><td>zmeria sa plocha zložky, dnes obrazovou analýzou</td><td>plocha zložky / celá plocha</td></tr>
+<tr><td>lineárna</td><td>obrázkom sa preložia priamky</td><td>dĺžka v zložke / celá dĺžka</td></tr>
+<tr><td>bodová</td><td>priloží sa mriežka a počítajú sa priesečníky</td><td>priesečníky v zložke / všetky</td></tr></table></div>
+<figure class="task" data-n="pearlite"><figcaption>Perlit je vyplnený, ferit prázdny. Spočítaj priesečníky mriežky, ktoré padli na perlit, je ich spolu 100. Vypočítaj obsah uhlíka a porovnaj.</figcaption></figure>
+<div class="ex"><h4>Od perlitu k uhlíku</h4><ol>
+<li>Perlit má 0,765 % C, ferit najviac 0,02 % C.</li>
+<li>Pri podiele perlitu \(w_P\): \(\%\mathrm C=0{,}765\,w_P+0{,}02\,(1-w_P)\). Je to páka čítaná naopak.</li>
+<li>Pre 30 % perlitu: \(0{,}765\cdot0{,}3+0{,}02\cdot0{,}7=0{,}244\).</li>
+<li class="res">Asi 0,24 % C, podeutektoidná oceľ</li>
+</ol></div>
+<p>Úloha z cvičenia pokračuje: oceľ zakresli do diagramu Fe-C a popíš krivku ochladzovania. Skontroluj ju tu.</p>
+<figure class="phase" data-d="fe-c-ocel" data-c="0.245" data-t="700" data-bare><figcaption>Nastav obsah uhlíka, ktorý ti vyšiel, nakresli krivku na papier a potom ukáž riešenie.</figcaption></figure>
+
+<h3>Veľkosť zrna</h3>
+<ol>
+<li>Obrázkom prelož úsečky s celkovou dĺžkou \(L\) a spočítaj preťaté zrná \(n\). Dve neúplné zrná na koncoch úsečky sa počítajú za jedno.</li>
+<li>Stredný rozmer zrna: \(d_{st}=\dfrac L{Z\cdot n}\), kde \(Z\) je zväčšenie.</li>
+<li>Počet zŕn na mm²: \(N_{st}=\left(\dfrac1{d_{st}}\right)^2\).</li>
+<li>Podľa \(N_{st}\) sa v tabuľke normy nájde číslo veľkosti zrna \(G\). Väčšie \(G\) je jemnejšie zrno.</li>
+</ol>
+<p>Porovnávacia metóda je rýchlejšia: obrázok pri zväčšení 100× sa priloží k etalónom G1 až G8.</p>
+<div class="scroll"><table><tr><th>G</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr><tr><td>zŕn na mm², stredná hodnota</td><td>16</td><td>32</td><td>64</td><td>128</td><td>256</td><td>512</td><td>1024</td><td>2048</td></tr></table></div>
+<div class="ex"><h4>Zväčšenie 100×, úsečky spolu 500 mm, 125 preťatých zŕn</h4><ol>
+<li>\(d_{st}=\frac{500}{100\cdot125}=0{,}04\) mm</li>
+<li>\(N_{st}=\left(\frac1{0{,}04}\right)^2=625\) zŕn na mm²</li>
+<li class="res">Najbližšie je 512, teda \(G=6\)</li>
+</ol></div>
+
+<h3>Príklady</h3>
+<details><summary>Priamky majú spolu 400 mm, z toho 148 mm vedie perlitom. Koľko uhlíka má oceľ?</summary><div><p>\(w_P=\frac{148}{400}=0{,}37\), \(\%\mathrm C=0{,}765\cdot0{,}37+0{,}02\cdot0{,}63\).</p><p class="res">asi 0,30 % C</p></div></details>
+<details><summary>Na snímke 200× pretne 600 mm úsečiek 100 zŕn. Urči \(d_{st}\), \(N_{st}\) a \(G\).</summary><div><p>\(d_{st}=\frac{600}{200\cdot100}=0{,}03\) mm, \(N_{st}=1111\).</p><p class="res">0,03 mm, 1111 zŕn na mm², \(G=7\)</p></div></details>
+<details><summary>Prečo sa podiel perlitu nesmie rátať zo snímky, kde je len niekoľko zŕn?</summary><div><p>Výsledok by závisel od toho, ktoré miesto sa náhodou odfotilo.</p><p class="res">Treba viac polí a viac bodov. Čím viac ich je, tým menší je rozptyl.</p></div></details>

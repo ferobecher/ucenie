@@ -651,6 +651,43 @@ tbody th { padding-top: 20px; font: 700 1.05rem var(--head) }
 .miller legend { padding: 0; margin-bottom: 4px; font-weight: 600 }
 .miller select { min-width: 60px; min-height: 44px; padding: 4px 8px; border: 1px solid var(--edge); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit }
 .cell-out p { margin: 6px 0 }
+.phase-re { margin: 4px 0 12px; padding-left: 22px }
+.phase .spot { fill: var(--bg); stroke: var(--edge); stroke-width: 2 }
+.phase .spot.on { stroke: var(--blue) }
+.phase .spot.ok { fill: var(--fill); stroke: var(--green) }
+.phase .spot.bad { stroke: var(--red) }
+.neg { text-decoration: overline }
+.fill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px 12px; margin: 12px 0 }
+.fill-grid label { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px }
+.fill-grid b { min-width: 22px; text-align: right }
+.fill-grid select, .task select { min-height: 44px; padding: 4px 8px; border: 1px solid var(--edge); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit }
+.fill-grid .ok select { border-color: var(--green) }
+.fill-grid .bad select { border-color: var(--red) }
+.fill-grid span { color: var(--green); font-weight: 600 }
+.task-go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 12px 0 }
+.task .plot { margin: 8px 0 }
+.task-map { display: block; width: 100%; height: auto; font-family: var(--font-body), system-ui, sans-serif }
+.task-map text { font-size: 13px; fill: var(--mut) }
+.task-map .tag { font-size: 14px; font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 3px }
+.task-map .grid { stroke: var(--grid) }
+.task-map .frame { fill: none; stroke: var(--edge); stroke-width: 1.5 }
+.task-map .line { fill: none; stroke: var(--blue); stroke-width: 2.6; stroke-linejoin: round }
+.task-map .line.second { stroke: var(--green) }
+.task-map .guide { fill: none; stroke: var(--red); stroke-width: 2.2; stroke-linejoin: round }
+.task-map .guide.ok { stroke: var(--green) }
+.task-map .grip { fill: var(--red); stroke: var(--bg); stroke-width: 2 }
+.task-map .grip.ok { fill: var(--green) }
+.task-map .end { fill: var(--blue) }
+.task-map .mark { fill: none; stroke: var(--edge); stroke-dasharray: 5 5 }
+.task-map .span { fill: none; stroke: var(--green); stroke-width: 3 }
+.task-map.grains { max-width: 460px; border: 1px solid var(--edge); border-radius: 8px }
+.task-map .light { fill: var(--bg); stroke: var(--edge) }
+.task-map .dark { fill: color-mix(in oklab, var(--ink), var(--bg) 45%); stroke: var(--edge) }
+.task-map .net { stroke: var(--red); stroke-width: .8; fill: none; opacity: .75 }
+.task-map .hit { fill: var(--amber); stroke: var(--bg); stroke-width: 1.5 }
+.task-out .row { display: block }
+.task-out ol, .task-list { padding-left: 22px }
+.task-out li, .task-list li { margin: 6px 0 }
 .drawing { margin: 22px 0 }
 .drawing svg { margin-inline: auto }
 .drawing svg.wide { min-width: 560px }
@@ -658,3 +695,4 @@ tbody th { padding-top: 20px; font: 700 1.05rem var(--head) }
 .drawing svg text { font-size: 15px; fill: var(--ink) }
 .drawing svg .mut { fill: var(--mut) }
 @media (max-width: 680px) { .phase-grid, .cell-grid { grid-template-columns: minmax(0, 1fr) } .phase-cool { max-width: 340px } }
+@media (max-width: 480px) { .phase svg .tag { font-size: 11px } }

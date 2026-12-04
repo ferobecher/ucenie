@@ -1,4 +1,4 @@
-<div class="chips"><span>Program 3: silumins, brasses, bronzes</span><span>Based on the course text Progresivní materiály, with Cu and Ni added</span></div>
+<div class="chips"><span>Lectures Metallic materials and Ceramics</span><span>Cu, Ni and traditional ceramics follow the course text Progresivní materiály</span></div>
 
 <h3>Overview</h3>
 <p>Here the theory from previous chapters turns into real materials. For metals ask <b>what slows dislocations</b>: strength depends on it. In ceramics dislocations hardly move, so they are hard and brittle and it is pores and cracks that matter.</p>
@@ -13,27 +13,48 @@
 <h3>Theory: strengthening metals</h3>
 <div class="scroll"><table>
 <tr><th>Method</th><th>What blocks dislocations</th><th>Example</th><th>Toughness</th></tr>
-<tr><td>cold working</td><td>other dislocations, \(\Delta R_e=k\sqrt\rho\)</td><td>drawn wire, rolled sheet</td><td>falls</td></tr>
+<tr><td>cold deformation</td><td>other dislocations, \(\Delta R_e=2\alpha Gb\sqrt\rho\), \(\alpha\approx0.5\)</td><td>drawn wire, rolled sheet</td><td>falls the most</td></tr>
 <tr><td>grain refinement</td><td>grain boundaries, \(\Delta R_e=k\,d^{-1/2}\)</td><td>microalloyed steels</td><td>rises</td></tr>
 <tr><td>precipitation</td><td>fine particles of a second phase</td><td>duralumin, Al₂Cu particles</td><td>usually falls</td></tr>
-<tr><td>solid solution</td><td>stress around foreign atoms</td><td>brass, alloy steels</td><td>depends on the element</td></tr>
+<tr><td>solid solution</td><td>stress around foreign atoms, \(\Delta R_e=\sum k_ic_i\)</td><td>brass, alloy steels</td><td>depends on the element</td></tr>
+</table></div>
+<div class="df"><b>Precipitates.</b> A dislocation <b>cuts</b> small <b>coherent</b> particles (up to about 10 nm), larger ones work better. It <b>bypasses</b> larger <b>incoherent</b> particles and leaves loops around them (Orowan), \(\Delta R_e\sim\frac{Gb\sqrt{V_f}}r\), smaller ones work better. Strength is highest at the transition between the two.</div>
+<figure class="drawing" data-n="precipitaty"><figcaption>Red is the dislocation, orange are the particles.</figcaption></figure>
+<p>Interstitial atoms (C, N) strengthen more than substitutional ones. Grain refinement works better in bcc and stops working below about 10 nm.</p>
 </table></div>
 
 <h3>Theory: steels and cast irons</h3>
-<div class="df"><b>Accompanying elements</b> get into steel unintentionally. <b>Harmful:</b> S (low-melting FeS at grain boundaries, breaks when hot), P (brittleness when cold), O, N, H. <b>Useful:</b> Mn binds sulphur into MnS, Si removes oxygen.</div>
-<div class="df"><b>Alloying elements</b> are added on purpose: Cr and Ni for corrosion resistance, Cr, Mo, V, W for hard carbides, Cr, Mn, Mo, Ni, B for hardenability, Al, Ti, Nb for a fine grain.</div>
+<div class="df"><b>Making steel:</b> a blast furnace turns ore and coke into pig iron with 3 to 4.3 % C. It is <b>refined</b> in a converter or an electric furnace: oxygen burns out carbon (CO) and Si, Mn, P go into the slag. Then the steel is deoxidised (Al, Si, Mn), degassed and alloyed.</div>
+<div class="scroll"><table>
+<tr><th>Element</th><th>What it does in steel</th></tr>
+<tr><td>S</td><td>FeS on grain boundaries, breaks when hot. Helps machining (free-cutting steels 0.2 to 0.3 %)</td></tr>
+<tr><td>P</td><td>goes to grain boundaries, brittle when cold and after tempering, higher transition temperature</td></tr>
+<tr><td>O, N, H</td><td>O forms inclusions, N nitrides and lower ductility, H spreads fast and lowers elongation</td></tr>
+<tr><td>Mn (0.1 to 0.8 %)</td><td>removes oxygen and sulphur (MnS), raises strength and toughness</td></tr>
+<tr><td>Si (up to 0.5 %)</td><td>removes oxygen, raises strength. Promotes graphite in cast iron</td></tr>
+<tr><td>alloying elements</td><td>Cr and Ni against corrosion, Cr, Mo, V, W hard carbides, Cr, Mn, Mo, Ni, B hardenability, Al, Ti, Nb fine grain</td></tr>
+</table></div>
 <div class="scroll"><table>
 <tr><th>Product</th><th>Material</th><th>Why</th></tr>
-<tr><td>car body</td><td>below 0.1 % C, ferritic</td><td>suits deep drawing</td></tr>
+<tr><td>car body</td><td>below 0.1 % C, ferritic. Stronger parts from TRIP steel</td><td>can be deep drawn. In TRIP retained austenite turns to martensite on impact, \(R_m\) 700 to 1100 MPa and \(A\) 20 to 30 %</td></tr>
 <tr><td>rail</td><td>0.5 to 0.8 % C, pearlitic</td><td>strength and wear resistance</td></tr>
 <tr><td>stainless cookware</td><td>18 % Cr, 10 % Ni, austenitic</td><td>Ni keeps austenite even at room temperature, Cr protects from corrosion</td></tr>
 <tr><td>axe</td><td>0.4 to 1.1 % C, quenched and tempered</td><td>a hard edge of tempered martensite</td></tr>
 <tr><td>engine block</td><td>grey or ductile cast iron</td><td>easy to cast, graphite damps vibrations</td></tr>
 </table></div>
-<div class="df"><b>Designation C35E:</b> plain carbon steel with 0.35 % C. <b>X5CrNi18-10:</b> high-alloy steel, 0.05 % C, 18 % Cr, 10 % Ni.</div>
+<div class="scroll"><table>
+<tr><th>Designation (EN 10027)</th><th>How to read it</th></tr>
+<tr><td>S355JR, P355NH, E355</td><td>the number is the minimum \(R_e\) in MPa. S structural, P pressure vessels, L pipelines, E machine parts. JR: 27 J at 20 °C</td></tr>
+<tr><td>R320Cr</td><td>rail, the number is the minimum hardness HBW</td></tr>
+<tr><td>C35E</td><td>unalloyed, 0.35 % C</td></tr>
+<tr><td>28Mn6</td><td>0.28 % C, \(\frac64=1.5\ \%\) Mn. Divisor 4: Cr, Co, Mn, Ni, Si, W. Divisor 10: Al, Cu, Mo, Nb, Ti, V</td></tr>
+<tr><td>X5CrNi18-10</td><td>some element above 5 %: 0.05 % C, 18 % Cr, 10 % Ni, no divisor here</td></tr>
+<tr><td>HS2-9-1-8</td><td>high-speed steel: % W, Mo, V, Co</td></tr>
+</table></div>
+<p>The suffix gives the treatment: +N normalised, +A soft annealed, +Q quenched, +T tempered, +C cold worked. In the older Czech standard class 11 is structural, 12 carbon, 13 to 16 alloy, 17 stainless and 19 tool steel.</p>
 
 <h3>Theory: non-ferrous metals</h3>
-<div class="df"><b>Aluminium:</b> fcc, 660 °C, 2.70 g·cm⁻³, a good conductor, protected from corrosion by a layer of Al₂O₃. It has no phase transformation in the solid state, so it cannot be quench-hardened like steel.</div>
+<div class="df"><b>Aluminium:</b> fcc, 660 °C, 2.70 g·cm⁻³, a good conductor, protected from corrosion by a layer of Al₂O₃. It has no phase transformation in the solid state, so it cannot be quench-hardened like steel. Pure aluminium has \(R_m\) of only about 70 MPa, 130 after forming. Series by main addition: 1xxx pure, 2 Cu, 3 Mn, 4 Si, 5 Mg, 6 Mg and Si, 7 Zn. Series 2, 6 and 7 can be age hardened.</div>
 <div class="scroll"><table>
 <tr><th>Alloy</th><th>Composition</th><th>What to know about it</th></tr>
 <tr><td>silumin</td><td>Al-Si, mostly 5 to 13 % Si</td><td>eutectic at 577 °C and 12.6 % Si, casts very well. Adding Na or Sr refines the silicon (modification)</td></tr>
@@ -43,7 +64,7 @@
 <tr><td>other bronzes</td><td>Cu-Al, Cu-Be, Cu-Si</td><td>aluminium ones for sea water, beryllium ones are age-hardened and used for springs</td></tr>
 <tr><td>Ni alloys</td><td>Monel Ni-Cu, heat-resistant Ni-Cr-Al</td><td>Monel resists sea water. The heat-resistant ones contain Ni₃Al particles and are used for turbine blades</td></tr>
 </table></div>
-<div class="df"><b>Age hardening:</b> 1. solution annealing in the α region, 2. quick cooling, a supersaturated solid solution forms, 3. ageing, fine particles precipitate. The condition is that solubility in the solid state falls with temperature.</div>
+<div class="df"><b>Age hardening:</b> 1. solution annealing in the α region, 2. quick cooling, a supersaturated solid solution forms, 3. ageing, fine particles precipitate. The condition is that solubility in the solid state falls with temperature. For AlCu4Mg that is 490 to 505 °C, water, then 5 days at 20 °C (natural) or 12 hours at 190 °C (artificial). Sequence: GP zones → θ″ → θ′ → equilibrium θ (Al₂Cu). GP and θ″ are coherent and strength grows, with incoherent θ it falls again (overageing).</div>
 <figure class="plot" data-x="0..6" data-y="0..700" data-f="1/(0.001218-ln(x/5.65)/3695)-273 | red | 0.02..5.65 | \(c_\alpha(T)\)" data-p="4,520 | 1 | green; 4,20 | 2 | amber"><figcaption>Alloy with 4 % Cu: at point 1 all copper is dissolved, at point 2 equilibrium would want almost all of it to precipitate. The x axis is % Cu, the y axis temperature in °C. The red curve is the solubility of Cu in Al, at most 5.65 % at 548 °C.</figcaption></figure>
 
 <h3>Theory: ceramics</h3>
@@ -53,11 +74,12 @@
 <tr><td>porous (traditional)</td><td>fired clay: bricks, roof tiles</td><td>950 to 1050 °C, 15 to 30 %</td></tr>
 <tr><td></td><td>stoneware: floor tiles, sanitary ware</td><td>1100 to 1300 °C, 0.5 to 3 %</td></tr>
 <tr><td></td><td>porcelain: kaolin, quartz, feldspar</td><td>1100 to 1400 °C, 0 to 2 %</td></tr>
-<tr><td>technical, oxide</td><td>Al₂O₃ (tools, joints), ZrO₂</td><td>pure synthetic powders</td></tr>
-<tr><td>technical, non-oxide</td><td>Si₃N₄, SiC, BN, WC and TiC</td><td>pure synthetic powders</td></tr>
+<tr><td>technical oxide</td><td>Al₂O₃, ZrO₂, TiO₂</td><td>pure synthetic powders</td></tr>
+<tr><td>technical non-oxide</td><td>Si₃N₄, SiC, AlN, BN, B₄C, WC</td><td>pure synthetic powders</td></tr>
+<tr><td>refractory</td><td>SiO₂, Al₂O₃, MgO, CaO, Cr₂O₃</td><td>withstands over 1500 °C</td></tr>
 </table></div>
-<div class="df"><b>ZrO₂</b> has three crystal forms: cubic, below 2360 °C tetragonal, below about 1130 °C monoclinic. The last transformation increases the volume by about 3 % and pure ZrO₂ cracks. Adding CaO or Y₂O₃ <b>stabilises</b> the high-temperature form.</div>
-<div class="df"><b>Transformation toughening:</b> stress at a crack tip makes tetragonal particles turn into monoclinic ones, which expand and close the crack.</div>
+<div class="df"><b>Uses of technical ceramics:</b> cutting inserts, pistons and valves, spark plugs. In the body <b>bioinert</b> (Al₂O₃, ZrO₂ in hip joints) and <b>bioactive</b> (hydroxyapatite, which bonds with bone).</div>
+<div class="df"><b>ZrO₂</b> cooling below about 1130 °C changes its lattice from tetragonal to monoclinic, grows by about 3 % and cracks. Additions of CaO or Y₂O₃ <b>stabilise</b> the high-temperature form. If some of it transforms only at a crack tip, the larger particles close the crack (transformation toughening).</div>
 <div class="thm"><h4>Sentences to remember</h4><ul>
 <li>Ceramics are 10 to 15 times stronger in compression than in tension.</li>
 <li>Pores worsen everything mechanical: at 5 % porosity strength falls to about 78 %.</li>

@@ -1,4 +1,4 @@
-<div class="chips"><span>Based on the course text Progresivní materiály</span><span>The course text Nauka o materiálu I does not cover this topic</span></div>
+<div class="chips"><span>Lecture Polymers and composites</span><span>The rule of mixtures and critical length are an addition from the course text Progresivní materiály</span></div>
 
 <h3>Overview</h3>
 <p>Polymers are long chains. A strong covalent bond holds within a chain, weak forces or cross-links hold between chains. <b>The number of cross-links</b> decides whether you get a thermoplastic, an elastomer or a thermoset. A composite joins two materials: the <b>reinforcement</b> carries the load, the <b>matrix</b> holds it together and transfers the force.</p>
@@ -22,15 +22,18 @@
 <tr><td>modulus \(E\)</td><td>on the order of 10² to 10³ MPa</td><td>units to tens of MPa</td><td>10³ MPa and more</td></tr>
 <tr><td>examples</td><td>PE, PP, PVC, PS, PMMA, PA, PTFE</td><td>natural rubber, polybutadiene</td><td>Bakelite, epoxy, polyester</td></tr>
 </table></div>
+<div class="df"><b>Production.</b> In <b>addition polymerisation</b> a double bond opens and mers join without a by-product (PE). In <b>polycondensation</b> a small molecule splits off, for example water (bakelite). A chain has a molecular mass of 10⁴ to 10⁶ and a C-C-C angle of 109.5°. So there are four regions: glassy, transition, rubbery and viscous flow. \(T_g\) is raised by a larger molecular mass, branching, crystallinity and complex side groups.</div>
 <div class="df"><b>The glass transition temperature \(T_g\)</b> separates the glassy state (stiff, brittle) from the rubbery one (compliant). Above it thermoplastics go on to viscous flow, which is used in production.</div>
 <figure class="plot" data-x="-100..200" data-y="0..4" data-f="1.75+1.55/(1+exp((x-95)/7))-1.6/(1+exp((185-x)/8)) | blue | \(\text{thermoplastic}\); 0.6+2.6/(1+exp((x+65)/6)) | green | \(\text{elastomer}\); 3.6-0.0006*(x+100) | red | \(\text{thermoset}\)" data-v="20"><figcaption>Sketch: the x axis is temperature in °C, the y axis \(\log_{10}E\) (E in MPa). The dashed line is room temperature. There the elastomer is already above \(T_g\), the thermoplastic still below it.</figcaption></figure>
 <div class="df"><b>Crystallinity.</b> On slow cooling regular unbranched chains fold into ordered regions. In PE the crystalline fraction can reach 90 %. Higher crystallinity means higher stiffness and strength.</div>
+<div class="df"><b>Tacticity</b> is the arrangement of side groups along the chain. A regular chain packs more easily.</div>
+<figure class="drawing" data-n="takticita"><figcaption>The chain is blue, the side groups red.</figcaption></figure>
 <div class="df"><b>Vulcanisation:</b> with heat, sulphur joins rubber chains by cross-links. Ageing of rubber in light and air adds more links, and the rubber hardens and cracks.</div>
 <div class="df"><b>Side groups.</b> A bulkier side group hinders the motion of the chain: polystyrene with its benzene ring is stiffer than polyethylene. PVC has polar molecules, so the forces between chains are stronger.</div>
 <div class="df"><b>A copolymer</b> has more kinds of mers in its chain. ABS combines the strength of acrylonitrile and styrene with the toughness of butadiene.</div>
 
 <h3>Theory: composites</h3>
-<div class="df"><b>A composite</b> is made by artificially joining at least two chemically and physically different components; there is more than 5 % of reinforcement and the resulting properties differ from those of the components. <b>The matrix</b> is continuous, <b>the reinforcement</b> is harder, stronger and usually discontinuous. An alloy in which a hard phase precipitated by itself is not a composite.</div>
+<div class="df"><b>A composite</b> is made by artificially joining at least two chemically and physically different components; there is more than 5 % of reinforcement and the resulting properties differ from those of the components. <b>The matrix</b> is continuous, <b>the reinforcement</b> is harder, stronger and usually discontinuous. An alloy in which a hard phase precipitated by itself is not a composite. Wood and bone are not composites in this sense either, because they are not man-made. New properties that no component has on its own are called synergy.</div>
 <figure class="drawing" data-n="kompozity"><figcaption>Geometry of the reinforcement. Long parallel fibres give the highest strength, but only in one direction.</figcaption></figure>
 <div class="scroll"><table>
 <tr><th>Division</th><th>Kinds</th><th>Examples</th></tr>
@@ -48,6 +51,7 @@
 <tr><td>Kevlar 49</td><td>1450</td><td>130</td><td>3600</td></tr>
 <tr><td>steel for comparison</td><td>7850</td><td>210</td><td>400 to 2000</td></tr>
 </table></div>
+<p>Glass fibres are drawn from the melt through platinum nozzles, carbon fibres come from pyrolysis of PAN, aramid fibres from spinning. A Boeing 787 is 50 % composites, 20 % aluminium, 15 % titanium and 10 % steel.</p>
 <div class="thm"><h4>Formulas and sentences</h4><ul>
 <li><b>Rule of mixtures along the fibres</b> (equal strain): \(E=V_fE_f+V_mE_m\).</li>
 <li><b>Across the fibres</b> (equal stress): \(\frac1E=\frac{V_f}{E_f}+\frac{V_m}{E_m}\).</li>

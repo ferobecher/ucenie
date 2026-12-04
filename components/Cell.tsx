@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { useT } from "./LangProvider";
 
-type V = [number, number, number];
+export type V = [number, number, number];
 export type CellSpec = { h?: V; u?: V; caption?: string };
 
 const S = 190, OX = 110, OY = 226;
@@ -13,7 +13,11 @@ const line = (...p: V[]) => `M${p.map((v) => at(v).map((n) => n.toFixed(1)).join
 const size = (v: V) => Math.hypot(...v), dot = (a: V, b: V) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 /** Pri zápornom indexe sa začiatok posunie do opačného rohu, aby rovina aj smer ostali v bunke. */
 const origin = (v: V) => v.map((n) => (n < 0 ? 1 : 0)) as V;
-const bar = (v: V) => v.map((n) => (n < 0 ? `${-n}\u0304` : String(n))).join(v.some((n) => Math.abs(n) > 9) ? " " : "");
+/** Indexy so záporným číslom s čiarou hore. */
+export const bar = (v: V) => {
+  const gap = v.some((n) => Math.abs(n) > 9) ? " " : "";
+  return v.map((n, i) => <Fragment key={i}>{i > 0 && gap}{n < 0 ? <span className="neg">{-n}</span> : n}</Fragment>);
+};
 
 function polygon(h: V): V[] {
   const o = origin(h), g = (p: V) => dot(h, [p[0] - o[0], p[1] - o[1], p[2] - o[2]]) - 1, out: V[] = [];
@@ -43,7 +47,7 @@ export function Cell({ spec }: { spec: CellSpec }) {
   const angle = okH && okU ? (Math.acos(Math.min(1, Math.abs(dot(h, u)) / size(h) / size(u))) * 180) / Math.PI : null;
   const pick = (v: V, set: (v: V) => void, names: string, label: string) => (
     <fieldset className="miller"><legend>{label}</legend>
-      {v.map((n, i) => <select key={i} aria-label={names[i]} value={n} onChange={(e) => set(v.map((o, j) => (j === i ? Number(e.target.value) : o)) as V)}>{[-3, -2, -1, 0, 1, 2, 3].map((k) => <option key={k} value={k}>{k < 0 ? `−${-k}` : k}</option>)}</select>)}
+      {v.map((n, i) => <select key={i} aria-label={names[i]} value={n} onChange={(e) => set(v.map((o, j) => (j === i ? Number(e.target.value) : o)) as V)}>{[-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5].map((k) => <option key={k} value={k}>{k < 0 ? `−${-k}` : k}</option>)}</select>)}
     </fieldset>
   );
   const head = () => {

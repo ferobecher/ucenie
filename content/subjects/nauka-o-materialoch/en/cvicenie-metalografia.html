@@ -1,0 +1,38 @@
+<div class="chips"><span>Laboratory class</span><span>Prerequisite: <a href="/predmet/nauka-o-materialoch/uvod">Introduction to the study of materials</a></span></div>
+<p>Quantitative metallography turns a picture of the structure into a number: how much pearlite there is and how large the grains are. The share of pearlite gives an estimate of the carbon content.</p>
+
+<h3>Share of a structural constituent</h3>
+<p>The share of the area of the section equals the share of the volume. It can be measured in three ways.</p>
+<div class="scroll"><table><tr><th>Method</th><th>What you do</th><th>Share</th></tr>
+<tr><td>areal</td><td>measure the area of the constituent, today by image analysis</td><td>area of constituent / whole area</td></tr>
+<tr><td>linear</td><td>draw lines across the picture</td><td>length in constituent / whole length</td></tr>
+<tr><td>point</td><td>lay a grid over it and count the intersections</td><td>intersections in constituent / all</td></tr></table></div>
+<figure class="task" data-n="pearlite"><figcaption>Pearlite is filled, ferrite is empty. Count the grid intersections that fall on pearlite, there are 100 in total. Work out the carbon content and compare.</figcaption></figure>
+<div class="ex"><h4>From pearlite to carbon</h4><ol>
+<li>Pearlite has 0.765 % C, ferrite at most 0.02 % C.</li>
+<li>For a share of pearlite \(w_P\): \(\%\mathrm C=0.765\,w_P+0.02\,(1-w_P)\). It is the lever rule read backwards.</li>
+<li>For 30 % pearlite: \(0.765\cdot0.3+0.02\cdot0.7=0.244\).</li>
+<li class="res">About 0.24 % C, a hypoeutectoid steel</li>
+</ol></div>
+<p>The class task goes on: draw the steel into the Fe-C diagram and describe its cooling curve. Check it here.</p>
+<figure class="phase" data-d="fe-c-ocel" data-c="0.245" data-t="700" data-bare><figcaption>Set the carbon content you got, draw the curve on paper and then show the solution.</figcaption></figure>
+
+<h3>Grain size</h3>
+<ol>
+<li>Draw lines of total length \(L\) across the picture and count the grains they cut, \(n\). Two incomplete grains at the ends of a line count as one.</li>
+<li>Mean grain dimension: \(d_{st}=\dfrac L{Z\cdot n}\), where \(Z\) is the magnification.</li>
+<li>Number of grains per mm²: \(N_{st}=\left(\dfrac1{d_{st}}\right)^2\).</li>
+<li>Use \(N_{st}\) to find the grain size number \(G\) in the table of the standard. A larger \(G\) means finer grain.</li>
+</ol>
+<p>The comparison method is faster: a picture at 100× is held against the reference charts G1 to G8.</p>
+<div class="scroll"><table><tr><th>G</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr><tr><td>grains per mm², mean value</td><td>16</td><td>32</td><td>64</td><td>128</td><td>256</td><td>512</td><td>1024</td><td>2048</td></tr></table></div>
+<div class="ex"><h4>Magnification 100×, lines 500 mm in total, 125 grains cut</h4><ol>
+<li>\(d_{st}=\frac{500}{100\cdot125}=0.04\) mm</li>
+<li>\(N_{st}=\left(\frac1{0.04}\right)^2=625\) grains per mm²</li>
+<li class="res">The closest is 512, so \(G=6\)</li>
+</ol></div>
+
+<h3>Problems</h3>
+<details><summary>The lines are 400 mm long in total, 148 mm of that runs through pearlite. How much carbon does the steel have?</summary><div><p>\(w_P=\frac{148}{400}=0.37\), \(\%\mathrm C=0.765\cdot0.37+0.02\cdot0.63\).</p><p class="res">about 0.30 % C</p></div></details>
+<details><summary>In a 200× picture 600 mm of lines cut 100 grains. Find \(d_{st}\), \(N_{st}\) and \(G\).</summary><div><p>\(d_{st}=\frac{600}{200\cdot100}=0.03\) mm, \(N_{st}=1111\).</p><p class="res">0.03 mm, 1111 grains per mm², \(G=7\)</p></div></details>
+<details><summary>Why should you not count the share of pearlite from a picture with only a few grains?</summary><div><p>The result would depend on which spot happened to be photographed.</p><p class="res">You need more fields and more points. The more there are, the smaller the scatter.</p></div></details>

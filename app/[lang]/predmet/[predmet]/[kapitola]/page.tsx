@@ -9,6 +9,7 @@ import { Plot } from "@/components/Plot";
 import { Phase } from "@/components/Phase";
 import { Cell } from "@/components/Cell";
 import { Quiz } from "@/components/Quiz";
+import { Task } from "@/components/tasks/Task";
 import { Variants } from "@/components/Variants";
 import { Videos } from "@/components/Videos";
 import { subjectBySlug } from "@/content/plan";
@@ -40,6 +41,7 @@ const render = (b: Block, i: number, key: string) => {
     case "plot": return <Plot key={i} spec={b.spec} />;
     case "phase": return <Phase key={i} spec={b.spec} />;
     case "cell": return <Cell key={i} spec={b.spec} />;
+    case "task": return <Task key={i} name={b.name} caption={b.caption} />;
     case "quiz": return <Quiz key={i} chapter={key} questions={b.questions} batch={b.batch} />;
     case "variants": return <Variants key={i} variants={b.variants} />;
     case "exam": return <Exam key={i} chapter={key} minutes={b.minutes} pass={b.pass} items={b.items} />;

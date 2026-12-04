@@ -1,0 +1,56 @@
+<div class="chips"><span>Program 2</span><span>Predpoklad: <a href="/predmet/nauka-o-materialoch/krystalografia">Kryštalografia</a></span></div>
+<p>Program 2 chce tri veci: nakresliť smery, nakresliť roviny a nájsť smery rovnobežné s rovinou. Všetko v kubickej sústave.</p>
+
+<h3>Ako nakresliť smer \([uvw]\)</h3>
+<ol>
+<li>Vydeľ indexy najväčším z nich bez ohľadu na znamienko. Dostaneš vektor, ktorý sa zmestí do kocky s hranou 1.</li>
+<li>Kde je index záporný, posuň začiatok do protiľahlého vrcholu na tej osi.</li>
+<li>Zo začiatku nanes zložky po osiach x, y, z a nakresli šípku.</li>
+</ol>
+<div class="scroll"><table><tr><th>Smer</th><th>Delíš</th><th>x</th><th>y</th><th>z</th></tr>
+<tr><td>\([\bar211]\)</td><td>2</td><td>−1</td><td>1/2</td><td>1/2</td></tr>
+<tr><td>\([\bar3\bar11]\)</td><td>3</td><td>−1</td><td>−1/3</td><td>1/3</td></tr>
+<tr><td>\([04\bar1]\)</td><td>4</td><td>0</td><td>1</td><td>−1/4</td></tr>
+<tr><td>\([123]\)</td><td>3</td><td>1/3</td><td>2/3</td><td>1</td></tr></table></div>
+<figure class="cell" data-u="-2,1,1"><figcaption>Smer \([\bar211]\): začiatok je vo vrchole s x = 1. Skús aj ostatné smery z tabuľky.</figcaption></figure>
+
+<h3>Ako nakresliť rovinu \((hkl)\)</h3>
+<ol>
+<li>Prevráť indexy, to sú úseky na osiach. Index 0 znamená, že rovina je s osou rovnobežná.</li>
+<li>Pri zápornom indexe posuň začiatok a úsek nanes opačným smerom.</li>
+<li>Body na osiach spoj. Rovinu nakresli len vnútri bunky.</li>
+</ol>
+<div class="scroll"><table><tr><th>Rovina</th><th>x</th><th>y</th><th>z</th></tr>
+<tr><td>\((123)\)</td><td>1</td><td>1/2</td><td>1/3</td></tr>
+<tr><td>\((12\bar3)\)</td><td>1</td><td>1/2</td><td>−1/3</td></tr>
+<tr><td>\((\bar120)\)</td><td>−1</td><td>1/2</td><td>∞</td></tr>
+<tr><td>\((10\bar2)\)</td><td>1</td><td>∞</td><td>−1/2</td></tr>
+<tr><td>\((010)\)</td><td>∞</td><td>1</td><td>∞</td></tr></table></div>
+<figure class="cell" data-h="1,2,-3"><figcaption>Rovina \((12\bar3)\): začiatok je hore, úsek na osi z ide nadol.</figcaption></figure>
+
+<h3>Výpočty</h3>
+<div class="thm"><h4>Vzorce k Programu 2</h4><ul>
+<li>Veľkosť smeru (v násobkoch \(a\)): \(l=\sqrt{u^2+v^2+w^2}\).</li>
+<li>Uhol dvoch smerov: \(\cos\varphi=\dfrac{u_1u_2+v_1v_2+w_1w_2}{l_1\,l_2}\). Pre roviny dosaď \(h,k,l\), lebo smer \([hkl]\) je normála roviny \((hkl)\).</li>
+<li>Smer je s rovinou rovnobežný, ak \(uh+vk+wl=0\).</li>
+<li>Dva smery sú rôznobežné, ak jeden nie je násobkom druhého.</li>
+<li>Priesečnica dvoch rovín má smer vektorového súčinu ich normál.</li></ul></div>
+<p>Trik na rovnobežný smer: jeden index zvoľ 0, zvyšné dva vymeň a jednému otoč znamienko. Pre \((13\bar5)\): \([\bar310]\), lebo \(-3\cdot1+1\cdot3+0=0\).</p>
+<div class="ex"><h4>Zadanie 25 z cvičenia</h4><ol>
+<li>\(|[22\bar1]|=\sqrt9=3\), \(|[1\bar1\bar3]|=\sqrt{11}=3{,}317\), \(|[450]|=\sqrt{41}=6{,}403\)</li>
+<li>Uhol \([22\bar1]\) a \([450]\): \(\cos\varphi=\frac{8+10}{3\cdot6{,}403}=0{,}937\), \(\varphi=20°26'\)</li>
+<li>Roviny \((1\bar2\bar2)\) a \((001)\): \(\cos\varphi=\frac{-2}3\), \(\varphi=131°49'\). Rovina \((030)\) zviera s \((001)\) 90°.</li>
+<li>Rovina \((13\bar5)\): \([211]\) dá \(2+3-5=0\), \([\bar310]\) dá \(-3+3=0\).</li>
+<li class="res">Smery \([211]\) a \([\bar310]\) nie sú násobkom jeden druhého, úloha je splnená.</li>
+</ol></div>
+
+<h3>25 zadaní</h3>
+<figure class="task" data-n="miller"><figcaption>Vyber zadanie, vyrieš ho na papier a potom porovnaj. V riešení sa dá pozrieť každý smer aj rovina v bunke.</figcaption></figure>
+
+<h3>Časté chyby</h3>
+<ul>
+<li>Pri rovine zabudnuté prevrátenie: \((123)\) nemá úseky 1, 2, 3.</li>
+<li>Zápis úseku \(\infty\) ako indexu. Index je 0.</li>
+<li>Zátvorky: \([uvw]\) jeden smer, \(\langle uvw\rangle\) skupina smerov, \((hkl)\) jedna rovina, \(\{hkl\}\) skupina rovín.</li>
+<li>Výsledok uhla väčší ako 90° je v poriadku, vyjde pri zápornom skalárnom súčine.</li>
+</ul>

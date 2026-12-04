@@ -11,6 +11,7 @@ import type { CellSpec } from "@/components/Cell";
 import { drawing } from "./drawings";
 import { parsePhase, type PhaseSpec } from "./phase";
 import { parsePlot, type PlotSpec } from "./plot";
+import { type TaskName, taskNames } from "./tasks";
 
 /**
  * Číta kapitoly z content/subjects/<predmet>/<kapitola>.html, preklady z podpriečinkov cs a en.
@@ -24,6 +25,7 @@ export type Block =
   | { type: "plot"; spec: PlotSpec }
   | { type: "phase"; spec: PhaseSpec }
   | { type: "cell"; spec: CellSpec }
+  | { type: "task"; name: TaskName; caption?: string }
   | { type: "variants"; variants: { name: string; html: string }[] }
   | { type: "exam"; minutes: number; pass: number; items: ExamItem[] };
 
@@ -41,8 +43,9 @@ const shape = (blocks: Block[]) =>
     b.type === "quiz" ? b.questions.map((q) => [q.id, q.correct, q.options.map((o) => o.value)])
     : b.type === "exam" ? [b.minutes, b.pass, b.items.map((i) => [i.max, i.theory?.correct, i.theory?.options.map((o) => o.value)])]
     : b.type === "plot" ? b.spec.f.map((f) => f.e)
-    : b.type === "phase" ? [b.spec.d, b.spec.c, b.spec.t]
+    : b.type === "phase" ? [b.spec.d, b.spec.c, b.spec.t, b.spec.fill]
     : b.type === "cell" ? [b.spec.h, b.spec.u]
+    : b.type === "task" ? b.name
     : b.type === "variants" ? b.variants.length : "html"));
 
 /** Kapitola v danom jazyku. Keď preklad chýba, vráti slovenský originál. */
@@ -65,7 +68,8 @@ export function chapterBlocks(lang: Lang, subject: string, chapter: string): Blo
     if (inline !== undefined && tex.includes("\\begin")) html = `<span class="mx-scroll">${html}</span>`;
     math.push(html);
     return `@@M${math.length - 1}@@`;
-  }).replace(/(\d) (?=°C|%)/g, "$1&nbsp;").replace(/% (?=[A-Z][a-z]?\b)/g, "%&nbsp;");
+  }).replace(/(\d) (?=°C|%)/g, "$1&nbsp;").replace(/% (?=[A-Z][a-z]?\b)/g, "%&nbsp;")
+    .replaceAll('href="/predmet/', `href="/${lang}/predmet/`);
   const fill = (s: string) => s.replace(/@@M(\d+)@@/g, (_, i) => math[+i]).trim();
 
   const options = (el: HTMLElement) =>
@@ -125,10 +129,15 @@ export function chapterBlocks(lang: Lang, subject: string, chapter: string): Blo
       flush();
       const index = (k: string) => {
         const v = el.getAttribute(`data-${k}`)?.split(",").map(Number);
-        if (v && (v.length !== 3 || v.some((n) => !Number.isInteger(n) || Math.abs(n) > 3))) throw new Error(`${where}: data-${k} majú byť tri celé čísla od -3 do 3`);
+        if (v && (v.length !== 3 || v.some((n) => !Number.isInteger(n) || Math.abs(n) > 5))) throw new Error(`${where}: data-${k} majú byť tri celé čísla od -5 do 5`);
         return v as CellSpec["h"];
       };
       blocks.push({ type: "cell", spec: { h: index("h"), u: index("u"), caption: caption(el) } });
+    } else if (el?.classList.contains("task")) {
+      flush();
+      const name = taskNames.find((n) => n === el.getAttribute("data-n"));
+      if (!name) throw new Error(`${where}: neznáma úloha ${el.getAttribute("data-n")}`);
+      blocks.push({ type: "task", name, caption: caption(el) });
     } else if (el?.classList.contains("drawing")) {
       const svg = drawing(el.getAttribute("data-n") ?? "", lang), text = el.querySelector("figcaption")?.toString() ?? "";
       if (!svg) throw new Error(`${where}: neznámy obrázok ${el.getAttribute("data-n")}`);

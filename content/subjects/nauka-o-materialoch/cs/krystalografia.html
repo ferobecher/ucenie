@@ -1,4 +1,4 @@
-<div class="chips"><span>Opora: kapitoly 2, 3 a 4</span><span>Program 2: krystalografie</span><span>Použiješ v: Fe-C, difuzi, přeměnách austenitu</span></div>
+<div class="chips"><span>Přednáška 3, opora 2 až 4</span><span><a href="/predmet/nauka-o-materialoch/cvicenie-millerove-indexy">Program 2</a></span><span><a href="/predmet/nauka-o-materialoch/cvicenie-mriezka">Výpočty s mřížkou</a></span><span>Použiješ v: Fe-C, difuzi, přeměnách austenitu</span></div>
 
 <h3>Přehled</h3>
 <p>Kovy a většina keramiky jsou krystaly: atomy kmitají kolem pravidelně opakovaných <b>uzlových bodů</b>. Pro tento předmět jsou nejdůležitější dvě mřížky, <b>kubická prostorově centrovaná</b> (KSC) a <b>kubická plošně centrovaná</b> (KPC). Rozdíl mezi nimi vysvětluje, proč se v austenitu rozpustí stokrát víc uhlíku než ve feritu a proč se oceli dají kalit. Skutečné krystaly mají poruchy, které umožňují difuzi a tváření.</p>
@@ -16,6 +16,16 @@
 <p>Existuje 7 krystalových soustav a 14 Bravaisových mřížek. Kubická soustava má prostou, prostorově a plošně centrovanou buňku, trojklonná, hexagonální a romboedrická jen prostou.</p>
 <figure class="drawing" data-n="mriezky"><figcaption>Typy centrování ukázané na krychli. Bazálně centrovaná buňka se v kubické soustavě nevyskytuje, porušila by její symetrii.</figcaption></figure>
 <div class="scroll"><table>
+<tr><th>Soustava</th><th>Hrany a úhly</th><th>Příklady</th></tr>
+<tr><td>kubická</td><td>\(a=b=c\), 90°</td><td>Fe, Cu, Al</td></tr>
+<tr><td>tetragonální</td><td>\(a=b\ne c\), 90°</td><td>Sn, In, martenzit</td></tr>
+<tr><td>ortorombická</td><td>\(a\ne b\ne c\), 90°</td><td>Ga, B, Fe₃C</td></tr>
+<tr><td>hexagonální</td><td>\(a=b\ne c\), 90°, 90°, 120°</td><td>Ti, Zn, Mg, Co, Cd</td></tr>
+<tr><td>trigonální (romboedrická)</td><td>\(a=b=c\), \(\alpha=\beta=\gamma\ne90°\)</td><td>As, Sb, Bi</td></tr>
+<tr><td>jednoklonná</td><td>\(a\ne b\ne c\), jen \(\beta\ne90°\)</td><td>ZrO₂ při pokojové teplotě</td></tr>
+<tr><td>trojklonná</td><td>\(a\ne b\ne c\), všechny úhly různé</td><td></td></tr>
+</table></div>
+<div class="scroll"><table>
 <tr><th></th><th>KSC</th><th>KPC</th></tr>
 <tr><td>atomy na buňku</td><td>\(8\cdot\frac18+1=2\)</td><td>\(8\cdot\frac18+6\cdot\frac12=4\)</td></tr>
 <tr><td>koordinační číslo</td><td>8</td><td>12</td></tr>
@@ -23,10 +33,11 @@
 <tr><td>míra zaplnění</td><td>\(\frac{\pi\sqrt3}8=0{,}68\)</td><td>\(\frac{\pi\sqrt2}6=0{,}74\)</td></tr>
 <tr><td>difuze</td><td>snazší</td><td>obtížnější</td></tr>
 <tr><td>rozpustnost malých atomů</td><td>velmi malá, dutiny jsou malé</td><td>větší, oktaedrické dutiny jsou velké</td></tr>
-<tr><td>příklady</td><td>Fe α, Fe δ, Cr, W</td><td>Fe γ, Al, Cu, Ni</td></tr>
+<tr><td>nejkratší vzdálenost atomů</td><td>\(\frac{a\sqrt3}2\)</td><td>\(\frac{a\sqrt2}2\)</td></tr>
+<tr><td>příklady</td><td>Fe α, Fe δ, Cr, Mo, W, V, Nb, Na</td><td>Fe γ, Al, Cu, Ni, Ag, Au, Pt, Pb</td></tr>
 </table></div>
 <figure class="drawing" data-n="dotyk"><figcaption>Kde se atomy dotýkají. Zelená úhlopříčka má délku \(4R\).</figcaption></figure>
-<div class="df"><b>Dutiny.</b> Oktaedrická dutina má kolem sebe 6 atomů, tetraedrická 4. Do oktaedrické dutiny se bez roztažení mřížky vejde koule s poloměrem \(0{,}155R\) v KSC a \(0{,}414R\) v KPC.</div>
+<div class="df"><b>Dutiny.</b> Oktaedrická dutina má kolem sebe 6 atomů, tetraedrická 4. Do oktaedrické dutiny se bez roztažení mřížky vejde koule s poloměrem \(0{,}155R\) v KSC a \(0{,}414R\) v KPC. Pozor na rozdíl: <b>difuze</b> závisí na celkovém volném objemu, proto je snazší v KSC. <b>Rozpustnost</b> závisí na velikosti jedné dutiny, proto je větší v KPC.</div>
 <div class="df"><b>Monokrystal</b> je jeden krystal, <b>polykrystal</b> se skládá z mnoha malých krystalů, <b>zrn</b>. Zrna v kovech mívají desítky µm.</div>
 <div class="df"><b>Tuhý roztok.</b> V <b>substitučním</b> atomy příměsi nahrazují atomy základního prvku, rozpustnost může být i neomezená. V <b>intersticiálním</b> sedí malé atomy (H, C, N) v dutinách, rozpustnost je vždy omezená.</div>
 <figure class="drawing" data-n="roztoky"><figcaption>Dva druhy tuhých roztoků.</figcaption></figure>
@@ -45,13 +56,14 @@
 <h3>Teorie: poruchy mřížky</h3>
 <div class="df"><b>Bodové:</b> vakance je neobsazený uzlový bod, interstice je atom v meziuzlové poloze (dutině). Jsou to <b>rovnovážné</b> poruchy. Podíl vakancí \(n=e^{-E_V/kT}\), \(k=1{,}38\cdot10^{-23}\ \mathrm{J\cdot K^{-1}}\). Těsně pod teplotou tuhnutí je to asi \(10^{-4}\). Interstice potřebuje na vznik několikrát víc energie, je jich mnohem méně.</div>
 <figure class="drawing" data-n="bodove-poruchy"><figcaption>Bodové poruchy.</figcaption></figure>
-<div class="df"><b>Čárové:</b> dislokace. <b>Hranová</b> je okraj vložené atomové poloroviny, kolem <b>šroubové</b> jsou atomy uspořádané do šroubovice, ve skutečnosti jsou nejčastěji <b>smíšené</b>. Jsou <b>nerovnovážné</b>, jejich rovnovážná koncentrace by byla nulová. Umožňují plastickou deformaci, proto jsou v kovech spíše užitečné.</div>
+<div class="df"><b>Čárové:</b> dislokace. <b>Hranová</b> je okraj vložené atomové poloroviny, kolem <b>šroubové</b> jsou atomy uspořádané do šroubovice, ve skutečnosti jsou nejčastěji <b>smíšené</b>. Jsou <b>nerovnovážné</b>, jejich rovnovážná koncentrace by byla nulová. Umožňují plastickou deformaci, proto jsou v kovech spíše užitečné. <b>Burgersův vektor</b> udává velikost a směr posunu: u hranové je kolmý na dislokační čáru, u šroubové rovnoběžný. Ve vyžíhaném kovu je řádově 10¹⁰ m dislokací na m³, po deformaci za studena 10¹⁵ (čísla v přednáškách se trochu liší).</div>
 <figure class="drawing" data-n="dislokacie"><figcaption>Hranová a šroubová dislokace.</figcaption></figure>
 <figure class="drawing" data-n="sklz"><figcaption>Plastická deformace pohybem hranové dislokace: naráz se přesouvá jen jedna řada vazeb.</figcaption></figure>
-<div class="df"><b>Plošné:</b> hlavně hranice zrn. Jsou nerovnovážné, brzdí dislokace a usnadňují difuzi. Jemnější zrno znamená lepší mechanické vlastnosti. <b>Objemové:</b> póry a cizí částice.</div>
+<div class="df"><b>Plošné:</b> hlavně hranice zrn. Jsou nerovnovážné, brzdí dislokace a usnadňují difuzi. Jemnější zrno znamená lepší mechanické vlastnosti. <b>Objemové:</b> póry a cizí částice. Mezi zrny jsou hranice <b>velkoúhlové</b>, mezi subzrny <b>maloúhlové</b> (řada hranových dislokací nad sebou). Patří sem i vrstevné chyby a dvojčata.</div>
 
 <h3>Teorie: difuze</h3>
 <div class="df"><b>Difuze</b> v tuhé látce je pohyb atomů mřížkou, zpravidla z místa s vyšší koncentrací na místo s nižší.</div>
+<div class="df"><b>Fickovy zákony.</b> První: tok je úměrný spádu koncentrace, \(J=-D\frac{\partial c}{\partial x}\). Druhý: jak se koncentrace mění v čase, \(\frac{\partial c}{\partial t}=D\frac{\partial^2c}{\partial x^2}\). Skutečnou hnací silou je rozdíl chemických potenciálů, proto některé atomy putují i proti spádu koncentrace. Odhad vzdálenosti je \(x\approx\sqrt{Dt}\).</div>
 <figure class="drawing" data-n="difuzia"><figcaption>První tři mechanismy jsou pro substituční atomy, poslední pro malé intersticiální.</figcaption></figure>
 <div class="thm"><h4>Věty k zapamatování</h4><ul>
 <li><b>Vakanční</b> difuze je energeticky nejméně náročná, ale omezuje ji počet vakancí. Podle opory se cyklická výměna může uplatnit častěji, přímá výměna je energeticky nejnáročnější.</li>

@@ -1,0 +1,56 @@
+<div class="chips"><span>Program 2</span><span>Prerequisite: <a href="/predmet/nauka-o-materialoch/krystalografia">Crystallography</a></span></div>
+<p>Program 2 asks for three things: draw directions, draw planes and find directions parallel to a plane. Everything is in the cubic system.</p>
+
+<h3>How to draw a direction \([uvw]\)</h3>
+<ol>
+<li>Divide the indices by the largest one, ignoring its sign. You get a vector that fits into a cube with edge 1.</li>
+<li>Where an index is negative, move the origin to the opposite corner along that axis.</li>
+<li>From the origin lay off the components along x, y, z and draw the arrow.</li>
+</ol>
+<div class="scroll"><table><tr><th>Direction</th><th>Divide by</th><th>x</th><th>y</th><th>z</th></tr>
+<tr><td>\([\bar211]\)</td><td>2</td><td>−1</td><td>1/2</td><td>1/2</td></tr>
+<tr><td>\([\bar3\bar11]\)</td><td>3</td><td>−1</td><td>−1/3</td><td>1/3</td></tr>
+<tr><td>\([04\bar1]\)</td><td>4</td><td>0</td><td>1</td><td>−1/4</td></tr>
+<tr><td>\([123]\)</td><td>3</td><td>1/3</td><td>2/3</td><td>1</td></tr></table></div>
+<figure class="cell" data-u="-2,1,1"><figcaption>Direction \([\bar211]\): the origin is in the corner with x = 1. Try the other directions from the table too.</figcaption></figure>
+
+<h3>How to draw a plane \((hkl)\)</h3>
+<ol>
+<li>Take the reciprocals of the indices, these are the intercepts on the axes. Index 0 means the plane is parallel to that axis.</li>
+<li>For a negative index move the origin and lay off the intercept the other way.</li>
+<li>Join the points on the axes. Draw the plane only inside the cell.</li>
+</ol>
+<div class="scroll"><table><tr><th>Plane</th><th>x</th><th>y</th><th>z</th></tr>
+<tr><td>\((123)\)</td><td>1</td><td>1/2</td><td>1/3</td></tr>
+<tr><td>\((12\bar3)\)</td><td>1</td><td>1/2</td><td>−1/3</td></tr>
+<tr><td>\((\bar120)\)</td><td>−1</td><td>1/2</td><td>∞</td></tr>
+<tr><td>\((10\bar2)\)</td><td>1</td><td>∞</td><td>−1/2</td></tr>
+<tr><td>\((010)\)</td><td>∞</td><td>1</td><td>∞</td></tr></table></div>
+<figure class="cell" data-h="1,2,-3"><figcaption>Plane \((12\bar3)\): the origin is at the top, the intercept on the z axis goes down.</figcaption></figure>
+
+<h3>Calculations</h3>
+<div class="thm"><h4>Formulas for Program 2</h4><ul>
+<li>Length of a direction (in multiples of \(a\)): \(l=\sqrt{u^2+v^2+w^2}\).</li>
+<li>Angle between two directions: \(\cos\varphi=\dfrac{u_1u_2+v_1v_2+w_1w_2}{l_1\,l_2}\). For planes put in \(h,k,l\), because the direction \([hkl]\) is the normal of the plane \((hkl)\).</li>
+<li>A direction is parallel to a plane if \(uh+vk+wl=0\).</li>
+<li>Two directions are not parallel if neither is a multiple of the other.</li>
+<li>The line where two planes meet has the direction of the cross product of their normals.</li></ul></div>
+<p>Trick for a parallel direction: set one index to 0, swap the other two and flip the sign of one. For \((13\bar5)\): \([\bar310]\), because \(-3\cdot1+1\cdot3+0=0\).</p>
+<div class="ex"><h4>Assignment 25 from class</h4><ol>
+<li>\(|[22\bar1]|=\sqrt9=3\), \(|[1\bar1\bar3]|=\sqrt{11}=3.317\), \(|[450]|=\sqrt{41}=6.403\)</li>
+<li>Angle between \([22\bar1]\) and \([450]\): \(\cos\varphi=\frac{8+10}{3\cdot6.403}=0.937\), \(\varphi=20°26'\)</li>
+<li>Planes \((1\bar2\bar2)\) and \((001)\): \(\cos\varphi=\frac{-2}3\), \(\varphi=131°49'\). The plane \((030)\) makes 90° with \((001)\).</li>
+<li>Plane \((13\bar5)\): \([211]\) gives \(2+3-5=0\), \([\bar310]\) gives \(-3+3=0\).</li>
+<li class="res">The directions \([211]\) and \([\bar310]\) are not multiples of each other, so the task is done.</li>
+</ol></div>
+
+<h3>25 assignments</h3>
+<figure class="task" data-n="miller"><figcaption>Choose an assignment, solve it on paper and then compare. In the solution you can view every direction and plane in the cell.</figcaption></figure>
+
+<h3>Common mistakes</h3>
+<ul>
+<li>Forgetting the reciprocals for a plane: \((123)\) does not have intercepts 1, 2, 3.</li>
+<li>Writing the intercept \(\infty\) as an index. The index is 0.</li>
+<li>Brackets: \([uvw]\) one direction, \(\langle uvw\rangle\) a family of directions, \((hkl)\) one plane, \(\{hkl\}\) a family of planes.</li>
+<li>An angle larger than 90° is fine, it comes from a negative dot product.</li>
+</ul>

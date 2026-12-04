@@ -1,4 +1,4 @@
-<div class="chips"><span>Course text: chapters 15 and 16</span><span>Needs: metastable diagram, diffusion</span></div>
+<div class="chips"><span>Lecture 5, course text 15 and 16</span><span>Needs: metastable diagram, diffusion</span></div>
 
 <h3>Overview</h3>
 <p>The cooling rate decides what forms from austenite and melt. With plenty of carbon and <b>very slow</b> cooling the system takes the stable path and precipitates <b>graphite</b>: graphitic cast irons form. When austenite is cooled <b>faster and faster</b>, diffusion stops keeping up and <b>bainite</b> or <b>martensite</b> forms instead of pearlite.</p>
@@ -43,15 +43,22 @@
 <tr><td>what diffuses</td><td>Fe and C</td><td>only C</td><td>nothing</td></tr>
 <tr><td>how it forms</td><td>ferrite and cementite by diffusion</td><td>ferrite by shear, cementite by diffusion</td><td>by shear</td></tr>
 <tr><td>phases</td><td>ferrite + cementite</td><td>ferrite + cementite</td><td>one, supersaturated solid solution α′</td></tr>
-<tr><td>incubation period</td><td>yes</td><td>yes</td><td>no</td></tr>
+<tr><td>incubation period</td><td>yes</td><td>yes</td><td>no</td></tr><tr><td>where nuclei form</td><td>on austenite grain boundaries</td><td>upper on boundaries, lower also inside</td><td>inside grains</td></tr><tr><td>specific volume</td><td>smallest</td><td>medium</td><td>largest</td></tr>
 <tr><td>strength and hardness</td><td>lowest</td><td>medium</td><td>highest</td></tr>
 <tr><td>toughness</td><td>highest</td><td>medium</td><td>lowest</td></tr>
 </table></div>
 <div class="df"><b>The incubation period</b> is the time during which the transformation is not visible yet. Nuclei of critical size form in it.</div>
 <figure class="drawing" data-n="inkubacia"><figcaption>Transformation to pearlite at a constant 600 °C.</figcaption></figure>
-<div class="df"><b>Martensite</b> is a supersaturated solid solution of carbon in α iron and forms by shear. The trapped carbon stretches the lattice, so it is body-centred <b>tetragonal</b>, the more so the more carbon there is.</div>
-<div class="df"><b>The temperatures \(M_S\) and \(M_f\).</b> Below \(M_S\) martensite starts to form, below \(M_f\) the transformation ends. An example of a relation from the course text (mass %, result in °C): \[M_S=561-474\,\%\mathrm{C}-33\,\%\mathrm{Mn}-17\,\%\mathrm{Cr}-17\,\%\mathrm{Ni}-21\,\%\mathrm{Mo}-11\,\%\mathrm{Si}\]</div>
-<div class="df"><b>Retained austenite</b> is the part of austenite that did not transform even below \(M_f\). It grows with carbon content.</div>
+<div class="df"><b>Upper bainite</b> forms at a higher temperature, cementite precipitates <b>between</b> the ferrite needles. It is less tough and usually unwanted. <b>Lower bainite</b> forms at a lower temperature, cementite sits in tiny particles <b>inside</b> the needles. It combines strength and toughness better.</div>
+<figure class="drawing" data-n="bainit-martenzit"><figcaption>Two kinds of bainite and two kinds of martensite. The line in the middle of a plate is where its growth started.</figcaption></figure>
+<div class="df"><b>Martensite</b> is a supersaturated solid solution of carbon in α iron and forms by shear. The trapped carbon stretches the lattice, so it is body-centred <b>tetragonal</b>, the more so the more carbon there is. \(\frac ca=1+0.045\cdot\%\mathrm C\). Up to about 0.5 % C it is <b>lath</b> martensite (many dislocations), from about 0.6 % C <b>plate</b> martensite (twins), mixed in between.</div>
+<div class="df"><b>Temperatures \(M_S\) and \(M_f\).</b> Below \(M_S\) martensite starts to form, below \(M_f\) the transformation ends. The formula from the lecture (mass %, result in °C): \[M_S=539-423\,\%\mathrm{C}-30.4\,\%\mathrm{Mn}-17.7\,\%\mathrm{Ni}-12.1\,\%\mathrm{Cr}-11\,\%\mathrm{Si}-7.5\,\%\mathrm{Mo}\] The course text gives a different estimate starting with \(561-474\,\%\mathrm C\). Use the one in the assignment.</div>
+<figure class="plot" data-x="0..1.4" data-y="-100..600" data-f="539-423x-30.4a | red | \(M_S\); 20 | gray | dash | \(20\,°\mathrm C\)" data-param="a: 0..3 = 0.7"><figcaption>The x axis is % C, the y axis temperature in °C, the slider a is % Mn. When \(M_S\) falls to room temperature, a lot of austenite remains after quenching.</figcaption></figure>
+<div class="df"><b>Retained austenite</b> is the part of austenite that did not transform even below \(M_f\). It grows with carbon content. Martensite has a larger specific volume, so it squeezes the last pieces of austenite and they do not transform any further.</div>
+<h3>IRA and ARA diagrams</h3>
+<div class="df"><b>IRA</b> (TTT) describes isothermal, <b>ARA</b> (CCT) continuous-cooling decomposition of austenite. The x axis is the logarithm of time, the y axis temperature. Curves with index s show the start and f the finish of the transformation to pearlite (P), bainite (B) and martensite (M). Each diagram holds for one steel and one set of austenitising conditions.</div>
+<figure class="task" data-n="ira"><figcaption>IRA (TTT) diagram of the eutectoid steel 1080. Set the holding temperature and time, then the sample is quenched.</figcaption></figure>
+<p>In practice parts cool continuously, so ARA is used more often. You read it along a cooling curve from left to right, and each curve usually also gives the shares of constituents and the final hardness.</p>
 <div class="thm"><h4>Sentences to remember</h4><ul>
 <li>The graphite eutectic is not ledeburite and the graphite eutectoid is not pearlite.</li>
 <li>Shear: a joint shift of many atoms over a distance smaller than the lattice parameter.</li>
@@ -66,9 +73,9 @@
 <li>By volume: the density of graphite is about 2.2, of ferrite 7.87 g·cm⁻³. \(\frac{3.48/2.2}{3.48/2.2+96.52/7.87}=0.114\).</li>
 <li class="res">3.5 % of the mass but about 11 % of the volume. That is why the shape of graphite affects the properties so strongly.</li></ol></div>
 <div class="ex"><h4>Temperature \(M_S\) of steel with 0.4 % C, 0.7 % Mn, 1 % Cr, 0.2 % Mo and 0.3 % Si</h4>
-<ol><li>\(561-474\cdot0.4-33\cdot0.7-17\cdot1-21\cdot0.2-11\cdot0.3\)</li>
-<li>\(561-189.6-23.1-17-4.2-3.3\)</li>
-<li class="res">\(M_S\approx324\) °C</li></ol></div>
+<ol><li>\(539-423\cdot0.4-30.4\cdot0.7-12.1\cdot1-7.5\cdot0.2-11\cdot0.3\)</li>
+<li>\(539-169.2-21.3-12.1-1.5-3.3\)</li>
+<li class="res">\(M_S\approx332\) °C</li></ol></div>
 
 <h3>Mini-test</h3>
 <div class="quiz">
@@ -88,7 +95,7 @@
 
 <h3>Examples</h3>
 <details><summary>How can cast iron have both graphite and pearlite in its structure?</summary><div><p>There are two reactions and each can follow a different diagram.</p><p class="res">The melt solidified in the stable way (austenite + graphite), the austenite transformed in the metastable way to pearlite.</p></div></details>
-<details><summary>\(M_S\) of bearing steel with 1 % C, 0.3 % Mn, 1.5 % Cr, 0.25 % Si</summary><div><p>\(561-474-9.9-25.5-2.75\)</p><p class="res">About 49 °C. The transformation does not finish at room temperature and a lot of retained austenite is left.</p></div></details>
+<details><summary>\(M_S\) of bearing steel with 1 % C, 0.3 % Mn, 1.5 % Cr, 0.25 % Si</summary><div><p>\(539-423-9.1-18.2-2.8\)</p><p class="res">About 86 °C. The transformation does not finish at room temperature and a lot of retained austenite is left.</p></div></details>
 <details><summary>Why is the tensile strength of grey cast iron low but its compressive strength much higher?</summary><div><p>A graphite flake behaves like a crack.</p><p class="res">Tension opens the crack, compression closes it.</p></div></details>
 <details><summary>Why is martensite with 0.02 % C only slightly hard?</summary><div><p>Hardness comes from trapped carbon, which distorts the lattice and slows dislocations.</p><p class="res">With such a small content there is nothing to trap, the lattice stays almost cubic.</p></div></details>
 <details><summary>Suggest how to get pearlite, bainite and martensite from steel with 0.765 % C</summary><div><p>Always start by heating above 727 °C, for example to 780 °C, to form austenite.</p><p class="res">Pearlite: slowly in air, or holding at 600 °C. Bainite: quickly to 450 °C and holding. Martensite: very fast, for example into water.</p></div></details>

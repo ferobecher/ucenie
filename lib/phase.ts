@@ -4,6 +4,8 @@
  * (dvojfázové oblasti, pákové pravidlo, krivka chladnutia) sa z toho vypočíta. Opis je v content/GRAFY.md.
  */
 
+import { program3 } from "./program3";
+
 /** Body [teplota, zloženie] od najnižšej teploty. Tretie číslo 1 znamená zlom krivky. */
 type Curve = number | number[][];
 type Piece = { p: string; l: Curve; r: Curve; from: number; to: number };
@@ -21,6 +23,10 @@ export type Diagram = {
   parts?: [number, number, string][];
   /** Hodnoty sú vymyslené, dôležitý je tvar. */
   model?: boolean;
+  /** Zliatina zo zadania, ktorou diagram začína. */
+  alloy?: number;
+  /** Slepý diagram na doplnenie: polia so školskými značkami, fázový a štruktúrny opis. */
+  fill?: { phases: [number, number, string][]; parts?: [number, number, string][] };
 };
 
 const at = (c: Curve, T: number): number => {
@@ -126,6 +132,32 @@ export const outline = (d: Diagram, p: Piece): number[][] => {
   return [...Ts.map((T) => [at(p.l, T), T]), ...Ts.reverse().map((T) => [at(p.r, T), T])];
 };
 
+const tagCache = new Map<Diagram, Diagram["tags"]>();
+/** Popisky oblastí: ručné z diagramu, inak miesto, kde má oblasť najviac voľného priestoru. */
+export function tagsOf(d: Diagram): Diagram["tags"] {
+  if (d.tags.length) return d.tags;
+  if (tagCache.has(d)) return tagCache.get(d)!;
+  const N = 72, X = (i: number) => d.x[0] + ((i + .5) / N) * (d.x[1] - d.x[0]), Y = (j: number) => d.y[0] + ((j + .5) / N) * (d.y[1] - d.y[0]);
+  const key = Array.from({ length: N }, (_, j) => Array.from({ length: N }, (_, i) => phases(d, X(i), Y(j)).map((p) => p.p).sort((a, b) => Number(b === "L") - Number(a === "L")).join("+")));
+  const seen = key.map((r) => r.map(() => false)), out: Diagram["tags"] = [];
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    if (seen[j][i] || !key[j][i]) continue;
+    const k = key[j][i], area: [number, number][] = [[i, j]], wide = k.includes("+") ? (k.length > 5 ? 3.4 : 2.2) : 1.1;
+    seen[j][i] = true;
+    for (const [a, b] of area) for (const [u, v] of [[a + 1, b], [a - 1, b], [a, b + 1], [a, b - 1]]) if (key[v]?.[u] === k && !seen[v][u]) { seen[v][u] = true; area.push([u, v]); }
+    let best = [-1, 0, 0];
+    for (const [a, b] of area) {
+      let m = 0;
+      const fits = (m: number) => { for (let v = -m; v <= m; v++) for (let u = -Math.round(m * wide); u <= Math.round(m * wide); u++) if (key[b + v]?.[a + u] !== k) return false; return true; };
+      while (fits(m + 1)) m++;
+      if (m > best[0]) best = [m, a, b];
+    }
+    if (best[0] > 0) out.push([X(best[1]), Y(best[2]), k]);
+  }
+  tagCache.set(d, out);
+  return out;
+}
+
 export const FE = { alpha: .02, eutectoid: .765, gamma: 2.14, eutectic: 4.3, cementite: 6.687 };
 
 /** Štruktúrne zložky pri izbovej teplote (výpočet tesne pod 727 °C), kľúče sú v slovníku phase.parts. */
@@ -152,6 +184,7 @@ const FeTop: Piece[] = [
 const peritecticFe: Reaction = { T: 1499, from: .1, to: .51, kind: "peritectic", eq: [["L", "δ"], ["γ"]] };
 
 export const diagrams: Record<string, Diagram> = {
+  ...program3,
   "ni-cu": {
     a: "Ni", b: "Cu", of: "Cu", x: [0, 100], y: [1000, 1500], dx: 10, dy: 100, digits: 0,
     pieces: [
@@ -326,6 +359,10 @@ export const diagrams: Record<string, Diagram> = {
     ],
     tags: [[3.7, 1470, "L"], [2.15, 1230, "L+γ"], [5.75, 1205, "L+Fe₃C"], [.65, 1080, "γ"], [3.6, 930, "γ+Fe₃C"], [3.4, 580, "α+Fe₃C"], [.27, 762, "α+γ"]],
     parts: [[3.7, 1470, "L"], [2.15, 1230, "L+γ"], [5.75, 1205, "L+cementite1"], [.65, 1080, "γ"], [1.5, 860, "γ+cementite2"], [3.15, 1000, "γ+ledeburite0"], [5.5, 1000, "cementite1+ledeburite0"], [.27, 762, "α+γ"], [.4, 660, "ferrite+pearlite"], [1.45, 560, "pearlite+cementite2"], [3.2, 660, "pearlite+ledeburite"], [5.5, 560, "cementite1+ledeburite"]],
+    fill: {
+      phases: [[3.7, 1480, "T"], [2.1, 1235, "T+A"], [5.75, 1210, "T+Cem"], [.7, 1080, "A"], [3.6, 930, "A+Cem"], [.25, 775, "F+A"], [3.4, 560, "F+Cem"]],
+      parts: [[3.7, 1480, "T"], [2.1, 1235, "T+A"], [5.75, 1210, "T+CemI"], [.7, 1080, "A"], [1.55, 850, "A+CemII"], [3.2, 960, "A+L"], [4.3, 1060, "L"], [5.5, 960, "CemI+L"], [.25, 775, "F+A"], [.37, 620, "F+P"], [.765, 480, "P"], [1.5, 620, "P+CemII"], [3.2, 620, "P+Ltr"], [4.3, 480, "Ltr"], [5.5, 620, "CemI+Ltr"]],
+    },
   },
   "fe-c-ocel": {
     a: "Fe", b: "", of: "C", x: [0, 2.2], y: [500, 1600], dx: .2, dy: 100, digits: 3, pieces: [], reactions: [],
@@ -335,6 +372,7 @@ export const diagrams: Record<string, Diagram> = {
   "fe-c-peritektikum": {
     a: "Fe", b: "", of: "C", x: [0, .7], y: [1350, 1580], dx: .1, dy: 50, digits: 2, pieces: [], reactions: [peritecticFe],
     tags: [[.45, 1560, "L"], [.2, 1513, "L+δ"], [.022, 1480, "δ"], [.077, 1468, "δ+γ"], [.25, 1405, "γ"], [.5, 1470, "L+γ"]],
+    fill: { phases: [[.45, 1560, "T"], [.2, 1513, "T+δF"], [.025, 1480, "δF"], [.083, 1462, "δF+A"], [.25, 1405, "A"], [.5, 1470, "T+A"]] },
   },
   "fe-grafit": {
     a: "Fe", b: "", of: "C", x: [0, 6], y: [400, 1600], dx: 1, dy: 200, digits: 2,
@@ -356,12 +394,14 @@ export const diagrams: Record<string, Diagram> = {
 for (const k of ["fe-c-ocel", "fe-c-peritektikum"]) diagrams[k].pieces = diagrams["fe-c"].pieces;
 diagrams["fe-c-ocel"].reactions = diagrams["fe-c"].reactions;
 
-export type PhaseSpec = { d: string; c: number; t: number; parts?: boolean; bare?: boolean; caption?: string };
+export type PhaseSpec = { d: string; c: number; t: number; parts?: boolean; bare?: boolean; fill?: "phases" | "parts"; caption?: string };
 
 export function parsePhase(get: (name: string) => string | undefined): PhaseSpec {
   const id = get("d") ?? "", d = diagrams[id];
   if (!d) throw new Error(`neznámy diagram data-d="${id}"`);
   const c = Number(get("c")), t = Number(get("t"));
   if (!(c >= d.x[0] && c <= d.x[1] && t >= d.y[0] && t <= d.y[1])) throw new Error(`${id}: data-c alebo data-t je mimo diagramu`);
-  return { d: id, c, t, parts: get("parts") !== undefined && !!d.parts, bare: get("bare") !== undefined };
+  const fill = get("fill") as PhaseSpec["fill"];
+  if (fill !== undefined && !d.fill?.[fill]) throw new Error(`${id}: diagram nemá polia na doplnenie "${fill}"`);
+  return { d: id, c, t, parts: get("parts") !== undefined && !!d.parts, bare: get("bare") !== undefined, fill };
 }

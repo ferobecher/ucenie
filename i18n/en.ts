@@ -102,6 +102,21 @@ export const en: Dict = {
     structure: "Structure at room temperature", phasesView: "Phase description", partsView: "Structural description",
     parts: { ferrite: "ferrite", pearlite: "pearlite", cementite1: "primary cementite", cementite2: "secondary cementite", ledeburite: "transformed ledeburite" },
     short: { ferrite: "α", pearlite: "pearlite", cementite1: "(Fe₃C)ᴵ", cementite2: "(Fe₃C)ᴵᴵ", ledeburite: "trans. ledeburite", ledeburite0: "ledeburite" },
+    hide: "Hide the solution", show: "Show the solution", reactions: "Reactions", fillHint: "Diagram with numbered regions to fill in", check: "Check", again: "Start again", score: (a, b) => `${a} of ${b} correct`,
+    kinds: { eutectic: "eutectic", peritectic: "peritectic", eutectoid: "eutectoid", peritectoid: "peritectoid", modification: "change of modification" },
+  },
+
+  tasks: {
+    version: "Assignment", elongation: "elongation", parallel: "Parallel line", hit: "It passes through the fracture point.", miss: "Move it to the fracture point.",
+    tensileAlt: (n) => `Tensile diagram ${n}, force against elongation`, tensileNote: "The curve was measured from the picture in the assignment, so ΔL may differ from your reading by a few hundredths of a millimetre.",
+    dirs: "Draw the directions, find their magnitudes and the angle of the first and third", planes: "Draw the planes and find the angle with the plane (001)", parallels: "Find two non-parallel directions parallel to the plane", anyOther: "Any direction that gives zero is correct.",
+    ira: {
+      alt: "Isothermal transformation diagram of eutectoid steel", time: "time [s], logarithmic scale", start: "start", end: "end", temp: "Holding temperature", hold: "Hold",
+      kinds: { pearlite: "pearlite", upper: "upper bainite", lower: "lower bainite", martensite: "martensite" },
+      below: "Below Ms martensite forms at once, with no waiting. Its amount depends on temperature, not on time.", none: "The transformation has not started yet. Further cooling gives martensite and a little retained austenite.",
+      all: (k) => `The transformation is complete: ${k}.`, part: (k) => `Part of the austenite turned into ${k}, the rest becomes martensite on further cooling.`, between: (a, b) => `At this temperature the transformation runs from ${a} to ${b}.`,
+    },
+    pearlite: { alt: "Ferrite-pearlite structure with a grid of 10 × 10 lines, pearlite is dark", count: (a, b) => `${a} of ${b} grid points fell on pearlite`, real: (x) => `The true share of the area in the picture is ${x} %. More points would give a better estimate.` },
   },
 
   cell: {

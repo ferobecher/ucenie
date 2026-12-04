@@ -1,4 +1,4 @@
-<div class="chips"><span>Course text: chapters 2, 3 and 4</span><span>Program 2: crystallography</span><span>Used in: Fe-C, diffusion, austenite transformations</span></div>
+<div class="chips"><span>Lecture 3, course text 2 to 4</span><span><a href="/predmet/nauka-o-materialoch/cvicenie-millerove-indexy">Program 2</a></span><span><a href="/predmet/nauka-o-materialoch/cvicenie-mriezka">Lattice calculations</a></span><span>Used in: Fe-C, diffusion, austenite transformations</span></div>
 
 <h3>Overview</h3>
 <p>Metals and most ceramics are crystals: atoms vibrate around regularly repeated <b>lattice points</b>. Two lattices matter most in this course, <b>body-centred cubic</b> (bcc) and <b>face-centred cubic</b> (fcc). The difference between them explains why austenite dissolves a hundred times more carbon than ferrite and why steels can be hardened. Real crystals have defects, which make diffusion and forming possible.</p>
@@ -16,6 +16,16 @@
 <p>There are 7 crystal systems and 14 Bravais lattices. The cubic system has a primitive, a body-centred and a face-centred cell; the triclinic, hexagonal and rhombohedral systems have only a primitive one.</p>
 <figure class="drawing" data-n="mriezky"><figcaption>Types of centring shown on a cube. A base-centred cell does not occur in the cubic system, it would break its symmetry.</figcaption></figure>
 <div class="scroll"><table>
+<tr><th>System</th><th>Edges and angles</th><th>Examples</th></tr>
+<tr><td>cubic</td><td>\(a=b=c\), 90°</td><td>Fe, Cu, Al</td></tr>
+<tr><td>tetragonal</td><td>\(a=b\ne c\), 90°</td><td>Sn, In, martensite</td></tr>
+<tr><td>orthorhombic</td><td>\(a\ne b\ne c\), 90°</td><td>Ga, B, Fe₃C</td></tr>
+<tr><td>hexagonal</td><td>\(a=b\ne c\), 90°, 90°, 120°</td><td>Ti, Zn, Mg, Co, Cd</td></tr>
+<tr><td>trigonal (rhombohedral)</td><td>\(a=b=c\), \(\alpha=\beta=\gamma\ne90°\)</td><td>As, Sb, Bi</td></tr>
+<tr><td>monoclinic</td><td>\(a\ne b\ne c\), only \(\beta\ne90°\)</td><td>ZrO₂ at room temperature</td></tr>
+<tr><td>triclinic</td><td>\(a\ne b\ne c\), all angles different</td><td></td></tr>
+</table></div>
+<div class="scroll"><table>
 <tr><th></th><th>bcc</th><th>fcc</th></tr>
 <tr><td>atoms per cell</td><td>\(8\cdot\frac18+1=2\)</td><td>\(8\cdot\frac18+6\cdot\frac12=4\)</td></tr>
 <tr><td>coordination number</td><td>8</td><td>12</td></tr>
@@ -23,10 +33,11 @@
 <tr><td>packing factor</td><td>\(\frac{\pi\sqrt3}8=0.68\)</td><td>\(\frac{\pi\sqrt2}6=0.74\)</td></tr>
 <tr><td>diffusion</td><td>easier</td><td>harder</td></tr>
 <tr><td>solubility of small atoms</td><td>very small, the holes are small</td><td>larger, the octahedral holes are big</td></tr>
-<tr><td>examples</td><td>Fe α, Fe δ, Cr, W</td><td>Fe γ, Al, Cu, Ni</td></tr>
+<tr><td>shortest distance between atoms</td><td>\(\frac{a\sqrt3}2\)</td><td>\(\frac{a\sqrt2}2\)</td></tr>
+<tr><td>examples</td><td>Fe α, Fe δ, Cr, Mo, W, V, Nb, Na</td><td>Fe γ, Al, Cu, Ni, Ag, Au, Pt, Pb</td></tr>
 </table></div>
 <figure class="drawing" data-n="dotyk"><figcaption>Where the atoms touch. The green diagonal has length \(4R\).</figcaption></figure>
-<div class="df"><b>Holes.</b> An octahedral hole is surrounded by 6 atoms, a tetrahedral one by 4. Without stretching the lattice, an octahedral hole fits a sphere of radius \(0.155R\) in bcc and \(0.414R\) in fcc.</div>
+<div class="df"><b>Holes.</b> An octahedral hole is surrounded by 6 atoms, a tetrahedral one by 4. Without stretching the lattice, an octahedral hole fits a sphere of radius \(0.155R\) in bcc and \(0.414R\) in fcc. Mind the difference: <b>diffusion</b> depends on the total free volume, so it is easier in bcc. <b>Solubility</b> depends on the size of a single void, so it is larger in fcc.</div>
 <div class="df"><b>A single crystal</b> is one crystal, <b>a polycrystal</b> consists of many small crystals, <b>grains</b>. Grains in metals are usually tens of µm in size.</div>
 <div class="df"><b>Solid solution.</b> In a <b>substitutional</b> one, atoms of the admixture replace atoms of the base element, and solubility may even be unlimited. In an <b>interstitial</b> one, small atoms (H, C, N) sit in the holes, and solubility is always limited.</div>
 <figure class="drawing" data-n="roztoky"><figcaption>Two kinds of solid solutions.</figcaption></figure>
@@ -45,13 +56,14 @@
 <h3>Theory: lattice defects</h3>
 <div class="df"><b>Point:</b> a vacancy is an empty lattice point, an interstitial is an atom in a position between lattice points (a hole). These are <b>equilibrium</b> defects. Fraction of vacancies \(n=e^{-E_V/kT}\), \(k=1.38\cdot10^{-23}\ \mathrm{J\cdot K^{-1}}\). Just below the solidification temperature it is about \(10^{-4}\). An interstitial needs several times more energy to form, so there are far fewer of them.</div>
 <figure class="drawing" data-n="bodove-poruchy"><figcaption>Point defects.</figcaption></figure>
-<div class="df"><b>Line:</b> dislocations. An <b>edge</b> dislocation is the edge of an inserted half-plane of atoms, around a <b>screw</b> dislocation the atoms form a helix, and real ones are mostly <b>mixed</b>. They are <b>non-equilibrium</b> defects, their equilibrium concentration would be zero. They make plastic deformation possible, so in metals they are rather useful.</div>
+<div class="df"><b>Line:</b> dislocations. An <b>edge</b> dislocation is the edge of an inserted half-plane of atoms, around a <b>screw</b> dislocation the atoms form a helix, and real ones are mostly <b>mixed</b>. They are <b>non-equilibrium</b> defects, their equilibrium concentration would be zero. They make plastic deformation possible, so in metals they are rather useful. The <b>Burgers vector</b> gives the size and direction of the shift: perpendicular to the dislocation line for an edge dislocation, parallel for a screw one. An annealed metal has about 10¹⁰ m of dislocations per m³, a cold-worked one 10¹⁵ (the numbers in the lectures differ a little).</div>
 <figure class="drawing" data-n="dislokacie"><figcaption>Edge and screw dislocation.</figcaption></figure>
 <figure class="drawing" data-n="sklz"><figcaption>Plastic deformation by motion of an edge dislocation: only one row of bonds moves at a time.</figcaption></figure>
-<div class="df"><b>Planar:</b> mainly grain boundaries. They are non-equilibrium defects, they slow dislocations and speed up diffusion. A finer grain means better mechanical properties. <b>Volume:</b> pores and foreign particles.</div>
+<div class="df"><b>Planar:</b> mainly grain boundaries. They are non-equilibrium defects, they slow dislocations and speed up diffusion. A finer grain means better mechanical properties. <b>Volume:</b> pores and foreign particles. Between grains the boundaries are <b>high-angle</b>, between subgrains <b>low-angle</b> (a row of edge dislocations above one another). Stacking faults and twins belong here too.</div>
 
 <h3>Theory: diffusion</h3>
 <div class="df"><b>Diffusion</b> in a solid is the motion of atoms through the lattice, usually from a place with a higher concentration to a place with a lower one.</div>
+<div class="df"><b>Fick's laws.</b> First: the flux is proportional to the concentration gradient, \(J=-D\frac{\partial c}{\partial x}\). Second: how concentration changes in time, \(\frac{\partial c}{\partial t}=D\frac{\partial^2c}{\partial x^2}\). The real driving force is the difference in chemical potential, so some atoms even move against the concentration gradient. An estimate of distance is \(x\approx\sqrt{Dt}\).</div>
 <figure class="drawing" data-n="difuzia"><figcaption>The first three mechanisms are for substitutional atoms, the last one for small interstitial atoms.</figcaption></figure>
 <div class="thm"><h4>Sentences to remember</h4><ul>
 <li><b>Vacancy</b> diffusion needs the least energy, but it is limited by the number of vacancies. According to the course text, cyclic exchange may occur more often; direct exchange needs the most energy.</li>

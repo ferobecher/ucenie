@@ -1,0 +1,52 @@
+<div class="chips"><span>Program 1</span><span>Prerequisite: <a href="/predmet/nauka-o-materialoch/mechanicke-vlastnosti">Service and mechanical properties</a></span></div>
+<p>Program 1 has two parts: evaluating a tensile diagram and evaluating an impact test. The assignments below are the ones from class.</p>
+
+<h3>Tensile test: procedure</h3>
+<ol>
+<li>Specimen table: \(d_0, S_0, L_0\) before the test, \(d_u, S_u, L_u\) after fracture. \(S=\frac{\pi d^2}4\).</li>
+<li>Table of forces: \(F_{eL}, F_{eH}, F_m\).</li>
+<li>\(R_{eL}=\frac{F_{eL}}{S_0}\), \(R_{eH}=\frac{F_{eH}}{S_0}\), \(R_m=\frac{F_m}{S_0}\). A newton per mm² is an MPa.</li>
+<li>From the fracture point draw a line parallel to the elastic part. Where it meets the axis, you read the permanent elongation \(\Delta L\). Then \(L_u=L_0+\Delta L\).</li>
+<li>\(A=\frac{L_u-L_0}{L_0}\cdot100\ \%\), \(Z=\frac{S_0-S_u}{S_0}\cdot100\ \%\).</li>
+<li>Mark \(F_{eH}, F_{eL}, F_m\) and \(\Delta L\) in the diagram.</li>
+</ol>
+<p>Why a parallel line: at fracture the specimen is still stretched elastically too. After it breaks, the elastic part springs back and you only measure the permanent one.</p>
+
+<div class="ex"><h4>Model solution from class: \(d_0=4\) mm, \(L_0=20\) mm, \(F_e=6250\) N, \(F_m=7700\) N, \(L_u=24.8\) mm, \(d_u=1.98\) mm</h4><ol>
+<li>\(S_0=\frac{\pi\cdot4^2}4=12.57\ \mathrm{mm^2}\)</li>
+<li>\(R_e=\frac{6250}{12.57}=497\) MPa, \(R_m=\frac{7700}{12.57}=613\) MPa</li>
+<li>\(A=\frac{24.8-20}{20}\cdot100=24\ \%\)</li>
+<li>\(Z=\left(1-\frac{1.98^2}{4^2}\right)\cdot100=75.5\ \%\)</li>
+<li class="res">\(R_e=497\) MPa, \(R_m=613\) MPa, \(A=24\ \%\), \(Z=75.5\ \%\)</li>
+</ol></div>
+
+<h3>Tensile test: 10 assignments</h3>
+<figure class="task" data-n="tensile"><figcaption>Choose an assignment, move the red parallel line to the fracture point and read ΔL. Then work out the table and compare it with the solution.</figcaption></figure>
+
+<h3>Impact test: procedure</h3>
+<ol>
+<li>Plot the impact energy KV against temperature and draw an S-shaped curve through the points.</li>
+<li>\(KV_{50}=\frac{KV_{max}+KV_{min}}2\)</li>
+<li>On the curve find the temperature at which the energy is \(KV_{50}\). That is the transition temperature \(t_{0.5}\).</li>
+<li>Compare the steels and write down what manganese does.</li>
+</ol>
+<div class="scroll"><table><tr><th>KV [J] at °C</th><th>−50</th><th>−25</th><th>0</th><th>25</th><th>50</th><th>75</th><th>100</th><th>125</th></tr>
+<tr><td>0 % Mn</td><td>12</td><td>15</td><td>18</td><td>20</td><td>25</td><td>30</td><td>45</td><td>180</td></tr>
+<tr><td>0.5 % Mn</td><td>10</td><td>15</td><td>20</td><td>35</td><td>60</td><td>200</td><td>200</td><td>200</td></tr>
+<tr><td>1 % Mn</td><td>10</td><td>20</td><td>40</td><td>100</td><td>225</td><td>230</td><td>230</td><td>225</td></tr>
+<tr><td>2 % Mn</td><td>30</td><td>260</td><td>260</td><td>245</td><td>260</td><td>260</td><td>255</td><td>260</td></tr></table></div>
+<figure class="plot" data-x="-60..130" data-y="0..280" data-f="18+172/(1+exp(-(x-109.4)/5.6)) | red | -50..125 | \(0\ \%\ \mathrm{Mn}\); 10+190/(1+exp(-(x-58)/7)) | amber | -50..125 | \(0{,}5\ \%\ \mathrm{Mn}\); 15+214/(1+exp(-(x-29)/8)) | green | -50..125 | \(1\ \%\ \mathrm{Mn}\); 30+229/(1+exp(-(x+37.5)/3)) | blue | -50..125 | \(2\ \%\ \mathrm{Mn}\)" data-v="109.4; 58; 29; -37.5" data-p="-50,12 | red; -25,15 | red; 0,18 | red; 25,20 | red; 50,25 | red; 75,30 | red; 100,45 | red; 125,180 | red; -50,10 | amber; -25,15 | amber; 0,20 | amber; 25,35 | amber; 50,60 | amber; 75,200 | amber; 100,200 | amber; 125,200 | amber; -50,10 | green; -25,20 | green; 0,40 | green; 25,100 | green; 50,225 | green; 75,230 | green; 100,230 | green; 125,225 | green; -50,30 | blue; -25,260 | blue; 0,260 | blue; 25,245 | blue; 50,260 | blue; 75,260 | blue; 100,255 | blue; 125,260 | blue"><figcaption>The x axis is temperature in °C, the y axis impact energy in J. The vertical lines are the transition temperatures \(t_{0.5}\).</figcaption></figure>
+<details><summary>Solution</summary><div><div class="scroll"><table><tr><th>Mn</th><th>KV<sub>max</sub></th><th>KV<sub>min</sub></th><th>KV<sub>50</sub></th><th>t<sub>0.5</sub></th></tr><tr><td>0 %</td><td>180 J</td><td>12 J</td><td>96 J</td><td>about 109 °C</td></tr><tr><td>0.5 %</td><td>200 J</td><td>10 J</td><td>105 J</td><td>about 58 °C</td></tr><tr><td>1 %</td><td>230 J</td><td>10 J</td><td>120 J</td><td>about 29 °C</td></tr><tr><td>2 %</td><td>260 J</td><td>30 J</td><td>145 J</td><td>about −38 °C</td></tr></table></div><p>The temperatures come from straight segments between neighbouring points. A curve drawn by hand gives a few degrees more or less. The steel without manganese has not reached its upper shelf yet, so its value is only an estimate.</p><p class="res">Manganese raises toughness and moves the transition to lower temperatures. For freezing conditions use the steel with 2 % Mn.</p></div></details>
+
+<h3>Hardness and impact energy notation</h3>
+<div class="scroll"><table><tr><th>Notation</th><th>Meaning</th></tr>
+<tr><td>210 HBW 2.5/187.5/20</td><td>Brinell hardness 210, ball 2.5 mm, load 187.5 kp (1839 N), held for 20 s</td></tr>
+<tr><td>600 HBW 1/30/20</td><td>hardness 600, ball 1 mm, 30 kp (294 N), 20 s</td></tr>
+<tr><td>500 HV 10</td><td>Vickers hardness 500, 10 kp (98.07 N), usual holding time 10 to 15 s</td></tr>
+<tr><td>640 HV 30/20</td><td>hardness 640, 30 kp (294.2 N), 20 s</td></tr>
+<tr><td>70 HR 30N</td><td>Rockwell hardness 70, scale N with a total load of 30 kp</td></tr>
+<tr><td>KV = 121 J</td><td>impact energy 121 J, V notch, 300 J hammer</td></tr></table></div>
+
+<h3>Problems</h3>
+<details><summary>A specimen is 50 mm long with a cross-section of 10 mm². It starts to deform plastically at 4.2 kN and a length of 50.1 mm, the maximum force is 9 kN. Find \(R_e\), \(E\) and \(R_m\).</summary><div><p>\(R_e=\frac{4200}{10}=420\) MPa, \(\varepsilon=\frac{0.1}{50}=0.002\), \(E=\frac{420}{0.002}\).</p><p class="res">\(R_e=420\) MPa, \(E=210\) GPa, \(R_m=900\) MPa</p></div></details>
+<details><summary>A steel wire 1 mm in diameter and 1 m long stretches elastically by 1 mm. \(E=210\) GPa. What are the stress and the force?</summary><div><p>\(\varepsilon=0.001\), \(\sigma=E\varepsilon=210\) MPa, \(S=0.785\ \mathrm{mm^2}\).</p><p class="res">210 MPa and about 165 N</p></div></details>

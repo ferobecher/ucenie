@@ -1,0 +1,52 @@
+<div class="chips"><span>Program 1</span><span>Predpoklad: <a href="/predmet/nauka-o-materialoch/mechanicke-vlastnosti">Úžitkové a mechanické vlastnosti</a></span></div>
+<p>Program 1 má dve časti: vyhodnotenie ťahového diagramu a vyhodnotenie rázovej skúšky. Zadania dole sú tie z cvičenia.</p>
+
+<h3>Ťahová skúška: postup</h3>
+<ol>
+<li>Tabuľka tyče: \(d_0, S_0, L_0\) pred skúškou, \(d_u, S_u, L_u\) po pretrhnutí. \(S=\frac{\pi d^2}4\).</li>
+<li>Tabuľka síl: \(F_{eL}, F_{eH}, F_m\).</li>
+<li>\(R_{eL}=\frac{F_{eL}}{S_0}\), \(R_{eH}=\frac{F_{eH}}{S_0}\), \(R_m=\frac{F_m}{S_0}\). Newton na mm² je MPa.</li>
+<li>Z bodu lomu spusti rovnobežku s pružnou časťou. Kde pretne os, tam je trvalé predĺženie \(\Delta L\). Potom \(L_u=L_0+\Delta L\).</li>
+<li>\(A=\frac{L_u-L_0}{L_0}\cdot100\ \%\), \(Z=\frac{S_0-S_u}{S_0}\cdot100\ \%\).</li>
+<li>V diagrame vyznač \(F_{eH}, F_{eL}, F_m\) a \(\Delta L\).</li>
+</ol>
+<p>Prečo rovnobežka: pri lome je tyč ešte aj pružne natiahnutá. Po pretrhnutí sa pružná časť vráti, na tyči odmeriaš len trvalú.</p>
+
+<div class="ex"><h4>Vzor z cvičenia: \(d_0=4\) mm, \(L_0=20\) mm, \(F_e=6250\) N, \(F_m=7700\) N, \(L_u=24{,}8\) mm, \(d_u=1{,}98\) mm</h4><ol>
+<li>\(S_0=\frac{\pi\cdot4^2}4=12{,}57\ \mathrm{mm^2}\)</li>
+<li>\(R_e=\frac{6250}{12{,}57}=497\) MPa, \(R_m=\frac{7700}{12{,}57}=613\) MPa</li>
+<li>\(A=\frac{24{,}8-20}{20}\cdot100=24\ \%\)</li>
+<li>\(Z=\left(1-\frac{1{,}98^2}{4^2}\right)\cdot100=75{,}5\ \%\)</li>
+<li class="res">\(R_e=497\) MPa, \(R_m=613\) MPa, \(A=24\ \%\), \(Z=75{,}5\ \%\)</li>
+</ol></div>
+
+<h3>Ťahová skúška: 10 zadaní</h3>
+<figure class="task" data-n="tensile"><figcaption>Vyber zadanie, posuň červenú rovnobežku do bodu lomu a odčítaj ΔL. Potom si vypočítaj tabuľku a porovnaj ju s riešením.</figcaption></figure>
+
+<h3>Rázová skúška: postup</h3>
+<ol>
+<li>Vynes nárazovú prácu KV proti teplote a body prelož krivkou v tvare písmena S.</li>
+<li>\(KV_{50}=\frac{KV_{max}+KV_{min}}2\)</li>
+<li>Na krivke nájdi teplotu, pri ktorej je práca \(KV_{50}\). To je tranzitná teplota \(t_{0{,}5}\).</li>
+<li>Porovnaj ocele a napíš, čo robí mangán.</li>
+</ol>
+<div class="scroll"><table><tr><th>KV [J] pri °C</th><th>−50</th><th>−25</th><th>0</th><th>25</th><th>50</th><th>75</th><th>100</th><th>125</th></tr>
+<tr><td>0 % Mn</td><td>12</td><td>15</td><td>18</td><td>20</td><td>25</td><td>30</td><td>45</td><td>180</td></tr>
+<tr><td>0,5 % Mn</td><td>10</td><td>15</td><td>20</td><td>35</td><td>60</td><td>200</td><td>200</td><td>200</td></tr>
+<tr><td>1 % Mn</td><td>10</td><td>20</td><td>40</td><td>100</td><td>225</td><td>230</td><td>230</td><td>225</td></tr>
+<tr><td>2 % Mn</td><td>30</td><td>260</td><td>260</td><td>245</td><td>260</td><td>260</td><td>255</td><td>260</td></tr></table></div>
+<figure class="plot" data-x="-60..130" data-y="0..280" data-f="18+172/(1+exp(-(x-109.4)/5.6)) | red | -50..125 | \(0\ \%\ \mathrm{Mn}\); 10+190/(1+exp(-(x-58)/7)) | amber | -50..125 | \(0{,}5\ \%\ \mathrm{Mn}\); 15+214/(1+exp(-(x-29)/8)) | green | -50..125 | \(1\ \%\ \mathrm{Mn}\); 30+229/(1+exp(-(x+37.5)/3)) | blue | -50..125 | \(2\ \%\ \mathrm{Mn}\)" data-v="109.4; 58; 29; -37.5" data-p="-50,12 | red; -25,15 | red; 0,18 | red; 25,20 | red; 50,25 | red; 75,30 | red; 100,45 | red; 125,180 | red; -50,10 | amber; -25,15 | amber; 0,20 | amber; 25,35 | amber; 50,60 | amber; 75,200 | amber; 100,200 | amber; 125,200 | amber; -50,10 | green; -25,20 | green; 0,40 | green; 25,100 | green; 50,225 | green; 75,230 | green; 100,230 | green; 125,225 | green; -50,30 | blue; -25,260 | blue; 0,260 | blue; 25,245 | blue; 50,260 | blue; 75,260 | blue; 100,255 | blue; 125,260 | blue"><figcaption>Na osi x je teplota v °C, na osi y nárazová práca v J. Zvislé čiary sú tranzitné teploty \(t_{0{,}5}\).</figcaption></figure>
+<details><summary>Riešenie</summary><div><div class="scroll"><table><tr><th>Mn</th><th>KV<sub>max</sub></th><th>KV<sub>min</sub></th><th>KV<sub>50</sub></th><th>t<sub>0,5</sub></th></tr><tr><td>0 %</td><td>180 J</td><td>12 J</td><td>96 J</td><td>asi 109 °C</td></tr><tr><td>0,5 %</td><td>200 J</td><td>10 J</td><td>105 J</td><td>asi 58 °C</td></tr><tr><td>1 %</td><td>230 J</td><td>10 J</td><td>120 J</td><td>asi 29 °C</td></tr><tr><td>2 %</td><td>260 J</td><td>30 J</td><td>145 J</td><td>asi −38 °C</td></tr></table></div><p>Teploty sú z úsečiek medzi susednými bodmi. Ručne preložená krivka dá o pár stupňov inak. Oceľ bez mangánu ešte nedosiahla hornú úroveň, jej hodnota je len odhad.</p><p class="res">Mangán zvyšuje húževnatosť a posúva prechod k nižším teplotám. Do mrazu patrí oceľ s 2 % Mn.</p></div></details>
+
+<h3>Zápis tvrdosti a nárazovej práce</h3>
+<div class="scroll"><table><tr><th>Zápis</th><th>Čítanie</th></tr>
+<tr><td>210 HBW 2,5/187,5/20</td><td>tvrdosť 210 podľa Brinella, guľôčka 2,5 mm, zaťaženie 187,5 kp (1839 N), výdrž 20 s</td></tr>
+<tr><td>600 HBW 1/30/20</td><td>tvrdosť 600, guľôčka 1 mm, 30 kp (294 N), 20 s</td></tr>
+<tr><td>500 HV 10</td><td>tvrdosť 500 podľa Vickersa, 10 kp (98,07 N), bežná výdrž 10 až 15 s</td></tr>
+<tr><td>640 HV 30/20</td><td>tvrdosť 640, 30 kp (294,2 N), 20 s</td></tr>
+<tr><td>70 HR 30N</td><td>tvrdosť 70 podľa Rockwella, stupnica N s celkovým zaťažením 30 kp</td></tr>
+<tr><td>KV = 121 J</td><td>nárazová práca 121 J, vrub V, kladivo 300 J</td></tr></table></div>
+
+<h3>Príklady</h3>
+<details><summary>Vzorka má 50 mm a prierez 10 mm². Začne sa plasticky deformovať pri 4,2 kN a dĺžke 50,1 mm, najväčšia sila je 9 kN. Urči \(R_e\), \(E\) a \(R_m\).</summary><div><p>\(R_e=\frac{4200}{10}=420\) MPa, \(\varepsilon=\frac{0{,}1}{50}=0{,}002\), \(E=\frac{420}{0{,}002}\).</p><p class="res">\(R_e=420\) MPa, \(E=210\) GPa, \(R_m=900\) MPa</p></div></details>
+<details><summary>Oceľový drôt s priemerom 1 mm a dĺžkou 1 m sa pružne predĺži o 1 mm. \(E=210\) GPa. Aké je napätie a sila?</summary><div><p>\(\varepsilon=0{,}001\), \(\sigma=E\varepsilon=210\) MPa, \(S=0{,}785\ \mathrm{mm^2}\).</p><p class="res">210 MPa a asi 165 N</p></div></details>
