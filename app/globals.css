@@ -594,3 +594,21 @@ tbody th { padding-top: 20px; font: 700 1.05rem var(--head) }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important }
 }
+
+/* Grafy v kapitolách (Mafs) */
+.plot { margin: 22px 0; --p-blue: var(--blue); --p-red: var(--red); --p-green: var(--green); --p-amber: var(--amber); --p-gray: var(--mut) }
+.plot-body { min-height: 362px }
+.plot-body.tools { min-height: 428px }
+.plot .MafsView { border: 1px solid var(--line); border-radius: 12px; font-family: var(--font-body), system-ui, sans-serif; touch-action: pan-y; --mafs-bg: var(--bg); --mafs-fg: var(--ink); --mafs-line-color: var(--grid); --mafs-origin-color: var(--edge) }
+.plot .MafsView text { font-size: 14px }
+.plot-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; margin-top: 10px }
+.plot-tools .field { flex: 1 1 260px; margin: 0 }
+.plot-range { display: flex; flex: 1 1 260px; align-items: center; gap: 12px; min-height: 44px }
+.plot-range input { flex: 1; min-width: 100px; height: 32px }
+.plot-range b { min-width: 3.2em }
+.plot-key { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 10px 0 0 }
+.plot-key > span { display: inline-flex; align-items: center; gap: 8px }
+.plot-key i { width: 22px; border-top: 3px solid }
+.plot-key i.dash { border-top-style: dashed }
+.plot .swatch { width: 14px; height: 4px; border-radius: 2px }
+.plot figcaption { margin-top: 8px; color: var(--mut) }

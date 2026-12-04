@@ -1,0 +1,67 @@
+<div class="chips"><span>Zkouška: Taylorův polynom 2. řádu a limita typu 0/0</span><span>Předpoklad: derivace bez zaváhání</span></div>
+
+<h3>Přehled</h3>
+<p>Věty o střední hodnotě spojují hodnoty funkce s její derivací. Z nich plyne <b>l'Hospitalovo pravidlo</b> na limity a <b>Taylorův polynom</b>: polynom, který má s funkcí v jednom bodě stejnou hodnotu i derivace, a proto ji v jeho okolí dobře nahradí.</p>
+
+<h3>Intuice</h3>
+<div class="idea">
+<p><b>Lagrangeova věta:</b> pokud auto ujelo za hodinu 100 km, aspoň v jednom okamžiku jelo přesně 100 km/h. Takto funguje úsekové měření rychlosti.</p>
+<p><b>Programátorsky:</b> procesor neumí počítat sinus, umí sčítat a násobit. Knihovny proto funkce nahrazují polynomy. Taylorův polynom je nejjednodušší z nich.</p>
+<p class="warn"><b>Kde analogie selhává:</b> Taylorův polynom je přesný jen u bodu \(x_0\). Daleko od něj může vyjít úplný nesmysl, například pro \(\ln(1+x)\) a \(x&gt;1\).</p>
+</div>
+
+<h3>Teorie</h3>
+<div class="df"><b>Rolleova věta.</b> \(f\) spojitá na \(\langle a,b\rangle\), má derivaci na \((a,b)\) a \(f(a)=f(b)\) ⇒ existuje \(c\in(a,b)\) s \(f'(c)=0\).</div>
+<div class="df"><b>Lagrangeova věta.</b> \(f\) spojitá na \(\langle a,b\rangle\) s derivací na \((a,b)\) ⇒ existuje \(c\in(a,b)\) takové, že \[f'(c)=\frac{f(b)-f(a)}{b-a}\]</div>
+<figure class="plot" data-x="-0.5..3.5" data-y="-1..7" data-f="x^3/4-x^2/2+x+1 | blue; 7/4*x+1 | gray | dash | 0..3; 7/4*(x-1.869)+2.754 | red" data-p="0,1 | blue; 3,6.25 | blue; 1.869,2.754 | c"><figcaption>V bodě \(c\) je tečna rovnoběžná se spojnicí krajních bodů. Takový bod vždy existuje.</figcaption></figure>
+<div class="df"><b>L'Hospitalovo pravidlo.</b> Je-li \(\lim\frac fg\) typu \(\frac00\) nebo \(\frac{\text{cokoli}}{\infty}\) a existuje \(\lim\frac{f'}{g'}\), pak \(\lim\frac fg=\lim\frac{f'}{g'}\). Derivuje se čitatel a jmenovatel <b>zvlášť</b>, ne jako podíl.</div>
+<div class="df"><b>Taylorův polynom</b> řádu \(n\) v bodě \(x_0\): \[T_n(x)=f(x_0)+f'(x_0)(x-x_0)+\frac{f''(x_0)}{2!}(x-x_0)^2+\dots+\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n\] Pro \(x_0=0\) se jmenuje <b>Maclaurinův</b>.</div>
+<div class="df"><b>Zbytek.</b> \(f(x)-T_n(x)=\frac{f^{(n+1)}(c)}{(n+1)!}(x-x_0)^{n+1}\) pro nějaké \(c\) mezi \(x_0\) a \(x\). Stačí odhadnout největší možnou hodnotu \(|f^{(n+1)}(c)|\).</div>
+<figure class="plot" data-x="-2*pi..2*pi" data-y="-3..3" data-pi="1" data-f="sin(x) | blue | \(\sin x\)" data-mode="taylor" data-at="0" data-coef="0,1,0,-1/6,0,1/120,0,-1/5040,0,1/362880,0,-1/39916800"><figcaption>Zvyšuj řád. Červený polynom se drží sinu na stále delším úseku.</figcaption></figure>
+<div class="thm"><h4>Věty k zapamatování</h4><ul>
+<li>\(e^x=1+x+\frac{x^2}2+\frac{x^3}6+\dots\)</li>
+<li>\(\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\dots\), \(\cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\dots\)</li>
+<li>\(\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\dots\) pro \(x\in(-1,1\rangle\)</li>
+<li>\((1+x)^r=1+rx+\frac{r(r-1)}2x^2+\dots\) pro \(|x|&lt;1\)</li>
+<li>Ostatní neurčité typy převedeš na podíl: \(0\cdot\infty\) jako \(\frac f{1/g}\), \(\infty-\infty\) na společný jmenovatel, \(0^0,\infty^0,1^\infty\) přes \(f^g=e^{g\ln f}\).</li>
+</ul></div>
+
+<h3>Řešený příklad</h3>
+<div class="ex"><h4>Taylorův polynom 2. řádu \(f(x)=\operatorname{tg}x\) v bodě \(x_0=\frac\pi4\) (zkouška)</h4>
+<ol><li>\(f(\frac\pi4)=1\).</li>
+<li>\(f'(x)=\frac1{\cos^2x}\), \(f'(\frac\pi4)=2\).</li>
+<li>\(f''(x)=\frac{2\sin x}{\cos^3x}\), \(f''(\frac\pi4)=4\).</li>
+<li class="res">\(T_2(x)=1+2\left(x-\frac\pi4\right)+2\left(x-\frac\pi4\right)^2\)</li></ol></div>
+<figure class="plot" data-x="-1.4..2.2" data-y="-3..7" data-f="tg(x) | blue | \(\operatorname{tg}x\); 1+2*(x-pi/4)+2*(x-pi/4)^2 | red | \(T_2\)" data-p="pi/4,1"><figcaption>Blízko bodu \(\frac\pi4\) se křivky nedají rozlišit, dál se rozejdou.</figcaption></figure>
+<div class="ex"><h4>\(\lim\limits_{x\to\pi}\frac{1+\cos x}{(\pi-x)^2}\) (zkouška)</h4>
+<ol><li>Typ \(\frac00\). Zderivuj čitatele a jmenovatele: \(\frac{-\sin x}{-2(\pi-x)}=\frac{\sin x}{2(\pi-x)}\).</li>
+<li>Stále \(\frac00\), ještě jednou: \(\frac{\cos x}{-2}\).</li>
+<li class="res">\(\frac{-1}{-2}=\frac12\)</li></ol></div>
+<div class="ex"><h4>\(\lim\limits_{x\to0^+}x\ln x\) (zkouška)</h4>
+<ol><li>Typ \(0\cdot(-\infty)\). Přepiš na \(\frac{\ln x}{1/x}\).</li>
+<li>L'Hospital: \(\frac{1/x}{-1/x^2}=-x\).</li>
+<li class="res">\(0\)</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">Maclaurinův polynom 2. řádu funkce \(\cos2x\)</p>
+<label><input type="radio" value="a">\(1-x^2\)</label><label><input type="radio" value="b">\(1-2x^2\)</label><label><input type="radio" value="c">\(1-4x^2\)</label>
+<p class="why">Do \(1-\frac{t^2}2\) dosaď \(t=2x\).</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">Taylorův polynom 5. řádu funkce \(8x^5-2x^4-3x^3+12\) v bodě 0 je</p>
+<label><input type="radio" value="a">\(12\)</label><label><input type="radio" value="b">\(960x^5-48x^4-18x^3+12\)</label><label><input type="radio" value="c">tatáž funkce</label>
+<p class="why">Polynom stupně 5 je svým vlastním Taylorovým polynomem 5. řádu. Na zkoušce stačí napsat výsledek.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">U které limity se l'Hospitalovo pravidlo použít <b>nesmí</b>?</p>
+<label><input type="radio" value="a">\(\lim\limits_{x\to0}\frac{\cos x}{x^2}\)</label><label><input type="radio" value="b">\(\lim\limits_{x\to0}\frac{x-\sin x}{x^3}\)</label><label><input type="radio" value="c">\(\lim\limits_{x\to\infty}\frac{\ln x}x\)</label>
+<p class="why">Čitatel jde k 1, jmenovatel k 0. Výsledek je \(+\infty\) přímo.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">\(\lim\limits_{x\to0}\frac{x-\sin x}{x^3}\)</p>
+<label><input type="radio" value="a">\(0\)</label><label><input type="radio" value="b">\(\frac16\)</label><label><input type="radio" value="c">\(\frac13\)</label>
+<p class="why">Nejrychleji přes rozvoj: \(x-\sin x=\frac{x^3}6-\dots\)</p></div>
+</div>
+
+<h3>Příklady</h3>
+<details><summary>\(T_2\) funkce \(\cos^2(2x)\) v bodě \(\frac{2\pi}3\) (zkouška)</summary><div><p>\(f'=-2\sin4x\), \(f''=-8\cos4x\). V bodě: \(f=\frac14\), \(\sin\frac{8\pi}3=\frac{\sqrt3}2\), \(\cos\frac{8\pi}3=-\frac12\).</p><p class="res">\(T_2(x)=\frac14-\sqrt3\left(x-\frac{2\pi}3\right)+2\left(x-\frac{2\pi}3\right)^2\)</p></div></details>
+<details><summary>\(T_3\) funkce \(\ln(\sin x)\) v bodě \(\frac\pi2\) (cvičení)</summary><div><p>\(f'=\operatorname{cotg}x\), \(f''=-\frac1{\sin^2x}\), \(f'''=\frac{2\cos x}{\sin^3x}\). Hodnoty: \(0,0,-1,0\).</p><p class="res">\(T_3(x)=-\frac12\left(x-\frac\pi2\right)^2\)</p></div></details>
+<details><summary>\(\lim\limits_{x\to1}\left(\frac x{x-1}-\frac1{\ln x}\right)\)</summary><div><p>\(\frac{x\ln x-x+1}{(x-1)\ln x}\), typ \(\frac00\). L'Hospital: \(\frac{\ln x}{\ln x+1-\frac1x}\), ještě jednou \(\frac{1/x}{1/x+1/x^2}\).</p><p class="res">\(\frac12\)</p></div></details>
+<details><summary>\(\lim\limits_{x\to0}(\cos3x)^{1/x^2}\)</summary><div><p>\(e^{\frac{\ln\cos3x}{x^2}}\). Exponent l'Hospitalem: \(\frac{-3\operatorname{tg}3x}{2x}\to-\frac92\).</p><p class="res">\(e^{-9/2}\)</p></div></details>
+<details><summary>\(\lim\limits_{x\to-3}\frac{(x+3)^2}{\sin^2(\pi x)}\) (zkouška)</summary><div><p>Substituce \(t=x+3\): \(\sin(\pi x)=\sin(\pi t-3\pi)=-\sin\pi t\). Limita \(\left(\frac t{\sin\pi t}\right)^2\).</p><p class="res">\(\frac1{\pi^2}\)</p></div></details>
+<details><summary>Kolik členů je třeba na \(e\) s chybou pod \(10^{-4}\)?</summary><div><p>\(e^1\) přes \(T_n\) v nule: zbytek \(\frac{e^c}{(n+1)!}&lt;\frac3{(n+1)!}\). Pro \(n=7\) je to \(\frac3{40320}\approx7{,}4\cdot10^{-5}\).</p><p class="res">Stačí \(n=7\): \(e\approx2{,}71825\)</p></div></details>

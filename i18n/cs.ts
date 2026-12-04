@@ -82,6 +82,12 @@ export const cs: Dict = {
     lang: { sk: "slovensky", cs: "česky", en: "anglicky" },
   },
 
+  plot: {
+    slope: "Sklon tečny", secant: "Sklon sečny", tangent: "sklon tečny", parts: "Počet dílků", lower: "Dolní součet", upper: "horní součet", integral: "integrál",
+    upto: "Plocha po x", order: "Řád polynomu", from: "Uvnitř pásu jsou všechny členy od", delta: "Stačí okolí s poloměrem",
+    freeHint: "Například x^2*exp(-x), ln(x)/x, abs(x-1), sqrt(4-x^2), arctg(x). Graf se dá posouvat a přibližovat.", freeBad: "Tomuto předpisu nerozumím. Zkontroluj závorky a názvy funkcí.",
+  },
+
   quiz: {
     attempts: (last, best, max) => `Poslední pokus ${last}/${max}, nejlepší ${best}/${max}.`,
     ok: "správně", bad: "špatně", check: "Vyhodnotit test", retry: "Zkusit znovu",

@@ -1,0 +1,25 @@
+<p class="lead">Napiš předpis a podívej se na graf i jeho první a druhou derivaci. Graf se dá posouvat a přibližovat. Hodí se na kontrolu výsledků, ne místo výpočtu.</p>
+<figure class="plot" data-x="-6..5" data-y="-10..7" data-f="x^2/(x+1)" data-mode="free"></figure>
+
+<h3>Jak psát funkce</h3>
+<div class="scroll"><table><thead><tr><th>Chceš</th><th>Napiš</th></tr></thead><tbody>
+<tr><td>\(x^2-3x\)</td><td><code>x^2-3x</code></td></tr>
+<tr><td>\(\frac{x+1}{x-2}\)</td><td><code>(x+1)/(x-2)</code></td></tr>
+<tr><td>\(\sqrt{4-x^2}\), \(\sqrt[3]x\)</td><td><code>sqrt(4-x^2)</code>, <code>cbrt(x)</code></td></tr>
+<tr><td>\(e^{-x}\), \(\ln x\)</td><td><code>exp(-x)</code>, <code>ln(x)</code></td></tr>
+<tr><td>\(\sin^2x\)</td><td><code>sin(x)^2</code></td></tr>
+<tr><td>\(\operatorname{tg}x\), \(\operatorname{arctg}x\)</td><td><code>tg(x)</code>, <code>arctg(x)</code></td></tr>
+<tr><td>\(|x|\)</td><td><code>abs(x)</code></td></tr>
+<tr><td>\(\pi\), \(e\)</td><td><code>pi</code>, <code>e</code></td></tr>
+</tbody></table></div>
+
+<h3>Co na grafu hledat</h3>
+<ul>
+<li>Kde červená \(f'\) protíná osu \(x\), tam má \(f\) vodorovnou tečnu.</li>
+<li>Kde je \(f'\) nad osou, \(f\) roste. Kde je pod osou, klesá.</li>
+<li>Kde zelená \(f''\) protíná osu, mění se ohyb grafu.</li>
+<li>Díry v grafu (odstranitelné nespojitosti) není vidět. Ty najdeš jen výpočtem.</li>
+</ul>
+
+<h3>Horní a dolní součet</h3>
+<figure class="plot" data-x="0..pi" data-y="0..1.3" data-pi="1" data-f="sin(x) | blue | \(\sin x\)" data-mode="riemann" data-at="0,pi"><figcaption>Přesná hodnota je \(\int_0^\pi\sin x\,dx=2\). Sleduj, jak pomalu se k ní součty blíží. Proto existují lepší numerické metody.</figcaption></figure>

@@ -1,0 +1,65 @@
+<div class="chips"><span>Credit test and exam: partial fractions</span><span>You need: dividing polynomials, substitution</span></div>
+
+<h3>Overview</h3>
+<p>For some types of functions there is a recipe that always leads to the result. The most important one is for <b>rational functions</b>, that is quotients of polynomials: they are split into simple fractions, which we can integrate. Trigonometric integrals and roots are turned into rational ones by substitution.</p>
+
+<h3>Intuition</h3>
+<div class="idea">
+<p><b>Partial fractions</b> are the opposite of a common denominator. You can add \(\frac1{x-1}+\frac2{x+3}\) into one fraction. Here you are given that one fraction and look for the original terms.</p>
+<p><b>For programmers:</b> refactoring. One complicated function is split into several small ones, each with a known solution.</p>
+<p class="warn"><b>Where the analogy breaks:</b> the decomposition works only when the numerator has a <b>lower degree</b> than the denominator. Otherwise the polynomials must be divided first.</p>
+</div>
+
+<h3>Theory</h3>
+<div class="df"><b>Method for \(\int\frac{P(x)}{Q(x)}\,dx\).</b> (1) If \(\operatorname{st}P\ge\operatorname{st}Q\), divide. (2) Factor \(Q\). (3) Write the form of the decomposition. (4) Find the constants. (5) Integrate each fraction.</div>
+<div class="scroll"><table>
+<thead><tr><th>Factor of the denominator</th><th>Fractions in the decomposition</th><th>Integral</th></tr></thead>
+<tbody>
+<tr><td>\(x-a\)</td><td>\(\frac A{x-a}\)</td><td>\(A\ln|x-a|\)</td></tr>
+<tr><td>\((x-a)^2\)</td><td>\(\frac A{x-a}+\frac B{(x-a)^2}\)</td><td>\(A\ln|x-a|-\frac B{x-a}\)</td></tr>
+<tr><td>\(x^2+px+q\), \(D&lt;0\)</td><td>\(\frac{Ax+B}{x^2+px+q}\)</td><td>\(\ln\) and \(\operatorname{arctg}\) (complete the square)</td></tr>
+</tbody></table></div>
+<div class="df"><b>Cover-up rule.</b> For a simple root \(a\): cover the factor \((x-a)\) in the fraction and substitute \(x=a\) into the rest. You get \(A\) directly.</div>
+<div class="df"><b>\(\int\sin^mx\cos^nx\,dx\).</b> Odd power: keep one factor with \(dx\), convert the rest using \(\sin^2x+\cos^2x=1\) and substitute. Both even: \(\sin^2x=\frac{1-\cos2x}2\), \(\cos^2x=\frac{1+\cos2x}2\).</div>
+<div class="df"><b>Universal substitution.</b> \(t=\operatorname{tg}\frac x2\): \(\sin x=\frac{2t}{1+t^2}\), \(\cos x=\frac{1-t^2}{1+t^2}\), \(dx=\frac{2\,dt}{1+t^2}\). It always works but is usually the longest.</div>
+<div class="df"><b>Roots.</b> \(\sqrt[n]{ax+b}=t\). With several roots of \(x\) choose \(x=t^k\), where \(k\) is a common multiple of the root indices.</div>
+
+<h3>Worked example</h3>
+<div class="ex"><h4>Two different roots: \(\int\frac{3x+2}{(x-1)(2-x)}\,dx\) (exam)</h4>
+<ol><li>Form: \(\frac A{x-1}+\frac B{2-x}\), that is \(3x+2=A(2-x)+B(x-1)\).</li>
+<li>\(x=1\): \(5=A\). \(x=2\): \(8=B\).</li>
+<li>\(\int\frac8{2-x}dx=-8\ln|2-x|\), because there is a minus in front of \(x\).</li>
+<li class="res">\(5\ln|x-1|-8\ln|2-x|+c\)</li></ol></div>
+<figure class="plot" data-x="-3..5" data-y="-30..30" data-f="(3x+2)/((x-1)*(2-x)) | blue | \(\frac{3x+2}{(x-1)(2-x)}\); 5/(x-1) | red | dash | \(\frac5{x-1}\); 8/(2-x) | green | dash | \(\frac8{2-x}\)" data-v="1; 2"><figcaption>The blue curve is the sum of the red and the green one. At each asymptote exactly one of the fractions decides.</figcaption></figure>
+<div class="ex"><h4>Double root: \(\int\frac x{(x+3)^2}\,dx\) (exam)</h4>
+<ol><li>Rewriting the numerator is enough: \(x=(x+3)-3\).</li>
+<li>\(\int\left(\frac1{x+3}-\frac3{(x+3)^2}\right)dx\).</li>
+<li class="res">\(\ln|x+3|+\frac3{x+3}+c\)</li></ol></div>
+<div class="ex"><h4>Denominator without roots: \(\int\frac{2x+7}{x^2+4x+13}\,dx\)</h4>
+<ol><li>\(D=16-52&lt;0\). Create the derivative of the denominator in the numerator: \(2x+7=(2x+4)+3\).</li>
+<li>The first part is \(\ln(x^2+4x+13)\). In the second complete the square: \(\int\frac3{(x+2)^2+9}dx=3\cdot\frac13\operatorname{arctg}\frac{x+2}3\).</li>
+<li class="res">\(\ln(x^2+4x+13)+\operatorname{arctg}\frac{x+2}3+c\)</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">The form of the decomposition of \(\frac1{x^2(x-1)}\)</p>
+<label><input type="radio" value="a">\(\frac A{x^2}+\frac B{x-1}\)</label><label><input type="radio" value="b">\(\frac Ax+\frac B{x^2}+\frac C{x-1}\)</label><label><input type="radio" value="c">\(\frac Ax+\frac B{x-1}\)</label></div>
+<div class="q" data-id="q2" data-a="a"><p class="qt">The first step for \(\int\frac{x^3}{x^2-1}\,dx\)</p>
+<label><input type="radio" value="a">divide the polynomials</label><label><input type="radio" value="b">partial fractions</label><label><input type="radio" value="c">by parts</label>
+<p class="why">The numerator has a higher degree. After dividing \(x+\frac x{x^2-1}\).</p></div>
+<div class="q" data-id="q3" data-a="c"><p class="qt">\(\int\sin^3x\,dx\). A suitable substitution?</p>
+<label><input type="radio" value="a">\(t=\sin x\)</label><label><input type="radio" value="b">\(t=\sin^3x\)</label><label><input type="radio" value="c">\(t=\cos x\)</label>
+<p class="why">\(\sin^3x=(1-\cos^2x)\sin x\) and \(\sin x\,dx=-dt\).</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">\(\int\frac{2-x}{x(x-2)}\,dx\) (exam)</p>
+<label><input type="radio" value="a">\(\ln|x-2|-\ln|x|+c\)</label><label><input type="radio" value="b">\(-\ln|x|+c\)</label><label><input type="radio" value="c">\(\ln|x(x-2)|+c\)</label>
+<p class="why">The fraction can be cancelled to \(-\frac1x\). Before decomposing, always check whether something cancels.</p></div>
+</div>
+
+<h3>Problems</h3>
+<details><summary>\(\int\frac2{(x+1)(x-2)}\,dx\) (exam)</summary><div><p>Cover-up rule: \(A=\frac2{-3}\) for \(x+1\), \(B=\frac23\) for \(x-2\).</p><p class="res">\(\frac23\ln\left|\frac{x-2}{x+1}\right|+c\)</p></div></details>
+<details><summary>\(\int\frac{3x-2}{x(x+3)}\,dx\) (exam)</summary><div><p>\(A=-\frac23\), \(B=\frac{-11}{-3}=\frac{11}3\).</p><p class="res">\(-\frac23\ln|x|+\frac{11}3\ln|x+3|+c\)</p></div></details>
+<details><summary>\(\int\frac{3x+2}{(x-1)^2}\,dx\) (exam)</summary><div><p>\(3x+2=3(x-1)+5\).</p><p class="res">\(3\ln|x-1|-\frac5{x-1}+c\)</p></div></details>
+<details><summary>\(\int\frac{x^3}{x^2-1}\,dx\)</summary><div><p>\(\int\left(x+\frac x{x^2-1}\right)dx\), the second term has half of the derivative of the denominator in the numerator.</p><p class="res">\(\frac{x^2}2+\frac12\ln|x^2-1|+c\)</p></div></details>
+<details><summary>\(\int\frac{dx}{x^3+x}\)</summary><div><p>\(\frac1{x(x^2+1)}=\frac1x-\frac x{x^2+1}\).</p><p class="res">\(\ln|x|-\frac12\ln(x^2+1)+c\)</p></div></details>
+<details><summary>\(\int\sin^2x\,dx\)</summary><div><p>\(\int\frac{1-\cos2x}2dx\).</p><p class="res">\(\frac x2-\frac{\sin2x}4+c\)</p></div></details>
+<details><summary>\(\int\frac{dx}{\sin x}\)</summary><div><p>\(t=\operatorname{tg}\frac x2\): \(\int\frac{1+t^2}{2t}\cdot\frac{2}{1+t^2}dt=\int\frac{dt}t\).</p><p class="res">\(\ln\left|\operatorname{tg}\frac x2\right|+c\)</p></div></details>

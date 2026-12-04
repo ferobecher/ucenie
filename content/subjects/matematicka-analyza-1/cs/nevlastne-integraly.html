@@ -1,0 +1,55 @@
+<div class="chips"><span>Využiješ v: pravděpodobnosti, fyzice, číselných řadách</span><span>Předpoklad: určitý integrál, limity</span></div>
+
+<h3>Přehled</h3>
+<p>Riemannův integrál potřebuje omezený interval a omezenou funkci. Když jedno z toho chybí, integrál se vypočítá po bezpečný bod a ten se limitou posune do nekonečna nebo k problematickému místu. Konečná limita znamená <b>konvergentní</b> integrál.</p>
+
+<h3>Intuice</h3>
+<div class="idea">
+<p><b>Nekonečně dlouhý, a přesto konečný:</b> když každý den sníš polovinu zbytku koláče, nikdy neskončíš, ale víc než jeden koláč nesníš. Rozhoduje, jak rychle kousků ubývá.</p>
+<p><b>Hranice je \(\frac1x\).</b> Pod \(\frac1{x^2}\) od 1 do nekonečna je obsah 1. Pod \(\frac1x\) je nekonečný, přestože grafy vypadají podobně.</p>
+<p class="warn"><b>Kde analogie selhává:</b> to, že \(f(x)\to0\), ke konvergenci nestačí. Přesně to dělá \(\frac1x\).</p>
+</div>
+
+<h3>Teorie</h3>
+<div class="df"><b>Nekonečná mez.</b> \(\displaystyle\int_a^{+\infty}f(x)\,dx=\lim_{t\to+\infty}\int_a^tf(x)\,dx\)</div>
+<div class="df"><b>Neomezená funkce v bodě \(b\).</b> \(\displaystyle\int_a^bf(x)\,dx=\lim_{t\to b^-}\int_a^tf(x)\,dx\)</div>
+<div class="df"><b>Konverguje</b>, je-li limita konečná. <b>Diverguje</b>, je-li nekonečná nebo neexistuje. U více problematických míst integrál rozděl; konvergovat musí každá část zvlášť.</div>
+<figure class="plot" data-x="0..10" data-y="0..1.6" data-f="1/x | red | 0.1..10 | \(\frac1x\); 1/x^2 | blue | 0.1..10 | \(\frac1{x^2}\)" data-area="1/x | 1/x^2 | 1..10 | red; 1/x^2 | 0 | 1..10 | blue" data-v="1"><figcaption>Modrá plocha má i po nekonečno obsah 1. Když k ní přidáš červenou, obsah roste nade všechny meze.</figcaption></figure>
+<div class="thm"><h4>Věty k zapamatování</h4><ul>
+<li>\(\displaystyle\int_1^{+\infty}\frac{dx}{x^p}\) konverguje právě pro \(p&gt;1\), hodnota \(\frac1{p-1}\).</li>
+<li>\(\displaystyle\int_0^1\frac{dx}{x^p}\) konverguje právě pro \(p&lt;1\), hodnota \(\frac1{1-p}\).</li>
+<li><b>Srovnávací kritérium:</b> \(0\le f\le g\) a \(\int g\) konverguje ⇒ \(\int f\) konverguje. Pokud \(\int f\) diverguje, diverguje i \(\int g\).</li>
+<li>\(\int|f|\) konverguje ⇒ \(\int f\) konverguje.</li>
+</ul></div>
+
+<h3>Řešený příklad</h3>
+<div class="ex"><h4>\(\int_0^{+\infty}x\,e^{-x}dx\)</h4>
+<ol><li>Per partes: \(\int x\,e^{-x}dx=-(x+1)e^{-x}\).</li>
+<li>\(\int_0^tx\,e^{-x}dx=1-\frac{t+1}{e^t}\).</li>
+<li>\(\lim\limits_{t\to\infty}\frac{t+1}{e^t}=0\) (l'Hospital).</li>
+<li class="res">Konverguje, hodnota \(1\).</li></ol></div>
+<figure class="plot" data-x="0..8" data-y="0..0.5" data-f="x*exp(-x) | blue | \(x\,e^{-x}\)" data-mode="upto" data-at="0"><figcaption>Táhni mez doprava. Obsah roste stále pomaleji a blíží se k 1.</figcaption></figure>
+<div class="ex"><h4>\(\int_0^1\frac{dx}{\sqrt{1-x^2}}\)</h4>
+<ol><li>V bodě 1 je funkce neomezená.</li>
+<li>\(\lim\limits_{t\to1^-}\left[\arcsin x\right]_0^t=\lim\limits_{t\to1^-}\arcsin t\).</li>
+<li class="res">Konverguje, hodnota \(\frac\pi2\).</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">\(\int_1^{+\infty}\frac{dx}{\sqrt x}\)</p>
+<label><input type="radio" value="a">konverguje k 2</label><label><input type="radio" value="b">diverguje</label><label><input type="radio" value="c">konverguje k 0</label>
+<p class="why">\(p=\frac12\le1\).</p></div>
+<div class="q" data-id="q2" data-a="a"><p class="qt">\(\int_0^1\frac{dx}{\sqrt x}\)</p>
+<label><input type="radio" value="a">konverguje k 2</label><label><input type="radio" value="b">diverguje</label><label><input type="radio" value="c">není nevlastní</label></div>
+<div class="q" data-id="q3" data-a="c"><p class="qt">\(\int_{-1}^1\frac{dx}{x^2}\)</p>
+<label><input type="radio" value="a">\(-2\)</label><label><input type="radio" value="b">\(0\)</label><label><input type="radio" value="c">diverguje</label></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">\(\int_1^{+\infty}\frac{\sin^2x}{x^2}\,dx\)</p>
+<label><input type="radio" value="a">diverguje, protože sinus nemá limitu</label><label><input type="radio" value="b">konverguje podle srovnání s \(\frac1{x^2}\)</label><label><input type="radio" value="c">o konvergenci se nedá rozhodnout</label></div>
+</div>
+
+<h3>Příklady</h3>
+<details><summary>\(\int_{-\infty}^{+\infty}\frac{dx}{1+x^2}\)</summary><div><p>Sudá funkce: \(2\lim\limits_{t\to\infty}\operatorname{arctg}t\).</p><p class="res">\(\pi\)</p></div></details>
+<details><summary>\(\int_e^{+\infty}\frac{dx}{x\ln^2x}\)</summary><div><p>\(t=\ln x\): \(\int_1^\infty\frac{dt}{t^2}\).</p><p class="res">\(1\)</p></div></details>
+<details><summary>\(\int_0^1\ln x\,dx\)</summary><div><p>\(\lim\limits_{t\to0^+}\left[x\ln x-x\right]_t^1=-1-\lim\limits_{t\to0^+}(t\ln t-t)\), a \(t\ln t\to0\).</p><p class="res">\(-1\)</p></div></details>
+<details><summary>\(\int_0^{+\infty}\cos x\,dx\)</summary><div><p>\(\lim\limits_{t\to\infty}\sin t\) neexistuje.</p><p class="res">Diverguje.</p></div></details>
+<details><summary>Těleso vznikne otáčením \(\frac1x\), \(x\ge1\), kolem osy \(x\)</summary><div><p>\(V=\pi\int_1^\infty\frac{dx}{x^2}=\pi\). Povrch \(2\pi\int_1^\infty\frac1x\sqrt{1+\frac1{x^4}}dx\ge2\pi\int_1^\infty\frac{dx}x=+\infty\).</p><p class="res">Objem \(\pi\) a nekonečný povrch. Naplníš ho barvou, ale natřít ho nestačí žádné množství.</p></div></details>

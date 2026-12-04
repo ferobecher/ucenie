@@ -1,0 +1,61 @@
+<div class="chips"><span>Použiješ v: limite funkcie, integráli, numerických metódach</span><span>Predpoklad: suprémum, úpravy zlomkov a odmocnín</span></div>
+
+<h3>Prehľad</h3>
+<p>Postupnosť je funkcia definovaná na \(\mathbb N\), zapisujeme \((a_n)\). Pýtame sa, k čomu sa blížia jej členy, keď \(n\) rastie nad všetky medze. Odpoveď je <b>limita</b> \(\lim a_n\).</p>
+
+<h3>Intuícia</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> iteračný algoritmus vracia presnejšie a presnejšie výsledky. Limita je číslo, ku ktorému smeruje, a \(\varepsilon\) je tolerancia. Nech zvolíš akokoľvek malú toleranciu, od istého kroku sú už <b>všetky</b> výsledky v nej.</p>
+<p><b>Rýchlosť rastu</b> je to isté ako zložitosť algoritmov: \(\ln n\ll n^k\ll a^n\ll n!\ll n^n\) pre \(k&gt;0,\;a&gt;1\).</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> limitu nespoznáš z prvých milión členov. Rozhoduje len to, čo sa deje „od istého indexu ďalej“.</p>
+</div>
+
+<h3>Teória</h3>
+<div class="df"><b>Limita postupnosti.</b> \(\lim a_n=a\in\mathbb R\), ak \[\forall\varepsilon&gt;0\;\exists n_0\in\mathbb N\;\forall n&gt;n_0:\;|a_n-a|&lt;\varepsilon\] Postupnosť s konečnou limitou je <b>konvergentná</b>, ostatné sú divergentné.</div>
+<div class="df"><b>Nekonečná limita.</b> \(\lim a_n=+\infty\), ak \(\forall k\in\mathbb R\;\exists n_0\;\forall n&gt;n_0: a_n&gt;k\).</div>
+<div class="df"><b>Rastúca postupnosť.</b> \(\forall n\in\mathbb N: a_n&lt;a_{n+1}\). Stačí porovnávať susedné členy.</div>
+<figure class="plot" data-x="0..40" data-y="0..2" data-seq="1+(-1)^n/n" data-mode="limit" data-at="1"><figcaption>\(a_n=1+\frac{(-1)^n}n\). Zúž pás \(\varepsilon\) a sleduj, od ktorého \(n\) už v ňom sú všetky členy. Červené sú ešte mimo.</figcaption></figure>
+<div class="thm"><h4>Vety na zapamätanie</h4><ul>
+<li>Postupnosť má najviac jednu limitu. Konvergentná postupnosť je ohraničená (opačne nie: \((-1)^n\)).</li>
+<li>Každá monotónna postupnosť má limitu, konečnú alebo nekonečnú. <b>Monotónna a ohraničená je konvergentná.</b></li>
+<li>\(\lim\) súčtu, súčinu a podielu je súčet, súčin a podiel limít, ak má výraz vpravo zmysel.</li>
+<li><b>Veta o dvoch policajtoch:</b> ak \(b_n\le a_n\le c_n\) a \(b_n\to a\), \(c_n\to a\), tak aj \(a_n\to a\).</li>
+<li>Ohraničená krát nulová je nulová: \(|b_n|\le k,\;a_n\to0\Rightarrow a_nb_n\to0\).</li>
+<li>Ak dve vybrané postupnosti majú rôzne limity, limita neexistuje.</li>
+<li>\(\left(1+\frac1n\right)^n\to e\), všeobecne \(\left(1+\frac kn\right)^n\to e^k\). \(\sqrt[n]n\to1\), \(\sqrt[n]a\to1\) pre \(a&gt;0\).</li>
+</ul></div>
+<h4>Ako počítať</h4>
+<p>Podiel polynómov alebo mocnín: vydeľ najrýchlejšie rastúcim členom <b>menovateľa</b>. Rozdiel odmocnín: rozšír súčtom. Typ \(1^\infty\): uprav na \(\left(1+\frac1m\right)^m\).</p>
+
+<h3>Riešený príklad</h3>
+<div class="ex"><h4>\(\lim\left(\sqrt{4n^2-n}-2n\right)\)</h4>
+<ol><li>Typ \(\infty-\infty\). Rozšír súčtom: \[\frac{(4n^2-n)-4n^2}{\sqrt{4n^2-n}+2n}=\frac{-n}{\sqrt{4n^2-n}+2n}\]</li>
+<li>Vydeľ \(n\): \(\frac{-1}{\sqrt{4-\frac1n}+2}\).</li>
+<li class="res">\(\lim=-\frac14\)</li></ol></div>
+<div class="ex"><h4>Číslo \(e\): \(\lim\left(\frac{3n}{3n-1}\right)^n\)</h4>
+<ol><li>\(\frac{3n}{3n-1}=1+\frac1{3n-1}\), typ \(1^\infty\).</li>
+<li>Označ \(m=3n-1\), \(n=\frac{m+1}3\): \(\left[\left(1+\frac1m\right)^m\right]^{\frac{m+1}{3m}}\). Vnútro ide k \(e\), exponent k \(\frac13\).</li>
+<li class="res">\(\lim=e^{1/3}=\sqrt[3]e\)</li></ol></div>
+<figure class="plot" data-x="0..40" data-y="0..3.2" data-seq="(1+1/n)^n" data-f="e | green | dash | \(e\approx2{,}718\)"><figcaption>Postupnosť \(\left(1+\frac1n\right)^n\) rastie a je ohraničená, preto má konečnú limitu. Voláme ju \(e\).</figcaption></figure>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="a"><p class="qt">Ktoré tvrdenie je pravdivé?</p>
+<label><input type="radio" value="a">Každá rastúca postupnosť má limitu.</label><label><input type="radio" value="b">Každá rastúca postupnosť je ohraničená.</label><label><input type="radio" value="c">Každá rastúca postupnosť má kladnú limitu.</label>
+<p class="why">Limita môže byť \(+\infty\). Pre \(a_n=-\frac1n\) je limita 0, teda nie kladná.</p></div>
+<div class="q" data-id="q2" data-a="b"><p class="qt">\(a_n\neq0\) a \(a_n\to0\). Potom</p>
+<label><input type="radio" value="a">\(\frac1{a_n}\to+\infty\)</label><label><input type="radio" value="b">\(\frac1{|a_n|}\to+\infty\)</label><label><input type="radio" value="c">\(\frac1{a_n}\to0\)</label>
+<p class="why">Pre \(a_n=\frac{(-1)^n}n\) je \(\frac1{a_n}=(-1)^nn\), a tá limitu nemá.</p></div>
+<div class="q" data-id="q3" data-a="c"><p class="qt">\(\lim\frac{3n^2+6n-1}{2n^2-7n+3}\)</p>
+<label><input type="radio" value="a">\(+\infty\)</label><label><input type="radio" value="b">\(-\frac13\)</label><label><input type="radio" value="c">\(\frac32\)</label></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">\(\lim\frac{n\sin(n!)}{n^2+1}\)</p>
+<label><input type="radio" value="a">neexistuje</label><label><input type="radio" value="b">\(0\)</label><label><input type="radio" value="c">\(1\)</label>
+<p class="why">\(\frac n{n^2+1}\to0\) a sínus je ohraničený.</p></div>
+</div>
+
+<h3>Príklady</h3>
+<details><summary>\(\lim\frac{(n+1)!-2n!}{3(n+1)!+1}\)</summary><div><p>Vydeľ \((n+1)!\): \(\frac{1-\frac2{n+1}}{3+\frac1{(n+1)!}}\).</p><p class="res">\(\frac13\)</p></div></details>
+<details><summary>\(\lim\frac{6^n+4^n-2^n}{6^{n+1}-3^n}\)</summary><div><p>Vydeľ \(6^n\): \(\frac{1+(2/3)^n-(1/3)^n}{6-(1/2)^n}\).</p><p class="res">\(\frac16\)</p></div></details>
+<details><summary>\(\lim\frac{1+2+\dots+n}{\sqrt[3]{8n^6-n}}\)</summary><div><p>Čitateľ je \(\frac{n(n+1)}2\), menovateľ sa správa ako \(2n^2\).</p><p class="res">\(\frac14\)</p></div></details>
+<details><summary>Rekurentná postupnosť: \(a_1=\sqrt2,\;a_{n+1}=\sqrt{2+a_n}\)</summary><div><p>Indukciou \(a_n&lt;2\) a \(a_{n+1}&gt;a_n\), takže existuje konečná limita \(a\). Prechodom k limite \(a=\sqrt{2+a}\), teda \(a^2-a-2=0\), korene \(2\) a \(-1\). Členy sú kladné.</p><p class="res">\(\lim a_n=2\)</p></div></details>
+<details><summary>\(\lim\left(1+\frac1n\right)^{5n}\) a \(\lim\left(1+\frac1{5n}\right)^n\)</summary><div><p>Prvá je \(\left[(1+\frac1n)^n\right]^5\), druhá \(\left[(1+\frac1{5n})^{5n}\right]^{1/5}\).</p><p class="res">\(e^5\) a \(\sqrt[5]e\)</p></div></details>

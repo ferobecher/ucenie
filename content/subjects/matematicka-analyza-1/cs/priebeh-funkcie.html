@@ -1,0 +1,79 @@
+<div class="chips"><span>Zápočet: monotonie, extrémy, konvexnost, asymptoty. Projekt: globální extrémy a průběh</span><span>Předpoklad: derivace, limity, l'Hospital</span></div>
+
+<h3>Přehled</h3>
+<p>Všechno o tvaru grafu vyčteš ze znamének: \(f'\) říká, kde funkce roste a klesá, \(f''\) říká, kam se graf ohýbá. Limity na okrajích dodají asymptoty. Postup je vždy stejný, těžké bývají jen výjimky.</p>
+
+<h3>Intuice</h3>
+<div class="idea">
+<p><b>Cesta autem:</b> \(f\) je nadmořská výška. \(f'&gt;0\) jede do kopce, \(f'=0\) je rovina na vrcholu nebo v údolí. \(f''\) říká, jestli se kopec stává strmějším nebo se vyrovnává.</p>
+<p><b>Programátorsky:</b> hledání minima chybové funkce ve strojovém učení je přesně tato úloha, jen s miliony proměnných. Gradientní sestup jde proti znaménku derivace.</p>
+<p class="warn"><b>Kde analogie selhává:</b> \(f'(x_0)=0\) ještě neznamená extrém. \(x^3\) má v nule vodorovnou tečnu a roste dál.</p>
+</div>
+
+<h3>Teorie</h3>
+<div class="df"><b>Lokální maximum v \(x_0\).</b> Existuje okolí \(U(x_0)\) takové, že pro každé \(x\in U(x_0)\) je \(f(x)\le f(x_0)\). Ostré maximum má \(&lt;\) pro \(x\neq x_0\). Minimum má nerovnost opačnou.</div>
+<div class="df"><b>Globální maximum na \(J\) v bodě \(x_0\in J\).</b> Pro každé \(x\in J\) je \(f(x)\le f(x_0)\). Může být i v krajním bodě.</div>
+<div class="df"><b>Ryze konvexní na intervalu.</b> Graf mezi každými dvěma body leží pod jejich spojnicí (tvar misky). Konkávní leží nad ní. <b>Inflexní bod:</b> \(f'(x_0)\) je konečná a konvexnost se tam mění na konkávnost nebo naopak.</div>
+<div class="df"><b>Svislá asymptota \(x=x_0\).</b> Aspoň jedna jednostranná limita v \(x_0\) je \(\pm\infty\).</div>
+<div class="df"><b>Asymptota \(y=kx+q\) v \(+\infty\).</b> \(\lim\limits_{x\to+\infty}\big(f(x)-(kx+q)\big)=0\). Počítá se \[k=\lim_{x\to+\infty}\frac{f(x)}x,\qquad q=\lim_{x\to+\infty}\big(f(x)-kx\big)\] Obě limity musí být konečné. V \(-\infty\) se počítá znovu.</div>
+<div class="thm"><h4>Věty k zapamatování</h4><ul>
+<li>\(f\) spojitá na intervalu \(I\) a uvnitř \(f'&gt;0\) ⇒ rostoucí na \(I\). Krajní body, ve kterých je spojitá, patří do intervalu.</li>
+<li>Opačně jen neostře: \(f\) rostoucí a existuje \(f'(x_0)\) ⇒ \(f'(x_0)\ge0\), ne \(&gt;0\).</li>
+<li>Lokální extrém může být jen tam, kde \(f'=0\) nebo \(f'\) neexistuje.</li>
+<li>\(f'(x_0)=0\) a \(f''(x_0)&gt;0\) ⇒ ostré lokální minimum. \(f''(x_0)&lt;0\) ⇒ maximum. Bez podmínky \(f'(x_0)=0\) to neplatí.</li>
+<li>\(f''&gt;0\) ⇒ konvexní, \(f''&lt;0\) ⇒ konkávní.</li>
+</ul></div>
+<h4>Postup</h4>
+<ol>
+<li>\(Df\), sudost a lichost, periodičnost, průsečíky s osami, limity na okrajích.</li>
+<li>\(f'\) uprav na součin. Osu rozděl body, kde \(f'=0\), kde neexistuje a které nejsou v \(Df\). V každém úseku urči znaménko.</li>
+<li>Změna \(+\to-\) je maximum, \(-\to+\) minimum, beze změny nic. Dopočítej hodnoty.</li>
+<li>Totéž s \(f''\): konvexnost a inflexní body.</li>
+<li>Asymptoty, potom nakresli graf.</li>
+</ol>
+
+<h3>Řešený příklad</h3>
+<div class="ex"><h4>Průběh funkce \(f(x)=\frac{x^2}{x+1}\)</h4>
+<ol><li>\(Df=\mathbb R\setminus\{-1\}\), průsečík jen \([0,0]\). \(\lim\limits_{x\to-1^+}f=+\infty\), \(\lim\limits_{x\to-1^-}f=-\infty\), svislá asymptota \(x=-1\).</li>
+<li>\(f'(x)=\frac{2x(x+1)-x^2}{(x+1)^2}=\frac{x(x+2)}{(x+1)^2}\). Nulové body \(-2\) a \(0\).</li>
+<li>Znaménka: \((-\infty,-2)\) plus, \((-2,-1)\) minus, \((-1,0)\) minus, \((0,\infty)\) plus. Lokální maximum \(f(-2)=-4\), lokální minimum \(f(0)=0\).</li>
+<li>\(f''(x)=\frac2{(x+1)^3}\): konkávní na \((-\infty,-1)\), konvexní na \((-1,\infty)\). Inflexní bod není, \(-1\notin Df\).</li>
+<li>\(k=\lim\frac x{x+1}=1\), \(q=\lim\left(\frac{x^2}{x+1}-x\right)=\lim\frac{-x}{x+1}=-1\).</li>
+<li class="res">Asymptoty \(x=-1\) a \(y=x-1\) (v obou nekonečnech). Maximum je tu níž než minimum, protože graf má dvě oddělené větve.</li></ol></div>
+<figure class="plot" data-x="-7..6" data-y="-10..7" data-f="x^2/(x+1) | blue | \(f(x)=\frac{x^2}{x+1}\); x-1 | gray | dash | \(y=x-1\)" data-v="-1" data-p="-2,-4 | max; 0,0 | min | green"><figcaption>Graf se k čárkovaným asymptotám přibližuje, ale nedotkne se jich.</figcaption></figure>
+<div class="ex"><h4>Monotonie a extrémy \(f(x)=x^2\ln x\)</h4>
+<ol><li>\(Df=(0,\infty)\), \(f'(x)=x(2\ln x+1)\). Protože \(x&gt;0\), rozhoduje závorka.</li>
+<li>\(2\ln x+1=0\Leftrightarrow x=e^{-1/2}\). Nalevo minus, napravo plus.</li>
+<li>\(f''(x)=2\ln x+3\), nulový bod \(e^{-3/2}\), znaménko se mění z minus na plus.</li>
+<li class="res">Klesá na \((0,e^{-1/2}\rangle\), roste na \(\langle e^{-1/2},\infty)\), minimum \(-\frac1{2e}\). Inflexní bod \(x=e^{-3/2}\).</li></ol></div>
+<figure class="plot" data-x="-0.1..1.5" data-y="-0.3..0.6" data-f="x^2*ln(x) | blue | \(f\); 2x*ln(x)+x | red | \(f'\); 2*ln(x)+3 | green | \(f''\)" data-p="exp(-0.5),-1/(2*e) | min | blue; exp(-1.5),-1.5*exp(-3) | blue | open"><figcaption>Tam, kde \(f'\) (červená) protne osu, má \(f\) minimum. Tam, kde osu protne \(f''\) (zelená), je inflexní bod.</figcaption></figure>
+<div class="ex"><h4>Globální extrémy \(f(x)=x-2\sin x\) na \(\langle0,2\pi\rangle\)</h4>
+<ol><li>Spojitá na uzavřeném intervalu, podle Weierstrasse extrémy existují. Stačí porovnat hodnoty.</li>
+<li>\(f'(x)=1-2\cos x=0\Leftrightarrow\cos x=\frac12\), v intervalu \(x=\frac\pi3\) a \(x=\frac{5\pi}3\).</li>
+<li>\(f(0)=0\), \(f(\frac\pi3)=\frac\pi3-\sqrt3\approx-0{,}68\), \(f(\frac{5\pi}3)=\frac{5\pi}3+\sqrt3\approx6{,}97\), \(f(2\pi)=2\pi\approx6{,}28\).</li>
+<li class="res">Maximum \(\frac{5\pi}3+\sqrt3\) v \(\frac{5\pi}3\), minimum \(\frac\pi3-\sqrt3\) v \(\frac\pi3\).</li></ol></div>
+<figure class="plot" data-x="-0.5..2*pi+0.5" data-y="-1.5..8" data-pi="1" data-f="x-2*sin(x) | blue | 0..2*pi" data-p="pi/3,pi/3-sqrt(3) | min | green; 5*pi/3,5*pi/3+sqrt(3) | max; 0,0 | gray; 2*pi,2*pi | gray"><figcaption>Kandidáti na globální extrém jsou stacionární body a oba konce intervalu.</figcaption></figure>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="c"><p class="qt">Které tvrzení je pravdivé?</p>
+<label><input type="radio" value="a">\(f''(1)&gt;0\Rightarrow f\) má v bodě 1 ostré lokální minimum.</label><label><input type="radio" value="b">\(f'(0)=0\Rightarrow f\) má v bodě 0 lokální extrém.</label><label><input type="radio" value="c">\(f'(1)=0,\;f''(1)=2\Rightarrow f\) má v bodě 1 ostré lokální minimum.</label></div>
+<div class="q" data-id="q2" data-a="b"><p class="qt">\(f\) je klesající na \((-1,1)\) a existuje \(f'(0)\). Potom</p>
+<label><input type="radio" value="a">\(f'(0)&lt;0\)</label><label><input type="radio" value="b">\(f'(0)\le0\)</label><label><input type="radio" value="c">\(f'(0)=0\)</label>
+<p class="why">Protipříklad na ostrou nerovnost je \(-x^3\).</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Asymptoty funkce \(\frac{x^3-x^2}{x^2-1}\)</p>
+<label><input type="radio" value="a">\(x=-1\) a \(y=x-1\)</label><label><input type="radio" value="b">\(x=-1\), \(x=1\) a \(y=x-1\)</label><label><input type="radio" value="c">\(x=\pm1\) a \(y=1\)</label>
+<p class="why">Po zkrácení \(\frac{x^2}{x+1}\). V bodě 1 je limita \(\frac12\), tedy jen díra.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">\(f(x)=x^4-4x^3\). V bodě \(x=0\) má \(f\)</p>
+<label><input type="radio" value="a">lokální maximum</label><label><input type="radio" value="b">inflexní bod, extrém ne</label><label><input type="radio" value="c">lokální minimum</label>
+<p class="why">\(f'=4x^2(x-3)\) přes nulu znaménko nemění, \(f''=12x(x-2)\) ho mění.</p></div>
+</div>
+
+<h3>Příklady</h3>
+<details><summary>Intervaly monotonie \(f(x)=12+30x^2-12x^5\) (zkouška)</summary><div><p>\(f'=60x-60x^4=60x(1-x)(1+x+x^2)\), poslední závorka je vždy kladná.</p><p class="res">Klesá na \((-\infty,0\rangle\) a \(\langle1,\infty)\), roste na \(\langle0,1\rangle\).</p></div></details>
+<details><summary>Lokální extrémy \(f(x)=(2x-3)(x+1)^3\) (zkouška)</summary><div><p>\(f'=2(x+1)^3+3(2x-3)(x+1)^2=(x+1)^2(2x+2+6x-9)=(x+1)^2(8x-7)\).</p><p class="res">V \(-1\) se znaménko nemění. Ostré lokální minimum v \(x=\frac78\).</p></div></details>
+<details><summary>Extrémy \(f(x)=x^2e^{-x^2}\) (zkouška)</summary><div><p>\(f'=2x(1-x^2)e^{-x^2}\), znaménka \(+,-,+,-\).</p><p class="res">Maxima v \(\pm1\) s hodnotou \(\frac1e\), minimum v \(0\) s hodnotou \(0\).</p></div></details>
+<details><summary>Výjimka: absolutní hodnota, \(f(x)=x^2-4|x|+3\)</summary><div><p>Sudá. Pro \(x&gt;0\) je \(f'=2x-4\), pro \(x&lt;0\) je \(f'=2x+4\). V nule derivace neexistuje, sklon skočí ze \(4\) na \(-4\).</p><p class="res">Minima \(-1\) v \(\pm2\), maximum \(3\) v \(0\). Konvexní na \((-\infty,0\rangle\) a na \(\langle0,\infty)\), ne na celém \(\mathbb R\).</p></div></details>
+<details><summary>Výjimka: otevřený interval, \(f(x)=x^2e^{-x}\) na \(\langle-1,\infty)\) a na \((-1,\infty)\)</summary><div><p>\(f'=x(2-x)e^{-x}\), \(f(-1)=e\), \(f(0)=0\), \(f(2)=\frac4{e^2}\), \(\lim\limits_{x\to\infty}f=0\).</p><p class="res">Minimum \(0\) v obou případech. Maximum \(e\) v \(-1\) jen na \(\langle-1,\infty)\); na \((-1,\infty)\) neexistuje, \(e\) je jen supremum.</p></div></details>
+<details><summary>Asymptoty \(f(x)=x\,e^{1/x}\)</summary><div><p>\(x\to0^+\): \(+\infty\), \(x\to0^-\): \(0\). \(k=\lim e^{1/x}=1\), \(q=\lim\frac{e^{1/x}-1}{1/x}=1\).</p><p class="res">\(x=0\) (stačí jedna strana) a \(y=x+1\) v obou nekonečnech.</p></div></details>
+<details><summary>Slovní úloha: do kužele \((r,h)\) vepiš válec s největším objemem</summary><div><p>Válec s poloměrem \(x\) má z podobnosti výšku \(h\left(1-\frac xr\right)\). \(V=\pi hx^2\left(1-\frac xr\right)\), \(V'=\pi hx\left(2-\frac{3x}r\right)\).</p><p class="res">Poloměr \(\frac23r\), výška \(\frac13h\).</p></div></details>

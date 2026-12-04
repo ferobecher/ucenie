@@ -1,0 +1,65 @@
+<div class="chips"><span>Zápočet: obsah, objem, dĺžka krivky</span><span>Predpoklad: výpočet určitého integrálu, náčrt grafov</span></div>
+
+<h3>Prehľad</h3>
+<p>Integrál sčíta nekonečne veľa drobných kúskov. Podľa toho, čo je kúsok, vyjde obsah plochy, objem telesa, dĺžka krivky alebo plocha povrchu. Najdôležitejší krok je <b>náčrtok</b>: z neho prečítaš hranice a to, ktorá krivka je hore.</p>
+
+<h3>Intuícia</h3>
+<div class="idea">
+<p><b>Obsah:</b> plochu nakrájaš na tenké zvislé pásiky. Výška pásika je horná mínus dolná krivka, šírka \(dx\).</p>
+<p><b>Objem:</b> rotačné teleso nakrájaš ako salámu. Plátok je valec s polomerom \(f(x)\) a hrúbkou \(dx\), jeho objem je \(\pi f^2(x)\,dx\).</p>
+<p><b>Dĺžka:</b> krivku nahradíš krátkymi úsečkami. Pytagoras dá \(\sqrt{dx^2+dy^2}=\sqrt{1+(f')^2}\,dx\).</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> pri povrchu plátky nestačia ako valce, treba započítať šikmosť. Preto je vo vzorci aj \(\sqrt{1+(f')^2}\).</p>
+</div>
+
+<h3>Teória</h3>
+<div class="df"><b>Obsah medzi krivkami.</b> Ak \(g(x)\le f(x)\) na \(\langle a,b\rangle\): \(S=\int_a^b\big(f(x)-g(x)\big)\,dx\). Pri pretínajúcich sa krivkách \(S=\int_a^b|f-g|\,dx\).</div>
+<div class="df"><b>Objem rotačného telesa</b> okolo osi \(x\): \(V=\pi\int_a^bf^2(x)\,dx\). Teleso s dierou: \(V=\pi\int_a^b\left(f^2(x)-g^2(x)\right)dx\).</div>
+<div class="df"><b>Dĺžka grafu.</b> \(\ell=\int_a^b\sqrt{1+\left(f'(x)\right)^2}\,dx\).</div>
+<div class="df"><b>Povrch plášťa</b> rotačného telesa: \(P=2\pi\int_a^bf(x)\sqrt{1+\left(f'(x)\right)^2}\,dx\), \(f\ge0\).</div>
+<div class="df"><b>Krivka zadaná parametricky</b> \(x=\varphi(t)\), \(y=\psi(t)\): \(\ell=\int_\alpha^\beta\sqrt{\dot\varphi^2+\dot\psi^2}\,dt\).</div>
+<div class="thm"><h4>Postup</h4><ul>
+<li>Nájdi priesečníky: \(f(x)=g(x)\). To sú hranice.</li>
+<li>Nakresli. Keď nevieš, ktorá krivka je hore, dosaď číslo zvnútra.</li>
+<li>Využi symetriu: stačí polovica a vynásobiť dvoma.</li>
+<li>Pri objeme je \(f^2-g^2\), nie \((f-g)^2\).</li>
+<li>Obsah, objem aj dĺžka musia vyjsť kladné.</li>
+</ul></div>
+
+<h3>Riešený príklad</h3>
+<div class="ex"><h4>Obsah medzi \(y=x^3\) a \(y=3x-2\) (cvičenie)</h4>
+<ol><li>\(x^3-3x+2=0\), teda \((x-1)^2(x+2)=0\). Hranice \(-2\) a \(1\).</li>
+<li>V nule: \(0&gt;-2\), hore je \(x^3\).</li>
+<li>\(\int_{-2}^1\left(x^3-3x+2\right)dx=\left[\frac{x^4}4-\frac{3x^2}2+2x\right]_{-2}^1=\frac34-(-6)\).</li>
+<li class="res">\(S=\frac{27}4\)</li></ol></div>
+<figure class="plot" data-x="-3..2.5" data-y="-10..6" data-f="x^3 | blue | \(y=x^3\); 3x-2 | red | \(y=3x-2\)" data-area="x^3 | 3x-2 | -2..1 | blue" data-p="-2,-8; 1,1"><figcaption>V bode \([1,1]\) sa priamka krivky len dotkne, je to jej dotyčnica.</figcaption></figure>
+<div class="ex"><h4>Objem kužeľa s polomerom \(r\) a výškou \(h\) (cvičenie)</h4>
+<ol><li>Rotuje úsečka \(f(x)=\frac rhx\), \(x\in\langle0,h\rangle\).</li>
+<li>\(V=\pi\int_0^h\frac{r^2}{h^2}x^2dx=\pi\frac{r^2}{h^2}\cdot\frac{h^3}3\).</li>
+<li class="res">\(V=\frac13\pi r^2h\)</li></ol></div>
+<div class="ex"><h4>Dĺžka krivky \(f(x)=\arcsin x+\sqrt{1-x^2}\) na \(\langle-\frac12,\frac12\rangle\) (cvičenie)</h4>
+<ol><li>\(f'(x)=\frac{1-x}{\sqrt{1-x^2}}=\sqrt{\frac{1-x}{1+x}}\).</li>
+<li>\(1+(f')^2=\frac{1+x+1-x}{1+x}=\frac2{1+x}\).</li>
+<li>\(\ell=\sqrt2\int_{-1/2}^{1/2}\frac{dx}{\sqrt{1+x}}=2\sqrt2\left[\sqrt{1+x}\right]_{-1/2}^{1/2}=2\sqrt2\left(\sqrt{\tfrac32}-\sqrt{\tfrac12}\right)\).</li>
+<li class="res">\(\ell=2(\sqrt3-1)\approx1{,}46\)</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">Obsah medzi \(y=x\) a \(y=x^2\)</p>
+<label><input type="radio" value="a">\(\frac13\)</label><label><input type="radio" value="b">\(\frac16\)</label><label><input type="radio" value="c">\(\frac56\)</label></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">Plocha medzi \(y=x\) a \(y=x^2\) sa otáča okolo osi \(x\). Objem je</p>
+<label><input type="radio" value="a">\(\pi\int_0^1(x-x^2)^2dx\)</label><label><input type="radio" value="b">\(\pi\int_0^1(x-x^2)\,dx\)</label><label><input type="radio" value="c">\(\pi\int_0^1(x^2-x^4)\,dx\)</label>
+<p class="why">Veľký plátok mínus diera: \(x^2-(x^2)^2\). Vyjde \(\frac{2\pi}{15}\).</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Obsah medzi osou \(x\) a \(\sin x\) na \(\langle0,2\pi\rangle\)</p>
+<label><input type="radio" value="a">\(4\)</label><label><input type="radio" value="b">\(0\)</label><label><input type="radio" value="c">\(2\)</label>
+<p class="why">Integrál je 0, ale obsah počíta s absolútnou hodnotou.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Dĺžka grafu \(f(x)=x^2\) na \(\langle0,1\rangle\) je</p>
+<label><input type="radio" value="a">\(\int_0^1\sqrt{1+x^4}\,dx\)</label><label><input type="radio" value="b">\(\int_0^1\sqrt{1+4x^2}\,dx\)</label><label><input type="radio" value="c">\(\int_0^1(1+4x^2)\,dx\)</label></div>
+</div>
+
+<h3>Príklady</h3>
+<details><summary>Obsah medzi \(\sin x\) a \(\cos x\) medzi dvoma susednými priesečníkmi (cvičenie)</summary><div><p>Priesečníky \(\frac\pi4\) a \(\frac{5\pi}4\), hore je sínus: \(\left[-\cos x-\sin x\right]_{\pi/4}^{5\pi/4}=\sqrt2+\sqrt2\).</p><p class="res">\(2\sqrt2\)</p></div></details>
+<details><summary>Obsah medzi \(y=x^2\) a \(y=4-x^2\)</summary><div><p>Priesečníky \(\pm\sqrt2\), párne funkcie: \(2\int_0^{\sqrt2}(4-2x^2)dx=2\left(4\sqrt2-\frac{4\sqrt2}3\right)\).</p><p class="res">\(\frac{16\sqrt2}3\approx7{,}54\)</p></div></details>
+<details><summary>Objem elipsoidu: elipsa \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\) okolo osi \(x\) (cvičenie)</summary><div><p>\(y^2=b^2\left(1-\frac{x^2}{a^2}\right)\), \(V=2\pi b^2\int_0^a\left(1-\frac{x^2}{a^2}\right)dx=2\pi b^2\cdot\frac{2a}3\).</p><p class="res">\(\frac43\pi ab^2\), pre \(a=b=r\) je to guľa.</p></div></details>
+<details><summary>Dĺžka grafu \(f(x)=\frac23x\sqrt x\) na \(\langle0,3\rangle\)</summary><div><p>\(f'=\sqrt x\), \(\ell=\int_0^3\sqrt{1+x}\,dx=\left[\frac23(1+x)^{3/2}\right]_0^3=\frac23(8-1)\).</p><p class="res">\(\frac{14}3\)</p></div></details>
+<details><summary>Povrch gule s polomerom \(r\)</summary><div><p>\(f=\sqrt{r^2-x^2}\), \(\sqrt{1+(f')^2}=\frac r{\sqrt{r^2-x^2}}\), súčin je \(r\): \(P=2\pi\int_{-r}^rr\,dx\).</p><p class="res">\(4\pi r^2\)</p></div></details>
+<details><summary>Dĺžka oblúka cykloidy \(x=t-\sin t,\;y=1-\cos t\), \(t\in\langle0,2\pi\rangle\)</summary><div><p>\(\dot x^2+\dot y^2=2-2\cos t=4\sin^2\frac t2\), \(\ell=\int_0^{2\pi}2\sin\frac t2dt\).</p><p class="res">\(8\)</p></div></details>

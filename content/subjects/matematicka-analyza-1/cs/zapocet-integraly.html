@@ -1,0 +1,50 @@
+<p class="lead">Testy z integrálů pokrývají úpravy, substituci, per partes, racionální funkce, určitý integrál a jeho použití. Každá varianta má od každého typu jednu úlohu.</p>
+<div class="idea"><p><b>Rychlá kontrola:</b> neurčitý integrál zderivuj, musí vyjít zadaná funkce. U určitého odhadni z grafu znaménko a přibližnou velikost.</p></div>
+
+<div class="variants">
+<div class="sheet" data-name="Varianta A"><ol>
+<li>\(\int\frac{(x+1)^2}x\,dx\)
+<details><summary>Řešení</summary><div><p>Umocni a vyděl: \(x+2+\frac1x\).</p><p class="res">\(\frac{x^2}2+2x+\ln|x|+c\)</p></div></details></li>
+<li>\(\int x^2\sqrt{x^3+1}\,dx\)
+<details><summary>Řešení</summary><div><p>\(t=x^3+1\), \(dt=3x^2dx\): \(\frac13\int\sqrt t\,dt\).</p><p class="res">\(\frac29(x^3+1)\sqrt{x^3+1}+c\)</p></div></details></li>
+<li>\(\int(2x+1)\sin x\,dx\)
+<details><summary>Řešení</summary><div><p>\(v=2x+1\), \(u=-\cos x\): \(-(2x+1)\cos x+2\int\cos x\,dx\).</p><p class="res">\(-(2x+1)\cos x+2\sin x+c\)</p></div></details></li>
+<li>\(\int\frac{5x-1}{x^2-x-2}\,dx\)
+<details><summary>Řešení</summary><div><p>Jmenovatel \((x-2)(x+1)\). Zakrývací pravidlo: \(A=\frac93=3\), \(B=\frac{-6}{-3}=2\).</p><p class="res">\(3\ln|x-2|+2\ln|x+1|+c\)</p></div></details></li>
+<li>\(\int_0^1x\sqrt{1-x^2}\,dx\)
+<details><summary>Řešení</summary><div><p>\(t=1-x^2\), meze \(1\) a \(0\): \(-\frac12\int_1^0\sqrt t\,dt=\frac12\cdot\frac23\).</p><p class="res">\(\frac13\)</p></div></details></li>
+<li>Určete obsah plochy ohraničené křivkami \(y=x^2-2x\) a \(y=x\).
+<details><summary>Řešení</summary><div><p>Průsečíky \(0\) a \(3\), nahoře je přímka: \(\int_0^3(3x-x^2)\,dx=\frac{27}2-9\).</p><p class="res">\(\frac92\)</p></div></details></li>
+</ol></div>
+<div class="sheet" data-name="Varianta B"><ol>
+<li>\(\int\frac{e^{2x}-1}{e^x+1}\,dx\)
+<details><summary>Řešení</summary><div><p>Čitatel je rozdíl čtverců \((e^x-1)(e^x+1)\).</p><p class="res">\(e^x-x+c\)</p></div></details></li>
+<li>\(\int\frac{e^x}{1+e^{2x}}\,dx\)
+<details><summary>Řešení</summary><div><p>\(t=e^x\), \(dt=e^xdx\): \(\int\frac{dt}{1+t^2}\).</p><p class="res">\(\operatorname{arctg}e^x+c\)</p></div></details></li>
+<li>\(\int x\ln x\,dx\)
+<details><summary>Řešení</summary><div><p>\(v=\ln x\), \(u=\frac{x^2}2\): \(\frac{x^2}2\ln x-\int\frac x2\,dx\).</p><p class="res">\(\frac{x^2}2\ln x-\frac{x^2}4+c\)</p></div></details></li>
+<li>\(\int\frac{x^2+1}{x(x-1)^2}\,dx\)
+<details><summary>Řešení</summary><div><p>\(\frac Ax+\frac B{x-1}+\frac C{(x-1)^2}\). \(A=1\), \(C=2\), z koeficientu u \(x^2\): \(A+B=1\), tedy \(B=0\).</p><p class="res">\(\ln|x|-\frac2{x-1}+c\)</p></div></details></li>
+<li>\(\int_1^e\frac{\ln x}{x^2}\,dx\)
+<details><summary>Řešení</summary><div><p>Per partes, \(v=\ln x\), \(u=-\frac1x\): \(\left[-\frac{\ln x}x-\frac1x\right]_1^e\).</p><p class="res">\(1-\frac2e\approx0{,}264\)</p></div></details></li>
+<li>Určete objem tělesa, které vznikne rotací grafu \(f(x)=\sin x\), \(x\in\langle0,\pi\rangle\), kolem osy \(x\).
+<details><summary>Řešení</summary><div><p>\(V=\pi\int_0^\pi\sin^2x\,dx=\pi\left[\frac x2-\frac{\sin2x}4\right]_0^\pi\).</p><p class="res">\(\frac{\pi^2}2\approx4{,}93\)</p></div></details></li>
+</ol></div>
+<div class="sheet" data-name="Varianta C"><ol>
+<li>\(\int\frac{1+\cos^2x}{1+\cos2x}\,dx\)
+<details><summary>Řešení</summary><div><p>\(1+\cos2x=2\cos^2x\), tedy \(\frac1{2\cos^2x}+\frac12\).</p><p class="res">\(\frac12\operatorname{tg}x+\frac x2+c\)</p></div></details></li>
+<li>\(\int\frac{dx}{\sqrt x(1+x)}\)
+<details><summary>Řešení</summary><div><p>\(x=t^2\), \(dx=2t\,dt\): \(\int\frac{2\,dt}{1+t^2}\).</p><p class="res">\(2\operatorname{arctg}\sqrt x+c\)</p></div></details></li>
+<li>\(\int x^2e^{-x}dx\)
+<details><summary>Řešení</summary><div><p>Dvakrát per partes: \(-x^2e^{-x}+2\int x\,e^{-x}dx\), \(\int x\,e^{-x}dx=-(x+1)e^{-x}\).</p><p class="res">\(-(x^2+2x+2)e^{-x}+c\)</p></div></details></li>
+<li>\(\int\frac{x+4}{x^2+4}\,dx\)
+<details><summary>Řešení</summary><div><p>\(\frac12\int\frac{2x}{x^2+4}dx+\int\frac4{x^2+4}dx\).</p><p class="res">\(\frac12\ln(x^2+4)+2\operatorname{arctg}\frac x2+c\)</p></div></details></li>
+<li>\(\int_{-2}^2\left(x^3\cos x+\sqrt{4-x^2}\right)dx\)
+<details><summary>Řešení</summary><div><p>První člen je lichý, jeho integrál je 0. Druhý je půlkruh s poloměrem 2.</p><p class="res">\(2\pi\)</p></div></details></li>
+<li>Určete délku grafu funkce \(f(x)=\frac{x^2}8-\ln x\) na intervalu \(\langle1,e\rangle\).
+<details><summary>Řešení</summary><div><p>\(f'=\frac x4-\frac1x\), \(1+(f')^2=\left(\frac x4+\frac1x\right)^2\): \(\int_1^e\left(\frac x4+\frac1x\right)dx=\left[\frac{x^2}8+\ln x\right]_1^e\).</p><p class="res">\(\frac{e^2+7}8\approx1{,}80\)</p></div></details></li>
+</ol></div>
+</div>
+
+<h3>Plocha z varianty A</h3>
+<figure class="plot" data-x="-1.5..4" data-y="-2..5" data-f="x^2-2x | blue | \(y=x^2-2x\); x | red | \(y=x\)" data-area="x | x^2-2x | 0..3 | blue" data-p="0,0; 3,3"><figcaption>Část plochy leží pod osou \(x\). Na výpočet to nemá vliv, rozhoduje jen rozdíl horní a dolní křivky.</figcaption></figure>

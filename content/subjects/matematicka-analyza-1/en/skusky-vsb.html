@@ -1,0 +1,128 @@
+<p class="lead">Problems from older exams of the Department of Mathematics at VSB-TUO, from the course Mathematical Analysis for IT (around 2010), solved anew. It is not the FMT exam, but the same department teaches it and the material is the same. Below are four complete variants and a set of other problems by type.</p>
+<div class="idea"><p><b>What keeps coming back:</b> a limit, monotonicity or extrema, a 2nd order Taylor polynomial, an indefinite integral (often partial fractions), a definite integral (almost always by parts), completing a definition and choosing two true statements out of five.</p></div>
+
+<div class="variants">
+<div class="sheet" data-name="Variant 1"><ol>
+<li>Find the intervals of monotonicity of \(f(x)=12+30x^2-12x^5\).
+<details><summary>Solution</summary><div><p>\(f'=60x(1-x^3)\), zeros \(0\) and \(1\).</p><p class="res">Increases on \(\langle0,1\rangle\), decreases on \((-\infty,0\rangle\) and \(\langle1,\infty)\)</p></div></details></li>
+<li>\(\lim\limits_{x\to\pi}\frac{1+\cos x}{(\pi-x)^2}\)
+<details><summary>Solution</summary><div><p>L'Hospital twice: \(\frac{\sin x}{2(\pi-x)}\), then \(\frac{\cos x}{-2}\).</p><p class="res">\(\frac12\)</p></div></details></li>
+<li>2nd order Taylor polynomial of \(\operatorname{tg}x\) at \(\frac\pi4\).
+<details><summary>Solution</summary><div><p>\(f=1\), \(f'=\frac1{\cos^2x}=2\), \(f''=\frac{2\sin x}{\cos^3x}=4\).</p><p class="res">\(1+2\left(x-\frac\pi4\right)+2\left(x-\frac\pi4\right)^2\)</p></div></details></li>
+<li>\(\int\frac2{(x+1)(x-2)}\,dx\)
+<details><summary>Solution</summary><div><p class="res">\(\frac23\ln\left|\frac{x-2}{x+1}\right|+c\)</p></div></details></li>
+<li>\(\int_0^{2\pi}(2+3x)\sin x\,dx\)
+<details><summary>Solution</summary><div><p>\(\left[-(2+3x)\cos x+3\sin x\right]_0^{2\pi}\)</p><p class="res">\(-6\pi\)</p></div></details></li>
+<li>Complete the definition: A function \(f\) is increasing on \(M\) if…
+<details><summary>Solution</summary><div><p class="res">\(\forall x_1,x_2\in M:\;x_1&lt;x_2\Rightarrow f(x_1)&lt;f(x_2)\)</p></div></details></li>
+<li>Which two statements are true? a) If \(f\) is non-decreasing on \((-1,1)\) and \(f'(0)\) exists, then \(f'(0)\ge0\). b) If \(f\) is decreasing and \(f'(0)\) exists, then \(f'(0)&lt;0\). c) A function continuous on \((0,1)\) has a global maximum there. d) If \(a_n\neq0\) and \(a_n\to0\), then \(\frac1{|a_n|}\to+\infty\). e) A differentiable function is injective.
+<details><summary>Solution</summary><div><p>Counterexamples: b) \(-x^3\), c) \(f(x)=x\), e) \(x^2\).</p><p class="res">a, d</p></div></details></li>
+</ol></div>
+<div class="sheet" data-name="Variant 2"><ol>
+<li>\(\lim\limits_{x\to-\infty}\frac{x^3-2x^2+3x+2}{-2x^2+3x-\sin x}\)
+<details><summary>Solution</summary><div><p>Divide by \(x^2\): the numerator tends to \(-\infty\), the denominator to \(-2\).</p><p class="res">\(+\infty\)</p></div></details></li>
+<li>Find the intervals of monotonicity of \(f(x)=x^3-6e^{\ln x}+\frac32x^2\).
+<details><summary>Solution</summary><div><p>\(Df=(0,\infty)\) because of the logarithm, and there \(e^{\ln x}=x\). \(f'=3x^2+3x-6=3(x-1)(x+2)\).</p><p class="res">Decreases on \((0,1\rangle\), increases on \(\langle1,\infty)\)</p></div></details></li>
+<li>2nd order Taylor polynomial of \(\sin^2(2x+\pi)\) at \(\pi\).
+<details><summary>Solution</summary><div><p>\(\sin^2(2x+\pi)=\sin^22x\), \(f'=2\sin4x\), \(f''=8\cos4x\). Values \(0,0,8\).</p><p class="res">\(4(x-\pi)^2\)</p></div></details></li>
+<li>\(\int\frac{2-x}{x(x-2)}\,dx\)
+<details><summary>Solution</summary><div><p>Cancel to \(-\frac1x\).</p><p class="res">\(-\ln|x|+c\)</p></div></details></li>
+<li>\(\int_0^1x^2e^x\,dx\)
+<details><summary>Solution</summary><div><p>\(\left[(x^2-2x+2)e^x\right]_0^1\)</p><p class="res">\(e-2\)</p></div></details></li>
+<li>Complete the definition: A function \(f\) is bounded on \(M\) if…
+<details><summary>Solution</summary><div><p class="res">\(\exists k\in\mathbb R\;\forall x\in M:\;|f(x)|\le k\)</p></div></details></li>
+<li>Decide: a) A function continuous on \(\langle a,b\rangle\) is bounded there. b) If \(f\) is non-increasing and \(f'(0)\) exists, then \(f'(0)\le0\).
+<details><summary>Solution</summary><div><p>a) Weierstrass. b) All quotients \(\frac{f(h)-f(0)}h\) are \(\le0\), so their limit is too.</p><p class="res">Both are true</p></div></details></li>
+</ol></div>
+<div class="sheet" data-name="Variant 3"><ol>
+<li>2nd order Taylor polynomial of \(\operatorname{cotg}x\) at \(-\frac\pi4\).
+<details><summary>Solution</summary><div><p>\(f'=-\frac1{\sin^2x}=-2\), \(f''=\frac{2\cos x}{\sin^3x}=-4\), because \(\sin\left(-\frac\pi4\right)&lt;0\).</p><p class="res">\(-1-2\left(x+\frac\pi4\right)-2\left(x+\frac\pi4\right)^2\)</p></div></details></li>
+<li>\(\int\frac3{x^2-4}\,dx\)
+<details><summary>Solution</summary><div><p class="res">\(\frac34\ln\left|\frac{x-2}{x+2}\right|+c\)</p></div></details></li>
+<li>Find the intervals of monotonicity of \(f(x)=17-5x^3+3x^5\).
+<details><summary>Solution</summary><div><p>\(f'=15x^2(x^2-1)\), the sign does not change at zero.</p><p class="res">Increases on \((-\infty,-1\rangle\) and \(\langle1,\infty)\), decreases on \(\langle-1,1\rangle\)</p></div></details></li>
+<li>\(\lim\limits_{x\to0^+}x\ln x\)
+<details><summary>Solution</summary><div><p>\(\frac{\ln x}{1/x}\), l'Hospital gives \(-x\).</p><p class="res">\(0\)</p></div></details></li>
+<li>\(\int_0^{2\pi}x^2\cos x\,dx\)
+<details><summary>Solution</summary><div><p>\(\left[x^2\sin x+2x\cos x-2\sin x\right]_0^{2\pi}\)</p><p class="res">\(4\pi\)</p></div></details></li>
+<li>Complete the definition: A sequence \((a_n)\) is injective if…
+<details><summary>Solution</summary><div><p class="res">\(\forall m,n\in\mathbb N:\;m\neq n\Rightarrow a_m\neq a_n\)</p></div></details></li>
+<li>Decide: a) If \(f'(1)=0\) and \(f''(1)=2\), then \(f\) has a strict local minimum at 1. b) If \(|f(0)|+|f(1)|=0\), then \(f\) is not increasing on \(\langle0,1\rangle\).
+<details><summary>Solution</summary><div><p>b) The sum of absolute values is zero only for \(f(0)=f(1)=0\), an increasing function would have \(f(0)&lt;f(1)\).</p><p class="res">Both are true</p></div></details></li>
+</ol></div>
+<div class="sheet" data-name="Variant 4"><ol>
+<li>\(\lim\limits_{x\to1}\frac{\operatorname{tg}\frac\pi x}{x-1}\)
+<details><summary>Solution</summary><div><p>Type \(\frac00\), l'Hospital: \(\frac1{\cos^2\frac\pi x}\cdot\left(-\frac\pi{x^2}\right)\).</p><p class="res">\(-\pi\)</p></div></details></li>
+<li>Find the local extrema of \(f(x)=1292+15x^2-10x^3+60x\).
+<details><summary>Solution</summary><div><p>\(f'=-30(x^2-x-2)=-30(x-2)(x+1)\).</p><p class="res">Strict local minimum at \(-1\), strict local maximum at \(2\)</p></div></details></li>
+<li>2nd order Taylor polynomial of \(\cos^22x\) at \(\frac{2\pi}3\).
+<details><summary>Solution</summary><div><p>\(f'=-2\sin4x=-\sqrt3\), \(f''=-8\cos4x=4\).</p><p class="res">\(\frac14-\sqrt3\left(x-\frac{2\pi}3\right)+2\left(x-\frac{2\pi}3\right)^2\)</p></div></details></li>
+<li>\(\int_0^1\frac{dx}{(x+1)(2-x)}\)
+<details><summary>Solution</summary><div><p>\(\frac13\left[\ln(x+1)-\ln(2-x)\right]_0^1\)</p><p class="res">\(\frac23\ln2\)</p></div></details></li>
+<li>\(\int(3x-1-2x^2)e^x\,dx\)
+<details><summary>Solution</summary><div><p>By parts twice.</p><p class="res">\(e^x(-2x^2+7x-8)+c\)</p></div></details></li>
+<li>Complete the definition: A function \(f\) has a local minimum at \(x_0\) if…
+<details><summary>Solution</summary><div><p class="res">\(\exists U(x_0)\subset Df\;\forall x\in U(x_0):\;f(x)\ge f(x_0)\)</p></div></details></li>
+<li>Decide: a) Every increasing sequence has a limit. b) If \(|f(0)|+|f(1)|=0\), then \(f\) is not decreasing on \(\langle0,1\rangle\).
+<details><summary>Solution</summary><div><p>a) The limit is the supremum of the terms, it can also be \(+\infty\).</p><p class="res">Both are true</p></div></details></li>
+</ol></div>
+</div>
+
+<h3>More problems by type</h3>
+<p>Cover the result and test yourself. The symbol \(h\) means \(x-x_0\).</p>
+<details><summary>Limits</summary><div class="scroll"><table><thead><tr><th>Problem</th><th>Result</th></tr></thead><tbody>
+<tr><td>\(\lim\limits_{x\to-3}\frac{x+3}{\operatorname{tg}(\pi+\pi x)}\)</td><td>\(\frac1\pi\)</td></tr>
+<tr><td>\(\lim\limits_{x\to\pi}\frac{(\pi-x)\cos(\pi-x)}{\sin^2x}\)</td><td>does not exist (from the left \(+\infty\), from the right \(-\infty\))</td></tr>
+<tr><td>\(\lim\limits_{x\to-\infty}\frac{\sqrt{1-x^3}+2x}{\sqrt{x^2-1}}\)</td><td>\(+\infty\)</td></tr>
+<tr><td>\(\lim\limits_{x\to0}\frac{\cos\left(\frac\pi2-x\right)}{\sin3x}\)</td><td>\(\frac13\)</td></tr>
+<tr><td>\(\lim\limits_{x\to0}\frac{x-\sin x}{\sin^2x}\)</td><td>\(0\)</td></tr>
+<tr><td>\(\lim\limits_{x\to\pi}\frac{\operatorname{tg}3x}{\sin5x\cos3x}\)</td><td>\(\frac35\)</td></tr>
+<tr><td>\(\lim\limits_{x\to2}\frac{12-6x}{\sin(8-4x)}\)</td><td>\(\frac32\)</td></tr>
+<tr><td>\(\lim\limits_{x\to\pi}\frac{\operatorname{tg}5x}{x\sin6x}\)</td><td>\(\frac5{6\pi}\)</td></tr>
+</tbody></table></div></details>
+<details><summary>Monotonicity and extrema</summary><div class="scroll"><table><thead><tr><th>Function</th><th>Result</th></tr></thead><tbody>
+<tr><td>\((x^2+1)e^{3x}\)</td><td>increasing on \(\mathbb R\), no extrema</td></tr>
+<tr><td>\(\sin^2x-2011\)</td><td>minima \(k\pi\), maxima \(\frac\pi2+k\pi\)</td></tr>
+<tr><td>\(x^3\ln x\)</td><td>minimum at \(e^{-1/3}\)</td></tr>
+<tr><td>\((x^2-x)e^{2x}\)</td><td>decreases on \(\left\langle-\frac1{\sqrt2},\frac1{\sqrt2}\right\rangle\), increases elsewhere</td></tr>
+<tr><td>\(x^2\ln^2x\)</td><td>increases on \((0,\frac1e\rangle\) and \(\langle1,\infty)\), decreases on \(\langle\frac1e,1\rangle\)</td></tr>
+<tr><td>\(x^3+3x^2-45x+\sqrt3\)</td><td>maximum at \(-5\), minimum at \(3\)</td></tr>
+<tr><td>\(2x^3+27x^2+108x\)</td><td>maximum at \(-6\), minimum at \(-3\)</td></tr>
+</tbody></table></div></details>
+<details><summary>2nd order Taylor polynomial</summary><div class="scroll"><table><thead><tr><th>Function</th><th>\(x_0\)</th><th>\(T_2\)</th></tr></thead><tbody>
+<tr><td>\(\cos2x+\sin^2x\)</td><td>\(\frac\pi3\)</td><td>\(\frac14-\frac{\sqrt3}2h+\frac12h^2\)</td></tr>
+<tr><td>\(\operatorname{tg}2x\)</td><td>\(\frac\pi6\)</td><td>\(\sqrt3+8h+16\sqrt3h^2\)</td></tr>
+<tr><td>\(\sin^23x\)</td><td>\(\frac\pi3\)</td><td>\(9h^2\)</td></tr>
+<tr><td>\(\cos^25x\)</td><td>\(-\frac\pi3\)</td><td>\(\frac14-\frac{5\sqrt3}2h+\frac{25}2h^2\)</td></tr>
+<tr><td>\(\sin(x^2-3x+\pi)\)</td><td>\(0\)</td><td>\(3h-h^2\)</td></tr>
+<tr><td>\(\cos^32x\)</td><td>\(0\)</td><td>\(1-6h^2\)</td></tr>
+<tr><td>\(\sin^2x\)</td><td>\(\frac\pi3\)</td><td>\(\frac34+\frac{\sqrt3}2h-\frac12h^2\)</td></tr>
+</tbody></table></div></details>
+<details><summary>Indefinite integrals</summary><div class="scroll"><table><thead><tr><th>Problem</th><th>Result</th></tr></thead><tbody>
+<tr><td>\(\int\frac{4x}{(x+1)(2-x)}\,dx\)</td><td>\(-\frac43\ln|x+1|-\frac83\ln|x-2|+c\)</td></tr>
+<tr><td>\(\int\frac x{(x-1)(2-x)}\,dx\)</td><td>\(\ln|x-1|-2\ln|x-2|+c\)</td></tr>
+<tr><td>\(\int\frac x{(x-1)^2}\,dx\)</td><td>\(\ln|x-1|-\frac1{x-1}+c\)</td></tr>
+<tr><td>\(\int\frac{2x-1}{x(x-4)}\,dx\)</td><td>\(\frac14\ln|x|+\frac74\ln|x-4|+c\)</td></tr>
+<tr><td>\(\int(2x+3)e^x\,dx\)</td><td>\((2x+1)e^x+c\)</td></tr>
+<tr><td>\(\int\cos^2x\sin x\,dx\)</td><td>\(-\frac13\cos^3x+c\)</td></tr>
+</tbody></table></div></details>
+<details><summary>Definite integrals</summary><div class="scroll"><table><thead><tr><th>Problem</th><th>Result</th></tr></thead><tbody>
+<tr><td>\(\int_0^12x^2e^x\,dx\)</td><td>\(2e-4\)</td></tr>
+<tr><td>\(\int_1^ex\ln x\,dx\)</td><td>\(\frac{e^2+1}4\)</td></tr>
+<tr><td>\(\int_0^1x\,e^{2x}dx\)</td><td>\(\frac{e^2+1}4\)</td></tr>
+<tr><td>\(\int_0^\pi x^2\sin x\,dx\)</td><td>\(\pi^2-4\)</td></tr>
+<tr><td>\(\int_0^{3\pi}\sin x\cos^2x\,dx\)</td><td>\(\frac23\)</td></tr>
+<tr><td>\(\int_0^\pi(2x+1)\cos x\,dx\)</td><td>\(-4\)</td></tr>
+<tr><td>\(\int_0^{\pi/2}2x\cos2x\,dx\)</td><td>\(-1\)</td></tr>
+<tr><td>\(\int_0^1(2-8x)e^x\,dx\)</td><td>\(2e-10\)</td></tr>
+<tr><td>\(\int_0^\pi(3-2x)\sin x\,dx\)</td><td>\(6-2\pi\)</td></tr>
+</tbody></table></div></details>
+<details><summary>True statements that were repeated</summary><div><ul>
+<li>An increasing function is injective and has an inverse.</li>
+<li>An increasing bounded sequence is convergent.</li>
+<li>If \(f\) has a finite derivative at a point, it is continuous there.</li>
+<li>If \(f'(1)=0\) and \(f''(1)&lt;0\), then \(f\) has a strict local maximum at 1.</li>
+<li>If the graph of \(f\) has a vertical asymptote, \(f\) is not bounded.</li>
+<li>If \(f(0)=2\), then \(f\) is not odd.</li>
+<li>\(\arcsin\) is an odd function, \(\operatorname{arccotg}\) is decreasing, and therefore also non-increasing.</li>
+</ul></div></details>

@@ -1,0 +1,70 @@
+<div class="chips"><span>Used in: behaviour of functions, physics, Newton's method</span><span>You need: limits and continuity</span></div>
+
+<h3>Overview</h3>
+<p>The derivative \(f'(x_0)\) is the instantaneous rate of change of a function, geometrically the <b>slope of the tangent</b> to the graph. We get it by taking the slope of the secant through two points to the limit as the points come together.</p>
+
+<h3>Intuition</h3>
+<div class="idea">
+<p><b>For programmers:</b> numerically it is <code>(f(x + h) - f(x)) / h</code> for a small <code>h</code>. The derivative is the limit of the same thing for \(h\to0\). On a computer you cannot shrink \(h\) forever, rounding errors start to dominate.</p>
+<p><b>In physics:</b> the derivative of position with respect to time is velocity, the derivative of velocity is acceleration. In materials it is for example the slope of the stress-strain curve, that is the elastic modulus.</p>
+<p class="warn"><b>Where the analogy breaks:</b> at a corner there is no tangent. \(|x|\) is continuous at zero but has no derivative: the slope is \(-1\) from the left and \(1\) from the right.</p>
+</div>
+
+<h3>Theory</h3>
+<div class="df"><b>Derivative at a point.</b> \[f'(x_0)=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}h\] If it is finite, the function is <b>differentiable</b> at \(x_0\).</div>
+<figure class="plot" data-x="-1..4" data-y="-2..8" data-f="x^2/2+1 | blue" data-mode="secant" data-at="1"><figcaption>Shrink \(h\). The red secant approaches the dashed tangent and its slope approaches the derivative \(f'(1)=1\).</figcaption></figure>
+<div class="df"><b>The tangent</b> at \([x_0,f(x_0)]\): \(y=f(x_0)+f'(x_0)(x-x_0)\). <b>The normal</b> is perpendicular to it, for \(f'(x_0)\neq0\) its slope is \(-\frac1{f'(x_0)}\).</div>
+<div class="df"><b>Differential.</b> \(df_{x_0}(h)=f'(x_0)\,h\). For small \(h\) we have \(f(x_0+h)\approx f(x_0)+f'(x_0)h\): we replace the graph by the tangent.</div>
+<div class="scroll"><table>
+<thead><tr><th>\(f\)</th><th>\(f'\)</th><th>\(f\)</th><th>\(f'\)</th></tr></thead>
+<tbody>
+<tr><td>\(x^r\)</td><td>\(r\,x^{r-1}\)</td><td>\(\operatorname{tg}x\)</td><td>\(\frac1{\cos^2x}\)</td></tr>
+<tr><td>\(e^x\)</td><td>\(e^x\)</td><td>\(\operatorname{cotg}x\)</td><td>\(-\frac1{\sin^2x}\)</td></tr>
+<tr><td>\(a^x\)</td><td>\(a^x\ln a\)</td><td>\(\arcsin x\)</td><td>\(\frac1{\sqrt{1-x^2}}\)</td></tr>
+<tr><td>\(\ln|x|\)</td><td>\(\frac1x\)</td><td>\(\arccos x\)</td><td>\(-\frac1{\sqrt{1-x^2}}\)</td></tr>
+<tr><td>\(\sin x\)</td><td>\(\cos x\)</td><td>\(\operatorname{arctg}x\)</td><td>\(\frac1{1+x^2}\)</td></tr>
+<tr><td>\(\cos x\)</td><td>\(-\sin x\)</td><td>\(\operatorname{arccotg}x\)</td><td>\(-\frac1{1+x^2}\)</td></tr>
+</tbody></table></div>
+<div class="thm"><h4>Theorems to remember</h4><ul>
+<li>\((cf)'=cf'\), \((f\pm g)'=f'\pm g'\)</li>
+<li>Product: \((fg)'=f'g+fg'\). Quotient: \(\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}\)</li>
+<li>Composite function: \(\big(f(g(x))\big)'=f'(g(x))\cdot g'(x)\). Differentiate from the outside in and do not forget to multiply by the derivative of the inside.</li>
+<li>Finite derivative at a point ⇒ continuity at that point. The converse is false.</li>
+<li>A function in both base and exponent: \(f^g=e^{g\ln f}\), only then differentiate.</li>
+</ul></div>
+
+<h3>Move the tangent</h3>
+<figure class="plot" data-x="-3..3" data-y="-4..4" data-f="x^3-3x | blue | \(x^3-3x\)" data-mode="tangent" data-at="-2"><figcaption>Drag the red point along the graph. Where the function increases, the slope is positive. At the peak and in the valley (\(x=\pm1\)) it is zero.</figcaption></figure>
+
+<h3>Worked example</h3>
+<div class="ex"><h4>Differentiate \(f(x)=\ln^3(\sin2x)\)</h4>
+<ol><li>Layers from the outside: cube, logarithm, sine, \(2x\).</li>
+<li>\(f'(x)=3\ln^2(\sin2x)\cdot\frac1{\sin2x}\cdot\cos2x\cdot2\).</li>
+<li class="res">\(f'(x)=6\operatorname{cotg}(2x)\,\ln^2(\sin2x)\)</li></ol></div>
+<div class="ex"><h4>Differentiate \(f(x)=x^x\), \(x&gt;0\)</h4>
+<ol><li>\(x^x=e^{x\ln x}\). Neither the rule for \(x^r\) nor the one for \(a^x\) can be used.</li>
+<li>\((x\ln x)'=\ln x+1\).</li>
+<li class="res">\(f'(x)=x^x(\ln x+1)\)</li></ol></div>
+<div class="ex"><h4>Use the differential to estimate \(\sqrt{9.1}\)</h4>
+<ol><li>\(f(x)=\sqrt x\), \(x_0=9\), \(h=0.1\), \(f'(9)=\frac1{2\sqrt9}=\frac16\).</li>
+<li class="res">\(\sqrt{9.1}\approx3+\frac{0.1}6\approx3.0167\). The exact value is \(3.01662\dots\)</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">\(\left(e^{-x^2}\right)'\)</p>
+<label><input type="radio" value="a">\(e^{-x^2}\)</label><label><input type="radio" value="b">\(-2x\,e^{-x^2}\)</label><label><input type="radio" value="c">\(-x^2e^{-x^2-1}\)</label></div>
+<div class="q" data-id="q2" data-a="a"><p class="qt">Which statement is true?</p>
+<label><input type="radio" value="a">If \(f\) has a finite derivative at a point, it is continuous there.</label><label><input type="radio" value="b">Every continuous function is differentiable.</label><label><input type="radio" value="c">Every differentiable function is bounded.</label></div>
+<div class="q" data-id="q3" data-a="c"><p class="qt">The tangent to the graph of \(f(x)=x^2\) at \([3,9]\)</p>
+<label><input type="radio" value="a">\(y=2x+3\)</label><label><input type="radio" value="b">\(y=9x-18\)</label><label><input type="radio" value="c">\(y=6x-9\)</label></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">\(\left(\operatorname{arctg}\frac1x\right)'\)</p>
+<label><input type="radio" value="a">\(\frac{x^2}{1+x^2}\)</label><label><input type="radio" value="b">\(-\frac1{1+x^2}\)</label><label><input type="radio" value="c">\(\frac1{1+x^2}\)</label>
+<p class="why">\(\frac1{1+\frac1{x^2}}\cdot\left(-\frac1{x^2}\right)\).</p></div>
+</div>
+
+<h3>Problems</h3>
+<details><summary>Tangent to \(f(x)=\sin^2(2x)\) at \(x_0=\frac\pi8\) (exam type)</summary><div><p>\(f'(x)=2\sin2x\cdot\cos2x\cdot2=2\sin4x\). \(f(\frac\pi8)=\frac12\), \(f'(\frac\pi8)=2\).</p><p class="res">\(y=\frac12+2\left(x-\frac\pi8\right)\)</p></div></details>
+<details><summary>\(f(x)=\sqrt{\frac{1-x}{1+x}}\)</summary><div><p>The inside has the derivative \(\frac{-2}{(1+x)^2}\), the root \(\frac12\sqrt{\frac{1+x}{1-x}}\).</p><p class="res">\(f'(x)=\frac{-1}{(1+x)\sqrt{1-x^2}}\), \(x\in(-1,1)\)</p></div></details>
+<details><summary>\(f(x)=(\sin x)^{\cos x}\), \(x\in(0,\pi)\)</summary><div><p>\(e^{\cos x\ln\sin x}\), the derivative of the exponent is \(-\sin x\ln\sin x+\frac{\cos^2x}{\sin x}\).</p><p class="res">\(f'(x)=(\sin x)^{\cos x}\left(\frac{\cos^2x}{\sin x}-\sin x\ln\sin x\right)\)</p></div></details>
+<details><summary>\(f(x)=|x^3|\), does \(f'(0)\) exist?</summary><div><p>For \(x&gt;0\) we have \(f'=3x^2\), for \(x&lt;0\) we have \(f'=-3x^2\). At zero by definition \(\lim\frac{|h|^3}h=0\).</p><p class="res">\(f'(x)=3x|x|\) for all \(x\), \(f'(0)=0\). So an absolute value does not always make a corner.</p></div></details>
+<details><summary>Estimate \(\operatorname{arctg}1.02\)</summary><div><p>\(x_0=1\), \(f(1)=\frac\pi4\), \(f'(1)=\frac12\), \(h=0.02\).</p><p class="res">\(\frac\pi4+0.01\approx0.7954\)</p></div></details>

@@ -1,0 +1,67 @@
+<div class="chips"><span>Exam: 2nd order Taylor polynomial and a limit of type 0/0</span><span>You need: derivatives without hesitation</span></div>
+
+<h3>Overview</h3>
+<p>Mean value theorems connect the values of a function with its derivative. They give <b>l'Hospital's rule</b> for limits and the <b>Taylor polynomial</b>: a polynomial that shares the value and the derivatives with the function at one point, and therefore replaces it well nearby.</p>
+
+<h3>Intuition</h3>
+<div class="idea">
+<p><b>Lagrange's theorem:</b> if a car covered 100 km in an hour, at some moment it went exactly 100 km/h. This is how average speed cameras work.</p>
+<p><b>For programmers:</b> a processor cannot compute a sine, it can add and multiply. Libraries therefore replace functions by polynomials. The Taylor polynomial is the simplest of them.</p>
+<p class="warn"><b>Where the analogy breaks:</b> a Taylor polynomial is accurate only near \(x_0\). Far from it you can get complete nonsense, for example for \(\ln(1+x)\) and \(x&gt;1\).</p>
+</div>
+
+<h3>Theory</h3>
+<div class="df"><b>Rolle's theorem.</b> \(f\) continuous on \(\langle a,b\rangle\), differentiable on \((a,b)\) and \(f(a)=f(b)\) ⇒ there is \(c\in(a,b)\) with \(f'(c)=0\).</div>
+<div class="df"><b>Lagrange's theorem.</b> \(f\) continuous on \(\langle a,b\rangle\) and differentiable on \((a,b)\) ⇒ there is \(c\in(a,b)\) such that \[f'(c)=\frac{f(b)-f(a)}{b-a}\]</div>
+<figure class="plot" data-x="-0.5..3.5" data-y="-1..7" data-f="x^3/4-x^2/2+x+1 | blue; 7/4*x+1 | gray | dash | 0..3; 7/4*(x-1.869)+2.754 | red" data-p="0,1 | blue; 3,6.25 | blue; 1.869,2.754 | c"><figcaption>At \(c\) the tangent is parallel to the line through the endpoints. Such a point always exists.</figcaption></figure>
+<div class="df"><b>L'Hospital's rule.</b> If \(\lim\frac fg\) is of type \(\frac00\) or \(\frac{\text{anything}}{\infty}\) and \(\lim\frac{f'}{g'}\) exists, then \(\lim\frac fg=\lim\frac{f'}{g'}\). Differentiate the numerator and the denominator <b>separately</b>, not as a quotient.</div>
+<div class="df"><b>The Taylor polynomial</b> of order \(n\) at \(x_0\): \[T_n(x)=f(x_0)+f'(x_0)(x-x_0)+\frac{f''(x_0)}{2!}(x-x_0)^2+\dots+\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n\] For \(x_0=0\) it is called the <b>Maclaurin</b> polynomial.</div>
+<div class="df"><b>Remainder.</b> \(f(x)-T_n(x)=\frac{f^{(n+1)}(c)}{(n+1)!}(x-x_0)^{n+1}\) for some \(c\) between \(x_0\) and \(x\). It is enough to estimate the largest possible value of \(|f^{(n+1)}(c)|\).</div>
+<figure class="plot" data-x="-2*pi..2*pi" data-y="-3..3" data-pi="1" data-f="sin(x) | blue | \(\sin x\)" data-mode="taylor" data-at="0" data-coef="0,1,0,-1/6,0,1/120,0,-1/5040,0,1/362880,0,-1/39916800"><figcaption>Raise the order. The red polynomial follows the sine over a longer and longer stretch.</figcaption></figure>
+<div class="thm"><h4>Theorems to remember</h4><ul>
+<li>\(e^x=1+x+\frac{x^2}2+\frac{x^3}6+\dots\)</li>
+<li>\(\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\dots\), \(\cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\dots\)</li>
+<li>\(\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\dots\) for \(x\in(-1,1\rangle\)</li>
+<li>\((1+x)^r=1+rx+\frac{r(r-1)}2x^2+\dots\) for \(|x|&lt;1\)</li>
+<li>Turn the other indeterminate types into a quotient: \(0\cdot\infty\) as \(\frac f{1/g}\), \(\infty-\infty\) over a common denominator, \(0^0,\infty^0,1^\infty\) using \(f^g=e^{g\ln f}\).</li>
+</ul></div>
+
+<h3>Worked example</h3>
+<div class="ex"><h4>2nd order Taylor polynomial of \(f(x)=\operatorname{tg}x\) at \(x_0=\frac\pi4\) (exam)</h4>
+<ol><li>\(f(\frac\pi4)=1\).</li>
+<li>\(f'(x)=\frac1{\cos^2x}\), \(f'(\frac\pi4)=2\).</li>
+<li>\(f''(x)=\frac{2\sin x}{\cos^3x}\), \(f''(\frac\pi4)=4\).</li>
+<li class="res">\(T_2(x)=1+2\left(x-\frac\pi4\right)+2\left(x-\frac\pi4\right)^2\)</li></ol></div>
+<figure class="plot" data-x="-1.4..2.2" data-y="-3..7" data-f="tg(x) | blue | \(\operatorname{tg}x\); 1+2*(x-pi/4)+2*(x-pi/4)^2 | red | \(T_2\)" data-p="pi/4,1"><figcaption>Near \(\frac\pi4\) the curves cannot be told apart, farther away they separate.</figcaption></figure>
+<div class="ex"><h4>\(\lim\limits_{x\to\pi}\frac{1+\cos x}{(\pi-x)^2}\) (exam)</h4>
+<ol><li>Type \(\frac00\). Differentiate the numerator and the denominator: \(\frac{-\sin x}{-2(\pi-x)}=\frac{\sin x}{2(\pi-x)}\).</li>
+<li>Still \(\frac00\), once more: \(\frac{\cos x}{-2}\).</li>
+<li class="res">\(\frac{-1}{-2}=\frac12\)</li></ol></div>
+<div class="ex"><h4>\(\lim\limits_{x\to0^+}x\ln x\) (exam)</h4>
+<ol><li>Type \(0\cdot(-\infty)\). Rewrite as \(\frac{\ln x}{1/x}\).</li>
+<li>L'Hospital: \(\frac{1/x}{-1/x^2}=-x\).</li>
+<li class="res">\(0\)</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">The 2nd order Maclaurin polynomial of \(\cos2x\)</p>
+<label><input type="radio" value="a">\(1-x^2\)</label><label><input type="radio" value="b">\(1-2x^2\)</label><label><input type="radio" value="c">\(1-4x^2\)</label>
+<p class="why">In \(1-\frac{t^2}2\) substitute \(t=2x\).</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">The 5th order Taylor polynomial of \(8x^5-2x^4-3x^3+12\) at 0 is</p>
+<label><input type="radio" value="a">\(12\)</label><label><input type="radio" value="b">\(960x^5-48x^4-18x^3+12\)</label><label><input type="radio" value="c">the same function</label>
+<p class="why">A polynomial of degree 5 is its own 5th order Taylor polynomial. In the exam it is enough to write the result.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">For which limit <b>must</b> l'Hospital's rule not be used?</p>
+<label><input type="radio" value="a">\(\lim\limits_{x\to0}\frac{\cos x}{x^2}\)</label><label><input type="radio" value="b">\(\lim\limits_{x\to0}\frac{x-\sin x}{x^3}\)</label><label><input type="radio" value="c">\(\lim\limits_{x\to\infty}\frac{\ln x}x\)</label>
+<p class="why">The numerator tends to 1, the denominator to 0. The result is \(+\infty\) directly.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">\(\lim\limits_{x\to0}\frac{x-\sin x}{x^3}\)</p>
+<label><input type="radio" value="a">\(0\)</label><label><input type="radio" value="b">\(\frac16\)</label><label><input type="radio" value="c">\(\frac13\)</label>
+<p class="why">Fastest with the expansion: \(x-\sin x=\frac{x^3}6-\dots\)</p></div>
+</div>
+
+<h3>Problems</h3>
+<details><summary>\(T_2\) of \(\cos^2(2x)\) at \(\frac{2\pi}3\) (exam)</summary><div><p>\(f'=-2\sin4x\), \(f''=-8\cos4x\). At the point: \(f=\frac14\), \(\sin\frac{8\pi}3=\frac{\sqrt3}2\), \(\cos\frac{8\pi}3=-\frac12\).</p><p class="res">\(T_2(x)=\frac14-\sqrt3\left(x-\frac{2\pi}3\right)+2\left(x-\frac{2\pi}3\right)^2\)</p></div></details>
+<details><summary>\(T_3\) of \(\ln(\sin x)\) at \(\frac\pi2\) (practical)</summary><div><p>\(f'=\operatorname{cotg}x\), \(f''=-\frac1{\sin^2x}\), \(f'''=\frac{2\cos x}{\sin^3x}\). Values: \(0,0,-1,0\).</p><p class="res">\(T_3(x)=-\frac12\left(x-\frac\pi2\right)^2\)</p></div></details>
+<details><summary>\(\lim\limits_{x\to1}\left(\frac x{x-1}-\frac1{\ln x}\right)\)</summary><div><p>\(\frac{x\ln x-x+1}{(x-1)\ln x}\), type \(\frac00\). L'Hospital: \(\frac{\ln x}{\ln x+1-\frac1x}\), once more \(\frac{1/x}{1/x+1/x^2}\).</p><p class="res">\(\frac12\)</p></div></details>
+<details><summary>\(\lim\limits_{x\to0}(\cos3x)^{1/x^2}\)</summary><div><p>\(e^{\frac{\ln\cos3x}{x^2}}\). The exponent by l'Hospital: \(\frac{-3\operatorname{tg}3x}{2x}\to-\frac92\).</p><p class="res">\(e^{-9/2}\)</p></div></details>
+<details><summary>\(\lim\limits_{x\to-3}\frac{(x+3)^2}{\sin^2(\pi x)}\) (exam)</summary><div><p>Substitution \(t=x+3\): \(\sin(\pi x)=\sin(\pi t-3\pi)=-\sin\pi t\). The limit is \(\left(\frac t{\sin\pi t}\right)^2\).</p><p class="res">\(\frac1{\pi^2}\)</p></div></details>
+<details><summary>How many terms give \(e\) with an error below \(10^{-4}\)?</summary><div><p>\(e^1\) using \(T_n\) at zero: remainder \(\frac{e^c}{(n+1)!}&lt;\frac3{(n+1)!}\). For \(n=7\) it is \(\frac3{40320}\approx7.4\cdot10^{-5}\).</p><p class="res">\(n=7\) is enough: \(e\approx2.71825\)</p></div></details>

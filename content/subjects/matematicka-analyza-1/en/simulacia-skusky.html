@@ -1,0 +1,25 @@
+<p class="lead">The MA1 exam is written, has 70 points and you need at least 21. The layout here follows older exams of the Department of Mathematics (7 problems for 10 points each, 100 minutes), your exam may look different. Start the timer, work on paper, then open the solutions and mark yourself.</p>
+
+<ol class="exam" data-minutes="100" data-pass="21">
+<li data-points="10">Compute \(\lim\limits_{x\to0}\frac{e^{2x}-1-2x}{x\sin x}\).
+<details><summary>Solution</summary><div><p>Type \(\frac00\). \(\frac{e^{2x}-1-2x}{x^2}\cdot\frac x{\sin x}\). The first factor by l'Hospital: \(\frac{2e^{2x}-2}{2x}\to2\), the second tends to 1.</p><p class="res">\(2\)</p></div></details></li>
+<li data-points="10">Find the intervals of monotonicity and local extrema of \(f(x)=(x^2-3)e^x\).
+<details><summary>Solution</summary><div><p>\(f'(x)=(x^2+2x-3)e^x=(x+3)(x-1)e^x\).</p><p class="res">Increases on \((-\infty,-3\rangle\) and \(\langle1,\infty)\), decreases on \(\langle-3,1\rangle\). Maximum \(f(-3)=6e^{-3}\), minimum \(f(1)=-2e\).</p></div></details></li>
+<li data-points="10">Write the 2nd order Taylor polynomial of \(f(x)=\ln(\cos x)\) at \(x_0=\frac\pi3\).
+<details><summary>Solution</summary><div><p>\(f'=-\operatorname{tg}x\), \(f''=-\frac1{\cos^2x}\). At the point: \(-\ln2\), \(-\sqrt3\), \(-4\).</p><p class="res">\(T_2(x)=-\ln2-\sqrt3\left(x-\frac\pi3\right)-2\left(x-\frac\pi3\right)^2\)</p></div></details></li>
+<li data-points="10">Compute \(\int\frac{x+5}{(x-1)(x+2)}\,dx\).
+<details><summary>Solution</summary><div><p>\(A=\frac63=2\), \(B=\frac3{-3}=-1\).</p><p class="res">\(2\ln|x-1|-\ln|x+2|+c\)</p></div></details></li>
+<li data-points="10">Compute \(\int_0^{\pi/2}x\sin2x\,dx\).
+<details><summary>Solution</summary><div><p>\(v=x\), \(u=-\frac12\cos2x\): \(\left[-\frac x2\cos2x+\frac14\sin2x\right]_0^{\pi/2}\).</p><p class="res">\(\frac\pi4\)</p></div></details></li>
+<li data-points="10">Complete the definition: A function \(f\) is decreasing on a set \(M\subset Df\) if…
+<details><summary>Solution</summary><div><p class="res">\(\forall x_1,x_2\in M:\;x_1&lt;x_2\Rightarrow f(x_1)&gt;f(x_2)\)</p><p>A common mistake: the quantifier “for all” is missing, or \(\ge\) is written, which is a non-increasing function.</p></div></details></li>
+<li data-points="10">Mark exactly two true statements:
+<div class="theory" data-correct="a,d">
+<label><input type="checkbox" value="a">a) If \(f\) is continuous on \(\langle0,1\rangle\), it has a global maximum on \(\langle0,1\rangle\).</label>
+<label><input type="checkbox" value="b">b) If \(f'(0)=0\), then \(f\) has a local extremum at 0.</label>
+<label><input type="checkbox" value="c">c) Every bounded sequence is convergent.</label>
+<label><input type="checkbox" value="d">d) If \(f:\mathbb R\to\mathbb R\) is even, it is not injective.</label>
+<label><input type="checkbox" value="e">e) If \(f''(0)=0\), then \(f\) has an inflection point at 0.</label>
+</div>
+<details><summary>Explanation</summary><div><p>True: <b>a, d</b>. (a) is Weierstrass's theorem, (d) because \(f(1)=f(-1)\). Counterexamples: (b) \(x^3\), (c) \((-1)^n\), (e) \(x^4\).</p></div></details></li>
+</ol>

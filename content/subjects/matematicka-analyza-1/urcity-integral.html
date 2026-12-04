@@ -1,0 +1,58 @@
+<div class="chips"><span>Použiješ v: obsahoch, objemoch, fyzike, pravdepodobnosti</span><span>Predpoklad: suprémum a infimum, primitívna funkcia</span></div>
+
+<h3>Prehľad</h3>
+<p>Určitý integrál \(\int_a^bf(x)\,dx\) je <b>číslo</b>: obsah medzi grafom a osou \(x\), pričom časti pod osou sa počítajú záporne. Definuje sa cez obdĺžniky a počíta sa cez primitívnu funkciu. Most medzi tými dvoma svetmi je <b>Newtonova-Leibnizova veta</b>.</p>
+
+<h3>Intuícia</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> <code>for</code> cyklus, ktorý sčíta <code>f(x) * dx</code> cez drobné kúsky. Integrál je to, k čomu sa súčet blíži, keď kúskov pribúda.</p>
+<p><b>Hore a dole:</b> obdĺžniky vpísané pod graf dajú menej, opísané nad ním viac. Keď sa oba odhady stretnú na jednom čísle, je to integrál.</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> integrál nie je obsah v bežnom zmysle. \(\int_0^{2\pi}\sin x\,dx=0\), lebo kladná a záporná časť sa zrušia.</p>
+</div>
+
+<h3>Teória</h3>
+<div class="df"><b>Dolný a horný súčet.</b> Interval \(\langle a,b\rangle\) rozdelíme bodmi \(a=x_0&lt;x_1&lt;\dots&lt;x_n=b\). \[s=\sum_{i=1}^n\inf_{\langle x_{i-1},x_i\rangle}f\cdot(x_i-x_{i-1}),\qquad S=\sum_{i=1}^n\sup_{\langle x_{i-1},x_i\rangle}f\cdot(x_i-x_{i-1})\]</div>
+<figure class="plot" data-x="0..3.2" data-y="0..5.5" data-f="x^2/2+0.5 | blue" data-mode="riemann" data-at="0,3"><figcaption>Pridávaj dieliky. Modré obdĺžniky sú dolný súčet, červené horný. Oba sa stiahnu k hodnote integrálu \(\int_0^3\left(\frac{x^2}2+\frac12\right)dx=6\).</figcaption></figure>
+<div class="df"><b>Riemannov integrál.</b> Ak sa suprémum všetkých dolných súčtov rovná infimu všetkých horných, je ich spoločná hodnota \(\int_a^bf(x)\,dx\) a \(f\) je na \(\langle a,b\rangle\) integrovateľná.</div>
+<div class="df"><b>Integrál ako funkcia hornej hranice.</b> \(F(x)=\int_a^xf(t)\,dt\).</div>
+<figure class="plot" data-x="0..2*pi" data-y="-1.5..2.5" data-pi="1" data-f="sin(x) | red | \(f(t)=\sin t\); 1-cos(x) | blue | \(F(x)=\int_0^x\sin t\,dt\)" data-mode="upto" data-at="0"><figcaption>Ťahaj bod doprava. Kým je \(f\) kladná, \(F\) rastie. Za \(\pi\) sa obsah odčíta a \(F\) klesá, v \(2\pi\) je späť na nule.</figcaption></figure>
+<div class="thm"><h4>Vety na zapamätanie</h4><ul>
+<li>Spojitá aj monotónna funkcia na \(\langle a,b\rangle\) je integrovateľná. Integrovateľná funkcia je ohraničená.</li>
+<li>\(f\) spojitá ⇒ \(\left(\int_a^xf(t)\,dt\right)'=f(x)\). Derivovanie a integrovanie sú navzájom opačné.</li>
+<li><b>Newton-Leibniz:</b> \(\int_a^bf(x)\,dx=\left[F(x)\right]_a^b=F(b)-F(a)\).</li>
+<li>\(\int_a^bf=\int_a^cf+\int_c^bf\), \(\int_a^af=0\), \(\int_b^af=-\int_a^bf\).</li>
+<li>\(f\le g\) na \(\langle a,b\rangle\) ⇒ \(\int_a^bf\le\int_a^bg\).</li>
+<li><b>Stredná hodnota:</b> \(f\) spojitá ⇒ existuje \(c\in\langle a,b\rangle\) s \(\int_a^bf(x)\,dx=f(c)(b-a)\).</li>
+</ul></div>
+
+<h3>Riešený príklad</h3>
+<div class="ex"><h4>\(\int_0^\pi(\cos x+x)\,dx\) (cvičenie)</h4>
+<ol><li>Primitívna funkcia \(F(x)=\sin x+\frac{x^2}2\).</li>
+<li>\(F(\pi)-F(0)=\left(0+\frac{\pi^2}2\right)-0\).</li>
+<li class="res">\(\frac{\pi^2}2\)</li></ol></div>
+<div class="ex"><h4>Absolútna hodnota: \(\int_{1/e}^e|\ln x|\,dx\) (cvičenie)</h4>
+<ol><li>\(\ln x\) mení znamienko v 1. Rozdeľ: \(-\int_{1/e}^1\ln x\,dx+\int_1^e\ln x\,dx\).</li>
+<li>\(\int\ln x\,dx=x\ln x-x\). Prvá časť: \(-\left[-1-\left(-\frac2e\right)\right]=1-\frac2e\). Druhá: \(0-(-1)=1\).</li>
+<li class="res">\(2-\frac2e\approx1{,}26\)</li></ol></div>
+<figure class="plot" data-x="0..3.2" data-y="-1.3..1.6" data-f="abs(ln(x)) | blue | \(|\ln x|\); ln(x) | gray | dash | \(\ln x\)" data-area="abs(ln(x)) | 0 | 1/e..e | blue"><figcaption>Časť pod osou sa preklopí nahor, preto treba integrál rozdeliť v bode 1.</figcaption></figure>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">\(\int_{-1}^1|x|\,dx\)</p>
+<label><input type="radio" value="a">\(0\)</label><label><input type="radio" value="b">\(1\)</label><label><input type="radio" value="c">\(\frac12\)</label>
+<p class="why">Dva trojuholníky s obsahom \(\frac12\).</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">\(\left(\int_0^xe^{-t^2}dt\right)'\)</p>
+<label><input type="radio" value="a">\(-2x\,e^{-x^2}\)</label><label><input type="radio" value="b">\(e^{-x^2}-1\)</label><label><input type="radio" value="c">\(e^{-x^2}\)</label></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Prečo sa nedá napísať \(\int_{-1}^1\frac{dx}{x^2}=\left[-\frac1x\right]_{-1}^1=-2\)?</p>
+<label><input type="radio" value="a">Funkcia je na \(\langle-1,1\rangle\) neohraničená a v nule nie je definovaná.</label><label><input type="radio" value="b">Primitívna funkcia je zle.</label><label><input type="radio" value="c">Výsledok má byť \(2\).</label>
+<p class="why">Kladná funkcia nemôže mať záporný integrál. Takéto integrály patria do kapitoly Nevlastné integrály.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">\(\int_0^2f=5\) a \(\int_0^5f=3\). Koľko je \(\int_2^5f\)?</p>
+<label><input type="radio" value="a">\(8\)</label><label><input type="radio" value="b">\(-2\)</label><label><input type="radio" value="c">\(2\)</label></div>
+</div>
+
+<h3>Príklady</h3>
+<details><summary>\(\int_1^4\frac{1+x}{\sqrt x}\,dx\)</summary><div><p>\(\int_1^4\left(x^{-1/2}+x^{1/2}\right)dx=\left[2\sqrt x+\frac23x\sqrt x\right]_1^4=\left(4+\frac{16}3\right)-\frac83\).</p><p class="res">\(\frac{20}3\)</p></div></details>
+<details><summary>\(\int_0^{2\pi}|\sin x|\,dx\)</summary><div><p>Jeden oblúk: \(\int_0^\pi\sin x\,dx=2\). Druhý je rovnaký.</p><p class="res">\(4\)</p></div></details>
+<details><summary>Z definície: \(\int_0^1x^2dx\)</summary><div><p>Rovnomerné delenie na \(n\) dielikov, horný súčet \(\sum\left(\frac in\right)^2\frac1n=\frac{n(n+1)(2n+1)}{6n^3}\).</p><p class="res">Pre \(n\to\infty\) ide k \(\frac13\), rovnako ako dolný súčet.</p></div></details>
+<details><summary>Priemerná hodnota \(\sin x\) na \(\langle0,\pi\rangle\)</summary><div><p>\(\frac1\pi\int_0^\pi\sin x\,dx\).</p><p class="res">\(\frac2\pi\approx0{,}637\). Z tohto vzorca vychádza stredná hodnota usmerneného striedavého prúdu.</p></div></details>
+<details><summary>\(\lim\limits_{x\to0}\frac1{x^3}\int_0^x\sin t^2\,dt\)</summary><div><p>Typ \(\frac00\), l'Hospital: derivácia čitateľa je \(\sin x^2\), takže \(\frac{\sin x^2}{3x^2}\).</p><p class="res">\(\frac13\)</p></div></details>

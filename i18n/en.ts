@@ -80,6 +80,12 @@ export const en: Dict = {
     lang: { sk: "in Slovak", cs: "in Czech", en: "in English" },
   },
 
+  plot: {
+    slope: "Slope of the tangent", secant: "Slope of the secant", tangent: "slope of the tangent", parts: "Number of parts", lower: "Lower sum", upper: "upper sum", integral: "integral",
+    upto: "Area up to x", order: "Order of the polynomial", from: "All terms are inside the band from", delta: "A neighbourhood is enough with radius",
+    freeHint: "For example x^2*exp(-x), ln(x)/x, abs(x-1), sqrt(4-x^2), arctg(x). You can move and zoom the graph.", freeBad: "I cannot read this formula. Check the brackets and function names.",
+  },
+
   quiz: {
     attempts: (last, best, max) => `Last attempt ${last}/${max}, best ${best}/${max}.`,
     ok: "correct", bad: "wrong", check: "Check the test", retry: "Try again",

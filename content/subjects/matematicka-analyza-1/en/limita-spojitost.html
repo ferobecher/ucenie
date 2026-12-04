@@ -1,0 +1,62 @@
+<div class="chips"><span>Exam: a limit is in almost every variant</span><span>You need: limits of sequences, graphs of functions</span></div>
+
+<h3>Overview</h3>
+<p>The limit of a function says what the values \(f(x)\) approach when \(x\) approaches the point \(x_0\). The value at \(x_0\) itself plays no role, the function does not even have to be defined there. When the limit equals the value, the function is <b>continuous</b> at the point.</p>
+
+<h3>Intuition</h3>
+<div class="idea">
+<p><b>For programmers:</b> \(\frac{\sin x}x\) crashes at zero on division by zero. Print the values for \(x=0.1;\;0.01;\;0.001\) and you will see them head for 1. The limit is the value the function <b>should</b> have in the hole.</p>
+<p><b>Continuity:</b> a small change of input causes a small change of output. Rounding is an example of a discontinuous function.</p>
+<p class="warn"><b>Where the analogy breaks:</b> plugging in numbers does not prove a limit. \(\sin\frac1x\) oscillates faster and faster near zero and has no limit, although for suitably chosen \(x\) it prints nothing but zeros.</p>
+</div>
+
+<h3>Theory</h3>
+<div class="df"><b>Limit.</b> \(\lim\limits_{x\to x_0}f(x)=a\) if \[\forall\varepsilon&gt;0\;\exists\delta&gt;0\;\forall x:\;0&lt;|x-x_0|&lt;\delta\Rightarrow|f(x)-a|&lt;\varepsilon\]</div>
+<figure class="plot" data-x="-1..4" data-y="-1..7" data-f="(x^2-x-2)/(x-2) | blue" data-mode="limit" data-at="2,3"><figcaption>\(f(x)=\frac{x^2-x-2}{x-2}\) has no value at 2, but the limit is 3. For any green band \(\varepsilon\) we can find a narrow enough brown band \(\delta\).</figcaption></figure>
+<div class="df"><b>One-sided limits.</b> \(x\to x_0^+\) takes only \(x&gt;x_0\), \(x\to x_0^-\) only \(x&lt;x_0\). The limit exists exactly when both one-sided limits exist and are equal.</div>
+<div class="df"><b>Continuity at a point.</b> \(\lim\limits_{x\to x_0}f(x)=f(x_0)\). On a closed interval, one-sided continuity is enough at the endpoints.</div>
+<div class="df"><b>Discontinuities.</b> <b>Removable:</b> the limit is finite but differs from the value, or the value is missing. <b>Jump (1st kind):</b> the one-sided limits are finite and different. <b>2nd kind:</b> at least one one-sided limit does not exist or is infinite.</div>
+<figure class="plot" data-x="-4..6" data-y="-4..5" data-f="(x^2+3x+2)/(x+2) | blue | -4..-1; 2 | blue | -1..1; 1/(x-3) | blue | 1..6" data-p="-2,-1 | open | blue; -1,0 | blue; -1,2 | blue | open; 1,2 | blue; 1,-0.5 | blue" data-v="3"><figcaption>Three kinds of discontinuity: the hole at \(-2\) is removable, at \(-1\) and \(1\) there is a jump, at \(3\) a discontinuity of the 2nd kind with a vertical asymptote.</figcaption></figure>
+<div class="thm"><h4>Theorems to remember</h4><ul>
+<li>\(\lim\limits_{x\to0}\frac{\sin x}x=1\), \(\lim\limits_{x\to0}\frac{1-\cos x}{x^2}=\frac12\), \(\lim\limits_{x\to0}\frac{e^x-1}x=1\), \(\lim\limits_{x\to0}\frac{\ln(1+x)}x=1\), \(\lim\limits_{x\to\pm\infty}\left(1+\frac kx\right)^x=e^k\).</li>
+<li>The sum, product, quotient and composition of continuous functions are continuous wherever they are defined. All elementary functions are continuous on their domains.</li>
+<li><b>Bolzano:</b> \(f\) continuous on \(\langle a,b\rangle\) and \(f(a)f(b)&lt;0\) ⇒ there is \(c\in(a,b)\) with \(f(c)=0\).</li>
+<li><b>Darboux:</b> a function continuous on an interval takes every value between \(f(a)\) and \(f(b)\).</li>
+<li><b>Weierstrass:</b> a function continuous on a <b>closed</b> bounded interval is bounded and has a global maximum and minimum there.</li>
+</ul></div>
+<h4>How to compute</h4>
+<ol><li>Substitute. If you get a number, you are done.</li><li>\(\frac00\): factor and cancel, rationalise the root or use a known limit. Later also l'Hospital's rule.</li><li>\(\frac c0\), \(c\neq0\): compute the one-sided limits and watch the sign of the denominator.</li><li>\(x\to\pm\infty\): divide by the highest power in the denominator. For \(x\to-\infty\) beware of \(\sqrt{x^2}=-x\).</li></ol>
+
+<h3>Worked example</h3>
+<div class="ex"><h4>\(\lim\limits_{x\to0}\frac{1-\cos3x}{x^2}\)</h4>
+<ol><li>Type \(\frac00\). Complete it to the known form: \(\frac{1-\cos3x}{(3x)^2}\cdot9\).</li>
+<li>For \(t=3x\to0\) we have \(\frac{1-\cos t}{t^2}\to\frac12\).</li>
+<li class="res">\(\frac92\)</li></ol></div>
+<div class="ex"><h4>\(\lim\limits_{x\to-\infty}\frac{\sqrt{x^2+1}}x\)</h4>
+<ol><li>\(\sqrt{x^2+1}=|x|\sqrt{1+\frac1{x^2}}\) and for \(x&lt;0\) we have \(|x|=-x\).</li>
+<li>\(\frac{-x\sqrt{1+\frac1{x^2}}}x=-\sqrt{1+\frac1{x^2}}\).</li>
+<li class="res">\(-1\)</li></ol></div>
+<figure class="plot" data-x="-8..8" data-y="-2..2" data-f="sqrt(x^2+1)/x | blue; 1 | gray | dash; -1 | gray | dash"><figcaption>\(\frac{\sqrt{x^2+1}}x\) tends to 1 on the right and to \(-1\) on the left. Without the absolute value you would wrongly get 1 on the left.</figcaption></figure>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="c"><p class="qt">\(\lim\limits_{x\to0}\frac{\sin5x}{2x}\)</p>
+<label><input type="radio" value="a">\(1\)</label><label><input type="radio" value="b">\(\frac25\)</label><label><input type="radio" value="c">\(\frac52\)</label></div>
+<div class="q" data-id="q2" data-a="b"><p class="qt">\(\lim\limits_{x\to0^-}e^{1/x}\)</p>
+<label><input type="radio" value="a">\(+\infty\)</label><label><input type="radio" value="b">\(0\)</label><label><input type="radio" value="c">\(1\)</label>
+<p class="why">\(\frac1x\to-\infty\) and \(e^t\to0\) for \(t\to-\infty\). From the right you would get \(+\infty\).</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Which statement is true?</p>
+<label><input type="radio" value="a">\(f\) continuous on \(\langle a,b\rangle\) is bounded there.</label><label><input type="radio" value="b">\(f\) continuous on \((0,1)\) has a global maximum on \((0,1)\).</label><label><input type="radio" value="c">An injective function is continuous.</label>
+<p class="why">On an open interval the counterexample \(\frac1x\) is enough.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">\(\lim\limits_{x\to0}x\sin\frac1x\)</p>
+<label><input type="radio" value="a">does not exist</label><label><input type="radio" value="b">\(0\)</label><label><input type="radio" value="c">\(1\)</label>
+<p class="why">Bounded times a function tending to zero.</p></div>
+</div>
+
+<h3>Problems</h3>
+<details><summary>\(\lim\limits_{x\to+\infty}\left(\sqrt{4x^2-x+3}-2x\right)\) (exam)</summary><div><p>Rationalising gives \(\frac{-x+3}{\sqrt{4x^2-x+3}+2x}\), then divide by \(x\).</p><p class="res">\(-\frac14\)</p></div></details>
+<details><summary>\(\lim\limits_{x\to-\infty}\frac{x^3-2x^2+3x+2}{-2x^2+3x-\sin x}\) (exam)</summary><div><p>Divide by \(x^2\): numerator \(x-2+\dots\to-\infty\), denominator \(-2+\frac3x-\frac{\sin x}{x^2}\to-2\).</p><p class="res">\(+\infty\)</p></div></details>
+<details><summary>\(\lim\limits_{x\to\infty}\left(\frac{x+2}{x-2}\right)^x\)</summary><div><p>\(\frac{\left(1+\frac2x\right)^x}{\left(1-\frac2x\right)^x}\to\frac{e^2}{e^{-2}}\).</p><p class="res">\(e^4\)</p></div></details>
+<details><summary>\(\lim\limits_{x\to0}\frac{\operatorname{tg}2x}{\sin5x}\)</summary><div><p>\(\frac{\sin2x}{2x}\cdot\frac{5x}{\sin5x}\cdot\frac1{\cos2x}\cdot\frac25\).</p><p class="res">\(\frac25\)</p></div></details>
+<details><summary>\(\lim\limits_{x\to\pi}\frac{\sin\left((2x-\pi)^2\right)}{\sin^2(2x-\pi)}\) (exam, a trap)</summary><div><p>The denominator tends to \(\sin^2\pi=0\) and is positive. The numerator tends to \(\sin(\pi^2)\), and since \(\pi^2\in(3\pi,4\pi)\), that is a negative number. It is not the type \(\frac00\), so l'Hospital's rule must not be used.</p><p class="res">\(-\infty\)</p></div></details>
+<details><summary>Show that \(x^3+x-1=0\) has a solution in \((0,1)\)</summary><div><p>\(f(0)=-1\), \(f(1)=1\), a polynomial is continuous.</p><p class="res">By Bolzano's theorem a root exists. Bisection finds it numerically too: \(x\approx0.682\).</p></div></details>

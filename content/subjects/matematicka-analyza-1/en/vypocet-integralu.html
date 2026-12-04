@@ -1,0 +1,62 @@
+<div class="chips"><span>Credit test and exam: a definite integral is in every variant</span><span>You need: by parts and substitution in indefinite integrals</span></div>
+
+<h3>Overview</h3>
+<p>The methods are the same as for indefinite integrals, you just have to handle the limits. With by parts the limits go into \(uv\) too. With substitution the limits are <b>recalculated</b> and you never return to \(x\). Symmetry sometimes saves the whole computation.</p>
+
+<h3>Intuition</h3>
+<div class="idea">
+<p><b>New limits:</b> a substitution changes the units on the axis. If you convert seconds to minutes, you must convert the start and the end of the measurement too.</p>
+<p><b>Symmetry:</b> an odd function has exactly the opposite area to the left of zero as to the right. On \(\langle-a,a\rangle\) everything cancels.</p>
+<p class="warn"><b>Where the analogy breaks:</b> the new limits can come out in reverse order (lower greater than upper). That is fine, do not swap them without changing the sign.</p>
+</div>
+
+<h3>Theory</h3>
+<div class="df"><b>By parts.</b> \[\int_a^bu'v\,dx=\left[uv\right]_a^b-\int_a^buv'\,dx\]</div>
+<div class="df"><b>Substitution.</b> For \(t=\varphi(x)\): \[\int_a^bf(\varphi(x))\varphi'(x)\,dx=\int_{\varphi(a)}^{\varphi(b)}f(t)\,dt\]</div>
+<div class="thm"><h4>Theorems to remember</h4><ul>
+<li>\(f\) even ⇒ \(\int_{-a}^af=2\int_0^af\). \(f\) odd ⇒ \(\int_{-a}^af=0\).</li>
+<li>\(f\) with period \(T\) ⇒ the integral over any stretch of length \(T\) is the same.</li>
+<li>Whole periods: \(\int_0^{2\pi}\sin^2x\,dx=\int_0^{2\pi}\cos^2x\,dx=\pi\).</li>
+<li>Before computing, estimate the sign and size from the graph. A negative result for a positive function is surely a mistake.</li>
+</ul></div>
+<figure class="plot" data-x="-pi..pi" data-y="-4..4" data-pi="1" data-f="x*cos(x) | blue | \(x\cos x\)" data-area="x*cos(x) | 0 | -pi..0 | red; x*cos(x) | 0 | 0..pi | blue"><figcaption>\(x\cos x\) is odd. The red and the blue part have opposite signs and the same size, so \(\int_{-\pi}^\pi x\cos x\,dx=0\).</figcaption></figure>
+
+<h3>Worked example</h3>
+<div class="ex"><h4>By parts: \(\int_0^\pi(3x-1)\cos x\,dx\) (exam)</h4>
+<ol><li>\(v=3x-1\), \(u=\sin x\): \(\left[(3x-1)\sin x\right]_0^\pi-3\int_0^\pi\sin x\,dx\).</li>
+<li>The square bracket is zero, because \(\sin0=\sin\pi=0\).</li>
+<li>\(-3\left[-\cos x\right]_0^\pi=-3\cdot2\).</li>
+<li class="res">\(-6\)</li></ol></div>
+<div class="ex"><h4>Substitution: \(\int_{1/e}^e\frac{\sqrt{2+\ln x}}x\,dx\) (practical)</h4>
+<ol><li>\(t=2+\ln x\), \(dt=\frac{dx}x\).</li>
+<li>Limits: \(x=\frac1e\Rightarrow t=1\), \(x=e\Rightarrow t=3\).</li>
+<li>\(\int_1^3\sqrt t\,dt=\left[\frac23t\sqrt t\right]_1^3\).</li>
+<li class="res">\(2\sqrt3-\frac23\approx2.80\)</li></ol></div>
+<div class="ex"><h4>2nd substitution: \(\int_{-2}^0\sqrt{4-x^2}\,dx\) (practical)</h4>
+<ol><li>\(x=2\sin t\), \(dx=2\cos t\,dt\). Limits: \(x=-2\Rightarrow t=-\frac\pi2\), \(x=0\Rightarrow t=0\).</li>
+<li>\(\sqrt{4-4\sin^2t}=2\cos t\), because the cosine is non-negative on \(\langle-\frac\pi2,0\rangle\).</li>
+<li>\(\int_{-\pi/2}^04\cos^2t\,dt=\left[2t+\sin2t\right]_{-\pi/2}^0\).</li>
+<li class="res">\(\pi\). Check: it is a quarter of a disc of radius 2.</li></ol></div>
+<figure class="plot" data-x="-3..3" data-y="-0.5..2.5" data-f="sqrt(4-x^2) | blue | \(\sqrt{4-x^2}\)" data-area="sqrt(4-x^2) | 0 | -2..0 | blue"><figcaption>When you recognise a known shape in an integral, you know the result without computing.</figcaption></figure>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="a"><p class="qt">\(\int_{-\pi/3}^{\pi/3}x^2\operatorname{tg}x\,dx\)</p>
+<label><input type="radio" value="a">\(0\)</label><label><input type="radio" value="b">\(2\int_0^{\pi/3}x^2\operatorname{tg}x\,dx\)</label><label><input type="radio" value="c">does not exist</label>
+<p class="why">Even times odd is odd.</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">\(\int_0^1x\,e^{x^2}dx\) with the substitution \(t=x^2\) is</p>
+<label><input type="radio" value="a">\(\int_0^1e^t\,dt\)</label><label><input type="radio" value="b">\(2\int_0^1e^t\,dt\)</label><label><input type="radio" value="c">\(\frac12\int_0^1e^t\,dt\)</label></div>
+<div class="q" data-id="q3" data-a="b"><p class="qt">\(\int_0^3x\sqrt{x+1}\,dx\) with the substitution \(t=x+1\) has the new limits</p>
+<label><input type="radio" value="a">\(0\) and \(3\)</label><label><input type="radio" value="b">\(1\) and \(4\)</label><label><input type="radio" value="c">\(1\) and \(2\)</label></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">\(\int_0^\pi x\cos x\,dx\)</p>
+<label><input type="radio" value="a">\(0\)</label><label><input type="radio" value="b">\(-2\)</label><label><input type="radio" value="c">\(\pi\)</label></div>
+</div>
+
+<h3>Problems</h3>
+<details><summary>\(\int_0^1x^2e^x\,dx\) (exam)</summary><div><p>By parts twice: \(\left[(x^2-2x+2)e^x\right]_0^1=e-2\).</p><p class="res">\(e-2\approx0.718\)</p></div></details>
+<details><summary>\(\int_0^{2\pi}(2+3x)\sin x\,dx\) (exam)</summary><div><p>\(\left[-(2+3x)\cos x\right]_0^{2\pi}+3\int_0^{2\pi}\cos x\,dx=-(2+6\pi)+2+0\).</p><p class="res">\(-6\pi\)</p></div></details>
+<details><summary>\(\int_1^e\ln^2x\,dx\) (practical)</summary><div><p>\(\left[x\ln^2x\right]_1^e-2\int_1^e\ln x\,dx=e-2\cdot1\).</p><p class="res">\(e-2\)</p></div></details>
+<details><summary>\(\int_0^{\pi/2}\sin^3x\cos^3x\,dx\) (practical)</summary><div><p>\(t=\sin x\), \(\cos^3x\,dx=(1-t^2)dt\): \(\int_0^1(t^3-t^5)dt\).</p><p class="res">\(\frac14-\frac16=\frac1{12}\)</p></div></details>
+<details><summary>\(\int_1^9x\sqrt[3]{1-x}\,dx\) (practical)</summary><div><p>\(t=\sqrt[3]{1-x}\), \(x=1-t^3\), \(dx=-3t^2dt\), limits \(0\) and \(-2\): \(\int_{-2}^03t^3(1-t^3)\,dt=\left[\frac34t^4-\frac37t^7\right]_{-2}^0=-\left(12+\frac{384}7\right)\).</p><p class="res">\(-\frac{468}7\approx-66.9\). The function is negative on \(\langle1,9\rangle\), so the sign fits.</p></div></details>
+<details><summary>\(\int_0^1\frac{dx}{(x+1)(2-x)}\) (exam)</summary><div><p>Decomposition \(\frac13\left(\frac1{x+1}+\frac1{2-x}\right)\): \(\frac13\left[\ln(x+1)-\ln(2-x)\right]_0^1=\frac13(\ln2+\ln2)\).</p><p class="res">\(\frac23\ln2\approx0.462\)</p></div></details>
+<details><summary>\(\int_0^{\pi/3}\sin^3x\,dx\) (exam)</summary><div><p>\(t=\cos x\), limits \(1\) and \(\frac12\): \(\int_{1/2}^1(1-t^2)dt=\left[t-\frac{t^3}3\right]_{1/2}^1=\frac23-\frac{11}{24}\).</p><p class="res">\(\frac5{24}\)</p></div></details>

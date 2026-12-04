@@ -1,0 +1,66 @@
+<div class="chips"><span>Used in: every single problem from now on</span><span>You need: equations, inequalities, the unit circle</span></div>
+
+<h3>Overview</h3>
+<p>A function assigns to each \(x\) from its <b>domain</b> \(Df\) exactly one number \(f(x)\). The set of all values is the <b>range</b> \(Hf\). This chapter covers the properties the exam asks for as definitions, and the graphs you should know by heart.</p>
+
+<h3>Intuition</h3>
+<div class="idea">
+<p><b>For programmers:</b> \(Df\) is input validation. <code>Math.sqrt(-1)</code> returns <code>NaN</code>, because \(-1\) is not in the domain. An injective function is hashing without collisions, which is why it can be reversed.</p>
+<p><b>The inverse function</b> is the same graph with the roles of \(x\) and \(y\) swapped: it is reflected in the line \(y=x\).</p>
+<p class="warn"><b>Where the analogy breaks:</b> \(f^{-1}(x)\) is not \(\frac1{f(x)}\). And \(\sin\) is not injective on the whole of \(\mathbb R\), \(\arcsin\) only reverses its part on \(\langle-\frac\pi2,\frac\pi2\rangle\).</p>
+</div>
+
+<h3>Theory</h3>
+<div class="df"><b>Domain.</b> Denominator \(\neq0\); expression under an even root \(\ge0\); argument of a logarithm \(&gt;0\); argument of \(\arcsin,\arccos\) in \(\langle-1,1\rangle\); argument of \(\operatorname{tg}\) different from \(\frac\pi2+k\pi\). All conditions must hold at once.</div>
+<div class="df"><b>Increasing on \(M\).</b> \(\forall x_1,x_2\in M: x_1&lt;x_2\Rightarrow f(x_1)&lt;f(x_2)\). Decreasing has \(&gt;\), non-decreasing \(\le\), non-increasing \(\ge\). An increasing or decreasing function is <b>strictly monotonic</b>.</div>
+<div class="df"><b>Injective.</b> \(\forall x_1,x_2\in Df: x_1\neq x_2\Rightarrow f(x_1)\neq f(x_2)\).</div>
+<div class="df"><b>Even and odd.</b> For every \(x\in Df\) also \(-x\in Df\) and \(f(-x)=f(x)\) (even), or \(f(-x)=-f(x)\) (odd). In Czech sudá and lichá.</div>
+<div class="df"><b>Periodic.</b> There is \(T&gt;0\) such that for every \(x\in Df\) we have \(x\pm T\in Df\) and \(f(x+T)=f(x)\).</div>
+<div class="df"><b>Bounded on \(M\).</b> \(\exists k\in\mathbb R\;\forall x\in M:|f(x)|\le k\). In Czech omezená.</div>
+<div class="df"><b>Inverse function.</b> For an injective \(f\) there is \(f^{-1}\) with \(f^{-1}(y)=x\Leftrightarrow f(x)=y\). We have \(Df^{-1}=Hf\) and \(Hf^{-1}=Df\).</div>
+<figure class="plot" data-x="-3..4" data-y="-3..4" data-f="exp(x) | blue | \(e^x\); ln(x) | red | \(\ln x\); x | gray | dash | \(y=x\)" data-p="0,1; 1,0"><figcaption>Inverse functions are symmetric about the line \(y=x\). The point \([0,1]\) is reflected to \([1,0]\).</figcaption></figure>
+<figure class="plot" data-x="-2*pi..2*pi" data-y="-3..3" data-pi="1" data-f="sin(x) | blue | \(\sin x\); cos(x) | red | \(\cos x\); tg(x) | gray | \(\operatorname{tg}x\)"><figcaption>\(\sin\) and \(\cos\) have period \(2\pi\) and are bounded. \(\operatorname{tg}\) has period \(\pi\) and is not bounded.</figcaption></figure>
+<figure class="plot" data-x="-5..5" data-y="-2..3.5" data-f="arcsin(x) | blue | \(\arcsin x\); arccos(x) | red | \(\arccos x\); arctg(x) | green | \(\operatorname{arctg}x\)" data-p="1,pi/2 | blue; -1,-pi/2 | blue; -1,pi; 1,0"><figcaption>\(\arcsin\) and \(\arccos\) live only on \(\langle-1,1\rangle\). \(\operatorname{arctg}\) is defined everywhere and stays between \(-\frac\pi2\) and \(\frac\pi2\).</figcaption></figure>
+<div class="thm"><h4>Theorems to remember</h4><ul>
+<li>An increasing (or decreasing) function is injective. The converse is false, for example \(\frac1x\) is injective but not monotonic on the whole of \(Df\).</li>
+<li>An odd function with \(0\in Df\) has \(f(0)=0\). But zero does not have to be in \(Df\).</li>
+<li>\(\sqrt{x^2}=|x|\), not \(x\).</li>
+<li>\(\ln(ab)=\ln a+\ln b\), \(\ln a^r=r\ln a\), \(a^x=e^{x\ln a}\).</li>
+<li>\(\sin^2x+\cos^2x=1\), \(\sin2x=2\sin x\cos x\), \(\cos2x=\cos^2x-\sin^2x\).</li>
+</ul></div>
+
+<h3>Try shifting and stretching</h3>
+<figure class="plot" data-x="-6..6" data-y="-4..6" data-param="a: -3..3 = 1" data-f="x^2 | gray | dash | \(x^2\); (x-a)^2 | blue | \((x-a)^2\); a*x^2 | red | \(a\,x^2\)"><figcaption>Move \(a\). A number in the bracket next to \(x\) shifts the graph sideways, a number in front of the function stretches it and flips it for negative \(a\).</figcaption></figure>
+
+<h3>Worked example</h3>
+<div class="ex"><h4>Find the domain of \(f(x)=\arcsin\frac{2-x}{2x+1}\)</h4>
+<ol><li>Conditions: \(2x+1\neq0\) and \(-1\le\frac{2-x}{2x+1}\le1\).</li>
+<li>Right inequality: \(\frac{2-x-(2x+1)}{2x+1}\le0\), that is \(\frac{1-3x}{2x+1}\le0\). It holds for \(x&lt;-\frac12\) or \(x\ge\frac13\).</li>
+<li>Left inequality: \(\frac{2-x+2x+1}{2x+1}\ge0\), that is \(\frac{x+3}{2x+1}\ge0\). It holds for \(x\le-3\) or \(x&gt;-\frac12\).</li>
+<li class="res">Intersection: \(Df=(-\infty,-3\rangle\cup\langle\frac13,+\infty)\).</li></ol></div>
+<div class="ex"><h4>Find the inverse function of \(f(x)=\frac{1-x}{1+x}\)</h4>
+<ol><li>\(Df=\mathbb R\setminus\{-1\}\). From \(\frac{1-a}{1+a}=\frac{1-b}{1+b}\) we get \(a=b\), the function is injective.</li>
+<li>Express \(x\) from \(y=\frac{1-x}{1+x}\): \(y+xy=1-x\), that is \(x(1+y)=1-y\).</li>
+<li class="res">\(f^{-1}(x)=\frac{1-x}{1+x}\), \(x\neq-1\). The function is its own inverse, its graph is symmetric about \(y=x\).</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="a"><p class="qt">Which statement is true?</p>
+<label><input type="radio" value="a">\(f\) is increasing \(\Rightarrow f\) is injective</label><label><input type="radio" value="b">\(f\) is injective \(\Rightarrow f\) is monotonic</label><label><input type="radio" value="c">\(f\) is not even \(\Rightarrow f\) is odd</label>
+<p class="why">A combination of three statements that keep coming back in exams. \(x+1\) is neither even nor odd.</p></div>
+<div class="q" data-id="q2" data-a="b"><p class="qt">The domain of \(\ln(\ln x)\) is</p>
+<label><input type="radio" value="a">\((0,+\infty)\)</label><label><input type="radio" value="b">\((1,+\infty)\)</label><label><input type="radio" value="c">\((e,+\infty)\)</label>
+<p class="why">We need \(\ln x&gt;0\), that is \(x&gt;1\).</p></div>
+<div class="q" data-id="q3" data-a="c"><p class="qt">\(f(0)\cdot f(0)=4\). Can \(f\) be odd?</p>
+<label><input type="radio" value="a">yes, always</label><label><input type="radio" value="b">yes, if it is increasing</label><label><input type="radio" value="c">no, an odd function has the value 0 at zero</label></div>
+<div class="q" data-id="q4" data-a="a"><p class="qt">\(\arcsin(\sin\pi)\) is</p>
+<label><input type="radio" value="a">\(0\)</label><label><input type="radio" value="b">\(\pi\)</label><label><input type="radio" value="c">is not defined</label>
+<p class="why">\(\sin\pi=0\) and \(\arcsin0=0\). The result of \(\arcsin\) must lie in \(\langle-\frac\pi2,\frac\pi2\rangle\).</p></div>
+</div>
+
+<h3>Problems</h3>
+<details><summary>Domain: \(f(x)=\operatorname{arctg}x+\ln(\ln(\ln x))\) (exam)</summary><div><p>\(\operatorname{arctg}\) restricts nothing. We need \(\ln(\ln x)&gt;0\), that is \(\ln x&gt;1\).</p><p class="res">\(Df=(e,+\infty)\)</p></div></details>
+<details><summary>Domain: \(f(x)=\operatorname{arccotg}(x^2-1)-\ln(x^3-3x^2+x)\) (exam)</summary><div><p>\(x(x^2-3x+1)&gt;0\), roots \(0\) and \(\frac{3\pm\sqrt5}2\). Signs alternate from \(-\infty\): \(-,+,-,+\).</p><p class="res">\(Df=\left(0,\frac{3-\sqrt5}2\right)\cup\left(\frac{3+\sqrt5}2,+\infty\right)\)</p></div></details>
+<details><summary>Inverse function of \(f(x)=\sqrt{9-x^2}\), \(Df=\langle-3,0\rangle\)</summary><div><p>\(y^2=9-x^2\), \(x=\pm\sqrt{9-y^2}\). Since \(x\le0\), we take the minus. \(Hf=\langle0,3\rangle\).</p><p class="res">\(f^{-1}(x)=-\sqrt{9-x^2}\), \(Df^{-1}=\langle0,3\rangle\)</p></div></details>
+<details><summary>Solve \(2\sin^2x-5\cos x+1=0\)</summary><div><p>\(2(1-\cos^2x)-5\cos x+1=0\), that is \(2c^2+5c-3=0\), \(c=\frac12\) or \(c=-3\) (impossible).</p><p class="res">\(x=\pm\frac\pi3+2k\pi,\;k\in\mathbb Z\)</p></div></details>
+<details><summary>Is \(f\circ g\) increasing if both \(f\) and \(g\) are decreasing?</summary><div><p>\(x_1&lt;x_2\Rightarrow g(x_1)&gt;g(x_2)\Rightarrow f(g(x_1))&lt;f(g(x_2))\).</p><p class="res">Yes. Two reversals of order cancel out.</p></div></details>

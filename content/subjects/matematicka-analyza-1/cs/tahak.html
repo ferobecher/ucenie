@@ -1,0 +1,56 @@
+<p class="lead">Všechny vzorce a postupy na jedné stránce. Rozbal téma, které potřebuješ.</p>
+<details><summary>Definice, které je třeba umět doslova</summary><div><ul>
+<li>Rostoucí na \(M\): \(\forall x_1,x_2\in M:x_1&lt;x_2\Rightarrow f(x_1)&lt;f(x_2)\)</li>
+<li>Prostá: \(\forall x_1,x_2\in Df:x_1\neq x_2\Rightarrow f(x_1)\neq f(x_2)\)</li>
+<li>Omezená na \(M\): \(\exists k\;\forall x\in M:|f(x)|\le k\)</li>
+<li>Periodická: \(\exists T&gt;0\;\forall x\in Df:x\pm T\in Df\wedge f(x+T)=f(x)\)</li>
+<li>\(\lim a_n=a\): \(\forall\varepsilon&gt;0\;\exists n_0\;\forall n&gt;n_0:|a_n-a|&lt;\varepsilon\)</li>
+<li>\(\lim\limits_{x\to x_0}f=a\): \(\forall\varepsilon&gt;0\;\exists\delta&gt;0:0&lt;|x-x_0|&lt;\delta\Rightarrow|f(x)-a|&lt;\varepsilon\)</li>
+<li>Derivace: \(f'(x_0)=\lim\limits_{h\to0}\frac{f(x_0+h)-f(x_0)}h\)</li>
+<li>Lokální minimum v \(x_0\): \(\exists U(x_0)\;\forall x\in U(x_0):f(x)\ge f(x_0)\)</li>
+<li>Svislá asymptota \(x=a\): aspoň jedna jednostranná limita v \(a\) je \(\pm\infty\)</li>
+</ul></div></details>
+<details><summary>Goniometrie</summary><div>
+<div class="scroll"><table><thead><tr><th>\(x\)</th><th>\(0\)</th><th>\(\frac\pi6\)</th><th>\(\frac\pi4\)</th><th>\(\frac\pi3\)</th><th>\(\frac\pi2\)</th></tr></thead><tbody>
+<tr><td>\(\sin x\)</td><td>\(0\)</td><td>\(\frac12\)</td><td>\(\frac{\sqrt2}2\)</td><td>\(\frac{\sqrt3}2\)</td><td>\(1\)</td></tr>
+<tr><td>\(\cos x\)</td><td>\(1\)</td><td>\(\frac{\sqrt3}2\)</td><td>\(\frac{\sqrt2}2\)</td><td>\(\frac12\)</td><td>\(0\)</td></tr>
+<tr><td>\(\operatorname{tg}x\)</td><td>\(0\)</td><td>\(\frac{\sqrt3}3\)</td><td>\(1\)</td><td>\(\sqrt3\)</td><td>–</td></tr>
+</tbody></table></div>
+<p>\(\sin^2x+\cos^2x=1\), \(\sin2x=2\sin x\cos x\), \(\cos2x=\cos^2x-\sin^2x\), \(\sin^2x=\frac{1-\cos2x}2\), \(\cos^2x=\frac{1+\cos2x}2\)</p></div></details>
+<details><summary>Limity</summary><div>
+<p>\(\frac{\sin x}x\to1\), \(\frac{1-\cos x}{x^2}\to\frac12\), \(\frac{e^x-1}x\to1\), \(\frac{\ln(1+x)}x\to1\) pro \(x\to0\). \(\left(1+\frac kx\right)^x\to e^k\) pro \(x\to\infty\).</p>
+<p>Postup: dosaď. \(\frac00\): krátit, rozšířit, l'Hospital. \(\frac c0\): jednostranně a znaménka. \(\infty-\infty\): společný jmenovatel nebo rozšířit. \(0\cdot\infty\): přepsat na podíl. \(1^\infty,0^0,\infty^0\): \(f^g=e^{g\ln f}\).</p>
+<p>Růst: \(\ln x\ll x^k\ll e^x\).</p></div></details>
+<details><summary>Derivace</summary><div>
+<p>\((x^r)'=rx^{r-1}\), \((e^x)'=e^x\), \((a^x)'=a^x\ln a\), \((\ln x)'=\frac1x\), \((\sin x)'=\cos x\), \((\cos x)'=-\sin x\), \((\operatorname{tg}x)'=\frac1{\cos^2x}\), \((\operatorname{cotg}x)'=-\frac1{\sin^2x}\), \((\arcsin x)'=\frac1{\sqrt{1-x^2}}\), \((\operatorname{arctg}x)'=\frac1{1+x^2}\)</p>
+<p>\((fg)'=f'g+fg'\), \(\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}\), \((f(g))'=f'(g)\cdot g'\)</p>
+<p>Tečna: \(y=f(x_0)+f'(x_0)(x-x_0)\)</p></div></details>
+<details><summary>Taylorův polynom</summary><div>
+<p>\(T_2(x)=f(x_0)+f'(x_0)(x-x_0)+\frac{f''(x_0)}2(x-x_0)^2\)</p>
+<p>\(e^x=1+x+\frac{x^2}2+\dots\), \(\sin x=x-\frac{x^3}6+\dots\), \(\cos x=1-\frac{x^2}2+\dots\), \(\ln(1+x)=x-\frac{x^2}2+\dots\)</p></div></details>
+<details><summary>Průběh funkce</summary><div><ol>
+<li>\(Df\), sudost a lichost, limity na okrajích.</li>
+<li>\(f'\) na součin, znaménka: \(+\) roste, \(-\) klesá. \(+\to-\) maximum, \(-\to+\) minimum.</li>
+<li>\(f''\): \(+\) konvexní, \(-\) konkávní, změna je inflexní bod.</li>
+<li>Asymptoty: svislé v krajních bodech \(Df\); \(k=\lim\frac{f(x)}x\), \(q=\lim(f(x)-kx)\) zvlášť v \(+\infty\) a \(-\infty\).</li>
+<li>Globální extrémy na \(\langle a,b\rangle\): porovnej hodnoty ve stacionárních bodech, v bodech bez derivace a na koncích.</li>
+</ol></div></details>
+<details><summary>Neurčité integrály</summary><div>
+<p>\(\int x^r=\frac{x^{r+1}}{r+1}\), \(\int\frac1x=\ln|x|\), \(\int e^{ax}=\frac1ae^{ax}\), \(\int\sin ax=-\frac1a\cos ax\), \(\int\cos ax=\frac1a\sin ax\), \(\int\frac1{\cos^2x}=\operatorname{tg}x\), \(\int\frac1{a^2+x^2}=\frac1a\operatorname{arctg}\frac xa\), \(\int\frac1{\sqrt{a^2-x^2}}=\arcsin\frac xa\), \(\int\frac{f'}f=\ln|f|\)</p>
+<p>Per partes: \(\int u'v=uv-\int uv'\). Derivuj polynom; u \(\ln\), \(\operatorname{arctg}\), \(\arcsin\) derivuj je.</p>
+<p>Substituce: výraz a vedle něj jeho derivace.</p>
+<p>Racionální: vydělit, rozložit, \(\frac A{x-a}\), u dvojnásobného kořene i \(\frac B{(x-a)^2}\), bez kořenů \(\frac{Ax+B}{x^2+px+q}\).</p></div></details>
+<details><summary>Určitý integrál a použití</summary><div>
+<p>\(\int_a^bf=F(b)-F(a)\). Sudá: \(2\int_0^a\), lichá: \(0\). Při substituci přepočítej meze.</p>
+<p>Obsah \(\int_a^b(\text{horní}-\text{dolní})\,dx\), objem \(\pi\int_a^bf^2\,dx\), délka \(\int_a^b\sqrt{1+(f')^2}\,dx\), povrch \(2\pi\int_a^bf\sqrt{1+(f')^2}\,dx\)</p></div></details>
+<details><summary>Nevlastní integrály</summary><div>
+<p>\(\int_1^\infty\frac{dx}{x^p}\) konverguje pro \(p&gt;1\), \(\int_0^1\frac{dx}{x^p}\) pro \(p&lt;1\). Vždy přes limitu, problematická místa zvlášť.</p></div></details>
+<details><summary>Protipříklady na teoretickou otázku</summary><div><ul>
+<li>\(x^3\): rostoucí a \(f'(0)=0\); \(f'(0)=0\) bez extrému</li>
+<li>\(|x|\): spojitá bez derivace, minimum bez derivace</li>
+<li>\(x^4\): \(f''(0)=0\) bez inflexního bodu</li>
+<li>\(\frac1x\) na \((0,1)\): spojitá, neomezená, bez maxima</li>
+<li>\((-1)^n\): omezená bez limity</li>
+<li>\(\frac{(-1)^n}n\): konvergentní, ne monotónní</li>
+<li>\(x+1\): není sudá ani lichá</li>
+</ul></div></details>

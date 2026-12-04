@@ -16,6 +16,8 @@ const rules: { lang: string; has?: { type: "cookie" | "header"; key: string; val
 const config: NextConfig = {
   reactStrictMode: true,
   experimental: { globalNotFound: true },
+  // Mafs si kvôli popiskom, ktoré nepoužívame, ťahá do prehliadača celý KaTeX. Vzorce vykresľuje server.
+  turbopack: { resolveAlias: { katex: { browser: "./lib/empty.ts" } } },
   redirects: async () =>
     rules.flatMap(({ lang, has }) => pages.map((p) => ({ source: p, destination: `/${lang}${p === "/" ? "" : p}`, has, permanent: false }))),
 };

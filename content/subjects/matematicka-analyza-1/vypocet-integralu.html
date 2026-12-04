@@ -1,0 +1,62 @@
+<div class="chips"><span>Zápočet aj skúška: určitý integrál je v každom variante</span><span>Predpoklad: per partes a substitúcia v neurčitom integráli</span></div>
+
+<h3>Prehľad</h3>
+<p>Metódy sú tie isté ako pri neurčitom integráli, len treba pracovať s hranicami. Pri per partes sa hranice dosadia aj do \(uv\). Pri substitúcii sa hranice <b>prepočítajú</b> a k \(x\) sa už nevraciaš. Symetria niekedy ušetrí celý výpočet.</p>
+
+<h3>Intuícia</h3>
+<div class="idea">
+<p><b>Nové hranice:</b> pri substitúcii meníš jednotky na osi. Ak sekundy prepočítaš na minúty, musíš prepočítať aj začiatok a koniec merania.</p>
+<p><b>Symetria:</b> nepárna funkcia má vľavo od nuly presne opačný obsah ako vpravo. Na \(\langle-a,a\rangle\) sa všetko zruší.</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> nové hranice môžu vyjsť v opačnom poradí (dolná väčšia ako horná). Je to v poriadku, neprehadzuj ich bez zmeny znamienka.</p>
+</div>
+
+<h3>Teória</h3>
+<div class="df"><b>Per partes.</b> \[\int_a^bu'v\,dx=\left[uv\right]_a^b-\int_a^buv'\,dx\]</div>
+<div class="df"><b>Substitúcia.</b> Pre \(t=\varphi(x)\): \[\int_a^bf(\varphi(x))\varphi'(x)\,dx=\int_{\varphi(a)}^{\varphi(b)}f(t)\,dt\]</div>
+<div class="thm"><h4>Vety na zapamätanie</h4><ul>
+<li>\(f\) párna ⇒ \(\int_{-a}^af=2\int_0^af\). \(f\) nepárna ⇒ \(\int_{-a}^af=0\).</li>
+<li>\(f\) s periódou \(T\) ⇒ integrál cez hociktorý úsek dĺžky \(T\) je rovnaký.</li>
+<li>Celé periódy: \(\int_0^{2\pi}\sin^2x\,dx=\int_0^{2\pi}\cos^2x\,dx=\pi\).</li>
+<li>Pred výpočtom odhadni znamienko a veľkosť podľa grafu. Záporný výsledok pri kladnej funkcii je istá chyba.</li>
+</ul></div>
+<figure class="plot" data-x="-pi..pi" data-y="-4..4" data-pi="1" data-f="x*cos(x) | blue | \(x\cos x\)" data-area="x*cos(x) | 0 | -pi..0 | red; x*cos(x) | 0 | 0..pi | blue"><figcaption>\(x\cos x\) je nepárna. Červená a modrá časť majú opačné znamienka a rovnakú veľkosť, preto \(\int_{-\pi}^\pi x\cos x\,dx=0\).</figcaption></figure>
+
+<h3>Riešený príklad</h3>
+<div class="ex"><h4>Per partes: \(\int_0^\pi(3x-1)\cos x\,dx\) (skúška)</h4>
+<ol><li>\(v=3x-1\), \(u=\sin x\): \(\left[(3x-1)\sin x\right]_0^\pi-3\int_0^\pi\sin x\,dx\).</li>
+<li>Hranatá zátvorka je nula, lebo \(\sin0=\sin\pi=0\).</li>
+<li>\(-3\left[-\cos x\right]_0^\pi=-3\cdot2\).</li>
+<li class="res">\(-6\)</li></ol></div>
+<div class="ex"><h4>Substitúcia: \(\int_{1/e}^e\frac{\sqrt{2+\ln x}}x\,dx\) (cvičenie)</h4>
+<ol><li>\(t=2+\ln x\), \(dt=\frac{dx}x\).</li>
+<li>Hranice: \(x=\frac1e\Rightarrow t=1\), \(x=e\Rightarrow t=3\).</li>
+<li>\(\int_1^3\sqrt t\,dt=\left[\frac23t\sqrt t\right]_1^3\).</li>
+<li class="res">\(2\sqrt3-\frac23\approx2{,}80\)</li></ol></div>
+<div class="ex"><h4>2. substitúcia: \(\int_{-2}^0\sqrt{4-x^2}\,dx\) (cvičenie)</h4>
+<ol><li>\(x=2\sin t\), \(dx=2\cos t\,dt\). Hranice: \(x=-2\Rightarrow t=-\frac\pi2\), \(x=0\Rightarrow t=0\).</li>
+<li>\(\sqrt{4-4\sin^2t}=2\cos t\), lebo na \(\langle-\frac\pi2,0\rangle\) je kosínus nezáporný.</li>
+<li>\(\int_{-\pi/2}^04\cos^2t\,dt=\left[2t+\sin2t\right]_{-\pi/2}^0\).</li>
+<li class="res">\(\pi\). Kontrola: je to štvrtina kruhu s polomerom 2.</li></ol></div>
+<figure class="plot" data-x="-3..3" data-y="-0.5..2.5" data-f="sqrt(4-x^2) | blue | \(\sqrt{4-x^2}\)" data-area="sqrt(4-x^2) | 0 | -2..0 | blue"><figcaption>Keď v integráli spoznáš známy útvar, výsledok vieš bez počítania.</figcaption></figure>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="a"><p class="qt">\(\int_{-\pi/3}^{\pi/3}x^2\operatorname{tg}x\,dx\)</p>
+<label><input type="radio" value="a">\(0\)</label><label><input type="radio" value="b">\(2\int_0^{\pi/3}x^2\operatorname{tg}x\,dx\)</label><label><input type="radio" value="c">neexistuje</label>
+<p class="why">Párna krát nepárna je nepárna.</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">\(\int_0^1x\,e^{x^2}dx\) so substitúciou \(t=x^2\) je</p>
+<label><input type="radio" value="a">\(\int_0^1e^t\,dt\)</label><label><input type="radio" value="b">\(2\int_0^1e^t\,dt\)</label><label><input type="radio" value="c">\(\frac12\int_0^1e^t\,dt\)</label></div>
+<div class="q" data-id="q3" data-a="b"><p class="qt">\(\int_0^3x\sqrt{x+1}\,dx\) so substitúciou \(t=x+1\) má nové hranice</p>
+<label><input type="radio" value="a">\(0\) a \(3\)</label><label><input type="radio" value="b">\(1\) a \(4\)</label><label><input type="radio" value="c">\(1\) a \(2\)</label></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">\(\int_0^\pi x\cos x\,dx\)</p>
+<label><input type="radio" value="a">\(0\)</label><label><input type="radio" value="b">\(-2\)</label><label><input type="radio" value="c">\(\pi\)</label></div>
+</div>
+
+<h3>Príklady</h3>
+<details><summary>\(\int_0^1x^2e^x\,dx\) (skúška)</summary><div><p>Dvakrát per partes: \(\left[(x^2-2x+2)e^x\right]_0^1=e-2\).</p><p class="res">\(e-2\approx0{,}718\)</p></div></details>
+<details><summary>\(\int_0^{2\pi}(2+3x)\sin x\,dx\) (skúška)</summary><div><p>\(\left[-(2+3x)\cos x\right]_0^{2\pi}+3\int_0^{2\pi}\cos x\,dx=-(2+6\pi)+2+0\).</p><p class="res">\(-6\pi\)</p></div></details>
+<details><summary>\(\int_1^e\ln^2x\,dx\) (cvičenie)</summary><div><p>\(\left[x\ln^2x\right]_1^e-2\int_1^e\ln x\,dx=e-2\cdot1\).</p><p class="res">\(e-2\)</p></div></details>
+<details><summary>\(\int_0^{\pi/2}\sin^3x\cos^3x\,dx\) (cvičenie)</summary><div><p>\(t=\sin x\), \(\cos^3x\,dx=(1-t^2)dt\): \(\int_0^1(t^3-t^5)dt\).</p><p class="res">\(\frac14-\frac16=\frac1{12}\)</p></div></details>
+<details><summary>\(\int_1^9x\sqrt[3]{1-x}\,dx\) (cvičenie)</summary><div><p>\(t=\sqrt[3]{1-x}\), \(x=1-t^3\), \(dx=-3t^2dt\), hranice \(0\) a \(-2\): \(\int_{-2}^03t^3(1-t^3)\,dt=\left[\frac34t^4-\frac37t^7\right]_{-2}^0=-\left(12+\frac{384}7\right)\).</p><p class="res">\(-\frac{468}7\approx-66{,}9\). Na \(\langle1,9\rangle\) je funkcia záporná, znamienko sedí.</p></div></details>
+<details><summary>\(\int_0^1\frac{dx}{(x+1)(2-x)}\) (skúška)</summary><div><p>Rozklad \(\frac13\left(\frac1{x+1}+\frac1{2-x}\right)\): \(\frac13\left[\ln(x+1)-\ln(2-x)\right]_0^1=\frac13(\ln2+\ln2)\).</p><p class="res">\(\frac23\ln2\approx0{,}462\)</p></div></details>
+<details><summary>\(\int_0^{\pi/3}\sin^3x\,dx\) (skúška)</summary><div><p>\(t=\cos x\), hranice \(1\) a \(\frac12\): \(\int_{1/2}^1(1-t^2)dt=\left[t-\frac{t^3}3\right]_{1/2}^1=\frac23-\frac{11}{24}\).</p><p class="res">\(\frac5{24}\)</p></div></details>

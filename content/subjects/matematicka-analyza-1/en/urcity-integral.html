@@ -1,0 +1,58 @@
+<div class="chips"><span>Used in: areas, volumes, physics, probability</span><span>You need: supremum and infimum, antiderivative</span></div>
+
+<h3>Overview</h3>
+<p>The definite integral \(\int_a^bf(x)\,dx\) is a <b>number</b>: the area between the graph and the \(x\) axis, where parts below the axis count as negative. It is defined with rectangles and computed with an antiderivative. The bridge between the two worlds is the <b>Newton-Leibniz theorem</b>.</p>
+
+<h3>Intuition</h3>
+<div class="idea">
+<p><b>For programmers:</b> a <code>for</code> loop that adds up <code>f(x) * dx</code> over tiny pieces. The integral is what the sum approaches as the number of pieces grows.</p>
+<p><b>Above and below:</b> rectangles inscribed under the graph give less, circumscribed ones give more. When both estimates meet at one number, that is the integral.</p>
+<p class="warn"><b>Where the analogy breaks:</b> the integral is not an area in the everyday sense. \(\int_0^{2\pi}\sin x\,dx=0\), because the positive and the negative part cancel out.</p>
+</div>
+
+<h3>Theory</h3>
+<div class="df"><b>Lower and upper sum.</b> We divide the interval \(\langle a,b\rangle\) by the points \(a=x_0&lt;x_1&lt;\dots&lt;x_n=b\). \[s=\sum_{i=1}^n\inf_{\langle x_{i-1},x_i\rangle}f\cdot(x_i-x_{i-1}),\qquad S=\sum_{i=1}^n\sup_{\langle x_{i-1},x_i\rangle}f\cdot(x_i-x_{i-1})\]</div>
+<figure class="plot" data-x="0..3.2" data-y="0..5.5" data-f="x^2/2+0.5 | blue" data-mode="riemann" data-at="0,3"><figcaption>Add pieces. The blue rectangles are the lower sum, the red ones the upper sum. Both close in on the value of the integral \(\int_0^3\left(\frac{x^2}2+\frac12\right)dx=6\).</figcaption></figure>
+<div class="df"><b>Riemann integral.</b> If the supremum of all lower sums equals the infimum of all upper sums, their common value is \(\int_a^bf(x)\,dx\) and \(f\) is integrable on \(\langle a,b\rangle\).</div>
+<div class="df"><b>The integral as a function of the upper limit.</b> \(F(x)=\int_a^xf(t)\,dt\).</div>
+<figure class="plot" data-x="0..2*pi" data-y="-1.5..2.5" data-pi="1" data-f="sin(x) | red | \(f(t)=\sin t\); 1-cos(x) | blue | \(F(x)=\int_0^x\sin t\,dt\)" data-mode="upto" data-at="0"><figcaption>Drag the point to the right. While \(f\) is positive, \(F\) increases. Beyond \(\pi\) the area is subtracted and \(F\) decreases, at \(2\pi\) it is back at zero.</figcaption></figure>
+<div class="thm"><h4>Theorems to remember</h4><ul>
+<li>A continuous function, and also a monotonic one, is integrable on \(\langle a,b\rangle\). An integrable function is bounded.</li>
+<li>\(f\) continuous ⇒ \(\left(\int_a^xf(t)\,dt\right)'=f(x)\). Differentiation and integration undo each other.</li>
+<li><b>Newton-Leibniz:</b> \(\int_a^bf(x)\,dx=\left[F(x)\right]_a^b=F(b)-F(a)\).</li>
+<li>\(\int_a^bf=\int_a^cf+\int_c^bf\), \(\int_a^af=0\), \(\int_b^af=-\int_a^bf\).</li>
+<li>\(f\le g\) on \(\langle a,b\rangle\) ⇒ \(\int_a^bf\le\int_a^bg\).</li>
+<li><b>Mean value:</b> \(f\) continuous ⇒ there is \(c\in\langle a,b\rangle\) with \(\int_a^bf(x)\,dx=f(c)(b-a)\).</li>
+</ul></div>
+
+<h3>Worked example</h3>
+<div class="ex"><h4>\(\int_0^\pi(\cos x+x)\,dx\) (practical)</h4>
+<ol><li>Antiderivative \(F(x)=\sin x+\frac{x^2}2\).</li>
+<li>\(F(\pi)-F(0)=\left(0+\frac{\pi^2}2\right)-0\).</li>
+<li class="res">\(\frac{\pi^2}2\)</li></ol></div>
+<div class="ex"><h4>Absolute value: \(\int_{1/e}^e|\ln x|\,dx\) (practical)</h4>
+<ol><li>\(\ln x\) changes sign at 1. Split: \(-\int_{1/e}^1\ln x\,dx+\int_1^e\ln x\,dx\).</li>
+<li>\(\int\ln x\,dx=x\ln x-x\). First part: \(-\left[-1-\left(-\frac2e\right)\right]=1-\frac2e\). Second: \(0-(-1)=1\).</li>
+<li class="res">\(2-\frac2e\approx1.26\)</li></ol></div>
+<figure class="plot" data-x="0..3.2" data-y="-1.3..1.6" data-f="abs(ln(x)) | blue | \(|\ln x|\); ln(x) | gray | dash | \(\ln x\)" data-area="abs(ln(x)) | 0 | 1/e..e | blue"><figcaption>The part below the axis flips up, so the integral must be split at 1.</figcaption></figure>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">\(\int_{-1}^1|x|\,dx\)</p>
+<label><input type="radio" value="a">\(0\)</label><label><input type="radio" value="b">\(1\)</label><label><input type="radio" value="c">\(\frac12\)</label>
+<p class="why">Two triangles with area \(\frac12\).</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">\(\left(\int_0^xe^{-t^2}dt\right)'\)</p>
+<label><input type="radio" value="a">\(-2x\,e^{-x^2}\)</label><label><input type="radio" value="b">\(e^{-x^2}-1\)</label><label><input type="radio" value="c">\(e^{-x^2}\)</label></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Why can we not write \(\int_{-1}^1\frac{dx}{x^2}=\left[-\frac1x\right]_{-1}^1=-2\)?</p>
+<label><input type="radio" value="a">The function is unbounded on \(\langle-1,1\rangle\) and not defined at zero.</label><label><input type="radio" value="b">The antiderivative is wrong.</label><label><input type="radio" value="c">The result should be \(2\).</label>
+<p class="why">A positive function cannot have a negative integral. Integrals like this belong to the chapter Improper integrals.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">\(\int_0^2f=5\) and \(\int_0^5f=3\). What is \(\int_2^5f\)?</p>
+<label><input type="radio" value="a">\(8\)</label><label><input type="radio" value="b">\(-2\)</label><label><input type="radio" value="c">\(2\)</label></div>
+</div>
+
+<h3>Problems</h3>
+<details><summary>\(\int_1^4\frac{1+x}{\sqrt x}\,dx\)</summary><div><p>\(\int_1^4\left(x^{-1/2}+x^{1/2}\right)dx=\left[2\sqrt x+\frac23x\sqrt x\right]_1^4=\left(4+\frac{16}3\right)-\frac83\).</p><p class="res">\(\frac{20}3\)</p></div></details>
+<details><summary>\(\int_0^{2\pi}|\sin x|\,dx\)</summary><div><p>One arch: \(\int_0^\pi\sin x\,dx=2\). The other one is the same.</p><p class="res">\(4\)</p></div></details>
+<details><summary>From the definition: \(\int_0^1x^2dx\)</summary><div><p>Equal division into \(n\) pieces, upper sum \(\sum\left(\frac in\right)^2\frac1n=\frac{n(n+1)(2n+1)}{6n^3}\).</p><p class="res">For \(n\to\infty\) it tends to \(\frac13\), just like the lower sum.</p></div></details>
+<details><summary>Average value of \(\sin x\) on \(\langle0,\pi\rangle\)</summary><div><p>\(\frac1\pi\int_0^\pi\sin x\,dx\).</p><p class="res">\(\frac2\pi\approx0.637\). This formula gives the average value of a rectified alternating current.</p></div></details>
+<details><summary>\(\lim\limits_{x\to0}\frac1{x^3}\int_0^x\sin t^2\,dt\)</summary><div><p>Type \(\frac00\), l'Hospital: the derivative of the numerator is \(\sin x^2\), so \(\frac{\sin x^2}{3x^2}\).</p><p class="res">\(\frac13\)</p></div></details>

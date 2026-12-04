@@ -8,6 +8,9 @@ const vsb = (id: string, title: string, length: string): Video => ({ id, title, 
 const blue = (id: string, title: string, length: string): Video => ({ id, title, author: "3Blue1Brown", length, lang: "en" });
 const mit = (id: string, title: string, length: string): Video => ({ id, title, author: "Gilbert Strang, MIT", length, lang: "en" });
 const khan = (id: string, title: string, length: string): Video => ({ id, title, author: "Khan Academy", length, lang: "en" });
+const isibalo = (id: string, title: string, length: string): Video => ({ id, title, author: "Isibalo", length, lang: "cs" });
+const valasek = (id: string, title: string, length: string): Video => ({ id, title, author: "Marek Valášek", length, lang: "cs" });
+const ohnisko = (id: string, title: string, length: string): Video => ({ id, title, author: "Ohnisko", length, lang: "cs" });
 
 export const videos: Record<string, Video[] | undefined> = {
   "linearna-algebra/matice": [
@@ -72,5 +75,68 @@ export const videos: Record<string, Video[] | undefined> = {
   ],
   "linearna-algebra/aplikacie": [
     { id: "rowWM-MijXU", title: "The Applications of Matrices", author: "Zach Star", length: "25:15", lang: "en" },
+  ],
+  "matematicka-analyza-1/ciselne-mnoziny": [
+    isibalo("3ikvvRHy2yo", "Důkaz matematickou indukcí", "11:03"),
+    { id: "wEqLMqNcNCg", title: "Reálná čísla a supremum", author: "Matematická analýza MFF UK", length: "1:24:37", lang: "cs" },
+  ],
+  "matematicka-analyza-1/funkcie": [
+    valasek("g4JPEa6077E", "Definiční obory funkcí, jak na to", "10:34"),
+    isibalo("DL_NhOflEMM", "Inverzní funkce", "32:35"),
+  ],
+  "matematicka-analyza-1/postupnosti": [
+    ohnisko("cxfIzPXByLo", "Limita posloupnosti, příklady", "28:34"),
+  ],
+  "matematicka-analyza-1/limita-spojitost": [
+    isibalo("tSzMZqrAqPc", "Úvod do limity funkce", "23:10"),
+    blue("kfF40MiS7zA", "Limits, L'Hôpital's rule, and epsilon delta definitions", "18:26"),
+  ],
+  "matematicka-analyza-1/derivacia": [
+    valasek("ACU3tdGglmA", "Derivace, vysvětlení definice", "12:14"),
+    isibalo("I6Ib7jC5IqA", "Derivace složených funkcí", "30:33"),
+    blue("9vKqVkMQHKk", "The paradox of the derivative", "16:50"),
+    blue("YG15m2VwSjA", "Visualizing the chain rule and product rule", "15:56"),
+  ],
+  "matematicka-analyza-1/taylorov-polynom": [
+    isibalo("d9E_Pq9_wd0", "Taylorův polynom", "40:16"),
+    isibalo("WsD9rF6ISDQ", "L'Hospitalovo pravidlo", "15:50"),
+    blue("3d6DsjIBzJ4", "Taylor series", "22:19"),
+    khan("6hri9k_2R8o", "Mean value theorem", "6:36"),
+  ],
+  "matematicka-analyza-1/priebeh-funkcie": [
+    valasek("x6m-pvfqJ88", "Vyšetřování průběhu funkce", "33:54"),
+    isibalo("ewgKOzRVzyE", "Průběh funkce, kompletní řešené příklady", "41:57"),
+    khan("LcEqOzNov4E", "Concavity introduction", "9:54"),
+  ],
+  "matematicka-analyza-1/neurcity-integral": [
+    valasek("E9kj5U50aQM", "Co to je primitivní funkce a k čemu je", "12:38"),
+    isibalo("F_moqr-BeOA", "Základní integrace", "11:43"),
+    blue("FnJqaIESC2s", "What does area have to do with slope?", "12:39"),
+  ],
+  "matematicka-analyza-1/metody-integracie": [
+    isibalo("gZvICMtNbeQ", "Metoda per partes", "24:57"),
+    ohnisko("5Vvscu3C5lo", "Integrály, substituce", "23:10"),
+    khan("dh__n9FVKA0", "Integration by parts intro", "3:52"),
+    khan("b76wePnIBdU", "u-substitution intro", "5:11"),
+  ],
+  "matematicka-analyza-1/specialne-integraly": [
+    isibalo("6kUm6H633l0", "Základní integrace parciálních zlomků", "24:05"),
+  ],
+  "matematicka-analyza-1/urcity-integral": [
+    blue("rfG8ce4nNh0", "Integration and the fundamental theorem of calculus", "20:46"),
+    isibalo("C0mzecFP35k", "Přesná definice Riemannova integrálu", "36:49"),
+  ],
+  "matematicka-analyza-1/vypocet-integralu": [
+    isibalo("WSgltJSoFec", "Určitý integrál, per partes", "7:15"),
+    isibalo("N4u9w_7er-I", "Určitý integrál, substituční metoda", "9:08"),
+  ],
+  "matematicka-analyza-1/aplikacie-integralu": [
+    isibalo("pljci7C46Oc", "Objem a rotace", "19:11"),
+    ohnisko("mQiIQDqQqyA", "Obsah plochy pod křivkou", "14:32"),
+  ],
+  "matematicka-analyza-1/nevlastne-integraly": [
+    isibalo("Q14Jc5pCrh0", "Úvod o nevlastním integrálu", "5:16"),
+    isibalo("zx28NUEKjVU", "Nevlastní integrály z neohraničených funkcí", "16:47"),
+    khan("qv7DM5Ph0vU", "Introduction to improper integrals", "3:52"),
   ],
 };

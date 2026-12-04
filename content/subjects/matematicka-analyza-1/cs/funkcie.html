@@ -1,0 +1,66 @@
+<div class="chips"><span>Využiješ v: úplně každém dalším příkladu</span><span>Předpoklad: rovnice, nerovnice, jednotková kružnice</span></div>
+
+<h3>Přehled</h3>
+<p>Funkce přiřadí každému \(x\) ze svého <b>definičního oboru</b> \(Df\) právě jedno číslo \(f(x)\). Množina všech hodnot je <b>obor hodnot</b> \(Hf\). Tato kapitola je o vlastnostech, které se na zkoušce ptají jako definice, a o grafech, které je třeba znát nazpaměť.</p>
+
+<h3>Intuice</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> \(Df\) je kontrola vstupu. <code>Math.sqrt(-1)</code> vrátí <code>NaN</code>, protože \(-1\) do definičního oboru nepatří. Prostá funkce je hašování bez kolizí, proto se dá obrátit.</p>
+<p><b>Inverzní funkce</b> je tentýž graf, ve kterém si vyměnily úlohy \(x\) a \(y\): překlopí se podle přímky \(y=x\).</p>
+<p class="warn"><b>Kde analogie selhává:</b> \(f^{-1}(x)\) není \(\frac1{f(x)}\). A \(\sin\) na celém \(\mathbb R\) prostý není, \(\arcsin\) obrací jen jeho část na \(\langle-\frac\pi2,\frac\pi2\rangle\).</p>
+</div>
+
+<h3>Teorie</h3>
+<div class="df"><b>Definiční obor.</b> Jmenovatel \(\neq0\); výraz pod sudou odmocninou \(\ge0\); argument logaritmu \(&gt;0\); argument \(\arcsin,\arccos\) v \(\langle-1,1\rangle\); argument \(\operatorname{tg}\) různý od \(\frac\pi2+k\pi\). Všechny podmínky platí najednou.</div>
+<div class="df"><b>Rostoucí na \(M\).</b> \(\forall x_1,x_2\in M: x_1&lt;x_2\Rightarrow f(x_1)&lt;f(x_2)\). Klesající má \(&gt;\), neklesající \(\le\), nerostoucí \(\ge\). Rostoucí nebo klesající funkce je <b>ryze monotónní</b>.</div>
+<div class="df"><b>Prostá.</b> \(\forall x_1,x_2\in Df: x_1\neq x_2\Rightarrow f(x_1)\neq f(x_2)\).</div>
+<div class="df"><b>Sudá a lichá.</b> Pro každé \(x\in Df\) je i \(-x\in Df\) a \(f(-x)=f(x)\) (sudá), resp. \(f(-x)=-f(x)\) (lichá). Slovensky párna a nepárna.</div>
+<div class="df"><b>Periodická.</b> Existuje \(T&gt;0\) takové, že pro každé \(x\in Df\) je \(x\pm T\in Df\) a \(f(x+T)=f(x)\).</div>
+<div class="df"><b>Omezená na \(M\).</b> \(\exists k\in\mathbb R\;\forall x\in M:|f(x)|\le k\). Slovensky ohraničená.</div>
+<div class="df"><b>Inverzní funkce.</b> K prosté \(f\) existuje \(f^{-1}\) s \(f^{-1}(y)=x\Leftrightarrow f(x)=y\). Platí \(Df^{-1}=Hf\) a \(Hf^{-1}=Df\).</div>
+<figure class="plot" data-x="-3..4" data-y="-3..4" data-f="exp(x) | blue | \(e^x\); ln(x) | red | \(\ln x\); x | gray | dash | \(y=x\)" data-p="0,1; 1,0"><figcaption>Inverzní funkce jsou souměrné podle přímky \(y=x\). Bod \([0,1]\) se překlopí na \([1,0]\).</figcaption></figure>
+<figure class="plot" data-x="-2*pi..2*pi" data-y="-3..3" data-pi="1" data-f="sin(x) | blue | \(\sin x\); cos(x) | red | \(\cos x\); tg(x) | gray | \(\operatorname{tg}x\)"><figcaption>\(\sin\) a \(\cos\) mají periodu \(2\pi\) a jsou omezené. \(\operatorname{tg}\) má periodu \(\pi\) a omezený není.</figcaption></figure>
+<figure class="plot" data-x="-5..5" data-y="-2..3.5" data-f="arcsin(x) | blue | \(\arcsin x\); arccos(x) | red | \(\arccos x\); arctg(x) | green | \(\operatorname{arctg}x\)" data-p="1,pi/2 | blue; -1,-pi/2 | blue; -1,pi; 1,0"><figcaption>\(\arcsin\) a \(\arccos\) žijí jen na \(\langle-1,1\rangle\). \(\operatorname{arctg}\) je definovaný všude a drží se mezi \(-\frac\pi2\) a \(\frac\pi2\).</figcaption></figure>
+<div class="thm"><h4>Věty k zapamatování</h4><ul>
+<li>Rostoucí (i klesající) funkce je prostá. Opačně to neplatí, například \(\frac1x\) je prostá, ale na celém \(Df\) není monotónní.</li>
+<li>Lichá funkce s \(0\in Df\) má \(f(0)=0\). Nula však v \(Df\) být nemusí.</li>
+<li>\(\sqrt{x^2}=|x|\), ne \(x\).</li>
+<li>\(\ln(ab)=\ln a+\ln b\), \(\ln a^r=r\ln a\), \(a^x=e^{x\ln a}\).</li>
+<li>\(\sin^2x+\cos^2x=1\), \(\sin2x=2\sin x\cos x\), \(\cos2x=\cos^2x-\sin^2x\).</li>
+</ul></div>
+
+<h3>Vyzkoušej si posun a natažení</h3>
+<figure class="plot" data-x="-6..6" data-y="-4..6" data-param="a: -3..3 = 1" data-f="x^2 | gray | dash | \(x^2\); (x-a)^2 | blue | \((x-a)^2\); a*x^2 | red | \(a\,x^2\)"><figcaption>Posouvej \(a\). Číslo v závorce u \(x\) posouvá graf do strany, číslo před funkcí ho natahuje a při záporném \(a\) překlopí.</figcaption></figure>
+
+<h3>Řešený příklad</h3>
+<div class="ex"><h4>Urči definiční obor \(f(x)=\arcsin\frac{2-x}{2x+1}\)</h4>
+<ol><li>Podmínky: \(2x+1\neq0\) a \(-1\le\frac{2-x}{2x+1}\le1\).</li>
+<li>Pravá nerovnost: \(\frac{2-x-(2x+1)}{2x+1}\le0\), tedy \(\frac{1-3x}{2x+1}\le0\). Platí pro \(x&lt;-\frac12\) nebo \(x\ge\frac13\).</li>
+<li>Levá nerovnost: \(\frac{2-x+2x+1}{2x+1}\ge0\), tedy \(\frac{x+3}{2x+1}\ge0\). Platí pro \(x\le-3\) nebo \(x&gt;-\frac12\).</li>
+<li class="res">Průnik: \(Df=(-\infty,-3\rangle\cup\langle\frac13,+\infty)\).</li></ol></div>
+<div class="ex"><h4>Najdi inverzní funkci k \(f(x)=\frac{1-x}{1+x}\)</h4>
+<ol><li>\(Df=\mathbb R\setminus\{-1\}\). Z rovnosti \(\frac{1-a}{1+a}=\frac{1-b}{1+b}\) vyjde \(a=b\), funkce je prostá.</li>
+<li>Vyjádři \(x\) z \(y=\frac{1-x}{1+x}\): \(y+xy=1-x\), tedy \(x(1+y)=1-y\).</li>
+<li class="res">\(f^{-1}(x)=\frac{1-x}{1+x}\), \(x\neq-1\). Funkce je sama sobě inverzní, její graf je souměrný podle \(y=x\).</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="a"><p class="qt">Které tvrzení je pravdivé?</p>
+<label><input type="radio" value="a">\(f\) je rostoucí \(\Rightarrow f\) je prostá</label><label><input type="radio" value="b">\(f\) je prostá \(\Rightarrow f\) je monotónní</label><label><input type="radio" value="c">\(f\) není sudá \(\Rightarrow f\) je lichá</label>
+<p class="why">Kombinace tří tvrzení, která se na zkouškách opakují. \(x+1\) není sudá ani lichá.</p></div>
+<div class="q" data-id="q2" data-a="b"><p class="qt">Definiční obor \(\ln(\ln x)\) je</p>
+<label><input type="radio" value="a">\((0,+\infty)\)</label><label><input type="radio" value="b">\((1,+\infty)\)</label><label><input type="radio" value="c">\((e,+\infty)\)</label>
+<p class="why">Je třeba \(\ln x&gt;0\), tedy \(x&gt;1\).</p></div>
+<div class="q" data-id="q3" data-a="c"><p class="qt">\(f(0)\cdot f(0)=4\). Může být \(f\) lichá?</p>
+<label><input type="radio" value="a">ano, vždy</label><label><input type="radio" value="b">ano, pokud je rostoucí</label><label><input type="radio" value="c">ne, lichá funkce má v nule hodnotu 0</label></div>
+<div class="q" data-id="q4" data-a="a"><p class="qt">\(\arcsin(\sin\pi)\) je</p>
+<label><input type="radio" value="a">\(0\)</label><label><input type="radio" value="b">\(\pi\)</label><label><input type="radio" value="c">není definováno</label>
+<p class="why">\(\sin\pi=0\) a \(\arcsin0=0\). Výsledek \(\arcsin\) musí ležet v \(\langle-\frac\pi2,\frac\pi2\rangle\).</p></div>
+</div>
+
+<h3>Příklady</h3>
+<details><summary>Definiční obor: \(f(x)=\operatorname{arctg}x+\ln(\ln(\ln x))\) (zkouška)</summary><div><p>\(\operatorname{arctg}\) nic neomezuje. Je třeba \(\ln(\ln x)&gt;0\), tedy \(\ln x&gt;1\).</p><p class="res">\(Df=(e,+\infty)\)</p></div></details>
+<details><summary>Definiční obor: \(f(x)=\operatorname{arccotg}(x^2-1)-\ln(x^3-3x^2+x)\) (zkouška)</summary><div><p>\(x(x^2-3x+1)&gt;0\), kořeny \(0\) a \(\frac{3\pm\sqrt5}2\). Znaménka střídavě od \(-\infty\): \(-,+,-,+\).</p><p class="res">\(Df=\left(0,\frac{3-\sqrt5}2\right)\cup\left(\frac{3+\sqrt5}2,+\infty\right)\)</p></div></details>
+<details><summary>Inverzní funkce k \(f(x)=\sqrt{9-x^2}\), \(Df=\langle-3,0\rangle\)</summary><div><p>\(y^2=9-x^2\), \(x=\pm\sqrt{9-y^2}\). Protože \(x\le0\), bereme minus. \(Hf=\langle0,3\rangle\).</p><p class="res">\(f^{-1}(x)=-\sqrt{9-x^2}\), \(Df^{-1}=\langle0,3\rangle\)</p></div></details>
+<details><summary>Vyřeš \(2\sin^2x-5\cos x+1=0\)</summary><div><p>\(2(1-\cos^2x)-5\cos x+1=0\), tedy \(2c^2+5c-3=0\), \(c=\frac12\) nebo \(c=-3\) (nemožné).</p><p class="res">\(x=\pm\frac\pi3+2k\pi,\;k\in\mathbb Z\)</p></div></details>
+<details><summary>Je \(f\circ g\) rostoucí, jsou-li \(f\) i \(g\) klesající?</summary><div><p>\(x_1&lt;x_2\Rightarrow g(x_1)&gt;g(x_2)\Rightarrow f(g(x_1))&lt;f(g(x_2))\).</p><p class="res">Ano. Dvě otočení pořadí se zruší.</p></div></details>

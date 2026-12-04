@@ -1,0 +1,39 @@
+<p class="lead">Testy z derivácií majú dve časti: monotónnosť, extrémy, konvexnosť a inflexné body, potom asymptoty a globálne extrémy. To isté potrebuješ v projekte. Rieš na papier, až potom rozbaľ riešenie.</p>
+<div class="idea"><p><b>Kde sa strácajú body:</b> chýba \(Df\), v intervaloch sú body, ktoré do \(Df\) nepatria, krajný bod je označený za lokálny extrém, zabudnutá asymptota v \(-\infty\), bod bez derivácie (hrot) vynechaný z kandidátov.</p></div>
+
+<div class="variants">
+<div class="sheet" data-name="Variant A"><ol>
+<li>Určete intervaly monotonie, lokální extrémy, intervaly konvexnosti a konkávnosti a inflexní body funkce \(f(x)=x^4-4x^3\).
+<details><summary>Riešenie</summary><div><p>\(Df=\mathbb R\), \(f'(x)=4x^2(x-3)\). V nule sa znamienko nemení. \(f''(x)=12x(x-2)\).</p><p class="res">Klesá na \((-\infty,3\rangle\), rastie na \(\langle3,\infty)\), ostré lokálne minimum \(f(3)=-27\). Konvexná na \((-\infty,0\rangle\) a \(\langle2,\infty)\), konkávna na \(\langle0,2\rangle\), inflexné body \([0,0]\) a \([2,-16]\).</p></div></details></li>
+<li>Totéž pro funkci \(f(x)=x\sqrt{4-x^2}\).
+<details><summary>Riešenie</summary><div><p>\(Df=\langle-2,2\rangle\), \(f'(x)=\frac{4-2x^2}{\sqrt{4-x^2}}\), \(f''(x)=\frac{2x(x^2-6)}{(4-x^2)\sqrt{4-x^2}}\). Na \((-2,2)\) je \(x^2-6&lt;0\).</p><p class="res">Klesá na \(\langle-2,-\sqrt2\rangle\) a \(\langle\sqrt2,2\rangle\), rastie na \(\langle-\sqrt2,\sqrt2\rangle\). Minimum \(-2\) v \(-\sqrt2\), maximum \(2\) v \(\sqrt2\). Konvexná na \(\langle-2,0\rangle\), konkávna na \(\langle0,2\rangle\), inflexný bod \([0,0]\). Krajné body \(\pm2\) lokálne extrémy nie sú.</p></div></details></li>
+<li>Najděte všechny asymptoty grafu funkce \(f(x)=\frac{x^3-x^2}{x^2-1}\).
+<details><summary>Riešenie</summary><div><p>\(Df=\mathbb R\setminus\{\pm1\}\), po vykrátení \(\frac{x^2}{x+1}\). V bode 1 je limita \(\frac12\), asymptota tam nie je. \(k=\lim\frac x{x+1}=1\), \(q=\lim\frac{-x}{x+1}=-1\).</p><p class="res">\(x=-1\) a \(y=x-1\) v \(+\infty\) aj \(-\infty\)</p></div></details></li>
+<li>Určete globální extrémy funkce \(f(x)=|x^2-2x|\) na intervalu \(\langle-1,3\rangle\).
+<details><summary>Riešenie</summary><div><p>Kandidáti: stacionárny bod \(1\), hroty \(0\) a \(2\), konce \(-1\) a \(3\). Hodnoty: \(f(1)=1\), \(f(0)=f(2)=0\), \(f(-1)=f(3)=3\).</p><p class="res">Maximum \(3\) v bodoch \(-1\) a \(3\), minimum \(0\) v bodoch \(0\) a \(2\)</p></div></details></li>
+</ol></div>
+<div class="sheet" data-name="Variant B"><ol>
+<li>Určete intervaly monotonie, lokální extrémy, intervaly konvexnosti a konkávnosti a inflexní body funkce \(f(x)=x^2-4|x|+3\).
+<details><summary>Riešenie</summary><div><p>Párna funkcia. Pre \(x&gt;0\) je \(f'=2x-4\), pre \(x&lt;0\) je \(f'=2x+4\), v nule derivácia neexistuje. \(f''=2\) pre \(x\neq0\).</p><p class="res">Klesá na \((-\infty,-2\rangle\) a \(\langle0,2\rangle\), rastie na \(\langle-2,0\rangle\) a \(\langle2,\infty)\). Minimá \(-1\) v \(\pm2\), maximum \(3\) v \(0\). Konvexná na \((-\infty,0\rangle\) a na \(\langle0,\infty)\), inflexný bod nemá.</p></div></details></li>
+<li>Totéž pro funkci \(f(x)=\frac{e^x}x\).
+<details><summary>Riešenie</summary><div><p>\(Df=\mathbb R\setminus\{0\}\), \(f'(x)=\frac{e^x(x-1)}{x^2}\), \(f''(x)=\frac{e^x(x^2-2x+2)}{x^3}\). Zátvorka \(x^2-2x+2\) je vždy kladná.</p><p class="res">Klesá na \((-\infty,0)\) a \((0,1\rangle\), rastie na \(\langle1,\infty)\), minimum \(f(1)=e\). Konkávna na \((-\infty,0)\), konvexná na \((0,\infty)\). Inflexný bod nie je, \(0\notin Df\).</p></div></details></li>
+<li>Najděte všechny asymptoty grafu funkce \(f(x)=x\,e^{1/x}\).
+<details><summary>Riešenie</summary><div><p>\(\lim\limits_{x\to0^+}f=+\infty\), \(\lim\limits_{x\to0^-}f=0\). \(k=\lim e^{1/x}=1\), \(q=\lim x\left(e^{1/x}-1\right)=1\).</p><p class="res">\(x=0\) a \(y=x+1\) v \(+\infty\) aj \(-\infty\)</p></div></details></li>
+<li>Určete globální extrémy funkce \(f(x)=x^2e^{-x}\) na intervalu \(\langle-1,+\infty)\).
+<details><summary>Riešenie</summary><div><p>\(f'(x)=x(2-x)e^{-x}\). \(f(-1)=e\), \(f(0)=0\), \(f(2)=\frac4{e^2}\approx0{,}54\), \(\lim\limits_{x\to\infty}f=0\).</p><p class="res">Maximum \(e\) v bode \(-1\), minimum \(0\) v bode \(0\)</p></div></details></li>
+</ol></div>
+<div class="sheet" data-name="Variant C"><ol>
+<li>Určete intervaly monotonie, lokální extrémy, intervaly konvexnosti a konkávnosti a inflexní body funkce \(f(x)=x\ln^2x\).
+<details><summary>Riešenie</summary><div><p>\(Df=(0,\infty)\), \(f'(x)=\ln x(\ln x+2)\), \(f''(x)=\frac{2(\ln x+1)}x\).</p><p class="res">Rastie na \((0,e^{-2}\rangle\) a \(\langle1,\infty)\), klesá na \(\langle e^{-2},1\rangle\). Maximum \(f(e^{-2})=4e^{-2}\), minimum \(f(1)=0\). Konkávna na \((0,e^{-1}\rangle\), konvexná na \(\langle e^{-1},\infty)\), inflexný bod \([e^{-1},e^{-1}]\).</p></div></details></li>
+<li>Totéž pro funkci \(f(x)=\frac x{x^2+1}\).
+<details><summary>Riešenie</summary><div><p>Nepárna. \(f'(x)=\frac{1-x^2}{(x^2+1)^2}\), \(f''(x)=\frac{2x(x^2-3)}{(x^2+1)^3}\).</p><p class="res">Rastie na \(\langle-1,1\rangle\), klesá na \((-\infty,-1\rangle\) a \(\langle1,\infty)\). Minimum \(-\frac12\) v \(-1\), maximum \(\frac12\) v \(1\). Konkávna na \((-\infty,-\sqrt3\rangle\) a \(\langle0,\sqrt3\rangle\), konvexná na \(\langle-\sqrt3,0\rangle\) a \(\langle\sqrt3,\infty)\). Inflexné body \([0,0]\), \(\left[\pm\sqrt3,\pm\frac{\sqrt3}4\right]\).</p></div></details></li>
+<li>Najděte všechny asymptoty grafu funkce \(f(x)=\sqrt{x^2+2x}\).
+<details><summary>Riešenie</summary><div><p>\(Df=(-\infty,-2\rangle\cup\langle0,\infty)\), zvislá asymptota nie je. V \(+\infty\): \(k=1\), \(q=\lim\left(\sqrt{x^2+2x}-x\right)=1\). V \(-\infty\): \(k=-1\), \(q=\lim\left(\sqrt{x^2+2x}+x\right)=-1\).</p><p class="res">\(y=x+1\) v \(+\infty\), \(y=-x-1\) v \(-\infty\)</p></div></details></li>
+<li>Určete globální extrémy funkce \(f(x)=x^3-3x^2-9x+5\) na intervalu \(\langle-2,4\rangle\).
+<details><summary>Riešenie</summary><div><p>\(f'(x)=3(x-3)(x+1)\). \(f(-2)=3\), \(f(-1)=10\), \(f(3)=-22\), \(f(4)=-15\).</p><p class="res">Maximum \(10\) v bode \(-1\), minimum \(-22\) v bode \(3\)</p></div></details></li>
+</ol></div>
+</div>
+
+<h3>Skontroluj si výsledok na grafe</h3>
+<p>Napíš svoju funkciu a zapni derivácie. Kde červená pretína os, má modrá extrém. Kde os pretína zelená, je inflexný bod.</p>
+<figure class="plot" data-x="-4..5" data-y="-30..20" data-f="x^4-4x^3" data-mode="free"></figure>

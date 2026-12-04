@@ -1,0 +1,56 @@
+<p class="lead">All formulas and methods on one page. Open the topic you need.</p>
+<details><summary>Definitions to know word for word</summary><div><ul>
+<li>Increasing on \(M\): \(\forall x_1,x_2\in M:x_1&lt;x_2\Rightarrow f(x_1)&lt;f(x_2)\)</li>
+<li>Injective: \(\forall x_1,x_2\in Df:x_1\neq x_2\Rightarrow f(x_1)\neq f(x_2)\)</li>
+<li>Bounded on \(M\): \(\exists k\;\forall x\in M:|f(x)|\le k\)</li>
+<li>Periodic: \(\exists T&gt;0\;\forall x\in Df:x\pm T\in Df\wedge f(x+T)=f(x)\)</li>
+<li>\(\lim a_n=a\): \(\forall\varepsilon&gt;0\;\exists n_0\;\forall n&gt;n_0:|a_n-a|&lt;\varepsilon\)</li>
+<li>\(\lim\limits_{x\to x_0}f=a\): \(\forall\varepsilon&gt;0\;\exists\delta&gt;0:0&lt;|x-x_0|&lt;\delta\Rightarrow|f(x)-a|&lt;\varepsilon\)</li>
+<li>Derivative: \(f'(x_0)=\lim\limits_{h\to0}\frac{f(x_0+h)-f(x_0)}h\)</li>
+<li>Local minimum at \(x_0\): \(\exists U(x_0)\;\forall x\in U(x_0):f(x)\ge f(x_0)\)</li>
+<li>Vertical asymptote \(x=a\): at least one one-sided limit at \(a\) is \(\pm\infty\)</li>
+</ul></div></details>
+<details><summary>Trigonometry</summary><div>
+<div class="scroll"><table><thead><tr><th>\(x\)</th><th>\(0\)</th><th>\(\frac\pi6\)</th><th>\(\frac\pi4\)</th><th>\(\frac\pi3\)</th><th>\(\frac\pi2\)</th></tr></thead><tbody>
+<tr><td>\(\sin x\)</td><td>\(0\)</td><td>\(\frac12\)</td><td>\(\frac{\sqrt2}2\)</td><td>\(\frac{\sqrt3}2\)</td><td>\(1\)</td></tr>
+<tr><td>\(\cos x\)</td><td>\(1\)</td><td>\(\frac{\sqrt3}2\)</td><td>\(\frac{\sqrt2}2\)</td><td>\(\frac12\)</td><td>\(0\)</td></tr>
+<tr><td>\(\operatorname{tg}x\)</td><td>\(0\)</td><td>\(\frac{\sqrt3}3\)</td><td>\(1\)</td><td>\(\sqrt3\)</td><td>–</td></tr>
+</tbody></table></div>
+<p>\(\sin^2x+\cos^2x=1\), \(\sin2x=2\sin x\cos x\), \(\cos2x=\cos^2x-\sin^2x\), \(\sin^2x=\frac{1-\cos2x}2\), \(\cos^2x=\frac{1+\cos2x}2\)</p></div></details>
+<details><summary>Limits</summary><div>
+<p>\(\frac{\sin x}x\to1\), \(\frac{1-\cos x}{x^2}\to\frac12\), \(\frac{e^x-1}x\to1\), \(\frac{\ln(1+x)}x\to1\) for \(x\to0\). \(\left(1+\frac kx\right)^x\to e^k\) for \(x\to\infty\).</p>
+<p>Method: substitute. \(\frac00\): cancel, rationalise, l'Hospital. \(\frac c0\): one-sided limits and signs. \(\infty-\infty\): common denominator or rationalise. \(0\cdot\infty\): rewrite as a quotient. \(1^\infty,0^0,\infty^0\): \(f^g=e^{g\ln f}\).</p>
+<p>Growth: \(\ln x\ll x^k\ll e^x\).</p></div></details>
+<details><summary>Derivatives</summary><div>
+<p>\((x^r)'=rx^{r-1}\), \((e^x)'=e^x\), \((a^x)'=a^x\ln a\), \((\ln x)'=\frac1x\), \((\sin x)'=\cos x\), \((\cos x)'=-\sin x\), \((\operatorname{tg}x)'=\frac1{\cos^2x}\), \((\operatorname{cotg}x)'=-\frac1{\sin^2x}\), \((\arcsin x)'=\frac1{\sqrt{1-x^2}}\), \((\operatorname{arctg}x)'=\frac1{1+x^2}\)</p>
+<p>\((fg)'=f'g+fg'\), \(\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}\), \((f(g))'=f'(g)\cdot g'\)</p>
+<p>Tangent: \(y=f(x_0)+f'(x_0)(x-x_0)\)</p></div></details>
+<details><summary>Taylor polynomial</summary><div>
+<p>\(T_2(x)=f(x_0)+f'(x_0)(x-x_0)+\frac{f''(x_0)}2(x-x_0)^2\)</p>
+<p>\(e^x=1+x+\frac{x^2}2+\dots\), \(\sin x=x-\frac{x^3}6+\dots\), \(\cos x=1-\frac{x^2}2+\dots\), \(\ln(1+x)=x-\frac{x^2}2+\dots\)</p></div></details>
+<details><summary>Behaviour of a function</summary><div><ol>
+<li>\(Df\), even or odd, limits at the edges.</li>
+<li>Factor \(f'\), signs: \(+\) increases, \(-\) decreases. \(+\to-\) maximum, \(-\to+\) minimum.</li>
+<li>\(f''\): \(+\) convex, \(-\) concave, a change is an inflection point.</li>
+<li>Asymptotes: vertical at the edges of \(Df\); \(k=\lim\frac{f(x)}x\), \(q=\lim(f(x)-kx)\) separately at \(+\infty\) and \(-\infty\).</li>
+<li>Global extrema on \(\langle a,b\rangle\): compare the values at stationary points, at points without a derivative and at the ends.</li>
+</ol></div></details>
+<details><summary>Indefinite integrals</summary><div>
+<p>\(\int x^r=\frac{x^{r+1}}{r+1}\), \(\int\frac1x=\ln|x|\), \(\int e^{ax}=\frac1ae^{ax}\), \(\int\sin ax=-\frac1a\cos ax\), \(\int\cos ax=\frac1a\sin ax\), \(\int\frac1{\cos^2x}=\operatorname{tg}x\), \(\int\frac1{a^2+x^2}=\frac1a\operatorname{arctg}\frac xa\), \(\int\frac1{\sqrt{a^2-x^2}}=\arcsin\frac xa\), \(\int\frac{f'}f=\ln|f|\)</p>
+<p>By parts: \(\int u'v=uv-\int uv'\). Differentiate the polynomial; with \(\ln\), \(\operatorname{arctg}\), \(\arcsin\) differentiate those.</p>
+<p>Substitution: an expression and its derivative next to it.</p>
+<p>Rational: divide, factor, \(\frac A{x-a}\), for a double root also \(\frac B{(x-a)^2}\), without roots \(\frac{Ax+B}{x^2+px+q}\).</p></div></details>
+<details><summary>Definite integral and applications</summary><div>
+<p>\(\int_a^bf=F(b)-F(a)\). Even: \(2\int_0^a\), odd: \(0\). With substitution recalculate the limits.</p>
+<p>Area \(\int_a^b(\text{upper}-\text{lower})\,dx\), volume \(\pi\int_a^bf^2\,dx\), length \(\int_a^b\sqrt{1+(f')^2}\,dx\), surface \(2\pi\int_a^bf\sqrt{1+(f')^2}\,dx\)</p></div></details>
+<details><summary>Improper integrals</summary><div>
+<p>\(\int_1^\infty\frac{dx}{x^p}\) converges for \(p&gt;1\), \(\int_0^1\frac{dx}{x^p}\) for \(p&lt;1\). Always with a limit, each problematic place separately.</p></div></details>
+<details><summary>Counterexamples for the theory question</summary><div><ul>
+<li>\(x^3\): increasing and \(f'(0)=0\); \(f'(0)=0\) without an extremum</li>
+<li>\(|x|\): continuous without a derivative, a minimum without a derivative</li>
+<li>\(x^4\): \(f''(0)=0\) without an inflection point</li>
+<li>\(\frac1x\) on \((0,1)\): continuous, unbounded, no maximum</li>
+<li>\((-1)^n\): bounded without a limit</li>
+<li>\(\frac{(-1)^n}n\): convergent, not monotonic</li>
+<li>\(x+1\): neither even nor odd</li>
+</ul></div></details>

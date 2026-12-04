@@ -6,28 +6,6 @@ import { ch, credit, exam, type SubjectContent } from "./helpers";
  * Keď predmet narastie, presuň ho do vlastného priečinka ako linearna-algebra.
  */
 export const firstYear: Record<string, SubjectContent> = {
-  "matematicka-analyza-1": {
-    about: "Funkcie jednej premennej: limity, derivácie a integrály. Základ pre fyziku aj numerické metódy.",
-    weekly: true,
-    chapters: [
-      ch("ciselne-mnoziny", "Číselné množiny a reálne čísla", "výroková logika a množiny; matematická indukcia; supremum a infimum; rozšírená reálna os"),
-      ch("funkcie", "Reálne funkcie a elementárne funkcie", "definičný obor a obor hodnôt; prosté a inverzné funkcie; grafy elementárnych funkcií; rovnice a nerovnice"),
-      ch("postupnosti", "Postupnosti a ich limita", "monotónnosť a ohraničenosť; definícia limity; výpočet limít postupností; číslo e"),
-      ch("limita-spojitost", "Limita a spojitosť funkcie", "jednostranné limity; techniky výpočtu; typy nespojitosti; vlastnosti spojitých funkcií"),
-      ch("derivacia", "Derivácia a diferenciál funkcie", "definícia a geometrický význam; pravidlá derivovania; derivácia zloženej funkcie; diferenciál"),
-      ch("taylorov-polynom", "Vety diferenciálneho počtu a Taylorov polynóm", "Rolleova a Lagrangeova veta; l'Hospitalovo pravidlo; Taylorov polynóm; odhad zvyšku"),
-      ch("priebeh-funkcie", "Vyšetrovanie priebehu funkcie", "monotónnosť a extrémy; konvexnosť a inflexné body; asymptoty; globálne extrémy (projekt)"),
-      ch("neurcity-integral", "Primitívna funkcia a neurčitý integrál", "primitívna funkcia; tabuľkové integrály; linearita integrálu"),
-      ch("metody-integracie", "Metódy integrácie", "per partes; substitúcia; rozklad na parciálne zlomky"),
-      ch("specialne-integraly", "Integrácia špeciálnych tried funkcií", "goniometrické funkcie; iracionálne funkcie; špeciálne substitúcie"),
-      ch("urcity-integral", "Určitý integrál", "Riemannov integrál; vlastnosti; integrál s premennou hornou hranicou"),
-      ch("vypocet-integralu", "Výpočet určitého integrálu", "Newtonov-Leibnizov vzorec; per partes a substitúcia s hranicami"),
-      ch("aplikacie-integralu", "Aplikácie určitého integrálu", "obsah plochy; dĺžka krivky; objem a povrch rotačného telesa"),
-      ch("nevlastne-integraly", "Nevlastné integrály", "nekonečný interval; neohraničená funkcia; konvergencia"),
-    ],
-    assessments: [credit(30), exam(70)],
-    min: { zápočet: 10, skúška: 21 },
-  },
   "nauka-o-materialoch": {
     about: "Prečo majú materiály také vlastnosti, aké majú: kryštály, fázové diagramy, sústava železo-uhlík a hlavné skupiny materiálov.",
     weekly: true,

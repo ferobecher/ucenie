@@ -1,0 +1,50 @@
+<p class="lead">The tests on integrals cover rewriting, substitution, by parts, rational functions, the definite integral and its applications. Each variant has one problem of each type.</p>
+<div class="idea"><p><b>A quick check:</b> differentiate the indefinite integral, you must get the given function. For a definite one estimate the sign and rough size from the graph.</p></div>
+
+<div class="variants">
+<div class="sheet" data-name="Variant A"><ol>
+<li>\(\int\frac{(x+1)^2}x\,dx\)
+<details><summary>Solution</summary><div><p>Expand and divide: \(x+2+\frac1x\).</p><p class="res">\(\frac{x^2}2+2x+\ln|x|+c\)</p></div></details></li>
+<li>\(\int x^2\sqrt{x^3+1}\,dx\)
+<details><summary>Solution</summary><div><p>\(t=x^3+1\), \(dt=3x^2dx\): \(\frac13\int\sqrt t\,dt\).</p><p class="res">\(\frac29(x^3+1)\sqrt{x^3+1}+c\)</p></div></details></li>
+<li>\(\int(2x+1)\sin x\,dx\)
+<details><summary>Solution</summary><div><p>\(v=2x+1\), \(u=-\cos x\): \(-(2x+1)\cos x+2\int\cos x\,dx\).</p><p class="res">\(-(2x+1)\cos x+2\sin x+c\)</p></div></details></li>
+<li>\(\int\frac{5x-1}{x^2-x-2}\,dx\)
+<details><summary>Solution</summary><div><p>Denominator \((x-2)(x+1)\). Cover-up rule: \(A=\frac93=3\), \(B=\frac{-6}{-3}=2\).</p><p class="res">\(3\ln|x-2|+2\ln|x+1|+c\)</p></div></details></li>
+<li>\(\int_0^1x\sqrt{1-x^2}\,dx\)
+<details><summary>Solution</summary><div><p>\(t=1-x^2\), limits \(1\) and \(0\): \(-\frac12\int_1^0\sqrt t\,dt=\frac12\cdot\frac23\).</p><p class="res">\(\frac13\)</p></div></details></li>
+<li>Find the area of the region bounded by the curves \(y=x^2-2x\) and \(y=x\).
+<details><summary>Solution</summary><div><p>Intersections \(0\) and \(3\), the line is on top: \(\int_0^3(3x-x^2)\,dx=\frac{27}2-9\).</p><p class="res">\(\frac92\)</p></div></details></li>
+</ol></div>
+<div class="sheet" data-name="Variant B"><ol>
+<li>\(\int\frac{e^{2x}-1}{e^x+1}\,dx\)
+<details><summary>Solution</summary><div><p>The numerator is a difference of squares \((e^x-1)(e^x+1)\).</p><p class="res">\(e^x-x+c\)</p></div></details></li>
+<li>\(\int\frac{e^x}{1+e^{2x}}\,dx\)
+<details><summary>Solution</summary><div><p>\(t=e^x\), \(dt=e^xdx\): \(\int\frac{dt}{1+t^2}\).</p><p class="res">\(\operatorname{arctg}e^x+c\)</p></div></details></li>
+<li>\(\int x\ln x\,dx\)
+<details><summary>Solution</summary><div><p>\(v=\ln x\), \(u=\frac{x^2}2\): \(\frac{x^2}2\ln x-\int\frac x2\,dx\).</p><p class="res">\(\frac{x^2}2\ln x-\frac{x^2}4+c\)</p></div></details></li>
+<li>\(\int\frac{x^2+1}{x(x-1)^2}\,dx\)
+<details><summary>Solution</summary><div><p>\(\frac Ax+\frac B{x-1}+\frac C{(x-1)^2}\). \(A=1\), \(C=2\), from the coefficient of \(x^2\): \(A+B=1\), so \(B=0\).</p><p class="res">\(\ln|x|-\frac2{x-1}+c\)</p></div></details></li>
+<li>\(\int_1^e\frac{\ln x}{x^2}\,dx\)
+<details><summary>Solution</summary><div><p>By parts, \(v=\ln x\), \(u=-\frac1x\): \(\left[-\frac{\ln x}x-\frac1x\right]_1^e\).</p><p class="res">\(1-\frac2e\approx0.264\)</p></div></details></li>
+<li>Find the volume of the solid made by rotating the graph of \(f(x)=\sin x\), \(x\in\langle0,\pi\rangle\), about the \(x\) axis.
+<details><summary>Solution</summary><div><p>\(V=\pi\int_0^\pi\sin^2x\,dx=\pi\left[\frac x2-\frac{\sin2x}4\right]_0^\pi\).</p><p class="res">\(\frac{\pi^2}2\approx4.93\)</p></div></details></li>
+</ol></div>
+<div class="sheet" data-name="Variant C"><ol>
+<li>\(\int\frac{1+\cos^2x}{1+\cos2x}\,dx\)
+<details><summary>Solution</summary><div><p>\(1+\cos2x=2\cos^2x\), that is \(\frac1{2\cos^2x}+\frac12\).</p><p class="res">\(\frac12\operatorname{tg}x+\frac x2+c\)</p></div></details></li>
+<li>\(\int\frac{dx}{\sqrt x(1+x)}\)
+<details><summary>Solution</summary><div><p>\(x=t^2\), \(dx=2t\,dt\): \(\int\frac{2\,dt}{1+t^2}\).</p><p class="res">\(2\operatorname{arctg}\sqrt x+c\)</p></div></details></li>
+<li>\(\int x^2e^{-x}dx\)
+<details><summary>Solution</summary><div><p>By parts twice: \(-x^2e^{-x}+2\int x\,e^{-x}dx\), \(\int x\,e^{-x}dx=-(x+1)e^{-x}\).</p><p class="res">\(-(x^2+2x+2)e^{-x}+c\)</p></div></details></li>
+<li>\(\int\frac{x+4}{x^2+4}\,dx\)
+<details><summary>Solution</summary><div><p>\(\frac12\int\frac{2x}{x^2+4}dx+\int\frac4{x^2+4}dx\).</p><p class="res">\(\frac12\ln(x^2+4)+2\operatorname{arctg}\frac x2+c\)</p></div></details></li>
+<li>\(\int_{-2}^2\left(x^3\cos x+\sqrt{4-x^2}\right)dx\)
+<details><summary>Solution</summary><div><p>The first term is odd, its integral is 0. The second is a half-disc of radius 2.</p><p class="res">\(2\pi\)</p></div></details></li>
+<li>Find the length of the graph of \(f(x)=\frac{x^2}8-\ln x\) on the interval \(\langle1,e\rangle\).
+<details><summary>Solution</summary><div><p>\(f'=\frac x4-\frac1x\), \(1+(f')^2=\left(\frac x4+\frac1x\right)^2\): \(\int_1^e\left(\frac x4+\frac1x\right)dx=\left[\frac{x^2}8+\ln x\right]_1^e\).</p><p class="res">\(\frac{e^2+7}8\approx1.80\)</p></div></details></li>
+</ol></div>
+</div>
+
+<h3>The region from variant A</h3>
+<figure class="plot" data-x="-1.5..4" data-y="-2..5" data-f="x^2-2x | blue | \(y=x^2-2x\); x | red | \(y=x\)" data-area="x | x^2-2x | 0..3 | blue" data-p="0,0; 3,3"><figcaption>Part of the region lies below the \(x\) axis. That does not affect the computation, only the difference of the upper and the lower curve matters.</figcaption></figure>

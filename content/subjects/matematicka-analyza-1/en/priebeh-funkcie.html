@@ -1,0 +1,79 @@
+<div class="chips"><span>Credit test: monotonicity, extrema, convexity, asymptotes. Project: global extrema and behaviour</span><span>You need: derivatives, limits, l'Hospital</span></div>
+
+<h3>Overview</h3>
+<p>Everything about the shape of a graph can be read from signs: \(f'\) says where the function increases and decreases, \(f''\) says which way the graph bends. Limits at the edges give the asymptotes. The method is always the same, only the exceptions are hard.</p>
+
+<h3>Intuition</h3>
+<div class="idea">
+<p><b>A drive:</b> \(f\) is the altitude. \(f'&gt;0\) goes uphill, \(f'=0\) is flat ground on a peak or in a valley. \(f''\) says whether the hill gets steeper or levels out.</p>
+<p><b>For programmers:</b> finding the minimum of the loss function in machine learning is exactly this task, just with millions of variables. Gradient descent goes against the sign of the derivative.</p>
+<p class="warn"><b>Where the analogy breaks:</b> \(f'(x_0)=0\) does not yet mean an extremum. \(x^3\) has a horizontal tangent at zero and keeps increasing.</p>
+</div>
+
+<h3>Theory</h3>
+<div class="df"><b>Local maximum at \(x_0\).</b> There is a neighbourhood \(U(x_0)\) such that for every \(x\in U(x_0)\) we have \(f(x)\le f(x_0)\). A strict maximum has \(&lt;\) for \(x\neq x_0\). A minimum has the opposite inequality.</div>
+<div class="df"><b>Global maximum on \(J\) at \(x_0\in J\).</b> For every \(x\in J\) we have \(f(x)\le f(x_0)\). It can be at an endpoint too.</div>
+<div class="df"><b>Strictly convex on an interval.</b> Between any two points the graph lies below the line joining them (a bowl). A concave one lies above it. <b>Inflection point:</b> \(f'(x_0)\) is finite and convexity changes to concavity there or the other way round.</div>
+<div class="df"><b>Vertical asymptote \(x=x_0\).</b> At least one one-sided limit at \(x_0\) is \(\pm\infty\).</div>
+<div class="df"><b>Asymptote \(y=kx+q\) at \(+\infty\).</b> \(\lim\limits_{x\to+\infty}\big(f(x)-(kx+q)\big)=0\). Compute \[k=\lim_{x\to+\infty}\frac{f(x)}x,\qquad q=\lim_{x\to+\infty}\big(f(x)-kx\big)\] Both limits must be finite. For \(-\infty\) compute them again.</div>
+<div class="thm"><h4>Theorems to remember</h4><ul>
+<li>\(f\) continuous on an interval \(I\) and \(f'&gt;0\) inside ⇒ increasing on \(I\). Endpoints where it is continuous belong to the interval.</li>
+<li>The converse is only non-strict: \(f\) increasing and \(f'(x_0)\) exists ⇒ \(f'(x_0)\ge0\), not \(&gt;0\).</li>
+<li>A local extremum can only be where \(f'=0\) or where \(f'\) does not exist.</li>
+<li>\(f'(x_0)=0\) and \(f''(x_0)&gt;0\) ⇒ strict local minimum. \(f''(x_0)&lt;0\) ⇒ maximum. Without the condition \(f'(x_0)=0\) this is false.</li>
+<li>\(f''&gt;0\) ⇒ convex, \(f''&lt;0\) ⇒ concave.</li>
+</ul></div>
+<h4>Method</h4>
+<ol>
+<li>\(Df\), even or odd, periodic, intersections with the axes, limits at the edges.</li>
+<li>Factor \(f'\). Split the axis at the points where \(f'=0\), where it does not exist and which are not in \(Df\). Find the sign in each part.</li>
+<li>A change \(+\to-\) is a maximum, \(-\to+\) a minimum, no change means nothing. Compute the values.</li>
+<li>The same with \(f''\): convexity and inflection points.</li>
+<li>Asymptotes, then draw the graph.</li>
+</ol>
+
+<h3>Worked example</h3>
+<div class="ex"><h4>Behaviour of the function \(f(x)=\frac{x^2}{x+1}\)</h4>
+<ol><li>\(Df=\mathbb R\setminus\{-1\}\), the only intersection is \([0,0]\). \(\lim\limits_{x\to-1^+}f=+\infty\), \(\lim\limits_{x\to-1^-}f=-\infty\), vertical asymptote \(x=-1\).</li>
+<li>\(f'(x)=\frac{2x(x+1)-x^2}{(x+1)^2}=\frac{x(x+2)}{(x+1)^2}\). Zeros \(-2\) and \(0\).</li>
+<li>Signs: \((-\infty,-2)\) plus, \((-2,-1)\) minus, \((-1,0)\) minus, \((0,\infty)\) plus. Local maximum \(f(-2)=-4\), local minimum \(f(0)=0\).</li>
+<li>\(f''(x)=\frac2{(x+1)^3}\): concave on \((-\infty,-1)\), convex on \((-1,\infty)\). There is no inflection point, \(-1\notin Df\).</li>
+<li>\(k=\lim\frac x{x+1}=1\), \(q=\lim\left(\frac{x^2}{x+1}-x\right)=\lim\frac{-x}{x+1}=-1\).</li>
+<li class="res">Asymptotes \(x=-1\) and \(y=x-1\) (at both infinities). Here the maximum is lower than the minimum, because the graph has two separate branches.</li></ol></div>
+<figure class="plot" data-x="-7..6" data-y="-10..7" data-f="x^2/(x+1) | blue | \(f(x)=\frac{x^2}{x+1}\); x-1 | gray | dash | \(y=x-1\)" data-v="-1" data-p="-2,-4 | max; 0,0 | min | green"><figcaption>The graph approaches the dashed asymptotes but does not touch them.</figcaption></figure>
+<div class="ex"><h4>Monotonicity and extrema of \(f(x)=x^2\ln x\)</h4>
+<ol><li>\(Df=(0,\infty)\), \(f'(x)=x(2\ln x+1)\). Since \(x&gt;0\), the bracket decides.</li>
+<li>\(2\ln x+1=0\Leftrightarrow x=e^{-1/2}\). Minus to the left, plus to the right.</li>
+<li>\(f''(x)=2\ln x+3\), zero at \(e^{-3/2}\), the sign changes from minus to plus.</li>
+<li class="res">Decreases on \((0,e^{-1/2}\rangle\), increases on \(\langle e^{-1/2},\infty)\), minimum \(-\frac1{2e}\). Inflection point \(x=e^{-3/2}\).</li></ol></div>
+<figure class="plot" data-x="-0.1..1.5" data-y="-0.3..0.6" data-f="x^2*ln(x) | blue | \(f\); 2x*ln(x)+x | red | \(f'\); 2*ln(x)+3 | green | \(f''\)" data-p="exp(-0.5),-1/(2*e) | min | blue; exp(-1.5),-1.5*exp(-3) | blue | open"><figcaption>Where \(f'\) (red) crosses the axis, \(f\) has a minimum. Where \(f''\) (green) crosses the axis, there is an inflection point.</figcaption></figure>
+<div class="ex"><h4>Global extrema of \(f(x)=x-2\sin x\) on \(\langle0,2\pi\rangle\)</h4>
+<ol><li>Continuous on a closed interval, so the extrema exist by Weierstrass. It is enough to compare values.</li>
+<li>\(f'(x)=1-2\cos x=0\Leftrightarrow\cos x=\frac12\), in the interval \(x=\frac\pi3\) and \(x=\frac{5\pi}3\).</li>
+<li>\(f(0)=0\), \(f(\frac\pi3)=\frac\pi3-\sqrt3\approx-0.68\), \(f(\frac{5\pi}3)=\frac{5\pi}3+\sqrt3\approx6.97\), \(f(2\pi)=2\pi\approx6.28\).</li>
+<li class="res">Maximum \(\frac{5\pi}3+\sqrt3\) at \(\frac{5\pi}3\), minimum \(\frac\pi3-\sqrt3\) at \(\frac\pi3\).</li></ol></div>
+<figure class="plot" data-x="-0.5..2*pi+0.5" data-y="-1.5..8" data-pi="1" data-f="x-2*sin(x) | blue | 0..2*pi" data-p="pi/3,pi/3-sqrt(3) | min | green; 5*pi/3,5*pi/3+sqrt(3) | max; 0,0 | gray; 2*pi,2*pi | gray"><figcaption>The candidates for a global extremum are the stationary points and both ends of the interval.</figcaption></figure>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="c"><p class="qt">Which statement is true?</p>
+<label><input type="radio" value="a">\(f''(1)&gt;0\Rightarrow f\) has a strict local minimum at 1.</label><label><input type="radio" value="b">\(f'(0)=0\Rightarrow f\) has a local extremum at 0.</label><label><input type="radio" value="c">\(f'(1)=0,\;f''(1)=2\Rightarrow f\) has a strict local minimum at 1.</label></div>
+<div class="q" data-id="q2" data-a="b"><p class="qt">\(f\) is decreasing on \((-1,1)\) and \(f'(0)\) exists. Then</p>
+<label><input type="radio" value="a">\(f'(0)&lt;0\)</label><label><input type="radio" value="b">\(f'(0)\le0\)</label><label><input type="radio" value="c">\(f'(0)=0\)</label>
+<p class="why">The counterexample to the strict inequality is \(-x^3\).</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Asymptotes of \(\frac{x^3-x^2}{x^2-1}\)</p>
+<label><input type="radio" value="a">\(x=-1\) and \(y=x-1\)</label><label><input type="radio" value="b">\(x=-1\), \(x=1\) and \(y=x-1\)</label><label><input type="radio" value="c">\(x=\pm1\) and \(y=1\)</label>
+<p class="why">After cancelling \(\frac{x^2}{x+1}\). At 1 the limit is \(\frac12\), so there is only a hole.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">\(f(x)=x^4-4x^3\). At \(x=0\) the function \(f\) has</p>
+<label><input type="radio" value="a">a local maximum</label><label><input type="radio" value="b">an inflection point, no extremum</label><label><input type="radio" value="c">a local minimum</label>
+<p class="why">\(f'=4x^2(x-3)\) does not change sign across zero, \(f''=12x(x-2)\) does.</p></div>
+</div>
+
+<h3>Problems</h3>
+<details><summary>Intervals of monotonicity of \(f(x)=12+30x^2-12x^5\) (exam)</summary><div><p>\(f'=60x-60x^4=60x(1-x)(1+x+x^2)\), the last bracket is always positive.</p><p class="res">Decreases on \((-\infty,0\rangle\) and \(\langle1,\infty)\), increases on \(\langle0,1\rangle\).</p></div></details>
+<details><summary>Local extrema of \(f(x)=(2x-3)(x+1)^3\) (exam)</summary><div><p>\(f'=2(x+1)^3+3(2x-3)(x+1)^2=(x+1)^2(2x+2+6x-9)=(x+1)^2(8x-7)\).</p><p class="res">At \(-1\) the sign does not change. Strict local minimum at \(x=\frac78\).</p></div></details>
+<details><summary>Extrema of \(f(x)=x^2e^{-x^2}\) (exam)</summary><div><p>\(f'=2x(1-x^2)e^{-x^2}\), signs \(+,-,+,-\).</p><p class="res">Maxima at \(\pm1\) with the value \(\frac1e\), minimum at \(0\) with the value \(0\).</p></div></details>
+<details><summary>Exception: absolute value, \(f(x)=x^2-4|x|+3\)</summary><div><p>Even. For \(x&gt;0\) we have \(f'=2x-4\), for \(x&lt;0\) we have \(f'=2x+4\). At zero the derivative does not exist, the slope jumps from \(4\) to \(-4\).</p><p class="res">Minima \(-1\) at \(\pm2\), maximum \(3\) at \(0\). Convex on \((-\infty,0\rangle\) and on \(\langle0,\infty)\), not on the whole of \(\mathbb R\).</p></div></details>
+<details><summary>Exception: open interval, \(f(x)=x^2e^{-x}\) on \(\langle-1,\infty)\) and on \((-1,\infty)\)</summary><div><p>\(f'=x(2-x)e^{-x}\), \(f(-1)=e\), \(f(0)=0\), \(f(2)=\frac4{e^2}\), \(\lim\limits_{x\to\infty}f=0\).</p><p class="res">Minimum \(0\) in both cases. Maximum \(e\) at \(-1\) only on \(\langle-1,\infty)\); on \((-1,\infty)\) it does not exist, \(e\) is only the supremum.</p></div></details>
+<details><summary>Asymptotes of \(f(x)=x\,e^{1/x}\)</summary><div><p>\(x\to0^+\): \(+\infty\), \(x\to0^-\): \(0\). \(k=\lim e^{1/x}=1\), \(q=\lim\frac{e^{1/x}-1}{1/x}=1\).</p><p class="res">\(x=0\) (one side is enough) and \(y=x+1\) at both infinities.</p></div></details>
+<details><summary>Word problem: inscribe a cylinder of the largest volume in a cone \((r,h)\)</summary><div><p>By similarity a cylinder of radius \(x\) has height \(h\left(1-\frac xr\right)\). \(V=\pi hx^2\left(1-\frac xr\right)\), \(V'=\pi hx\left(2-\frac{3x}r\right)\).</p><p class="res">Radius \(\frac23r\), height \(\frac13h\).</p></div></details>

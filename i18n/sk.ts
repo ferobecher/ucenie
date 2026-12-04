@@ -81,6 +81,12 @@ export const sk = {
     lang: { sk: "slovensky", cs: "česky", en: "anglicky" },
   },
 
+  plot: {
+    slope: "Sklon dotyčnice", secant: "Sklon sečnice", tangent: "sklon dotyčnice", parts: "Počet dielikov", lower: "Dolný súčet", upper: "horný súčet", integral: "integrál",
+    upto: "Plocha po x", order: "Rád polynómu", from: "Vnútri pásu sú všetky členy od", delta: "Stačí okolie s polomerom",
+    freeHint: "Napríklad x^2*exp(-x), ln(x)/x, abs(x-1), sqrt(4-x^2), arctg(x). Graf sa dá posúvať a približovať.", freeBad: "Tomuto predpisu nerozumiem. Skontroluj zátvorky a názvy funkcií.",
+  },
+
   quiz: {
     attempts: (last: number, best: number, max: number) => `Posledný pokus ${last}/${max}, najlepší ${best}/${max}.`,
     ok: "správne", bad: "nesprávne", check: "Vyhodnotiť test", retry: "Skúsiť znova",

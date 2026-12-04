@@ -1,0 +1,70 @@
+<div class="chips"><span>Zápočet aj skúška: per partes a substitúcia sú v každom variante</span><span>Predpoklad: tabuľka integrálov, derivácia súčinu a zloženej funkcie</span></div>
+
+<h3>Prehľad</h3>
+<p>Sú dve hlavné metódy a obe sú obrátené pravidlá derivovania. <b>Per partes</b> je obrátená derivácia súčinu, <b>substitúcia</b> obrátená derivácia zloženej funkcie. Polovica práce je spoznať, ktorú použiť.</p>
+
+<h3>Intuícia</h3>
+<div class="idea">
+<p><b>Substitúcia</b> je premenovanie premennej. Hľadáš v integrále dvojicu: nejaký výraz a vedľa neho jeho deriváciu. Ten výraz nazveš \(t\) a vnútro sa zjednoduší.</p>
+<p><b>Per partes</b> je výmena: deriváciu presunieš z jedného činiteľa na druhý. Oplatí sa, keď je nový integrál jednoduchší.</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> pri premenovaní v kóde stačí zmeniť názov. Tu musíš zmeniť aj \(dx\), inak vyjde niečo iné.</p>
+</div>
+
+<h3>Teória</h3>
+<div class="df"><b>Per partes.</b> \[\int u'v\,dx=uv-\int uv'\,dx\]</div>
+<div class="scroll"><table>
+<thead><tr><th>Typ</th><th>Derivuj (\(v\))</th><th>Integruj (\(u'\))</th></tr></thead>
+<tbody>
+<tr><td>polynóm \(\cdot\;e^{ax},\sin ax,\cos ax\)</td><td>polynóm</td><td>druhý činiteľ</td></tr>
+<tr><td>polynóm \(\cdot\;\ln x,\operatorname{arctg}x,\arcsin x\)</td><td>\(\ln x,\operatorname{arctg}x,\arcsin x\)</td><td>polynóm (aj jednotku)</td></tr>
+<tr><td>\(e^{ax}\cdot\sin bx\)</td><td>hociktorý, dvakrát rovnako</td><td>druhý, vznikne rovnica</td></tr>
+</tbody></table></div>
+<div class="df"><b>1. substitúcia.</b> \(\int f(\varphi(x))\varphi'(x)\,dx=\int f(t)\,dt\), kde \(t=\varphi(x)\) a \(dt=\varphi'(x)\,dx\). Na konci vráť \(x\).</div>
+<div class="df"><b>2. substitúcia.</b> Položíš \(x=\varphi(t)\), \(dx=\varphi'(t)\,dt\), kde \(\varphi\) je prostá. Napríklad \(x=t^2\) odstráni odmocninu, \(x=a\sin t\) odstráni \(\sqrt{a^2-x^2}\).</div>
+<div class="thm"><h4>Ako spoznať metódu</h4><ul>
+<li>Vidíš funkciu aj jej deriváciu: \(\frac{\ln x}x\), \(x\,e^{x^2}\), \(\sin x\cos^2x\) ⇒ 1. substitúcia.</li>
+<li>Súčin dvoch rozdielnych druhov funkcií: \(x\,e^x\), \(x^2\ln x\) ⇒ per partes.</li>
+<li>Osamelý \(\ln x\), \(\operatorname{arctg}x\), \(\arcsin x\) ⇒ per partes s \(u'=1\).</li>
+<li>Odmocnina z \(x\) ⇒ \(x=t^2\). Odmocnina z \(a^2-x^2\) ⇒ \(x=a\sin t\).</li>
+<li>Najprv však vyskúšaj obyčajnú úpravu. Často stačí rozdeliť zlomok.</li>
+</ul></div>
+
+<h3>Riešený príklad</h3>
+<div class="ex"><h4>Per partes: \(\int(3x-1-2x^2)e^x\,dx\) (skúška)</h4>
+<ol><li>\(v=3x-1-2x^2\), \(u'=e^x\), teda \(v'=3-4x\), \(u=e^x\): \[(3x-1-2x^2)e^x-\int(3-4x)e^x\,dx\]</li>
+<li>Znova per partes: \(\int(3-4x)e^x\,dx=(3-4x)e^x+4e^x=(7-4x)e^x\).</li>
+<li>Odčítaj: \((3x-1-2x^2-7+4x)e^x\).</li>
+<li class="res">\(e^x(-2x^2+7x-8)+c\)</li></ol></div>
+<div class="ex"><h4>Substitúcia: \(\int\frac{dx}{x\ln^3x}\) (skúška)</h4>
+<ol><li>Vedľa \(\ln x\) stojí jeho derivácia \(\frac1x\). \(t=\ln x\), \(dt=\frac{dx}x\).</li>
+<li>\(\int t^{-3}\,dt=-\frac1{2t^2}\).</li>
+<li class="res">\(-\frac1{2\ln^2x}+c\)</li></ol></div>
+<div class="ex"><h4>Dvakrát per partes a rovnica: \(I=\int e^x\sin x\,dx\)</h4>
+<ol><li>\(I=e^x\sin x-\int e^x\cos x\,dx\).</li>
+<li>Ešte raz, znova derivuj goniometrickú funkciu: \(I=e^x\sin x-e^x\cos x-I\).</li>
+<li class="res">\(2I=e^x(\sin x-\cos x)\), teda \(I=\frac{e^x}2(\sin x-\cos x)+c\)</li></ol></div>
+<figure class="plot" data-x="-4..1.2" data-y="-0.7..1.3" data-f="exp(x)*sin(x) | red | \(f(x)=e^x\sin x\); exp(x)*(sin(x)-cos(x))/2 | blue | \(F(x)=\frac{e^x}2(\sin x-\cos x)\)" data-v="-pi; 0"><figcaption>Kontrola pohľadom: \(F\) má vodorovnú dotyčnicu presne tam, kde \(f\) pretína os, v bodoch \(-\pi\) a \(0\).</figcaption></figure>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">\(\int x\,e^{x^2}dx\). Ktorá metóda?</p>
+<label><input type="radio" value="a">per partes, \(v=x\)</label><label><input type="radio" value="b">substitúcia \(t=x^2\)</label><label><input type="radio" value="c">rozklad na súčet</label>
+<p class="why">Výsledok je \(\frac12e^{x^2}+c\). Per partes by viedlo na \(\int e^{x^2}dx\), ktorý sa vypočítať nedá.</p></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">\(\int\ln x\,dx\)</p>
+<label><input type="radio" value="a">\(\frac1x+c\)</label><label><input type="radio" value="b">\(\frac{\ln^2x}2+c\)</label><label><input type="radio" value="c">\(x\ln x-x+c\)</label></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">\(\int\cos^2x\sin x\,dx\)</p>
+<label><input type="radio" value="a">\(-\frac{\cos^3x}3+c\)</label><label><input type="radio" value="b">\(\frac{\cos^3x}3+c\)</label><label><input type="radio" value="c">\(\frac{\sin^3x}3+c\)</label>
+<p class="why">\(t=\cos x\), \(dt=-\sin x\,dx\), odtiaľ mínus.</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Pri \(\int x^2\cos x\,dx\) treba per partes použiť</p>
+<label><input type="radio" value="a">raz</label><label><input type="radio" value="b">dvakrát</label><label><input type="radio" value="c">trikrát</label>
+<p class="why">Každé použitie zníži stupeň polynómu o 1.</p></div>
+</div>
+
+<h3>Príklady</h3>
+<details><summary>\(\int(3x-2)e^{2x}dx\) (skúška)</summary><div><p>\(v=3x-2\), \(u=\frac12e^{2x}\): \(\frac12(3x-2)e^{2x}-\frac32\int e^{2x}dx\).</p><p class="res">\(\frac14(6x-7)e^{2x}+c\)</p></div></details>
+<details><summary>\(\int\frac{3x}{\sqrt{1-x^2}}\,dx\) (skúška)</summary><div><p>\(t=1-x^2\), \(dt=-2x\,dx\): \(-\frac32\int t^{-1/2}dt=-3\sqrt t\).</p><p class="res">\(-3\sqrt{1-x^2}+c\)</p></div></details>
+<details><summary>\(\int\frac{\sin x}{\cos^2x}\,dx\) (skúška)</summary><div><p>\(t=\cos x\): \(-\int t^{-2}dt=\frac1t\).</p><p class="res">\(\frac1{\cos x}+c\)</p></div></details>
+<details><summary>\(\int x^2\ln x\,dx\)</summary><div><p>\(v=\ln x\), \(u=\frac{x^3}3\): \(\frac{x^3}3\ln x-\int\frac{x^2}3dx\).</p><p class="res">\(\frac{x^3}9(3\ln x-1)+c\)</p></div></details>
+<details><summary>\(\int\operatorname{arctg}x\,dx\)</summary><div><p>\(u'=1\): \(x\operatorname{arctg}x-\int\frac x{1+x^2}dx\).</p><p class="res">\(x\operatorname{arctg}x-\frac12\ln(1+x^2)+c\)</p></div></details>
+<details><summary>2. substitúcia: \(\int\frac{dx}{1+\sqrt x}\)</summary><div><p>\(x=t^2\), \(dx=2t\,dt\): \(\int\frac{2t}{1+t}dt=2\int\left(1-\frac1{1+t}\right)dt\).</p><p class="res">\(2\sqrt x-2\ln(1+\sqrt x)+c\)</p></div></details>
+<details><summary>2. substitúcia: \(\int\sqrt{4-x^2}\,dx\)</summary><div><p>\(x=2\sin t\), \(t\in\langle-\frac\pi2,\frac\pi2\rangle\): \(\int4\cos^2t\,dt=2t+\sin2t\). Naspäť \(t=\arcsin\frac x2\), \(\sin2t=2\sin t\cos t=\frac{x\sqrt{4-x^2}}2\).</p><p class="res">\(2\arcsin\frac x2+\frac x2\sqrt{4-x^2}+c\)</p></div></details>

@@ -1,0 +1,57 @@
+<div class="chips"><span>Využiješ v: definicích limity, spojitosti i integrálu</span><span>Předpoklad: úpravy výrazů a nerovností</span></div>
+
+<h3>Přehled</h3>
+<p>Analýza začíná přesným jazykem: výroky, kvantifikátory a množiny. Potom přijde vlastnost, kterou se reálná čísla liší od racionálních: každá omezená množina má <b>supremum</b>. Na ní stojí celý zbytek předmětu.</p>
+
+<h3>Intuice</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> \(\forall x\in M:V(x)\) je <code>M.every(V)</code> a \(\exists x\in M:V(x)\) je <code>M.some(V)</code>. Negace <code>!M.every(V)</code> je totéž co <code>M.some(x =&gt; !V(x))</code>.</p>
+<p><b>Supremum</b> je nejnižší strop, pod který se množina vejde. Maximum je strop, kterého se některý prvek opravdu dotkne.</p>
+<p class="warn"><b>Kde analogie selhává:</b> cyklus projde jen konečně mnoho prvků. Tvrzení o všech \(n\in\mathbb N\) se vyzkoušením příkladů dokázat nedá, na to je indukce.</p>
+</div>
+
+<h3>Teorie</h3>
+<div class="df"><b>Negace.</b> \(\neg(\forall x:V)\) je \(\exists x:\neg V\). \(\neg(\exists x:V)\) je \(\forall x:\neg V\). \(\neg(A\Rightarrow B)\) je \(A\wedge\neg B\).</div>
+<div class="df"><b>Obměna.</b> \(A\Rightarrow B\) znamená totéž co \(\neg B\Rightarrow\neg A\). Obrácená implikace \(B\Rightarrow A\) je jiné tvrzení a nemusí platit.</div>
+<div class="df"><b>Matematická indukce.</b> (1) Ověř tvrzení pro \(n=1\). (2) Předpokládej, že platí pro \(n\), a dokaž ho pro \(n+1\). Potom platí pro všechna \(n\in\mathbb N\).</div>
+<div class="df"><b>Supremum.</b> \(s=\sup M\), pokud \(s\) je horní závora (\(\forall x\in M: x\le s\)) a žádné menší číslo horní závorou není (\(\forall k&lt;s\;\exists x\in M: x&gt;k\)). Infimum je největší dolní závora.</div>
+<div class="df"><b>Rozšířená reálná osa.</b> \(\mathbb R^*=\mathbb R\cup\{-\infty,+\infty\}\). Shora neomezená množina má \(\sup M=+\infty\). Pro prázdnou množinu \(\sup\emptyset=-\infty\) a \(\inf\emptyset=+\infty\).</div>
+<div class="df"><b>Neurčité výrazy.</b> Nedefinují se \(\infty-\infty\), \(0\cdot\infty\), \(\frac{\infty}{\infty}\) a dělení nulou. U limit neznamenají, že limita neexistuje, ale že je třeba počítat jinak.</div>
+<figure class="plot" data-x="0..16" data-y="0..1.3" data-seq="n/(n+1)" data-f="1 | green | dash | \(\sup M=1\)"><figcaption>Prvky množiny \(M=\{\frac{n}{n+1}:n\in\mathbb N\}\). Blíží se ke stropu 1, ale nikdy se ho nedotknou. Supremum je 1, maximum neexistuje.</figcaption></figure>
+<div class="thm"><h4>Věty k zapamatování</h4><ul>
+<li><b>Věta o supremu:</b> každá podmnožina \(\mathbb R^*\) má právě jedno supremum a právě jedno infimum.</li>
+<li>Pokud existuje \(\max M\), je to zároveň \(\sup M\). Naopak: \(\max M\) existuje právě tehdy, když \(\sup M\in M\).</li>
+<li>V \(\mathbb Q\) věta neplatí: množina \(\{x\in\mathbb Q:x^2&lt;2\}\) by měla mít supremum \(\sqrt2\), a to není racionální.</li>
+<li>\(A\subset B\Rightarrow\sup A\le\sup B\).</li>
+</ul></div>
+
+<h3>Řešený příklad</h3>
+<div class="ex"><h4>Dokaž indukcí: \(1^2+3^2+\dots+(2n-1)^2=\frac{n(2n-1)(2n+1)}{3}\)</h4>
+<ol><li><b>\(n=1\):</b> vlevo \(1\), vpravo \(\frac{1\cdot1\cdot3}{3}=1\) ✓.</li>
+<li><b>Předpoklad:</b> vzorec platí pro \(n\). Přidáme další člen \((2n+1)^2\): \[\frac{n(2n-1)(2n+1)}{3}+(2n+1)^2=\frac{(2n+1)\left(2n^2-n+6n+3\right)}{3}\]</li>
+<li>\(2n^2+5n+3=(n+1)(2n+3)\), takže dostaneme \(\frac{(n+1)(2n+1)(2n+3)}{3}\).</li>
+<li class="res">To je přesně vzorec pro \(n+1\), tvrzení platí pro všechna \(n\in\mathbb N\).</li></ol></div>
+<div class="ex"><h4>Urči \(\max,\min,\sup,\inf\) množiny \(M=\{\frac{n}{n+1}:n\in\mathbb N\}\)</h4>
+<ol><li>Přepiš \(\frac{n}{n+1}=1-\frac1{n+1}\). S rostoucím \(n\) hodnoty rostou.</li>
+<li>Nejmenší prvek je pro \(n=1\): \(\min M=\inf M=\frac12\).</li>
+<li>Všechny prvky jsou menší než 1. Pro každé \(k&lt;1\) najdeme \(n\) s \(\frac1{n+1}&lt;1-k\), tedy prvek větší než \(k\).</li>
+<li class="res">\(\sup M=1\), \(\max M\) neexistuje, \(\min M=\inf M=\frac12\).</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">Negace výroku „Každá rostoucí posloupnost má limitu 0“ je</p>
+<label><input type="radio" value="a">žádná rostoucí posloupnost nemá limitu 0</label><label><input type="radio" value="b">existuje rostoucí posloupnost, která nemá limitu 0</label><label><input type="radio" value="c">každá klesající posloupnost má limitu 0</label></div>
+<div class="q" data-id="q2" data-a="c"><p class="qt">\(M=(0,1)\). Co platí?</p>
+<label><input type="radio" value="a">\(\max M=1\)</label><label><input type="radio" value="b">\(\sup M\) neexistuje</label><label><input type="radio" value="c">\(\sup M=1\) a \(\max M\) neexistuje</label></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Obměna tvrzení „je-li \(f\) rostoucí, je prostá“ je</p>
+<label><input type="radio" value="a">není-li \(f\) prostá, není rostoucí</label><label><input type="radio" value="b">je-li \(f\) prostá, je rostoucí</label><label><input type="radio" value="c">není-li \(f\) rostoucí, není prostá</label>
+<p class="why">Možnost „je-li prostá, je rostoucí“ je obrácená implikace. Neplatí, stačí \(f(x)=-x\).</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Který výraz je v \(\mathbb R^*\) definovaný?</p>
+<label><input type="radio" value="a">\(\infty-\infty\)</label><label><input type="radio" value="b">\(\infty+5\)</label><label><input type="radio" value="c">\(0\cdot\infty\)</label></div>
+</div>
+
+<h3>Příklady</h3>
+<details><summary>Dokaž, že \(\sqrt2\) není racionální číslo</summary><div><p>Sporem: nechť \(\sqrt2=\frac pq\), kde \(p,q\) jsou nesoudělná. Potom \(p^2=2q^2\), takže \(p\) je sudé, \(p=2k\). Dosazením \(4k^2=2q^2\), tedy \(q^2=2k^2\) a i \(q\) je sudé.</p><p class="res">Čísla \(p,q\) mají společného dělitele 2, což je spor s nesoudělností.</p></div></details>
+<details><summary>Dokaž Bernoulliho nerovnost \((1+x)^n\ge1+nx\) pro \(x\ge-1\)</summary><div><p>\(n=1\): rovnost. Krok: \((1+x)^{n+1}=(1+x)^n(1+x)\ge(1+nx)(1+x)\), protože \(1+x\ge0\). Roznásobením \(1+(n+1)x+nx^2\).</p><p class="res">\(nx^2\ge0\), proto \((1+x)^{n+1}\ge1+(n+1)x\).</p></div></details>
+<details><summary>Urči \(\sup\) a \(\inf\) množiny \(\{0{,}9;\;0{,}99;\;0{,}999;\dots\}\)</summary><div><p>Prvky jsou \(1-10^{-n}\), rostou a blíží se k 1.</p><p class="res">\(\min=\inf=0{,}9\), \(\sup=1\), maximum neexistuje.</p></div></details>
+<details><summary>Dokaž, že \(2^n&gt;n^2\) pro každé \(n\ge5\)</summary><div><p>\(n=5\): \(32&gt;25\) ✓. Krok: \(2^{n+1}=2\cdot2^n&gt;2n^2\). Stačí ukázat \(2n^2\ge(n+1)^2\), tedy \(n^2-2n-1\ge0\), což platí pro \(n\ge3\).</p><p class="res">\(2^{n+1}&gt;(n+1)^2\), indukce tu začíná číslem 5.</p></div></details>

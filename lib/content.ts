@@ -7,6 +7,7 @@ import { subjectContent } from "@/content/subjects";
 import { videos } from "@/content/videos";
 import type { Lang } from "@/i18n";
 import { outline } from "@/i18n/outlines";
+import { parsePlot, type PlotSpec } from "./plot";
 
 /**
  * Číta kapitoly z content/subjects/<predmet>/<kapitola>.html, preklady z podpriečinkov cs a en.
@@ -17,6 +18,7 @@ export type ExamItem = { html: string; max: number; after?: string; theory?: { c
 export type Block =
   | { type: "html"; html: string }
   | { type: "quiz"; batch: boolean; questions: Question[] }
+  | { type: "plot"; spec: PlotSpec }
   | { type: "variants"; variants: { name: string; html: string }[] }
   | { type: "exam"; minutes: number; pass: number; items: ExamItem[] };
 
@@ -33,6 +35,7 @@ const shape = (blocks: Block[]) =>
   JSON.stringify(blocks.map((b) =>
     b.type === "quiz" ? b.questions.map((q) => [q.id, q.correct, q.options.map((o) => o.value)])
     : b.type === "exam" ? [b.minutes, b.pass, b.items.map((i) => [i.max, i.theory?.correct, i.theory?.options.map((o) => o.value)])]
+    : b.type === "plot" ? b.spec.f.map((f) => f.e)
     : b.type === "variants" ? b.variants.length : "html"));
 
 /** Kapitola v danom jazyku. Keď preklad chýba, vráti slovenský originál. */
@@ -97,6 +100,16 @@ export function chapterBlocks(lang: Lang, subject: string, chapter: string): Blo
     if (el?.classList.contains("quiz")) {
       flush();
       blocks.push({ type: "quiz", batch: el.getAttribute("data-mode") === "batch", questions: el.querySelectorAll(".q").map(question) });
+    } else if (el?.classList.contains("plot")) {
+      flush();
+      try {
+        const spec = parsePlot((k) => el.getAttribute(`data-${k}`)), caption = el.querySelector("figcaption");
+        if (caption) spec.caption = fill(caption.innerHTML);
+        for (const x of spec.f) if (x.label) x.label = fill(x.label);
+        blocks.push({ type: "plot", spec });
+      } catch (e) {
+        throw new Error(`${where}: graf ${(e as Error).message}`);
+      }
     } else if (el?.classList.contains("variants")) {
       flush();
       blocks.push({ type: "variants", variants: el.querySelectorAll(".sheet").map((s) => ({ name: s.getAttribute("data-name") ?? "", html: fill(s.innerHTML) })) });

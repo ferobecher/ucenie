@@ -1,0 +1,25 @@
+<p class="lead">Skúška z MA1 je písomná, má 70 bodov a treba aspoň 21. Rozloženie úloh je tu podľa starších písomiek katedry matematiky (7 úloh po 10 bodov, 100 minút), tvoja písomka môže vyzerať inak. Spusti čas, rieš na papier, potom rozbaľ riešenia a obodúj sa.</p>
+
+<ol class="exam" data-minutes="100" data-pass="21">
+<li data-points="10">Vypočtěte \(\lim\limits_{x\to0}\frac{e^{2x}-1-2x}{x\sin x}\).
+<details><summary>Riešenie</summary><div><p>Typ \(\frac00\). \(\frac{e^{2x}-1-2x}{x^2}\cdot\frac x{\sin x}\). Prvý činiteľ l'Hospitalom: \(\frac{2e^{2x}-2}{2x}\to2\), druhý ide k 1.</p><p class="res">\(2\)</p></div></details></li>
+<li data-points="10">Určete intervaly monotonie a lokální extrémy funkce \(f(x)=(x^2-3)e^x\).
+<details><summary>Riešenie</summary><div><p>\(f'(x)=(x^2+2x-3)e^x=(x+3)(x-1)e^x\).</p><p class="res">Rastie na \((-\infty,-3\rangle\) a \(\langle1,\infty)\), klesá na \(\langle-3,1\rangle\). Maximum \(f(-3)=6e^{-3}\), minimum \(f(1)=-2e\).</p></div></details></li>
+<li data-points="10">Napište Taylorův polynom 2. řádu funkce \(f(x)=\ln(\cos x)\) v bodě \(x_0=\frac\pi3\).
+<details><summary>Riešenie</summary><div><p>\(f'=-\operatorname{tg}x\), \(f''=-\frac1{\cos^2x}\). V bode: \(-\ln2\), \(-\sqrt3\), \(-4\).</p><p class="res">\(T_2(x)=-\ln2-\sqrt3\left(x-\frac\pi3\right)-2\left(x-\frac\pi3\right)^2\)</p></div></details></li>
+<li data-points="10">Vypočtěte \(\int\frac{x+5}{(x-1)(x+2)}\,dx\).
+<details><summary>Riešenie</summary><div><p>\(A=\frac63=2\), \(B=\frac3{-3}=-1\).</p><p class="res">\(2\ln|x-1|-\ln|x+2|+c\)</p></div></details></li>
+<li data-points="10">Vypočtěte \(\int_0^{\pi/2}x\sin2x\,dx\).
+<details><summary>Riešenie</summary><div><p>\(v=x\), \(u=-\frac12\cos2x\): \(\left[-\frac x2\cos2x+\frac14\sin2x\right]_0^{\pi/2}\).</p><p class="res">\(\frac\pi4\)</p></div></details></li>
+<li data-points="10">Doplňte definici: Funkce \(f\) je klesající na množině \(M\subset Df\), jestliže…
+<details><summary>Riešenie</summary><div><p class="res">\(\forall x_1,x_2\in M:\;x_1&lt;x_2\Rightarrow f(x_1)&gt;f(x_2)\)</p><p>Častá chyba: chýba kvantifikátor „pre všetky“ alebo je napísané \(\ge\), čo je nerastúca funkcia.</p></div></details></li>
+<li data-points="10">Označte právě dvě pravdivá tvrzení:
+<div class="theory" data-correct="a,d">
+<label><input type="checkbox" value="a">a) Je-li \(f\) spojitá na \(\langle0,1\rangle\), má na \(\langle0,1\rangle\) globální maximum.</label>
+<label><input type="checkbox" value="b">b) Je-li \(f'(0)=0\), má \(f\) v bodě 0 lokální extrém.</label>
+<label><input type="checkbox" value="c">c) Každá omezená posloupnost je konvergentní.</label>
+<label><input type="checkbox" value="d">d) Je-li \(f:\mathbb R\to\mathbb R\) sudá, není prostá.</label>
+<label><input type="checkbox" value="e">e) Je-li \(f''(0)=0\), má \(f\) v bodě 0 inflexní bod.</label>
+</div>
+<details><summary>Vysvetlenie</summary><div><p>Pravdivé: <b>a, d</b>. (a) je Weierstrassova veta, (d) lebo \(f(1)=f(-1)\). Protipríklady: (b) \(x^3\), (c) \((-1)^n\), (e) \(x^4\).</p></div></details></li>
+</ol>

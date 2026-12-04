@@ -1,0 +1,128 @@
+<p class="lead">Úlohy zo starších skúšok katedry matematiky VŠB-TUO z predmetu Matematická analýza pro IT (okolo roku 2010), vyriešené nanovo. Nie je to skúška z FMT, ale učí ju tá istá katedra a látka je rovnaká. Nižšie sú štyri celé varianty a zbierka ďalších úloh podľa typu.</p>
+<div class="idea"><p><b>Čo sa opakuje:</b> limita, monotónnosť alebo extrémy, Taylorov polynóm 2. rádu, neurčitý integrál (často parciálne zlomky), určitý integrál (takmer vždy per partes), doplnenie definície a výber dvoch pravdivých tvrdení z piatich.</p></div>
+
+<div class="variants">
+<div class="sheet" data-name="Variant 1"><ol>
+<li>Určete intervaly monotonie funkce \(f(x)=12+30x^2-12x^5\).
+<details><summary>Riešenie</summary><div><p>\(f'=60x(1-x^3)\), nulové body \(0\) a \(1\).</p><p class="res">Rastie na \(\langle0,1\rangle\), klesá na \((-\infty,0\rangle\) a \(\langle1,\infty)\)</p></div></details></li>
+<li>\(\lim\limits_{x\to\pi}\frac{1+\cos x}{(\pi-x)^2}\)
+<details><summary>Riešenie</summary><div><p>Dvakrát l'Hospital: \(\frac{\sin x}{2(\pi-x)}\), potom \(\frac{\cos x}{-2}\).</p><p class="res">\(\frac12\)</p></div></details></li>
+<li>Taylorův polynom 2. řádu funkce \(\operatorname{tg}x\) v bodě \(\frac\pi4\).
+<details><summary>Riešenie</summary><div><p>\(f=1\), \(f'=\frac1{\cos^2x}=2\), \(f''=\frac{2\sin x}{\cos^3x}=4\).</p><p class="res">\(1+2\left(x-\frac\pi4\right)+2\left(x-\frac\pi4\right)^2\)</p></div></details></li>
+<li>\(\int\frac2{(x+1)(x-2)}\,dx\)
+<details><summary>Riešenie</summary><div><p class="res">\(\frac23\ln\left|\frac{x-2}{x+1}\right|+c\)</p></div></details></li>
+<li>\(\int_0^{2\pi}(2+3x)\sin x\,dx\)
+<details><summary>Riešenie</summary><div><p>\(\left[-(2+3x)\cos x+3\sin x\right]_0^{2\pi}\)</p><p class="res">\(-6\pi\)</p></div></details></li>
+<li>Doplňte definici: Funkce \(f\) je rostoucí na \(M\), jestliže…
+<details><summary>Riešenie</summary><div><p class="res">\(\forall x_1,x_2\in M:\;x_1&lt;x_2\Rightarrow f(x_1)&lt;f(x_2)\)</p></div></details></li>
+<li>Která dvě tvrzení jsou pravdivá? a) Je-li \(f\) neklesající na \((-1,1)\) a existuje \(f'(0)\), je \(f'(0)\ge0\). b) Je-li \(f\) klesající a existuje \(f'(0)\), je \(f'(0)&lt;0\). c) Spojitá funkce na \((0,1)\) tam má globální maximum. d) Je-li \(a_n\neq0\) a \(a_n\to0\), pak \(\frac1{|a_n|}\to+\infty\). e) Diferencovatelná funkce je prostá.
+<details><summary>Riešenie</summary><div><p>Protipríklady: b) \(-x^3\), c) \(f(x)=x\), e) \(x^2\).</p><p class="res">a, d</p></div></details></li>
+</ol></div>
+<div class="sheet" data-name="Variant 2"><ol>
+<li>\(\lim\limits_{x\to-\infty}\frac{x^3-2x^2+3x+2}{-2x^2+3x-\sin x}\)
+<details><summary>Riešenie</summary><div><p>Vydeľ \(x^2\): čitateľ ide k \(-\infty\), menovateľ k \(-2\).</p><p class="res">\(+\infty\)</p></div></details></li>
+<li>Určete intervaly monotonie funkce \(f(x)=x^3-6e^{\ln x}+\frac32x^2\).
+<details><summary>Riešenie</summary><div><p>\(Df=(0,\infty)\) kvôli logaritmu a tam \(e^{\ln x}=x\). \(f'=3x^2+3x-6=3(x-1)(x+2)\).</p><p class="res">Klesá na \((0,1\rangle\), rastie na \(\langle1,\infty)\)</p></div></details></li>
+<li>Taylorův polynom 2. řádu funkce \(\sin^2(2x+\pi)\) v bodě \(\pi\).
+<details><summary>Riešenie</summary><div><p>\(\sin^2(2x+\pi)=\sin^22x\), \(f'=2\sin4x\), \(f''=8\cos4x\). Hodnoty \(0,0,8\).</p><p class="res">\(4(x-\pi)^2\)</p></div></details></li>
+<li>\(\int\frac{2-x}{x(x-2)}\,dx\)
+<details><summary>Riešenie</summary><div><p>Vykráť na \(-\frac1x\).</p><p class="res">\(-\ln|x|+c\)</p></div></details></li>
+<li>\(\int_0^1x^2e^x\,dx\)
+<details><summary>Riešenie</summary><div><p>\(\left[(x^2-2x+2)e^x\right]_0^1\)</p><p class="res">\(e-2\)</p></div></details></li>
+<li>Doplňte definici: Funkce \(f\) je omezená na \(M\), jestliže…
+<details><summary>Riešenie</summary><div><p class="res">\(\exists k\in\mathbb R\;\forall x\in M:\;|f(x)|\le k\)</p></div></details></li>
+<li>Rozhodněte: a) Spojitá funkce na \(\langle a,b\rangle\) je tam omezená. b) Je-li \(f\) nerostoucí a existuje \(f'(0)\), je \(f'(0)\le0\).
+<details><summary>Riešenie</summary><div><p>a) Weierstrass. b) Všetky podiely \(\frac{f(h)-f(0)}h\) sú \(\le0\), teda aj ich limita.</p><p class="res">Obe sú pravdivé</p></div></details></li>
+</ol></div>
+<div class="sheet" data-name="Variant 3"><ol>
+<li>Taylorův polynom 2. řádu funkce \(\operatorname{cotg}x\) v bodě \(-\frac\pi4\).
+<details><summary>Riešenie</summary><div><p>\(f'=-\frac1{\sin^2x}=-2\), \(f''=\frac{2\cos x}{\sin^3x}=-4\), lebo \(\sin\left(-\frac\pi4\right)&lt;0\).</p><p class="res">\(-1-2\left(x+\frac\pi4\right)-2\left(x+\frac\pi4\right)^2\)</p></div></details></li>
+<li>\(\int\frac3{x^2-4}\,dx\)
+<details><summary>Riešenie</summary><div><p class="res">\(\frac34\ln\left|\frac{x-2}{x+2}\right|+c\)</p></div></details></li>
+<li>Určete intervaly monotonie funkce \(f(x)=17-5x^3+3x^5\).
+<details><summary>Riešenie</summary><div><p>\(f'=15x^2(x^2-1)\), v nule sa znamienko nemení.</p><p class="res">Rastie na \((-\infty,-1\rangle\) a \(\langle1,\infty)\), klesá na \(\langle-1,1\rangle\)</p></div></details></li>
+<li>\(\lim\limits_{x\to0^+}x\ln x\)
+<details><summary>Riešenie</summary><div><p>\(\frac{\ln x}{1/x}\), l'Hospital dá \(-x\).</p><p class="res">\(0\)</p></div></details></li>
+<li>\(\int_0^{2\pi}x^2\cos x\,dx\)
+<details><summary>Riešenie</summary><div><p>\(\left[x^2\sin x+2x\cos x-2\sin x\right]_0^{2\pi}\)</p><p class="res">\(4\pi\)</p></div></details></li>
+<li>Doplňte definici: Posloupnost \((a_n)\) je prostá, jestliže…
+<details><summary>Riešenie</summary><div><p class="res">\(\forall m,n\in\mathbb N:\;m\neq n\Rightarrow a_m\neq a_n\)</p></div></details></li>
+<li>Rozhodněte: a) Je-li \(f'(1)=0\) a \(f''(1)=2\), má \(f\) v bodě 1 ostré lokální minimum. b) Je-li \(|f(0)|+|f(1)|=0\), není \(f\) rostoucí na \(\langle0,1\rangle\).
+<details><summary>Riešenie</summary><div><p>b) Súčet absolútnych hodnôt je nula len pre \(f(0)=f(1)=0\), rastúca funkcia by mala \(f(0)&lt;f(1)\).</p><p class="res">Obe sú pravdivé</p></div></details></li>
+</ol></div>
+<div class="sheet" data-name="Variant 4"><ol>
+<li>\(\lim\limits_{x\to1}\frac{\operatorname{tg}\frac\pi x}{x-1}\)
+<details><summary>Riešenie</summary><div><p>Typ \(\frac00\), l'Hospital: \(\frac1{\cos^2\frac\pi x}\cdot\left(-\frac\pi{x^2}\right)\).</p><p class="res">\(-\pi\)</p></div></details></li>
+<li>Určete lokální extrémy funkce \(f(x)=1292+15x^2-10x^3+60x\).
+<details><summary>Riešenie</summary><div><p>\(f'=-30(x^2-x-2)=-30(x-2)(x+1)\).</p><p class="res">Ostré lokálne minimum v \(-1\), ostré lokálne maximum v \(2\)</p></div></details></li>
+<li>Taylorův polynom 2. řádu funkce \(\cos^22x\) v bodě \(\frac{2\pi}3\).
+<details><summary>Riešenie</summary><div><p>\(f'=-2\sin4x=-\sqrt3\), \(f''=-8\cos4x=4\).</p><p class="res">\(\frac14-\sqrt3\left(x-\frac{2\pi}3\right)+2\left(x-\frac{2\pi}3\right)^2\)</p></div></details></li>
+<li>\(\int_0^1\frac{dx}{(x+1)(2-x)}\)
+<details><summary>Riešenie</summary><div><p>\(\frac13\left[\ln(x+1)-\ln(2-x)\right]_0^1\)</p><p class="res">\(\frac23\ln2\)</p></div></details></li>
+<li>\(\int(3x-1-2x^2)e^x\,dx\)
+<details><summary>Riešenie</summary><div><p>Dvakrát per partes.</p><p class="res">\(e^x(-2x^2+7x-8)+c\)</p></div></details></li>
+<li>Doplňte definici: Funkce \(f\) má v bodě \(x_0\) lokální minimum, jestliže…
+<details><summary>Riešenie</summary><div><p class="res">\(\exists U(x_0)\subset Df\;\forall x\in U(x_0):\;f(x)\ge f(x_0)\)</p></div></details></li>
+<li>Rozhodněte: a) Každá rostoucí posloupnost má limitu. b) Je-li \(|f(0)|+|f(1)|=0\), není \(f\) klesající na \(\langle0,1\rangle\).
+<details><summary>Riešenie</summary><div><p>a) Limita je suprémum členov, môže byť aj \(+\infty\).</p><p class="res">Obe sú pravdivé</p></div></details></li>
+</ol></div>
+</div>
+
+<h3>Ďalšie úlohy podľa typu</h3>
+<p>Výsledok si zakry a over sa. Označenie \(h\) znamená \(x-x_0\).</p>
+<details><summary>Limity</summary><div class="scroll"><table><thead><tr><th>Zadanie</th><th>Výsledok</th></tr></thead><tbody>
+<tr><td>\(\lim\limits_{x\to-3}\frac{x+3}{\operatorname{tg}(\pi+\pi x)}\)</td><td>\(\frac1\pi\)</td></tr>
+<tr><td>\(\lim\limits_{x\to\pi}\frac{(\pi-x)\cos(\pi-x)}{\sin^2x}\)</td><td>neexistuje (zľava \(+\infty\), sprava \(-\infty\))</td></tr>
+<tr><td>\(\lim\limits_{x\to-\infty}\frac{\sqrt{1-x^3}+2x}{\sqrt{x^2-1}}\)</td><td>\(+\infty\)</td></tr>
+<tr><td>\(\lim\limits_{x\to0}\frac{\cos\left(\frac\pi2-x\right)}{\sin3x}\)</td><td>\(\frac13\)</td></tr>
+<tr><td>\(\lim\limits_{x\to0}\frac{x-\sin x}{\sin^2x}\)</td><td>\(0\)</td></tr>
+<tr><td>\(\lim\limits_{x\to\pi}\frac{\operatorname{tg}3x}{\sin5x\cos3x}\)</td><td>\(\frac35\)</td></tr>
+<tr><td>\(\lim\limits_{x\to2}\frac{12-6x}{\sin(8-4x)}\)</td><td>\(\frac32\)</td></tr>
+<tr><td>\(\lim\limits_{x\to\pi}\frac{\operatorname{tg}5x}{x\sin6x}\)</td><td>\(\frac5{6\pi}\)</td></tr>
+</tbody></table></div></details>
+<details><summary>Monotónnosť a extrémy</summary><div class="scroll"><table><thead><tr><th>Funkcia</th><th>Výsledok</th></tr></thead><tbody>
+<tr><td>\((x^2+1)e^{3x}\)</td><td>rastúca na \(\mathbb R\), bez extrémov</td></tr>
+<tr><td>\(\sin^2x-2011\)</td><td>minimá \(k\pi\), maximá \(\frac\pi2+k\pi\)</td></tr>
+<tr><td>\(x^3\ln x\)</td><td>minimum v \(e^{-1/3}\)</td></tr>
+<tr><td>\((x^2-x)e^{2x}\)</td><td>klesá na \(\left\langle-\frac1{\sqrt2},\frac1{\sqrt2}\right\rangle\), inak rastie</td></tr>
+<tr><td>\(x^2\ln^2x\)</td><td>rastie na \((0,\frac1e\rangle\) a \(\langle1,\infty)\), klesá na \(\langle\frac1e,1\rangle\)</td></tr>
+<tr><td>\(x^3+3x^2-45x+\sqrt3\)</td><td>maximum v \(-5\), minimum v \(3\)</td></tr>
+<tr><td>\(2x^3+27x^2+108x\)</td><td>maximum v \(-6\), minimum v \(-3\)</td></tr>
+</tbody></table></div></details>
+<details><summary>Taylorov polynóm 2. rádu</summary><div class="scroll"><table><thead><tr><th>Funkcia</th><th>\(x_0\)</th><th>\(T_2\)</th></tr></thead><tbody>
+<tr><td>\(\cos2x+\sin^2x\)</td><td>\(\frac\pi3\)</td><td>\(\frac14-\frac{\sqrt3}2h+\frac12h^2\)</td></tr>
+<tr><td>\(\operatorname{tg}2x\)</td><td>\(\frac\pi6\)</td><td>\(\sqrt3+8h+16\sqrt3h^2\)</td></tr>
+<tr><td>\(\sin^23x\)</td><td>\(\frac\pi3\)</td><td>\(9h^2\)</td></tr>
+<tr><td>\(\cos^25x\)</td><td>\(-\frac\pi3\)</td><td>\(\frac14-\frac{5\sqrt3}2h+\frac{25}2h^2\)</td></tr>
+<tr><td>\(\sin(x^2-3x+\pi)\)</td><td>\(0\)</td><td>\(3h-h^2\)</td></tr>
+<tr><td>\(\cos^32x\)</td><td>\(0\)</td><td>\(1-6h^2\)</td></tr>
+<tr><td>\(\sin^2x\)</td><td>\(\frac\pi3\)</td><td>\(\frac34+\frac{\sqrt3}2h-\frac12h^2\)</td></tr>
+</tbody></table></div></details>
+<details><summary>Neurčité integrály</summary><div class="scroll"><table><thead><tr><th>Zadanie</th><th>Výsledok</th></tr></thead><tbody>
+<tr><td>\(\int\frac{4x}{(x+1)(2-x)}\,dx\)</td><td>\(-\frac43\ln|x+1|-\frac83\ln|x-2|+c\)</td></tr>
+<tr><td>\(\int\frac x{(x-1)(2-x)}\,dx\)</td><td>\(\ln|x-1|-2\ln|x-2|+c\)</td></tr>
+<tr><td>\(\int\frac x{(x-1)^2}\,dx\)</td><td>\(\ln|x-1|-\frac1{x-1}+c\)</td></tr>
+<tr><td>\(\int\frac{2x-1}{x(x-4)}\,dx\)</td><td>\(\frac14\ln|x|+\frac74\ln|x-4|+c\)</td></tr>
+<tr><td>\(\int(2x+3)e^x\,dx\)</td><td>\((2x+1)e^x+c\)</td></tr>
+<tr><td>\(\int\cos^2x\sin x\,dx\)</td><td>\(-\frac13\cos^3x+c\)</td></tr>
+</tbody></table></div></details>
+<details><summary>Určité integrály</summary><div class="scroll"><table><thead><tr><th>Zadanie</th><th>Výsledok</th></tr></thead><tbody>
+<tr><td>\(\int_0^12x^2e^x\,dx\)</td><td>\(2e-4\)</td></tr>
+<tr><td>\(\int_1^ex\ln x\,dx\)</td><td>\(\frac{e^2+1}4\)</td></tr>
+<tr><td>\(\int_0^1x\,e^{2x}dx\)</td><td>\(\frac{e^2+1}4\)</td></tr>
+<tr><td>\(\int_0^\pi x^2\sin x\,dx\)</td><td>\(\pi^2-4\)</td></tr>
+<tr><td>\(\int_0^{3\pi}\sin x\cos^2x\,dx\)</td><td>\(\frac23\)</td></tr>
+<tr><td>\(\int_0^\pi(2x+1)\cos x\,dx\)</td><td>\(-4\)</td></tr>
+<tr><td>\(\int_0^{\pi/2}2x\cos2x\,dx\)</td><td>\(-1\)</td></tr>
+<tr><td>\(\int_0^1(2-8x)e^x\,dx\)</td><td>\(2e-10\)</td></tr>
+<tr><td>\(\int_0^\pi(3-2x)\sin x\,dx\)</td><td>\(6-2\pi\)</td></tr>
+</tbody></table></div></details>
+<details><summary>Pravdivé tvrdenia, ktoré sa opakovali</summary><div><ul>
+<li>Rastúca funkcia je prostá a má inverznú funkciu.</li>
+<li>Rastúca ohraničená postupnosť je konvergentná.</li>
+<li>Ak má \(f\) v bode konečnú deriváciu, je v ňom spojitá.</li>
+<li>Ak \(f'(1)=0\) a \(f''(1)&lt;0\), má \(f\) v bode 1 ostré lokálne maximum.</li>
+<li>Ak má graf \(f\) zvislú asymptotu, \(f\) nie je ohraničená.</li>
+<li>Ak \(f(0)=2\), \(f\) nie je nepárna.</li>
+<li>\(\arcsin\) je nepárna funkcia, \(\operatorname{arccotg}\) je klesajúca, a teda aj nerastúca.</li>
+</ul></div></details>

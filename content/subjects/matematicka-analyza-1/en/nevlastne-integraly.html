@@ -1,0 +1,55 @@
+<div class="chips"><span>Used in: probability, physics, infinite series</span><span>You need: definite integrals, limits</span></div>
+
+<h3>Overview</h3>
+<p>The Riemann integral needs a bounded interval and a bounded function. When one of them is missing, we integrate up to a safe point and move it by a limit to infinity or to the problematic place. A finite limit means a <b>convergent</b> integral.</p>
+
+<h3>Intuition</h3>
+<div class="idea">
+<p><b>Infinitely long and still finite:</b> if you eat half of the remaining cake every day, you never finish, but you never eat more than one cake. What matters is how fast the pieces shrink.</p>
+<p><b>The borderline is \(\frac1x\).</b> Under \(\frac1{x^2}\) from 1 to infinity the area is 1. Under \(\frac1x\) it is infinite, although the graphs look similar.</p>
+<p class="warn"><b>Where the analogy breaks:</b> \(f(x)\to0\) is not enough for convergence. That is exactly what \(\frac1x\) does.</p>
+</div>
+
+<h3>Theory</h3>
+<div class="df"><b>Infinite limit of integration.</b> \(\displaystyle\int_a^{+\infty}f(x)\,dx=\lim_{t\to+\infty}\int_a^tf(x)\,dx\)</div>
+<div class="df"><b>Function unbounded at \(b\).</b> \(\displaystyle\int_a^bf(x)\,dx=\lim_{t\to b^-}\int_a^tf(x)\,dx\)</div>
+<div class="df"><b>It converges</b> if the limit is finite. <b>It diverges</b> if the limit is infinite or does not exist. With several problematic places split the integral; each part must converge on its own.</div>
+<figure class="plot" data-x="0..10" data-y="0..1.6" data-f="1/x | red | 0.1..10 | \(\frac1x\); 1/x^2 | blue | 0.1..10 | \(\frac1{x^2}\)" data-area="1/x | 1/x^2 | 1..10 | red; 1/x^2 | 0 | 1..10 | blue" data-v="1"><figcaption>The blue area is 1 even all the way to infinity. When you add the red one, the area grows beyond all bounds.</figcaption></figure>
+<div class="thm"><h4>Theorems to remember</h4><ul>
+<li>\(\displaystyle\int_1^{+\infty}\frac{dx}{x^p}\) converges exactly for \(p&gt;1\), the value is \(\frac1{p-1}\).</li>
+<li>\(\displaystyle\int_0^1\frac{dx}{x^p}\) converges exactly for \(p&lt;1\), the value is \(\frac1{1-p}\).</li>
+<li><b>Comparison test:</b> \(0\le f\le g\) and \(\int g\) converges ⇒ \(\int f\) converges. If \(\int f\) diverges, so does \(\int g\).</li>
+<li>\(\int|f|\) converges ⇒ \(\int f\) converges.</li>
+</ul></div>
+
+<h3>Worked example</h3>
+<div class="ex"><h4>\(\int_0^{+\infty}x\,e^{-x}dx\)</h4>
+<ol><li>By parts: \(\int x\,e^{-x}dx=-(x+1)e^{-x}\).</li>
+<li>\(\int_0^tx\,e^{-x}dx=1-\frac{t+1}{e^t}\).</li>
+<li>\(\lim\limits_{t\to\infty}\frac{t+1}{e^t}=0\) (l'Hospital).</li>
+<li class="res">It converges, the value is \(1\).</li></ol></div>
+<figure class="plot" data-x="0..8" data-y="0..0.5" data-f="x*exp(-x) | blue | \(x\,e^{-x}\)" data-mode="upto" data-at="0"><figcaption>Drag the limit to the right. The area grows more and more slowly and approaches 1.</figcaption></figure>
+<div class="ex"><h4>\(\int_0^1\frac{dx}{\sqrt{1-x^2}}\)</h4>
+<ol><li>The function is unbounded at 1.</li>
+<li>\(\lim\limits_{t\to1^-}\left[\arcsin x\right]_0^t=\lim\limits_{t\to1^-}\arcsin t\).</li>
+<li class="res">It converges, the value is \(\frac\pi2\).</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">\(\int_1^{+\infty}\frac{dx}{\sqrt x}\)</p>
+<label><input type="radio" value="a">converges to 2</label><label><input type="radio" value="b">diverges</label><label><input type="radio" value="c">converges to 0</label>
+<p class="why">\(p=\frac12\le1\).</p></div>
+<div class="q" data-id="q2" data-a="a"><p class="qt">\(\int_0^1\frac{dx}{\sqrt x}\)</p>
+<label><input type="radio" value="a">converges to 2</label><label><input type="radio" value="b">diverges</label><label><input type="radio" value="c">is not improper</label></div>
+<div class="q" data-id="q3" data-a="c"><p class="qt">\(\int_{-1}^1\frac{dx}{x^2}\)</p>
+<label><input type="radio" value="a">\(-2\)</label><label><input type="radio" value="b">\(0\)</label><label><input type="radio" value="c">diverges</label></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">\(\int_1^{+\infty}\frac{\sin^2x}{x^2}\,dx\)</p>
+<label><input type="radio" value="a">diverges, because the sine has no limit</label><label><input type="radio" value="b">converges by comparison with \(\frac1{x^2}\)</label><label><input type="radio" value="c">convergence cannot be decided</label></div>
+</div>
+
+<h3>Problems</h3>
+<details><summary>\(\int_{-\infty}^{+\infty}\frac{dx}{1+x^2}\)</summary><div><p>Even function: \(2\lim\limits_{t\to\infty}\operatorname{arctg}t\).</p><p class="res">\(\pi\)</p></div></details>
+<details><summary>\(\int_e^{+\infty}\frac{dx}{x\ln^2x}\)</summary><div><p>\(t=\ln x\): \(\int_1^\infty\frac{dt}{t^2}\).</p><p class="res">\(1\)</p></div></details>
+<details><summary>\(\int_0^1\ln x\,dx\)</summary><div><p>\(\lim\limits_{t\to0^+}\left[x\ln x-x\right]_t^1=-1-\lim\limits_{t\to0^+}(t\ln t-t)\), and \(t\ln t\to0\).</p><p class="res">\(-1\)</p></div></details>
+<details><summary>\(\int_0^{+\infty}\cos x\,dx\)</summary><div><p>\(\lim\limits_{t\to\infty}\sin t\) does not exist.</p><p class="res">It diverges.</p></div></details>
+<details><summary>A solid made by rotating \(\frac1x\), \(x\ge1\), about the \(x\) axis</summary><div><p>\(V=\pi\int_1^\infty\frac{dx}{x^2}=\pi\). Surface \(2\pi\int_1^\infty\frac1x\sqrt{1+\frac1{x^4}}dx\ge2\pi\int_1^\infty\frac{dx}x=+\infty\).</p><p class="res">Volume \(\pi\) and infinite surface. You can fill it with paint, but no amount is enough to paint it.</p></div></details>

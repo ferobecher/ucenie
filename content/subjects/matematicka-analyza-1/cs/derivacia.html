@@ -1,0 +1,70 @@
+<div class="chips"><span>Využiješ v: průběhu funkce, fyzice, Newtonově metodě</span><span>Předpoklad: limita a spojitost</span></div>
+
+<h3>Přehled</h3>
+<p>Derivace \(f'(x_0)\) je okamžitá rychlost změny funkce, geometricky <b>sklon tečny</b> ke grafu. Vznikne tak, že sklon sečny mezi dvěma body necháme jít k limitě, když se body přiblíží.</p>
+
+<h3>Intuice</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> numericky je to <code>(f(x + h) - f(x)) / h</code> pro malé <code>h</code>. Derivace je limita téhož pro \(h\to0\). V počítači se \(h\) zmenšovat donekonečna nedá, zaokrouhlovací chyby začnou převažovat.</p>
+<p><b>Fyzikálně:</b> derivace polohy podle času je rychlost, derivace rychlosti zrychlení. V materiálech je to například směrnice křivky napětí a deformace, tedy modul pružnosti.</p>
+<p class="warn"><b>Kde analogie selhává:</b> v hrotu se tečna určit nedá. \(|x|\) je v nule spojitá, ale derivaci nemá: zleva je sklon \(-1\), zprava \(1\).</p>
+</div>
+
+<h3>Teorie</h3>
+<div class="df"><b>Derivace v bodě.</b> \[f'(x_0)=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}h\] Je-li konečná, funkce je v \(x_0\) <b>diferencovatelná</b>.</div>
+<figure class="plot" data-x="-1..4" data-y="-2..8" data-f="x^2/2+1 | blue" data-mode="secant" data-at="1"><figcaption>Zmenšuj \(h\). Červená sečna se přiblíží k čárkované tečně a její sklon k derivaci \(f'(1)=1\).</figcaption></figure>
+<div class="df"><b>Tečna</b> v bodě \([x_0,f(x_0)]\): \(y=f(x_0)+f'(x_0)(x-x_0)\). <b>Normála</b> je na ni kolmá, pro \(f'(x_0)\neq0\) má sklon \(-\frac1{f'(x_0)}\).</div>
+<div class="df"><b>Diferenciál.</b> \(df_{x_0}(h)=f'(x_0)\,h\). Pro malé \(h\) platí \(f(x_0+h)\approx f(x_0)+f'(x_0)h\): graf nahradíme tečnou.</div>
+<div class="scroll"><table>
+<thead><tr><th>\(f\)</th><th>\(f'\)</th><th>\(f\)</th><th>\(f'\)</th></tr></thead>
+<tbody>
+<tr><td>\(x^r\)</td><td>\(r\,x^{r-1}\)</td><td>\(\operatorname{tg}x\)</td><td>\(\frac1{\cos^2x}\)</td></tr>
+<tr><td>\(e^x\)</td><td>\(e^x\)</td><td>\(\operatorname{cotg}x\)</td><td>\(-\frac1{\sin^2x}\)</td></tr>
+<tr><td>\(a^x\)</td><td>\(a^x\ln a\)</td><td>\(\arcsin x\)</td><td>\(\frac1{\sqrt{1-x^2}}\)</td></tr>
+<tr><td>\(\ln|x|\)</td><td>\(\frac1x\)</td><td>\(\arccos x\)</td><td>\(-\frac1{\sqrt{1-x^2}}\)</td></tr>
+<tr><td>\(\sin x\)</td><td>\(\cos x\)</td><td>\(\operatorname{arctg}x\)</td><td>\(\frac1{1+x^2}\)</td></tr>
+<tr><td>\(\cos x\)</td><td>\(-\sin x\)</td><td>\(\operatorname{arccotg}x\)</td><td>\(-\frac1{1+x^2}\)</td></tr>
+</tbody></table></div>
+<div class="thm"><h4>Věty k zapamatování</h4><ul>
+<li>\((cf)'=cf'\), \((f\pm g)'=f'\pm g'\)</li>
+<li>Součin: \((fg)'=f'g+fg'\). Podíl: \(\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}\)</li>
+<li>Složená funkce: \(\big(f(g(x))\big)'=f'(g(x))\cdot g'(x)\). Derivuj zvenku dovnitř a nezapomeň vynásobit derivací vnitřku.</li>
+<li>Konečná derivace v bodě ⇒ spojitost v bodě. Opačně to neplatí.</li>
+<li>Funkce v základu i exponentu: \(f^g=e^{g\ln f}\), teprve potom derivuj.</li>
+</ul></div>
+
+<h3>Posouvej tečnu</h3>
+<figure class="plot" data-x="-3..3" data-y="-4..4" data-f="x^3-3x | blue | \(x^3-3x\)" data-mode="tangent" data-at="-2"><figcaption>Táhni červený bod po grafu. Tam, kde funkce roste, je sklon kladný. Na vrcholu a v údolí (\(x=\pm1\)) je nulový.</figcaption></figure>
+
+<h3>Řešený příklad</h3>
+<div class="ex"><h4>Zderivuj \(f(x)=\ln^3(\sin2x)\)</h4>
+<ol><li>Vrstvy zvenku: třetí mocnina, logaritmus, sinus, \(2x\).</li>
+<li>\(f'(x)=3\ln^2(\sin2x)\cdot\frac1{\sin2x}\cdot\cos2x\cdot2\).</li>
+<li class="res">\(f'(x)=6\operatorname{cotg}(2x)\,\ln^2(\sin2x)\)</li></ol></div>
+<div class="ex"><h4>Zderivuj \(f(x)=x^x\), \(x&gt;0\)</h4>
+<ol><li>\(x^x=e^{x\ln x}\). Pravidlo pro \(x^r\) ani pro \(a^x\) se použít nedá.</li>
+<li>\((x\ln x)'=\ln x+1\).</li>
+<li class="res">\(f'(x)=x^x(\ln x+1)\)</li></ol></div>
+<div class="ex"><h4>Pomocí diferenciálu odhadni \(\sqrt{9{,}1}\)</h4>
+<ol><li>\(f(x)=\sqrt x\), \(x_0=9\), \(h=0{,}1\), \(f'(9)=\frac1{2\sqrt9}=\frac16\).</li>
+<li class="res">\(\sqrt{9{,}1}\approx3+\frac{0{,}1}6\approx3{,}0167\). Přesně je to \(3{,}01662\dots\)</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="b"><p class="qt">\(\left(e^{-x^2}\right)'\)</p>
+<label><input type="radio" value="a">\(e^{-x^2}\)</label><label><input type="radio" value="b">\(-2x\,e^{-x^2}\)</label><label><input type="radio" value="c">\(-x^2e^{-x^2-1}\)</label></div>
+<div class="q" data-id="q2" data-a="a"><p class="qt">Které tvrzení je pravdivé?</p>
+<label><input type="radio" value="a">Má-li \(f\) v bodě konečnou derivaci, je v něm spojitá.</label><label><input type="radio" value="b">Každá spojitá funkce je diferencovatelná.</label><label><input type="radio" value="c">Každá diferencovatelná funkce je omezená.</label></div>
+<div class="q" data-id="q3" data-a="c"><p class="qt">Tečna ke grafu \(f(x)=x^2\) v bodě \([3,9]\)</p>
+<label><input type="radio" value="a">\(y=2x+3\)</label><label><input type="radio" value="b">\(y=9x-18\)</label><label><input type="radio" value="c">\(y=6x-9\)</label></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">\(\left(\operatorname{arctg}\frac1x\right)'\)</p>
+<label><input type="radio" value="a">\(\frac{x^2}{1+x^2}\)</label><label><input type="radio" value="b">\(-\frac1{1+x^2}\)</label><label><input type="radio" value="c">\(\frac1{1+x^2}\)</label>
+<p class="why">\(\frac1{1+\frac1{x^2}}\cdot\left(-\frac1{x^2}\right)\).</p></div>
+</div>
+
+<h3>Příklady</h3>
+<details><summary>Tečna k \(f(x)=\sin^2(2x)\) v bodě \(x_0=\frac\pi8\) (typ ze zkoušky)</summary><div><p>\(f'(x)=2\sin2x\cdot\cos2x\cdot2=2\sin4x\). \(f(\frac\pi8)=\frac12\), \(f'(\frac\pi8)=2\).</p><p class="res">\(y=\frac12+2\left(x-\frac\pi8\right)\)</p></div></details>
+<details><summary>\(f(x)=\sqrt{\frac{1-x}{1+x}}\)</summary><div><p>Vnitřek má derivaci \(\frac{-2}{(1+x)^2}\), odmocnina \(\frac12\sqrt{\frac{1+x}{1-x}}\).</p><p class="res">\(f'(x)=\frac{-1}{(1+x)\sqrt{1-x^2}}\), \(x\in(-1,1)\)</p></div></details>
+<details><summary>\(f(x)=(\sin x)^{\cos x}\), \(x\in(0,\pi)\)</summary><div><p>\(e^{\cos x\ln\sin x}\), derivace exponentu je \(-\sin x\ln\sin x+\frac{\cos^2x}{\sin x}\).</p><p class="res">\(f'(x)=(\sin x)^{\cos x}\left(\frac{\cos^2x}{\sin x}-\sin x\ln\sin x\right)\)</p></div></details>
+<details><summary>\(f(x)=|x^3|\), existuje \(f'(0)\)?</summary><div><p>Pro \(x&gt;0\) je \(f'=3x^2\), pro \(x&lt;0\) je \(f'=-3x^2\). V nule z definice \(\lim\frac{|h|^3}h=0\).</p><p class="res">\(f'(x)=3x|x|\) pro všechna \(x\), \(f'(0)=0\). Absolutní hodnota tedy nemusí dělat hrot.</p></div></details>
+<details><summary>Odhadni \(\operatorname{arctg}1{,}02\)</summary><div><p>\(x_0=1\), \(f(1)=\frac\pi4\), \(f'(1)=\frac12\), \(h=0{,}02\).</p><p class="res">\(\frac\pi4+0{,}01\approx0{,}7954\)</p></div></details>

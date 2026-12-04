@@ -1,0 +1,64 @@
+<div class="chips"><span>Použiješ v: všetkých integráloch, diferenciálnych rovniciach</span><span>Predpoklad: tabuľka derivácií naspamäť</span></div>
+
+<h3>Prehľad</h3>
+<p>Integrovanie je derivovanie odzadu. Hľadáme funkciu \(F\), ktorej derivácia je daná \(f\). Takých funkcií je vždy nekonečne veľa, líšia sa o konštantu. Najväčšia výhoda: výsledok si vždy overíš derivovaním.</p>
+
+<h3>Intuícia</h3>
+<div class="idea">
+<p><b>Auto:</b> z tachometra poznáš rýchlosť v každom okamihu a chceš zistiť prejdenú dráhu. Nevieš však, kde auto štartovalo. To je konštanta \(c\).</p>
+<p><b>Programátorsky:</b> z rozdielov susedných prvkov poľa vieš zrekonštruovať pole, ak ti niekto prezradí prvý prvok.</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> derivovať vieš každý vzorec podľa pravidiel. Integrovať nie: napríklad \(\int e^{-x^2}\,dx\) alebo \(\int\frac{\sin x}x\,dx\) sa pomocou bežných funkcií zapísať nedá.</p>
+</div>
+
+<h3>Teória</h3>
+<div class="df"><b>Primitívna funkcia.</b> \(F\) je primitívna k \(f\) na intervale \(I\), ak pre každé \(x\in I\) platí \(F'(x)=f(x)\).</div>
+<div class="df"><b>Neurčitý integrál.</b> \(\int f(x)\,dx=F(x)+c\) je zápis všetkých primitívnych funkcií na intervale.</div>
+<figure class="plot" data-x="-3..3" data-y="-4..5" data-param="c: -3..3 = 1" data-f="x^3/3-x+c | blue | \(F(x)=\frac{x^3}3-x+c\); x^3/3-x | gray | dash | \(c=0\); x^2-1 | red | \(f(x)=x^2-1\)"><figcaption>Posúvaj \(c\). Modrá krivka sa zdvihne alebo klesne, ale sklony ostanú rovnaké, preto má stále tú istú deriváciu \(f\).</figcaption></figure>
+<div class="scroll"><table>
+<thead><tr><th>\(f(x)\)</th><th>\(\int f(x)\,dx\)</th><th>\(f(x)\)</th><th>\(\int f(x)\,dx\)</th></tr></thead>
+<tbody>
+<tr><td>\(x^r,\;r\neq-1\)</td><td>\(\frac{x^{r+1}}{r+1}\)</td><td>\(\frac1{\cos^2x}\)</td><td>\(\operatorname{tg}x\)</td></tr>
+<tr><td>\(\frac1x\)</td><td>\(\ln|x|\)</td><td>\(\frac1{\sin^2x}\)</td><td>\(-\operatorname{cotg}x\)</td></tr>
+<tr><td>\(e^x\)</td><td>\(e^x\)</td><td>\(\frac1{1+x^2}\)</td><td>\(\operatorname{arctg}x\)</td></tr>
+<tr><td>\(a^x\)</td><td>\(\frac{a^x}{\ln a}\)</td><td>\(\frac1{\sqrt{1-x^2}}\)</td><td>\(\arcsin x\)</td></tr>
+<tr><td>\(\sin x\)</td><td>\(-\cos x\)</td><td>\(\frac1{a^2+x^2}\)</td><td>\(\frac1a\operatorname{arctg}\frac xa\)</td></tr>
+<tr><td>\(\cos x\)</td><td>\(\sin x\)</td><td>\(\frac1{\sqrt{x^2+k}}\)</td><td>\(\ln\left|x+\sqrt{x^2+k}\right|\)</td></tr>
+</tbody></table></div>
+<div class="thm"><h4>Vety na zapamätanie</h4><ul>
+<li>Spojitá funkcia na intervale má na ňom primitívnu funkciu.</li>
+<li>Dve primitívne funkcie k tej istej funkcii sa na intervale líšia o konštantu.</li>
+<li>Linearita: \(\int(af+bg)\,dx=a\int f\,dx+b\int g\,dx\).</li>
+<li><b>Integrál súčinu nie je súčin integrálov</b> a integrál podielu nie je podiel integrálov.</li>
+<li>Vnútro \(ax+b\): \(\int f(ax+b)\,dx=\frac1aF(ax+b)+c\).</li>
+<li>V čitateli derivácia menovateľa: \(\int\frac{f'(x)}{f(x)}\,dx=\ln|f(x)|+c\).</li>
+</ul></div>
+
+<h3>Riešený príklad</h3>
+<div class="ex"><h4>\(\int\left(\frac3{1+x^2}+2\sqrt x-\frac1x\right)dx\)</h4>
+<ol><li>Rozdeľ na tri integrály a odmocninu zapíš ako \(x^{1/2}\).</li>
+<li>\(3\operatorname{arctg}x+2\cdot\frac{x^{3/2}}{3/2}-\ln|x|\).</li>
+<li class="res">\(3\operatorname{arctg}x+\frac43x\sqrt x-\ln x+c\) na \((0,+\infty)\). Absolútnu hodnotu netreba, \(\sqrt x\) vyžaduje \(x\ge0\).</li></ol></div>
+<div class="ex"><h4>\(\int\operatorname{tg}^2x\,dx\)</h4>
+<ol><li>V tabuľke nie je, ale \(\operatorname{tg}^2x=\frac{\sin^2x}{\cos^2x}=\frac{1-\cos^2x}{\cos^2x}=\frac1{\cos^2x}-1\).</li>
+<li class="res">\(\operatorname{tg}x-x+c\)</li></ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="c"><p class="qt">\(\int\sin3x\,dx\)</p>
+<label><input type="radio" value="a">\(-\cos3x+c\)</label><label><input type="radio" value="b">\(3\cos3x+c\)</label><label><input type="radio" value="c">\(-\frac13\cos3x+c\)</label></div>
+<div class="q" data-id="q2" data-a="b"><p class="qt">\(\int\frac{2x}{x^2+5}\,dx\)</p>
+<label><input type="radio" value="a">\(\operatorname{arctg}\frac x{\sqrt5}+c\)</label><label><input type="radio" value="b">\(\ln(x^2+5)+c\)</label><label><input type="radio" value="c">\(\frac{x^2}{x^2+5}+c\)</label>
+<p class="why">V čitateli je presne derivácia menovateľa.</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Ako si overíš výsledok neurčitého integrálu?</p>
+<label><input type="radio" value="a">Zderivujem ho a musí vyjsť pôvodná funkcia.</label><label><input type="radio" value="b">Dosadím \(x=0\) a musí vyjsť 0.</label><label><input type="radio" value="c">Zintegrujem ho ešte raz.</label></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">Ktorý výpočet je správny?</p>
+<label><input type="radio" value="a">\(\int x\cos x\,dx=\frac{x^2}2\sin x+c\)</label><label><input type="radio" value="b">\(\int x(x+1)\,dx=\frac{x^3}3+\frac{x^2}2+c\)</label><label><input type="radio" value="c">\(\int\frac1{x^2}\,dx=\ln x^2+c\)</label></div>
+</div>
+
+<h3>Príklady</h3>
+<details><summary>\(\int\left(x^2-\frac1{x^2}\right)^2dx\)</summary><div><p>Umocni: \(x^4-2+x^{-4}\).</p><p class="res">\(\frac{x^5}5-2x-\frac1{3x^3}+c\)</p></div></details>
+<details><summary>\(\int\frac{x^2}{x^2+1}\,dx\)</summary><div><p>\(\frac{x^2+1-1}{x^2+1}=1-\frac1{x^2+1}\). Pripočítať a odpočítať je najčastejší trik.</p><p class="res">\(x-\operatorname{arctg}x+c\)</p></div></details>
+<details><summary>\(\int\frac{\cos2x}{\sin^2x\cos^2x}\,dx\)</summary><div><p>\(\cos2x=\cos^2x-\sin^2x\), teda \(\frac1{\sin^2x}-\frac1{\cos^2x}\).</p><p class="res">\(-\operatorname{cotg}x-\operatorname{tg}x+c\)</p></div></details>
+<details><summary>\(\int\frac{2^x-3^x}{6^x}\,dx\)</summary><div><p>\(\left(\frac13\right)^x-\left(\frac12\right)^x\), použi \(\int a^x=\frac{a^x}{\ln a}\).</p><p class="res">\(-\frac{3^{-x}}{\ln3}+\frac{2^{-x}}{\ln2}+c\)</p></div></details>
+<details><summary>\(\int\frac{dx}{\sqrt{4-9x^2}}\)</summary><div><p>Vyber 2 spod odmocniny: \(\frac12\int\frac{dx}{\sqrt{1-(3x/2)^2}}=\frac12\cdot\frac23\arcsin\frac{3x}2\).</p><p class="res">\(\frac13\arcsin\frac{3x}2+c\)</p></div></details>
+<details><summary>Nájdi \(F\) k \(f(x)=2x+\cos x\) tak, aby \(F(0)=3\)</summary><div><p>\(F(x)=x^2+\sin x+c\), \(F(0)=c=3\).</p><p class="res">\(F(x)=x^2+\sin x+3\)</p></div></details>

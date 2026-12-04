@@ -1,0 +1,62 @@
+<div class="chips"><span>Skúška: limita je skoro v každom variante</span><span>Predpoklad: limita postupnosti, grafy funkcií</span></div>
+
+<h3>Prehľad</h3>
+<p>Limita funkcie hovorí, k čomu sa blížia hodnoty \(f(x)\), keď sa \(x\) blíži k bodu \(x_0\). Hodnota v samotnom bode \(x_0\) nehrá žiadnu úlohu, funkcia tam ani nemusí byť definovaná. Keď sa limita rovná hodnote, funkcia je v bode <b>spojitá</b>.</p>
+
+<h3>Intuícia</h3>
+<div class="idea">
+<p><b>Programátorsky:</b> \(\frac{\sin x}x\) v nule spadne na delení nulou. Vypíš hodnoty pre \(x=0{,}1;\;0{,}01;\;0{,}001\) a uvidíš, že smerujú k 1. Limita je hodnota, ktorú by funkcia v diere <b>mala</b> mať.</p>
+<p><b>Spojitosť:</b> malá zmena vstupu spôsobí malú zmenu výstupu. Nespojitá funkcia je napríklad zaokrúhľovanie.</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> dosadzovanie čísel limitu nedokazuje. \(\sin\frac1x\) pri nule kmitá čoraz rýchlejšie a limitu nemá, hoci pre vhodne zvolené \(x\) vypisuje samé nuly.</p>
+</div>
+
+<h3>Teória</h3>
+<div class="df"><b>Limita.</b> \(\lim\limits_{x\to x_0}f(x)=a\), ak \[\forall\varepsilon&gt;0\;\exists\delta&gt;0\;\forall x:\;0&lt;|x-x_0|&lt;\delta\Rightarrow|f(x)-a|&lt;\varepsilon\]</div>
+<figure class="plot" data-x="-1..4" data-y="-1..7" data-f="(x^2-x-2)/(x-2) | blue" data-mode="limit" data-at="2,3"><figcaption>\(f(x)=\frac{x^2-x-2}{x-2}\) nemá v bode 2 hodnotu, ale limita je 3. K zelenému pásu \(\varepsilon\) vždy nájdeme dosť úzky hnedý pás \(\delta\).</figcaption></figure>
+<div class="df"><b>Jednostranné limity.</b> \(x\to x_0^+\) berie len \(x&gt;x_0\), \(x\to x_0^-\) len \(x&lt;x_0\). Limita existuje práve vtedy, keď existujú obe jednostranné a rovnajú sa.</div>
+<div class="df"><b>Spojitosť v bode.</b> \(\lim\limits_{x\to x_0}f(x)=f(x_0)\). Na uzavretom intervale stačí v krajných bodoch spojitosť z jednej strany.</div>
+<div class="df"><b>Body nespojitosti.</b> <b>Odstrániteľná:</b> limita je konečná, ale nerovná sa hodnote alebo hodnota chýba. <b>Skok (1. druhu):</b> jednostranné limity sú konečné a rôzne. <b>2. druhu:</b> aspoň jedna jednostranná limita neexistuje alebo je nekonečná.</div>
+<figure class="plot" data-x="-4..6" data-y="-4..5" data-f="(x^2+3x+2)/(x+2) | blue | -4..-1; 2 | blue | -1..1; 1/(x-3) | blue | 1..6" data-p="-2,-1 | open | blue; -1,0 | blue; -1,2 | blue | open; 1,2 | blue; 1,-0.5 | blue" data-v="3"><figcaption>Tri druhy nespojitosti: diera v \(-2\) je odstrániteľná, v bodoch \(-1\) a \(1\) je skok, v bode \(3\) nespojitosť 2. druhu so zvislou asymptotou.</figcaption></figure>
+<div class="thm"><h4>Vety na zapamätanie</h4><ul>
+<li>\(\lim\limits_{x\to0}\frac{\sin x}x=1\), \(\lim\limits_{x\to0}\frac{1-\cos x}{x^2}=\frac12\), \(\lim\limits_{x\to0}\frac{e^x-1}x=1\), \(\lim\limits_{x\to0}\frac{\ln(1+x)}x=1\), \(\lim\limits_{x\to\pm\infty}\left(1+\frac kx\right)^x=e^k\).</li>
+<li>Súčet, súčin, podiel a zloženie spojitých funkcií sú spojité tam, kde sú definované. Všetky elementárne funkcie sú spojité na svojom definičnom obore.</li>
+<li><b>Bolzano:</b> \(f\) spojitá na \(\langle a,b\rangle\) a \(f(a)f(b)&lt;0\) ⇒ existuje \(c\in(a,b)\) s \(f(c)=0\).</li>
+<li><b>Darboux:</b> spojitá funkcia na intervale nadobudne každú hodnotu medzi \(f(a)\) a \(f(b)\).</li>
+<li><b>Weierstrass:</b> funkcia spojitá na <b>uzavretom</b> ohraničenom intervale je ohraničená a má tam globálne maximum aj minimum.</li>
+</ul></div>
+<h4>Postup pri výpočte</h4>
+<ol><li>Dosaď. Ak vyjde číslo, je hotovo.</li><li>\(\frac00\): rozlož a vykráť, rozšír odmocninu alebo použi známu limitu. Neskôr aj l'Hospitalovo pravidlo.</li><li>\(\frac c0\), \(c\neq0\): počítaj jednostranné limity a sleduj znamienko menovateľa.</li><li>\(x\to\pm\infty\): vydeľ najvyššou mocninou menovateľa. Pri \(x\to-\infty\) pozor na \(\sqrt{x^2}=-x\).</li></ol>
+
+<h3>Riešený príklad</h3>
+<div class="ex"><h4>\(\lim\limits_{x\to0}\frac{1-\cos3x}{x^2}\)</h4>
+<ol><li>Typ \(\frac00\). Doplň na známy tvar: \(\frac{1-\cos3x}{(3x)^2}\cdot9\).</li>
+<li>Pre \(t=3x\to0\) je \(\frac{1-\cos t}{t^2}\to\frac12\).</li>
+<li class="res">\(\frac92\)</li></ol></div>
+<div class="ex"><h4>\(\lim\limits_{x\to-\infty}\frac{\sqrt{x^2+1}}x\)</h4>
+<ol><li>\(\sqrt{x^2+1}=|x|\sqrt{1+\frac1{x^2}}\) a pre \(x&lt;0\) je \(|x|=-x\).</li>
+<li>\(\frac{-x\sqrt{1+\frac1{x^2}}}x=-\sqrt{1+\frac1{x^2}}\).</li>
+<li class="res">\(-1\)</li></ol></div>
+<figure class="plot" data-x="-8..8" data-y="-2..2" data-f="sqrt(x^2+1)/x | blue; 1 | gray | dash; -1 | gray | dash"><figcaption>\(\frac{\sqrt{x^2+1}}x\) ide vpravo k 1 a vľavo k \(-1\). Bez absolútnej hodnoty by vľavo nesprávne vyšla 1.</figcaption></figure>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="q1" data-a="c"><p class="qt">\(\lim\limits_{x\to0}\frac{\sin5x}{2x}\)</p>
+<label><input type="radio" value="a">\(1\)</label><label><input type="radio" value="b">\(\frac25\)</label><label><input type="radio" value="c">\(\frac52\)</label></div>
+<div class="q" data-id="q2" data-a="b"><p class="qt">\(\lim\limits_{x\to0^-}e^{1/x}\)</p>
+<label><input type="radio" value="a">\(+\infty\)</label><label><input type="radio" value="b">\(0\)</label><label><input type="radio" value="c">\(1\)</label>
+<p class="why">\(\frac1x\to-\infty\) a \(e^t\to0\) pre \(t\to-\infty\). Sprava by vyšlo \(+\infty\).</p></div>
+<div class="q" data-id="q3" data-a="a"><p class="qt">Ktoré tvrdenie je pravdivé?</p>
+<label><input type="radio" value="a">\(f\) spojitá na \(\langle a,b\rangle\) je tam ohraničená.</label><label><input type="radio" value="b">\(f\) spojitá na \((0,1)\) má na \((0,1)\) globálne maximum.</label><label><input type="radio" value="c">Prostá funkcia je spojitá.</label>
+<p class="why">Na otvorenom intervale stačí protipríklad \(\frac1x\).</p></div>
+<div class="q" data-id="q4" data-a="b"><p class="qt">\(\lim\limits_{x\to0}x\sin\frac1x\)</p>
+<label><input type="radio" value="a">neexistuje</label><label><input type="radio" value="b">\(0\)</label><label><input type="radio" value="c">\(1\)</label>
+<p class="why">Ohraničená krát funkcia idúca k nule.</p></div>
+</div>
+
+<h3>Príklady</h3>
+<details><summary>\(\lim\limits_{x\to+\infty}\left(\sqrt{4x^2-x+3}-2x\right)\) (skúška)</summary><div><p>Rozšírením \(\frac{-x+3}{\sqrt{4x^2-x+3}+2x}\), potom vydeľ \(x\).</p><p class="res">\(-\frac14\)</p></div></details>
+<details><summary>\(\lim\limits_{x\to-\infty}\frac{x^3-2x^2+3x+2}{-2x^2+3x-\sin x}\) (skúška)</summary><div><p>Vydeľ \(x^2\): čitateľ \(x-2+\dots\to-\infty\), menovateľ \(-2+\frac3x-\frac{\sin x}{x^2}\to-2\).</p><p class="res">\(+\infty\)</p></div></details>
+<details><summary>\(\lim\limits_{x\to\infty}\left(\frac{x+2}{x-2}\right)^x\)</summary><div><p>\(\frac{\left(1+\frac2x\right)^x}{\left(1-\frac2x\right)^x}\to\frac{e^2}{e^{-2}}\).</p><p class="res">\(e^4\)</p></div></details>
+<details><summary>\(\lim\limits_{x\to0}\frac{\operatorname{tg}2x}{\sin5x}\)</summary><div><p>\(\frac{\sin2x}{2x}\cdot\frac{5x}{\sin5x}\cdot\frac1{\cos2x}\cdot\frac25\).</p><p class="res">\(\frac25\)</p></div></details>
+<details><summary>\(\lim\limits_{x\to\pi}\frac{\sin\left((2x-\pi)^2\right)}{\sin^2(2x-\pi)}\) (skúška, pasca)</summary><div><p>Menovateľ ide k \(\sin^2\pi=0\) a je kladný. Čitateľ ide k \(\sin(\pi^2)\), a keďže \(\pi^2\in(3\pi,4\pi)\), je to záporné číslo. Nie je to typ \(\frac00\), l'Hospital sa použiť nesmie.</p><p class="res">\(-\infty\)</p></div></details>
+<details><summary>Ukáž, že \(x^3+x-1=0\) má riešenie v \((0,1)\)</summary><div><p>\(f(0)=-1\), \(f(1)=1\), polynóm je spojitý.</p><p class="res">Podľa Bolzanovej vety koreň existuje. Polením intervalu ho nájdeš aj numericky: \(x\approx0{,}682\).</p></div></details>

@@ -5,6 +5,7 @@ import { Exam } from "@/components/Exam";
 import { ChevronLeft, ChevronRight } from "@/components/icons";
 import Link from "@/components/Link";
 import { NotesSection } from "@/components/notes/NotesSection";
+import { Plot } from "@/components/Plot";
 import { Quiz } from "@/components/Quiz";
 import { Variants } from "@/components/Variants";
 import { Videos } from "@/components/Videos";
@@ -33,6 +34,7 @@ export const generateMetadata = async ({ params }: Props): Promise<Metadata> => 
 const render = (b: Block, i: number, key: string) => {
   switch (b.type) {
     case "html": return <div key={i} dangerouslySetInnerHTML={{ __html: b.html }} />;
+    case "plot": return <Plot key={i} spec={b.spec} />;
     case "quiz": return <Quiz key={i} chapter={key} questions={b.questions} batch={b.batch} />;
     case "variants": return <Variants key={i} variants={b.variants} />;
     case "exam": return <Exam key={i} chapter={key} minutes={b.minutes} pass={b.pass} items={b.items} />;
