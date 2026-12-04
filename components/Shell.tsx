@@ -3,8 +3,9 @@ import "katex/dist/katex.min.css";
 import "@/app/globals.css";
 import type { Lang } from "@/i18n";
 import { Footer } from "./Footer";
-import { Header } from "./Header";
+import { Header, Tabs } from "./Header";
 import { LangProvider } from "./LangProvider";
+import { Sync } from "./Sync";
 
 const body = Atkinson_Hyperlegible_Next({ subsets: ["latin", "latin-ext"], style: ["normal", "italic"], variable: "--font-body" });
 const head = Instrument_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-head" });
@@ -20,6 +21,8 @@ export function Shell({ lang, detect, children }: { lang: Lang; detect?: boolean
           <Header />
           <main id="obsah">{children}</main>
           <Footer />
+          <Tabs />
+          <Sync />
         </LangProvider>
       </body>
     </html>

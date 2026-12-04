@@ -17,7 +17,7 @@ export const weekday = (s: string) => (parse(s).getDay() + 6) % 7;
 
 export const dayMonth = (s: string, locale: string) => {
   const d = parse(s);
-  return locale.startsWith("en") ? d.toLocaleDateString(locale, { day: "numeric", month: "short" }) : `${d.getDate()}. ${d.getMonth() + 1}.`;
+  return locale.startsWith("en") ? d.toLocaleDateString(locale, { day: "numeric", month: "short" }) : `${d.getDate()}.\u00a0${d.getMonth() + 1}.`;
 };
 
 export const fullDate = (s: string, locale: string) =>
@@ -27,3 +27,11 @@ export const monthName = (y: number, m: number, locale: string) => {
   const t = new Date(y, m, 1).toLocaleDateString(locale, { month: "long" });
   return `${t[0].toUpperCase()}${t.slice(1)} ${y}`;
 };
+
+/** Piatok 4. decembra */
+export const longDay = (s: string, locale: string) => {
+  const t = parse(s).toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long" });
+  return t[0].toUpperCase() + t.slice(1);
+};
+
+export const clock = (at: number, locale: string) => new Date(at).toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" });

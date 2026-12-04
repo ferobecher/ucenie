@@ -46,15 +46,16 @@ export type Semester = {
   exams?: [from: string, to: string];
 };
 
-export type EventKind = "skuska" | "zapocet" | "odovzdanie" | "ucenie" | "ine";
-
 export type CalendarEvent = {
   id: string;
   title: string;
   date: string;
   end?: string;
   time?: string;
-  kind: EventKind;
   subject?: string;
   note?: string;
+  /** Účet, ktorý udalosť pridal. Bez účtu chýba. */
+  owner?: string;
+  /** Vidí ju celý krúžok. */
+  shared?: boolean;
 };

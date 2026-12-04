@@ -24,10 +24,9 @@ export function Plan({ info }: { info: Info }) {
                 const inf = info[sub.slug], done = doneCount(s, sub.slug, inf);
                 return (
                   <li key={sub.slug}>
-                    <Link className="name" href={`/predmet/${sub.slug}`}>{n(sub.name)}</Link>
-                    <span className="count num">{inf ? `${done}/${inf.chapters.length}` : ""}</span>
-                    {inf && <Bar value={done} max={inf.chapters.length} label={t.doneOf(done, inf.chapters.length)} />}
-                    <span className="week mut">{t.credits(sub.credits)}, {n(sub.finish)}</span>
+                    <b className="abbr">{sub.abbr}</b>
+                    <span className="sub-text"><Link className="name" href={`/predmet/${sub.slug}`}>{n(sub.name)}</Link><span className="mut">{t.credits(sub.credits)}, {n(sub.finish)}{inf && `, ${t.home.count(done, inf.chapters.length)}`}</span></span>
+                    {inf && <Bar value={done} max={inf.chapters.length} label="" />}
                   </li>
                 );
               })}

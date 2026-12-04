@@ -4,6 +4,7 @@ import { DoneButton, Rail, Topics, Visit } from "@/components/ChapterTools";
 import { Exam } from "@/components/Exam";
 import { ChevronLeft, ChevronRight } from "@/components/icons";
 import Link from "@/components/Link";
+import { NotesSection } from "@/components/notes/NotesSection";
 import { Quiz } from "@/components/Quiz";
 import { Variants } from "@/components/Variants";
 import { Videos } from "@/components/Videos";
@@ -38,7 +39,7 @@ const render = (b: Block, i: number, key: string) => {
   }
 };
 
-/** Video patrí za výklad, teda pred nadpis prvého testu. Bez testu ide na koniec. */
+/** Video a poznámky patria za výklad, teda pred nadpis prvého testu. Bez testu idú na koniec. */
 function splitForVideo(blocks: Block[]): [Block[], Block[]] {
   const at = blocks.findIndex((b) => b.type === "quiz"), before = blocks[at - 1];
   if (at < 0) return [blocks, []];
@@ -56,7 +57,7 @@ export default async function Page({ params }: Props) {
   const { chapter, title } = find(lang, predmet, kapitola);
   if (!sub || !info || !title) notFound();
   const key = `${predmet}/${kapitola}`, blocks = chapterBlocks(lang, predmet, kapitola), list = videos[key];
-  const [explain, rest] = blocks && list ? splitForVideo(blocks) : [blocks ?? [], []];
+  const [explain, rest] = splitForVideo(blocks ?? []);
   const order = [...info.chapters, ...info.extras], at = order.findIndex((x) => x.slug === kapitola);
   const prev = order[at - 1], next = order[at + 1];
   return (
@@ -78,6 +79,7 @@ export default async function Page({ params }: Props) {
             </>
           )}
           {list && <Videos videos={list} />}
+          {chapter && <NotesSection subject={predmet} chapter={kapitola} n={at + 1} weekly={info.weekly} />}
           {rest.map((b, i) => render(b, i, key))}
         </div>
         {chapter && <div className="finish"><DoneButton chapter={key} /></div>}

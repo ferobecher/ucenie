@@ -31,6 +31,8 @@ export type State = {
 };
 
 const KEY = "ucenie";
+/** Čo sa už zosúladilo s účtom. Píše sem lib/sync.ts. */
+export const SYNC_KEY = "ucenie-sync";
 const EMPTY: State = {
   v: 1, answers: {}, done: {}, topics: {}, attempts: [], exams: {}, points: {}, events: [], activity: {}, last: null,
 };
@@ -62,10 +64,13 @@ const emit = () => listeners.forEach((l) => l());
 function read(): State {
   try {
     const raw = localStorage.getItem(KEY);
-    if (!raw) return EMPTY;
+    if (!raw) { localStorage.removeItem(SYNC_KEY); return EMPTY; }
     let parsed: State | null = null;
     try { parsed = normalize(JSON.parse(raw)); } catch { /* poškodený JSON */ }
-    if (!parsed) localStorage.setItem(`${KEY}-poskodene`, raw);
+    if (!parsed) {
+      localStorage.setItem(`${KEY}-poskodene`, raw);
+      localStorage.removeItem(SYNC_KEY); // inak by sa prázdny stav poslal do účtu ako vymazanie
+    }
     return parsed ?? EMPTY;
   } catch {
     return EMPTY;
@@ -89,7 +94,9 @@ export function update(fn: (s: State) => Partial<State>) {
   emit();
 }
 
-function subscribe(l: () => void) {
+export const getState = get;
+
+export function subscribe(l: () => void) {
   const onStorage = (e: StorageEvent) => {
     if (e.key !== KEY && e.key !== null) return;
     state = null;
@@ -179,17 +186,29 @@ export const setPoints = (key: string, value: number | null) =>
 export const saveEvent = (e: CalendarEvent) =>
   update((s) => ({ events: [...s.events.filter((x) => x.id !== e.id), e] }));
 
+/** Udalosti, ktoré do kalendára pridal niekto iný. V zálohe nie sú a vymazanie výsledkov sa ich netýka. */
+const foreign = (s: State, me?: string) => s.events.filter((e) => e.owner && e.owner !== me);
+
 export const deleteEvent = (id: string) => update((s) => ({ events: s.events.filter((x) => x.id !== id) }));
 
-export const exportState = () => JSON.stringify(get(), null, 2);
+export const exportState = (me?: string) => {
+  const s = get(), others = foreign(s, me);
+  return JSON.stringify({ ...s, events: s.events.filter((e) => !others.includes(e)) }, null, 2);
+};
 
-export function importState(text: string): boolean {
+export function importState(text: string, me?: string): boolean {
   let next: State | null = null;
   try { next = normalize(JSON.parse(text)); } catch { /* nie je JSON */ }
   const valid = next;
   if (!valid) return false;
-  update(() => valid);
+  update((s) => {
+    const mine = new Set(s.events.filter((e) => !e.owner || e.owner === me).map((e) => e.id));
+    // Udalosť zo zálohy dostane nové id, aby sa nebila s cudzou v kalendári krúžku.
+    const events = valid.events.filter((e) => !e.owner || !foreign(s, me).some((x) => x.id === e.id)).map((e) => ({ ...e, owner: me, shared: me ? e.shared : undefined, id: mine.has(e.id) ? e.id : crypto.randomUUID() }));
+    return { ...valid, events: [...foreign(s, me), ...events] };
+  });
   return true;
 }
 
-export const resetState = () => update(() => EMPTY);
+/** all: aj spoločné udalosti ostatných, teda pri odhlásení */
+export const resetState = (all = false, me?: string) => update((s) => ({ ...EMPTY, events: all ? [] : foreign(s, me) }));

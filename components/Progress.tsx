@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { semesters } from "@/content/plan";
+import { useAccount } from "@/lib/account";
 import { addDays, dayMonth, iso, weekday } from "@/lib/dates";
 import { doneCount, href, type Info, quizScore, resolve } from "@/lib/progress";
 import { exportState, importState, resetState, useStore, useToday } from "@/lib/store";
@@ -27,11 +28,11 @@ function Activity({ today, activity }: { today: string; activity: Record<string,
 }
 
 function Backup() {
-  const t = useT().t.prog;
+  const t = useT().t.prog, me = useAccount()?.id;
   const file = useRef<HTMLInputElement>(null);
   const [msg, setMsg] = useState("");
   const download = () => {
-    const url = URL.createObjectURL(new Blob([exportState()], { type: "application/json" }));
+    const url = URL.createObjectURL(new Blob([exportState(me)], { type: "application/json" }));
     Object.assign(document.createElement("a"), { href: url, download: `ucenie-${iso(new Date())}.json` }).click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     setMsg(t.downloaded);
@@ -41,7 +42,7 @@ function Backup() {
     const text = await f.text();
     if (file.current) file.current.value = "";
     if (!confirm(t.confirmLoad)) return;
-    setMsg(importState(text) ? t.loaded : t.badFile);
+    setMsg(importState(text, me) ? t.loaded : t.badFile);
   };
   return (
     <>
@@ -50,7 +51,7 @@ function Backup() {
         <button type="button" className="btn" onClick={download}>{t.download}</button>
         <button type="button" className="btn ghost" onClick={() => file.current?.click()}>{t.upload}</button>
         <input ref={file} type="file" accept="application/json,.json" hidden onChange={(e) => load(e.target.files?.[0])} />
-        <button type="button" className="link danger" onClick={() => { if (confirm(t.confirmClear)) { resetState(); setMsg(t.cleared); } }}>{t.clear}</button>
+        <button type="button" className="link danger" onClick={() => { if (confirm(t.confirmClear)) { resetState(false, me); setMsg(t.cleared); } }}>{t.clear}</button>
       </div>
       <p aria-live="polite">{msg}</p>
     </>

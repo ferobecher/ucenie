@@ -1,16 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { programme, semesters } from "@/content/plan";
+import { semesters } from "@/content/plan";
 import type { Dict } from "@/i18n/sk";
-import { daysBetween, fullDate } from "@/lib/dates";
+import { daysBetween, longDay } from "@/lib/dates";
 import { chapterKey, doneCount, href, type Info, nextUp, weekChapter } from "@/lib/progress";
 import { currentSemester, teachingWeek } from "@/lib/semester";
 import { useStore, useToday } from "@/lib/store";
 import { Bar } from "./Bar";
-import { ArrowRight } from "./icons";
+import { ArrowRight, I } from "./icons";
 import { useT } from "./LangProvider";
 import Link from "./Link";
+import { SharedNotes } from "./notes/NotesList";
 import { Upcoming } from "./Upcoming";
 
 function status(t: Dict["home"], today: string) {
@@ -32,19 +33,23 @@ export function Home({ info }: { info: Info }) {
   const shown = columns.flat().find((x) => x.slug === active);
   const shownInfo = shown && info[shown.slug];
 
+  const week = today ? teachingWeek(today) : null;
   return (
     <>
       <section className="hero wrap wide">
         <div className="hero-text">
-          <h1>{t.home.h1}</h1>
-          <p>{t.home.lead(n(programme.name))}</p>
+          <h1>{today ? longDay(today, t.locale) : "\u00a0"}</h1>
+          <p className="status">{today ? status(t.home, today) : "\u00a0"}</p>
           {next && (
             <Link className="btn big" href={href(next.key)}>
               <span><small>{next.resumed ? t.home.resume : t.home.start}: {n(next.subject.name)}</small>{next.title}</span>
               <ArrowRight />
             </Link>
           )}
-          <p className="status">{today ? <>{t.todayIs(fullDate(today, t.locale))}.<br />{status(t.home, today)}</> : <>&nbsp;<br />&nbsp;</>}</p>
+          <p className="actions">
+            <Link className="btn ghost" href="/poznamky"><I k="pen" />{week ? t.home.notesWeek(week) : t.notesNav}</Link>
+            <Link className="btn ghost" href="/kalendar?pridat=1"><I k="plus" />{t.cal.add}</Link>
+          </p>
         </div>
 
         <div className="degree">
@@ -58,11 +63,12 @@ export function Home({ info }: { info: Info }) {
                   const sub = col[r];
                   if (!sub) return <li key={r} className="zero" aria-hidden="true">0</li>;
                   const inf = info[sub.slug], done = doneCount(s, sub.slug, inf);
+                  const current = next?.subject.slug === sub.slug;
                   return (
                     <li key={r}>
                       <Link
                         href={`/predmet/${sub.slug}`} aria-label={n(sub.name)}
-                        className={inf?.chapters.some((c) => c.ready) ? "ready" : inf ? "outline" : "later"}
+                        className={`${inf?.chapters.some((c) => c.ready) ? "ready" : inf ? "outline" : "later"} ${current ? "current" : ""}`}
                         onMouseEnter={() => setActive(sub.slug)} onFocus={() => setActive(sub.slug)} onBlur={() => setActive(null)}
                       >
                         <span className="fill" style={{ transform: `scaleY(${inf ? done / inf.chapters.length : 0})` }} />
@@ -78,7 +84,7 @@ export function Home({ info }: { info: Info }) {
             {shown ? (
               <><b>{n(shown.name)}</b> {shownInfo ? t.home.readout(doneCount(s, shown.slug, shownInfo), shownInfo.chapters.length) : t.home.noChaptersYet}</>
             ) : (
-              <><i className="key ready" />{t.home.ready}<i className="key outline" />{t.home.outline}<i className="key later" />{t.home.later}</>
+              <><i className="key" />{t.home.ready}<i className="key later" />{t.home.later}</>
             )}
           </p>
         </div>
@@ -89,28 +95,29 @@ export function Home({ info }: { info: Info }) {
           <h2>{t.semester(sem.n)}</h2>
           <ul className="subjects">
             {sem.subjects.map((sub) => {
-              const inf = info[sub.slug], done = doneCount(s, sub.slug, inf), week = weekChapter(inf, today);
+              const inf = info[sub.slug], done = doneCount(s, sub.slug, inf), now = weekChapter(inf, today);
               return (
                 <li key={sub.slug}>
-                  <Link className="name" href={`/predmet/${sub.slug}`}>{n(sub.name)}</Link>
-                  {inf ? (
-                    <>
-                      <span className="count num">{done}/{inf.chapters.length}</span>
-                      <Bar value={done} max={inf.chapters.length} label={t.doneOf(done, inf.chapters.length)} />
-                    </>
-                  ) : <span className="count mut">{t.home.noChapters}</span>}
-                  {week && <Link className="week" href={href(chapterKey(sub.slug, week.slug))}>{t.home.thisWeek(week.title)}</Link>}
+                  <b className="abbr">{sub.abbr}</b>
+                  <span className="sub-text">
+                    <Link className="name" href={`/predmet/${sub.slug}`}>{n(sub.name)}</Link>
+                    <span className="mut">{inf ? t.home.count(done, inf.chapters.length) : t.home.noChapters}{now && <>, <Link href={href(chapterKey(sub.slug, now.slug))}>{t.home.thisWeek(now.title)}</Link></>}</span>
+                  </span>
+                  {inf && <Bar value={done} max={inf.chapters.length} label={t.doneOf(done, inf.chapters.length)} />}
                 </li>
               );
             })}
           </ul>
           <p><Link href="/plan">{t.home.allSubjects}</Link></p>
         </section>
-        <section>
-          <h2>{t.home.upcoming}</h2>
-          <Upcoming limit={6} empty={t.home.nothing} />
-          <p><Link href="/kalendar">{t.home.openCalendar}</Link></p>
-        </section>
+        <div className="home-side">
+          <section>
+            <h2>{t.home.upcoming}</h2>
+            <Upcoming limit={5} empty={t.home.nothing} />
+            <p><Link href="/kalendar">{t.home.openCalendar}</Link></p>
+          </section>
+          <SharedNotes info={info} limit={4} title={t.home.sharedWithYou} />
+        </div>
       </div>
     </>
   );

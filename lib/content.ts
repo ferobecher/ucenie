@@ -4,6 +4,7 @@ import path from "node:path";
 import katex from "katex";
 import { type HTMLElement, NodeType, parse } from "node-html-parser";
 import { subjectContent } from "@/content/subjects";
+import { videos } from "@/content/videos";
 import type { Lang } from "@/i18n";
 import { outline } from "@/i18n/outlines";
 
@@ -121,7 +122,7 @@ export const questionIds = (subject: string, chapter: string) =>
   (chapterBlocks("sk", subject, chapter) ?? []).flatMap((b) => (b.type === "quiz" ? b.questions.map((q) => q.id) : []));
 
 /** Ľahký prehľad kapitol pre klientské komponenty. */
-export type ChapterInfo = { slug: string; n: number; title: string; ready: boolean; questions: string[]; topics: number; tag?: "z1" | "z2" | "sk" };
+export type ChapterInfo = { slug: string; n: number; title: string; ready: boolean; questions: string[]; topics: number; video: boolean; tag?: "z1" | "z2" | "sk" };
 export type SubjectInfo = { weekly: boolean; chapters: ChapterInfo[]; extras: { slug: string; title: string; about: string }[] };
 
 export function subjectInfo(lang: Lang, slug: string): SubjectInfo | null {
@@ -130,7 +131,7 @@ export function subjectInfo(lang: Lang, slug: string): SubjectInfo | null {
   return {
     weekly: !!c.weekly,
     chapters: c.chapters.map((x, i) => ({
-      slug: x.slug, n: i + 1, title: x.title, ready: hasBody(slug, x.slug), questions: questionIds(slug, x.slug), topics: x.topics.length, tag: x.tag,
+      slug: x.slug, n: i + 1, title: x.title, ready: hasBody(slug, x.slug), questions: questionIds(slug, x.slug), topics: x.topics.length, video: !!videos[`${slug}/${x.slug}`], tag: x.tag,
     })),
     extras: c.extras ?? [],
   };

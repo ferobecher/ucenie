@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Calendar } from "@/components/Calendar";
-import { Today } from "@/components/Today";
 import { calendarSource } from "@/content/calendar";
 import { dict, type Lang } from "@/i18n";
 
@@ -12,8 +11,6 @@ export default async function Page({ params }: Props) {
   const [before, link, after] = t.cal.source;
   return (
     <div className="wrap wide page">
-      <h1>{t.calendar}</h1>
-      <Today />
       <Calendar />
       <p className="mut">{before}<a href={calendarSource}>{link}</a>{after}</p>
     </div>

@@ -1,6 +1,8 @@
 # Učenie
 
-Osobný študijný zošit k programu Výpočtové technológie v materiálových vedách (FMT VŠB-TUO). Používa ho jeden človek. Next.js (App Router, TypeScript), všetko sa generuje staticky, bez databázy a prihlasovania. Hosting: Vercel, nasadzuje sa push do `main`.
+Osobný študijný zošit k programu Výpočtové technológie v materiálových vedách (FMT VŠB-TUO). Používa ho krúžok spolužiakov. Next.js (App Router, TypeScript), všetko sa generuje staticky, s databázou Supabase hovorí priamo prehliadač. Hosting: Vercel, nasadzuje sa push do `main`.
+
+Účty sú nepovinné: bez premenných z `.env.example` alebo bez prihlásenia všetko funguje len v prehliadači. Každú novú vec skontroluj v oboch stavoch.
 
 Stránka je v troch jazykoch: `/sk`, `/cs`, `/en`. Originál je slovenský, ostatné sú preklady. Zadania z písomiek môžu v `sk` a `cs` zostať po česky. Kód a názvy premenných sú po anglicky.
 
@@ -16,7 +18,13 @@ Stránka je v troch jazykoch: `/sk`, `/cs`, `/en`. Originál je slovenský, osta
 - `i18n/sk.ts`, `cs.ts`, `en.ts`: texty stránky. `names.ts`: názvy predmetov, termínov a hodnotení. `outlines-cs.ts`, `outlines-en.ts`: preložené osnovy.
 - `next.config.ts`: adresy bez jazyka presmeruje podľa cookie `lang`, potom podľa jazyka prehliadača.
 - `lib/content.ts`: načíta HTML, vykreslí vzorce a skontroluje testy. Chyba v obsahu zhodí build.
-- `lib/store.ts`: všetky výsledky v localStorage pod kľúčom `ucenie`.
+- `lib/store.ts`: všetky výsledky v localStorage pod kľúčom `ucenie`. Stránka číta a píše vždy sem.
+- `lib/account.ts`: prihlásenie, registrácia, kto je v krúžku. `lib/supabase.ts`: pripojenie, `cloud` hovorí, či je databáza nastavená.
+- `lib/sync.ts`: na pozadí zosúlaďuje localStorage s účtom. Nové pole v `State` treba pridať do `flatten` a `merge`, inak ostane len v prehliadači.
+- `lib/notes/`: poznámky. `model.ts` tvar strany, `draw.ts` kreslenie, `engine.ts` pero, myš a prsty (bez Reactu), `idb.ts` a `store.ts` uloženie v IndexedDB, `cloud.ts` účet, zdieľanie a konflikty.
+- `components/notes/`: okno editora, riadok v kapitole, zoznamy a zdieľanie. Editor sa sťahuje až po otvorení.
+- `supabase/migrations/`: databáza a pravidlá, kto čo vidí. `supabase/README.md`: zapnutie, záloha, test. Nahratú migráciu neupravuj, pridaj novú a spusti `npm run test:db`.
+- `app/api/ping`: denné zavolanie databázy z Vercelu (`vercel.json`), aby sa projekt neuspal.
 - `app/globals.css`: celý vzhľad, farby sú premenné na začiatku.
 
 ## Ako pridať
@@ -63,9 +71,12 @@ Obvyklé poradie: Prehľad, Intuícia, Teória, Vety na zapamätanie, Riešený 
 - **Nemeň existujúce slugy, `data-id` otázok ani `id` hodnotení.** Sú to kľúče uložených výsledkov, po zmene by sa stratili.
 - Tvar dát v `lib/store.ts` meň len s prevodom starých dát vo funkcii `normalize`. Nové pole stačí pridať do `EMPTY`.
 - Výsledky príkladov pred pridaním over výpočtom. Fakty o predmetoch (body, osnova, termíny) ber z Edisonu alebo webu FMT, nevymýšľaj ich.
-- Repozitár je verejný: žiadne osobné údaje ani známky. Priečinok `resources/` sú súkromné podklady (Obsidian), zostáva len na disku. Súbory do commitu pridávaj menovite, nie cez `git add -A`.
+- Práva strážia pravidlá v databáze, nie stránka. Nová tabuľka musí mať `enable row level security`, pravidlá, `grant` a kontrolu v `supabase/tests/access.mjs`.
+- Súkromné je predvolené: udalosť aj poznámky vidí len autor, kým ich sám nezazdieľa.
+- Tvar strany poznámok (`lib/notes/model.ts`) meň len tak, aby sa staré strany dali otvoriť.
+- Repozitár je verejný: žiadne osobné údaje, známky, kód krúžku ani tajné kľúče. Priečinok `resources/` sú súkromné podklady (Obsidian), zostáva len na disku. Súbory do commitu pridávaj menovite, nie cez `git add -A`.
 - Pred pushom spusti `npm run build`.
 
 ## Vzhľad
 
-Štvorčekový zošit: modrá je práca a odkazy, červená definície a vety, zelená hotové. Motív je matica v hranatých zátvorkách. Text nikdy nie je kurzívou ani verzálkami, karty nemajú farebný pruh na boku. Svetlý aj tmavý režim ide cez `light-dark()`.
+Štvorčekový zošit: modrá je práca a odkazy, červená definície a vety, zelená hotové. V kalendári je modrá spoločná udalosť, červená fakulta, čiarkovaný okraj súkromná. Motív je matica v hranatých zátvorkách. Text nikdy nie je kurzívou ani verzálkami, karty nemajú farebný pruh na boku. Svetlý aj tmavý režim ide cez `light-dark()`.
