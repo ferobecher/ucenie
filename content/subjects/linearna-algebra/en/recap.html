@@ -7,9 +7,9 @@
 <details><summary>Dimension and rank (T6)</summary><div><p>\(\dim\mathbb R^n=n\), \(\dim P_n=n\). \(h(A)=h(A^T)\). Solutions of \(Ax=o\): dim \(n-h\). \(Ax=b\): \(x_p\) + kernel. \(P_n\) are the polynomials of degree less than \(n\).</p></div></details>
 <details><summary>Linear mappings (T7)</summary><div><p>Columns of the matrix = images of the basis vectors. Given on a basis: \(A=CB^{-1}\), or compute \(A(e_i)\) from linearity. \(d(A)+h(A)=\dim U\). Preimage of \(w\): solve \(Ax=w\). Change of basis: \([x]_F=S^{-1}[x]_E\), \([A]_F=S^{-1}[A]_ES\).</p></div></details>
 <details><summary>BF and QF (T8)</summary><div><p>\(a_{ij}=f(e_i,e_j)\) (in another basis too!). QF: \(x_i^2\)→diagonal, \(x_ix_j\)→half in both places. \(A_s=\tfrac12(A+A^T)\), \(A_a=\tfrac12(A-A^T)\). Induced QF \(K(x)=B(x,x)\). Change of basis: \(S^T[B]S\).</p></div></details>
-<details><summary>Classifying a QF (T9)</summary><div><p>Sylvester: all \(D_k>0\) PD; \(-,+,-,\dots\) ND; \(D_2<0\) indefinite; a zero → diagonalise (complete the square). Signs of the diagonal = signs of the eigenvalues. The school procedure: congruences \([A|I]\to[D|T]\), the same operation on rows and right away on columns. Different signs on the diagonal → indefinite without computing.</p></div></details>
+<details><summary>Classifying a QF (T9)</summary><div><p>Diagonalise and read the signs on the diagonal: all positive PD, all negative ND, both signs indefinite, with a zero semidefinite. The school procedure: congruences \([A|I]\to[D|T]\), the same operation on rows and right away on columns. Different signs on the diagonal → indefinite without computing.</p></div></details>
 <details><summary>Orthogonality (T10)</summary><div><p>Perpendicular to \(a,b,\dots\) = kernel of the matrix with rows \(a,b,\dots\). GS: \(u_k=v_k-\sum\tfrac{v_k\cdot u_j}{u_j\cdot u_j}u_j\). Projection: \(W^TWc=W^Tb\), \(p=Wc\). LSQ: \(A^TA\hat x=A^Tb\). Coordinates in an orthogonal basis: \(\tfrac{(x,e_i)}{(e_i,e_i)}\).</p></div></details>
-<details><summary>Determinants (T11)</summary><div><p>Sarrus for 3×3; 4×4: create zeros + Laplace. Swapping rows: \(-\); a multiple of a row: \(\times k\); adding: no change. Proportional rows → 0. \(\det AB=\det A\det B\). \(A^{-1}=\tfrac1{|A|}\tilde A\), \(\tilde a_{ij}=A_{ji}\).</p></div></details>
+<details><summary>Determinants (T11)</summary><div><p>3×3: expansion along a row; 4×4: create zeros + expansion. Swapping rows: \(-\); a multiple of a row: \(\times k\); adding: no change. Proportional rows → 0. \(\det AB=\det A\det B\). \(A^{-1}=\tfrac1{|A|}\tilde A\), \(\tilde a_{ij}=A_{ji}\).</p></div></details>
 <details><summary>Eigenvalues (T12)</summary><div><p>\(\det(A-\lambda I)=0\), then \((A-\lambda I)v=o\), \(v\neq o\). Check: \(\sum\lambda=\operatorname{tr}A\), \(\prod\lambda=\det A\). “Show that \(\lambda\) is an eigenvalue” = show \(\det(A-\lambda I)=0\). Gershgorin: discs with centre \(a_{ii}\) and radius \(\sum_{j\neq i}|a_{ij}|\), intervals for a symmetric matrix.</p></div></details>
 <details><summary>The theory question: common traps</summary><div><ul>
 <li>The product \(AB\) is defined when columns of \(A\) = rows of \(B\) (not “the same size”).</li>
@@ -17,7 +17,7 @@
 <li>Every space has the subspaces \(\{o\}\) and itself.</li>
 <li>Orthonormal (and nonzero orthogonal) vectors are LI.</li>
 <li>Regular = has an inverse (is not singular).</li>
-<li>Rank = number of nonzero rows <i>in echelon form</i>.</li>
+<li>Rank = number of nonzero rows in echelon form.</li>
 </ul></div></details>
 
 <h3 style="margin-top:26px;font-size:22px">Videos that explain the material well and intuitively</h3>

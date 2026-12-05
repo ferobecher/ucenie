@@ -1,4 +1,4 @@
-<div class="chips"><span>Předmět: LA, Zpracování exp. dat (nejmenší čtverce), Fourierova analýza</span><span>Předpoklad: M7 skalární součin, T5</span></div>
+<div class="chips"><span>Předmět: LA</span><span>Předpoklad: M7 skalární součin, T5</span></div>
 
 <h3>Přehled</h3>
 <p>Skalární součin dává prostoru geometrii: délku, úhel, kolmost. Kolmé (ortogonální) báze jsou nejpohodlnější, protože souřadnice se v nich počítají bez řešení soustavy. Gramův-Schmidtův proces vyrobí ortogonální bázi z libovolné, projekce najde nejbližší bod podprostoru.</p>
@@ -7,8 +7,7 @@
 <div class="idea">
 <p><b>Programátorsky:</b> <code>dot(a,b) = a.reduce((s,x,i)=&gt;s+x*b[i],0)</code>. Ortogonální vektory jsou nezávislé „kanály“: změna v jednom se vůbec neprojeví ve druhém.</p>
 <p><b>Gram-Schmidt = deduplikace:</b> od každého dalšího vektoru odečteš tu část, která už je obsažená v předchozích (projekce). Zůstane jen „nová informace“.</p>
-<p><b>Nejmenší čtverce</b> jsou přesně <code>polyfit</code>: proložíš přímku naměřenými body tak, aby součet čtverců odchylek byl minimální.</p>
-<p class="warn"><b>Kde analogie selhává:</b> klasický GS je v počítači numericky nestabilní; v praxi se používá modifikovaný GS nebo QR rozklad (Numerická LA).</p>
+<p class="warn"><b>Kde analogie selhává:</b> kolmost závisí na skalárním součinu. \((1,0,0)\) a \((0,1,0)\) jsou kolmé v běžném součinu, ale v součinu \((x,y)_A=x^TAy\) s \(A=\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}\) z přednášky vyjde \(-1\).</p>
 </div>
 
 <h3>Teorie</h3>
@@ -22,22 +21,19 @@
 <div class="df"><b>Ortogonální projekce</b> \(b\) na \(W=\langle w_1,\dots,w_k\rangle\): \(p=W c\), kde \(W^TWc=W^Tb\) (normální rovnice). Rozdíl \(b-p\perp W\).</div>
 <div class="thm"><h4>Věty k zapamatování</h4><ul>
 <li>Nenulové navzájem kolmé vektory jsou LN.</li>
-<li>Cauchy-Schwarz: \(|u\cdot v|\le\|u\|\|v\|\).</li>
-<li>Ortogonální matice: \(Q^TQ=I\), tedy \(Q^{-1}=Q^T\); zachovává délky a úhly; \(\det Q=\pm1\).</li>
+<li>Schwarzova nerovnost: \(|(u,v)|\le\|u\|\|v\|\).</li>
+<li>Ortogonální matice: \(U^TU=I\), tedy má ortonormální sloupce a \(U^{-1}=U^T\). Ekvivalentně zachovává skalární součin: \((Ux)^T(Uy)=x^Ty\), tedy i délky.</li>
 <li>Vektory kolmé na \(a,b,\dots\) = řešení homogenní soustavy s řádky \(a,b,\dots\)</li>
-<li>Nejmenší čtverce pro \(Ax\approx b\): \(A^TA\hat x=A^Tb\).</li>
 </ul></div>
 
 <figure class="task" data-n="gram"><figcaption>Jeden krok Schmidtova procesu. Táhni vektory: červená projekce je část \(f_2\), která už je ve směru \(e_1\), zelený zbytek je na ni kolmý.</figcaption></figure>
 
 <h3>Řešený příklad</h3>
-<div class="ex"><h4>Gram-Schmidt na \(v_1=(1,1,0),\;v_2=(1,0,1),\;v_3=(0,1,1)\)</h4>
-<ol><li>\(u_1=(1,1,0)\), \(u_1\cdot u_1=2\).</li>
-<li>\(u_2=v_2-\tfrac{v_2\cdot u_1}{2}u_1=(1,0,1)-\tfrac12(1,1,0)=(\tfrac12,-\tfrac12,1)\); \(u_2\cdot u_2=\tfrac32\).</li>
-<li>\(v_3\cdot u_1=1\), \(v_3\cdot u_2=\tfrac12\). \(u_3=(0,1,1)-\tfrac12(1,1,0)-\tfrac{1/2}{3/2}(\tfrac12,-\tfrac12,1)=(-\tfrac23,\tfrac23,\tfrac23)\).</li>
-<li class="res">Ortogonální báze: \((1,1,0),\;(1,-1,2)/2,\;(-1,1,1)\cdot\tfrac23\). Kontrola: \(u_1\cdot u_3=-\tfrac23+\tfrac23=0\) ✓</li></ol>
-<h4>Přímka \(y=a+bx\) metodou nejmenších čtverců přes \((0,1),(1,2),(2,2),(3,4)\)</h4>
-<p>\(A=\begin{pmatrix}1&0\\1&1\\1&2\\1&3\end{pmatrix}\), \(A^TA=\begin{pmatrix}4&6\\6&14\end{pmatrix}\), \(A^Tb=\begin{pmatrix}9\\20\end{pmatrix}\). Řešení: <span class="res">\(y=0{,}9+0{,}9x\)</span>.</p></div>
+<div class="ex"><h4>(ze cvičení) Ortonormální báze \(\langle u_1,u_2,u_3\rangle\): \(u_1=(1,1,1,1)\), \(u_2=(0,1,-1,0)\), \(u_3=(1,3,-1,3)\)</h4>
+<ol><li>\(w_1=u_1\), \(w_1\cdot w_1=4\).</li>
+<li>\(u_2\cdot w_1=0\), takže \(w_2=u_2\), \(w_2\cdot w_2=2\).</li>
+<li>\(u_3\cdot w_1=6\), \(u_3\cdot w_2=4\). \(w_3=u_3-\tfrac64w_1-\tfrac42w_2=(-\tfrac12,-\tfrac12,-\tfrac12,\tfrac32)\), \(\|w_3\|=\sqrt3\).</li>
+<li class="res">\(e_1=\tfrac12(1,1,1,1)\), \(e_2=\tfrac1{\sqrt2}(0,1,-1,0)\), \(e_3=\tfrac1{2\sqrt3}(-1,-1,-1,3)\). Kontrola: \(e_1\cdot e_3=0\) ✓ (ve výsledcích cvičení je u poslední složky chybné znaménko).</li></ol></div>
 
 <h3>Mini-test</h3>
 <div class="quiz">

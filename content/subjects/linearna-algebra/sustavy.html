@@ -1,4 +1,4 @@
-<div class="chips"><span>Predmet: LA, neskôr Numerická LA</span><span>Predpoklad: T1, M2 (zlomky!)</span><span>Na skúške: sústava 4–5 rovníc</span></div>
+<div class="chips"><span>Predmet: LA</span><span>Predpoklad: T1, M2 (zlomky!)</span><span>Na skúške: sústava 4–5 rovníc</span></div>
 
 <h3>Prehľad</h3>
 <p>Sústavu \(Ax=b\) zapíšeme ako rozšírenú maticu \((A\,|\,b)\) a elementárnymi riadkovými úpravami ju prevedieme na <b>stupňovitý tvar</b>. Potom ide spätný chod odspodu nahor.</p>
@@ -7,13 +7,13 @@
 <div class="idea">
 <p><b>Programátorsky:</b> Gaussova eliminácia je algoritmus s tromi vnorenými cyklami, \(O(n^3)\). Každá elementárna úprava zachováva <b>invariant</b>: množinu riešení. Je to refaktoring, ktorý nemení správanie programu.</p>
 <p><b>Voľné premenné</b> sú ako nepovinné parametre: môžeš si ich zvoliť ľubovoľne a ostatné sa dopočítajú.</p>
-<p class="warn"><b>Kde analógia zlyháva:</b> v počítači sa delí malým pivotom a rastie chyba zaokrúhlenia (preto sa vyberá najväčší pivot). Na papieri počítaš presne so zlomkami, ale chyby robíš v aritmetike.</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> podľa prednášky je Gaussova eliminácia efektívna na ručné riešenie malých sústav a na počítači pre stovky až tisíce rovníc. Na rozsiahlejšie sústavy sú efektívnejšie metódy a na paralelný výpočet sa nehodí.</p>
 </div>
 
 <h3>Teória</h3>
-<div class="df"><b>Elementárne riadkové úpravy:</b> (1) výmena dvoch riadkov, (2) vynásobenie riadku <i>nenulovým</i> číslom, (3) pripočítanie násobku iného riadku.</div>
+<div class="df"><b>Elementárne riadkové úpravy:</b> (1) výmena dvoch riadkov, (2) vynásobenie riadku <b>nenulovým</b> číslom, (3) pripočítanie násobku iného riadku.</div>
 <div class="df"><b>Prečo nemenia riešenia.</b> Každá úprava sa dá vrátiť inou elementárnou úpravou. Pozor na úpravy naraz: v jednom kroku môžeš zmeniť viac riadkov, ale všetky len pomocou riadka, ktorý sa v tom kroku nemení. Súčasné \(r_1+r_2\) a \(r_2+r_1\) by dali dva rovnaké riadky a jedna rovnica by sa stratila.</div>
-<div class="df"><b>Stupňovitý tvar:</b> každý ďalší riadok začína viac nulami než predchádzajúci; prvý nenulový prvok riadku je <i>pivot</i>. Stĺpce bez pivotu patria voľným premenným.</div>
+<div class="df"><b>Stupňovitý tvar:</b> každý ďalší riadok začína viac nulami než predchádzajúci; prvý nenulový prvok riadku je <b>pivot</b>. Stĺpce bez pivotu patria voľným premenným.</div>
 <div class="df"><b>Postup zo školy:</b> (1) dopredná redukcia na schodový tvar, (2) voľným neznámym daj parametre, (3) spätná substitúcia odspodu. Keď pokračuješ, kým nie sú nuly aj nad pivotmi a pivoty sú 1, je to <b>Gaussova-Jordanova metóda</b> a riešenie už len prečítaš.</div>
 <div class="df"><b>Cena:</b> dopredná redukcia sústavy \(n\times n\) stojí približne \(\tfrac{n^3}{3}\) násobení, spätná substitúcia len \(\tfrac{n^2}{2}\).</div>
 <p>Dve rovnice sú dve priamky. Posúvaj \(a\) v rovnici \(y=ax+1\) a nájdi hodnotu, pri ktorej sústava riešenie nemá.</p>
@@ -29,11 +29,11 @@
 </ul></div>
 
 <h3>Riešený príklad</h3>
-<div class="ex"><h4>\(x+y+z=6,\;2x-y+z=3,\;x+2y-z=2\)</h4>
-<ol><li>\(\left(\begin{array}{ccc|c}1&1&1&6\\2&-1&1&3\\1&2&-1&2\end{array}\right)\); \(R_2-2R_1\), \(R_3-R_1\): \(\left(\begin{array}{ccc|c}1&1&1&6\\0&-3&-1&-9\\0&1&-2&-4\end{array}\right)\)</li>
-<li>\(3R_3+R_2\): tretí riadok \((0\;0\;-7\,|\,-21)\). Stupňovitý tvar, \(h(A)=h(A|b)=3=n\), riešenie je jediné.</li>
-<li>Spätný chod: \(z=3\); \(-3y-3=-9\Rightarrow y=2\); \(x=6-2-3=1\).</li>
-<li class="res">\(x=(1,2,3)\). Skúška dosadením do všetkých troch rovníc: \(2-2+3=3\) ✓, \(1+4-3=2\) ✓.</li></ol></div>
+<div class="ex"><h4>(z cvičení) \(x_1+2x_2+4x_3=5,\;2x_1-x_2+3x_3=5,\;-x_1+3x_2+x_3=0\)</h4>
+<ol><li>\(\left(\begin{array}{ccc|c}1&2&4&5\\2&-1&3&5\\-1&3&1&0\end{array}\right)\); \(R_2-2R_1\), \(R_3+R_1\): \(\left(\begin{array}{ccc|c}1&2&4&5\\0&-5&-5&-5\\0&5&5&5\end{array}\right)\)</li>
+<li>\(R_3+R_2\): tretí riadok \((0\;0\;0\,|\,0)\) vypadne. \(h(A)=h(A|b)=2\lt3\), jeden parameter \(x_3=p\).</li>
+<li>Spätný chod: \(-5x_2-5p=-5\Rightarrow x_2=1-p\); \(x_1=5-2(1-p)-4p=3-2p\).</li>
+<li class="res">\(x=(3-2p,\;1-p,\;p)\), \(p\in\mathbb R\). Ďalšia úloha z cvičení má rovnakú ľavú stranu a pravé strany \(3,3,2\): posledný riadok vyjde \((0\;0\;0\,|\,2)\) a sústava nemá riešenie.</li></ol></div>
 
 <h3>Skús si to: sústava krok za krokom</h3>
 <p>Päť zadaní zo vzorových skúšok a možnosť zapísať vlastnú sústavu. Každý krok si najprv skús na papieri.</p>

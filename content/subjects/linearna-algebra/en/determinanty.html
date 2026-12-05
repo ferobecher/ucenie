@@ -1,4 +1,4 @@
-<div class="chips"><span>Courses: LA, MA2 (Jacobian in substitution), physics</span><span>Prerequisite: T2, T3</span></div>
+<div class="chips"><span>Course: LA</span><span>Prerequisite: T2, T3</span></div>
 
 <h3>Overview</h3>
 <p>The determinant of a square matrix is a number that tells you how the mapping changes volume (and whether it flips orientation). \(\det A=0\) exactly when \(A\) “flattens” space and therefore has no inverse.</p>
@@ -6,16 +6,16 @@
 <h3>Intuition</h3>
 <div class="idea">
 <p><b>Geometrically:</b> the unit cube maps to a parallelepiped with volume \(|\det A|\). A minus sign = mirroring.</p>
-<p><b>In programming terms:</b> the Laplace expansion is recursion \(O(n!)\); Gaussian elimination is \(O(n^3)\). In the exam, for \(4\times4\), first create zeros with row operations, then expand.</p>
-<p class="warn"><b>Where the analogy fails:</b> a “small determinant” does not mean “almost singular”. The right measure is the condition number (Numerical LA).</p>
+<p><b>In programming terms:</b> expansion along a row is recursion: a determinant of order \(n\) calls \(n\) determinants of order \(n-1\). Gaussian elimination is of order \(n^3\). In the exam, for \(4\times4\), first create zeros with row operations, then expand.</p>
+<p class="warn"><b>Where the analogy fails:</b> with measured numbers the decision “\(\det=0\) or not” may make no sense: \(\begin{pmatrix}1&1\\10^{-98}&10^{-99}\end{pmatrix}\) has a nonzero determinant although it hardly differs from the singular \(\begin{pmatrix}1&1\\10^{-99}&10^{-99}\end{pmatrix}\) (example from the lecture on rank).</p>
 </div>
 
 <h3>Theory</h3>
 <div class="df"><b>The definition from the lecture</b> goes step by step: the determinant of the matrix \([a]\) is \(a\) and for a larger matrix it is the expansion along the first row, \(|A|=a_{11}A_{11}+a_{12}A_{12}+\dots+a_{1n}A_{1n}\). <b>The minor</b> \(M_{ij}\) is the matrix without the \(i\)-th row and \(j\)-th column, <b>the cofactor</b> is \(A_{ij}=(-1)^{i+j}|M_{ij}|\).</div>
-<div class="df"><b>2×2:</b> \(ad-bc\). <b>3×3 (Sarrus):</b> the sum of the three “main” diagonals minus the sum of the three “secondary” ones.</div>
-<div class="df"><b>Laplace expansion</b> along the \(i\)-th row: \(\det A=\sum_j(-1)^{i+j}a_{ij}\det M_{ij}\) (\(M_{ij}\): leave out row \(i\) and column \(j\)). The checkerboard of signs \(+,-,+,\dots\)</div>
+<div class="df"><b>2×2:</b> \(ad-bc\). <b>3×3:</b> expansion along a row into three \(2\times2\) determinants, or row operations to triangular form.</div>
+<div class="df"><b>Expansion along any row</b> \(i\) (or column, since \(\det A^T=\det A\)): \(\det A=\sum_j(-1)^{i+j}a_{ij}\det M_{ij}\) (\(M_{ij}\): leave out row \(i\) and column \(j\)). The checkerboard of signs \(+,-,+,\dots\)</div>
 <div class="df"><b>The adjugate matrix</b> \(\tilde A\) has the cofactor \(A_{ji}\) at position \((i,j)\) (mind the swapped indices). We have \(A\tilde A=|A|\,I\), so \(A^{-1}=\tfrac1{|A|}\tilde A\). It is handy for \(2\times2\) and \(3\times3\), for larger matrices elimination is cheaper.</div>
-<div class="df"><b>Cost:</b> the expansion alone needs about \(n!\) multiplications. For \(n=20\) that is more than \(10^{18}\), elimination makes do with \(n^3/3\approx2700\).</div>
+<div class="df"><b>Cost:</b> according to the lecture, the expansion alone needs \(n!\) terms, \((n-1)\,n!\) products in total. For \(n=20\) that is more than \(10^{18}\), elimination makes do with \(n^3/3\approx2700\).</div>
 <div class="thm"><h4>Theorems to remember</h4><ul>
 <li>Swapping two rows: the sign changes. Multiplying a row by \(k\): \(\det\) times \(k\). Adding a multiple of another row: no change.</li>
 <li>\(\det(AB)=\det A\det B\), \(\det A^T=\det A\), \(\det A^{-1}=1/\det A\), \(\det(kA)=k^n\det A\).</li>
@@ -25,10 +25,10 @@
 </ul></div>
 
 <h3>Worked example</h3>
-<div class="ex"><h4>\(\det\begin{pmatrix}2&0&1\\1&3&2\\1&1&4\end{pmatrix}\)</h4>
-<ol><li>Expansion along the 1st row (it contains a zero): \(2\cdot\det\begin{pmatrix}3&2\\1&4\end{pmatrix}-0+1\cdot\det\begin{pmatrix}1&3\\1&1\end{pmatrix}\).</li>
-<li>\(=2(12-2)+1(1-3)=20-2\).</li>
-<li class="res">\(\det=18\)</li></ol>
+<div class="ex"><h4>(from the lecture) \(\det\begin{pmatrix}1&2&3\\1&-1&2\\-1&2&1\end{pmatrix}\)</h4>
+<ol><li>Expansion along the 1st row: \(1\cdot\begin{vmatrix}-1&2\\2&1\end{vmatrix}-2\cdot\begin{vmatrix}1&2\\-1&1\end{vmatrix}+3\cdot\begin{vmatrix}1&-1\\-1&2\end{vmatrix}\).</li>
+<li>\(=1\cdot(-5)-2\cdot3+3\cdot1\).</li>
+<li class="res">\(\det=-8\)</li></ol>
 <h4>(VŠB sample exam) \(\det\begin{pmatrix}1&1&0&0\\1&0&0&0\\0&0&0&1\\0&0&1&1\end{pmatrix}\)</h4>
 <p>Block diagonal: \(\det=\det\begin{pmatrix}1&1\\1&0\end{pmatrix}\cdot\det\begin{pmatrix}0&1\\1&1\end{pmatrix}=(-1)(-1)=\) <span class="res">1</span>.</p></div>
 
@@ -49,7 +49,7 @@
 <div class="q" data-id="t11q4" data-a="a"><p class="qt">The determinant of an upper triangular matrix with diagonal \((2,-1,4)\):</p>
 <label><input type="radio" value="a">\(-8\)</label><label><input type="radio" value="b">\(5\)</label><label><input type="radio" value="c">cannot be found without the other entries</label></div>
 </div>
-<details><summary>Example: \(\det\begin{pmatrix}1&2&0&1\\0&1&3&0\\2&0&1&1\\1&1&0&2\end{pmatrix}\)</summary><div><p>\(R_3-2R_1\), \(R_4-R_1\), then expansion along the 1st column and 3×3 elimination. <span class="res">\(\det=16\)</span></p></div></details>
+<details><summary>(from the lecture) Compute \(\det\begin{pmatrix}3&2&1\\2&0&2\\3&1&-1\end{pmatrix}\) by row operations</summary><div><p>\(r_1+r_3\), \(r_2+2r_3\): \(\begin{vmatrix}6&3&0\\8&2&0\\3&1&-1\end{vmatrix}=2\begin{vmatrix}6&3&0\\4&1&0\\3&1&-1\end{vmatrix}\); \(r_1-3r_2\): \(2\begin{vmatrix}-6&0&0\\4&1&0\\3&1&-1\end{vmatrix}\), triangular. <span class="res">\(\det=2\cdot(-6)\cdot1\cdot(-1)=12\)</span></p></div></details>
 <details><summary>(from class) Use Cramer's rule to find \(x_3\): \(3x_1-x_2+2x_3=7\), \(4x_1-3x_2+2x_3=4\), \(2x_1+x_2+3x_3=13\)</summary><div><p>\(|A|=-5\). Replace the third column by the right-hand side: \(\begin{vmatrix}3&-1&7\\4&-3&4\\2&1&13\end{vmatrix}=-15\).</p><p class="res">\(x_3=\tfrac{-15}{-5}=3\)</p></div></details>
 <details><summary>(from class) Use determinants to find the inverse of \(A=\begin{pmatrix}0&1&1\\-1&2&-1\\1&-2&0\end{pmatrix}\)</summary><div><p>\(|A|=-1\). Cofactors: \(A_{11}=-2\), \(A_{12}=-1\), \(A_{13}=0\); \(A_{21}=-2\), \(A_{22}=-1\), \(A_{23}=1\); \(A_{31}=-3\), \(A_{32}=-1\), \(A_{33}=1\). They go into the columns of \(\tilde A\).</p><p class="res">\(A^{-1}=-\tilde A=\begin{pmatrix}2&2&3\\1&1&1\\0&-1&-1\end{pmatrix}\)</p></div></details>
 <details><summary>(sample exam) \(\begin{vmatrix}0&0&2\\3&2&0\\2&2&3\end{vmatrix}\)</summary><div><p>The first row has a single non-zero entry: \(2\cdot(-1)^{1+3}\begin{vmatrix}3&2\\2&2\end{vmatrix}=2\cdot2\).</p><p class="res">4</p></div></details>

@@ -1,4 +1,4 @@
-<div class="chips"><span>Předmět: LA, Zpracování exp. dat</span><span>Předpoklad: T2, T5</span></div>
+<div class="chips"><span>Předmět: LA</span><span>Předpoklad: T2, T5</span></div>
 
 <h3>Přehled</h3>
 <p>Dimenze je počet vektorů v (libovolné) bázi. Hodnost matice je počet LN řádků (= LN sloupců). Společně dávají úplný obraz o tom, jak vypadá množina řešení soustavy.</p>
@@ -12,7 +12,7 @@
 
 <h3>Teorie</h3>
 <div class="df"><b>Dimenze:</b> \(\dim\mathbb R^n=n\), \(\dim P_n=n\), \(\dim\mathbb R^{m\times n}=mn\), \(\dim\{o\}=0\).</div>
-<div class="df"><b>Proč je dimenze jediné číslo.</b> Všechny báze téhož prostoru mají stejný počet vektorů (Steinitzova věta). Prostor všech funkcí konečnou bázi nemá, jeho dimenze je nekonečná. Pro podprostory platí \(\dim(U+V)=\dim U+\dim V-\dim(U\cap V)\).</div>
+<div class="df"><b>Proč je dimenze jediné číslo.</b> Dimenze je maximální počet nezávislých vektorů prostoru. Podle věty z přednášky: má-li \(V\) bázi z \(n\) vektorů a \(f_1,\dots,f_m\) jsou v něm nezávislé, je \(m\le n\). Proto mají všechny báze stejný počet vektorů. Prostor všech funkcí konečnou bázi nemá, jeho dimenze je nekonečná.</div>
 <div class="df"><b>Řádkový a sloupcový prostor.</b> \(R(A)\) je obal řádků, \(S(A)\) obal sloupců. Řádkové úpravy \(R(A)\) nemění, proto jeho bází jsou <b>nenulové řádky schodového tvaru</b>. Bází \(S(A)\) jsou <b>původní sloupce</b> \(A\) na místech pivotů. Oba mají dimenzi \(h(A)\).</div>
 <div class="df"><b>Hodnost</b> \(h(A)\) = max. počet LN řádků = max. počet LN sloupců = počet pivotů.</div>
 <div class="thm"><h4>Věty k zapamatování</h4><ul>
@@ -22,16 +22,16 @@
 <li>V \(n\)-rozměrném prostoru: \(n\) LN vektorů je automaticky báze.</li>
 <li>Frobeniova věta jinak: \(Ax=b\) má řešení právě tehdy, když \(b\in S(A)\), tedy když \(b\) nepřidá sloupcům nový směr.</li>
 <li>\(h(AB)\le\min(h(A),h(B))\). Čtvercová \(A\) je regulární \(\iff h(A)=n\).</li>
-<li>V počítači je hodnost citlivá na zaokrouhlování: \(\begin{pmatrix}1&1\\1&1+10^{-20}\end{pmatrix}\) má přesně hodnost 2, po zaokrouhlení 1.</li>
+<li>Jsou-li prvky matice výsledkem měření, hodnost často nemá smysl: malá změna prvku ji změní (příklad 5).</li>
 </ul></div>
 
 <h3>Řešený příklad</h3>
-<div class="ex"><h4>Všechna řešení: \(x_1+2x_2-x_3+x_4=2,\;2x_1+4x_2+x_3+5x_4=7,\;x_1+2x_2+2x_3+4x_4=5\)</h4>
-<ol><li>\(R_2-2R_1\): \((0,0,3,3\,|\,3)\); \(R_3-R_1\): \((0,0,3,3\,|\,3)\). Třetí řádek vypadne.</li>
-<li>Redukovaně: \(x_1+2x_2+2x_4=3\), \(x_3+x_4=1\). \(h=2\), \(n=4\) → 2 parametry: \(x_2=s,\;x_4=t\).</li>
-<li>\(x_3=1-t\), \(x_1=3-2s-2t\).</li>
-<li class="res">\(x=(3,0,1,0)+s(-2,1,0,0)+t(-2,0,-1,1)\)</li>
-<li>\(x_p=(3,0,1,0)\) je partikulární řešení, zbytek je báze jádra (2D podprostor).</li></ol></div>
+<div class="ex"><h4>(ze cvičení) Všechna řešení: \(x_1+2x_2-x_3-x_4=2,\;2x_1-5x_2+x_3+3x_4=1,\;4x_1-x_2-x_3+2x_4=5\)</h4>
+<ol><li>\(R_2-2R_1\): \((0,-9,3,5\,|\,-3)\); \(R_3-4R_1\): \((0,-9,3,6\,|\,-3)\); potom \(R_3-R_2\): \((0,0,0,1\,|\,0)\), tedy \(x_4=0\).</li>
+<li>\(h(A)=h(A|b)=3\), \(n=4\) → jeden parametr: \(x_2=p\).</li>
+<li>Z \(-9p+3x_3=-3\): \(x_3=-1+3p\); z první rovnice \(x_1=2-2p+x_3+x_4=1+p\).</li>
+<li class="res">\(x=(1+p,\;p,\;-1+3p,\;0)=(1,0,-1,0)+p(1,1,3,0)\)</li>
+<li>\(x_p=(1,0,-1,0)\) je partikulární řešení, \((1,1,3,0)\) je báze řešení \(Ax=o\) (dimenze \(4-3=1\)). Řešení s \(x_2=1\) je \((2,1,2,0)\).</li></ol></div>
 
 <h3>Mini-test</h3>
 <div class="quiz">
@@ -50,8 +50,8 @@
 </div>
 
 <h3>Příklady</h3>
-<details><summary>1. Báze a dimenze \(U=\{x\in\mathbb R^4: x_1+x_2+x_3+x_4=0\}\)</summary><div><p>Jedna rovnice, \(h=1\), \(\dim=4-1=3\). Volné \(x_2,x_3,x_4\). <span class="res">Báze: \((-1,1,0,0),(-1,0,1,0),(-1,0,0,1)\); \(\dim U=3\).</span></p></div></details>
-<details><summary>2. Pro jaká \(a\) má \(\begin{pmatrix}1&2&1\\2&a&2\\1&2&a\end{pmatrix}\) hodnost menší než 3?</summary><div><p>\(\det=(a-1)(a-4)\). <span class="res">Pro \(a=1\) nebo \(a=4\) je \(h=2\), jinak \(h=3\).</span></p></div></details>
-<details><summary>3. Najdi bázi \(R(A)\) a \(S(A)\) pro \(A=\begin{pmatrix}1&2&-1&1\\2&4&1&5\\1&2&2&4\end{pmatrix}\)</summary><div><p>\(r_2-2r_1=(0,0,3,3)\), \(r_3-r_1=(0,0,3,3)\), třetí řádek vypadne. Pivoty jsou v 1. a 3. sloupci.</p><p class="res">\(R(A)=\langle(1,2,-1,1),(0,0,1,1)\rangle\), \(S(A)=\langle(1,2,1),(-1,1,2)\rangle\), \(h(A)=2\)</p></div></details>
+<details><summary>1. (ze cvičení) Najdi \(U\cap V\) v \(\mathbb R^4\): \(U=\{u_1+u_2-u_3+u_4=0,\;-u_1-u_3=0\}\), \(V=\{u_2-2u_3+u_4=0\}\)</summary><div><p>Všechny tři rovnice naráz. Součet rovnic \(U\) je právě rovnice \(V\), takže \(h=2\) a \(\dim=4-2=2\). Volné \(u_3=s\), \(u_4=t\): \(u_1=-s\), \(u_2=2s-t\).</p><p class="res">\(U\cap V=\langle(-1,2,1,0),(0,-1,0,1)\rangle\), dimenze 2 (zde \(U\subset V\)).</p></div></details>
+<details><summary>2. (ze cvičení) Pro jaká \(a,b\) má soustava \(ax_1+2x_3=2\), \(5x_1+2x_2=1\), \(x_1-2x_2+bx_3=3\) nekonečně mnoho řešení?</summary><div><p>Součet 2. a 3. rovnice: \(6x_1+bx_3=4\). Spolu s \(ax_1+2x_3=2\) musí jít o násobky, jinak je \(h=3\) a řešení jediné: \(\frac6a=\frac b2=\frac42\).</p><p class="res">\(a=3\), \(b=4\); \(x=\left(\frac{2-2p}3,\;\frac{-7+10p}6,\;p\right)\)</p></div></details>
+<details><summary>3. (z přednášky) Najdi bázi \(R(A)\) a \(S(A)\) pro \(A=\begin{pmatrix}1&-1&1&1\\1&0&-1&1\\0&1&-2&0\end{pmatrix}\)</summary><div><p>\(r_2-r_1=(0,1,-2,0)\), potom \(r_3-r_2\) je nulový a \(r_1+r_2=(1,0,-1,1)\). Pivoty jsou v 1. a 2. sloupci.</p><p class="res">\(R(A)=\langle(1,0,-1,1),(0,1,-2,0)\rangle\), \(S(A)=\langle(1,1,0),(-1,0,1)\rangle\) (původní sloupce \(A\)), \(h(A)=2\)</p></div></details>
 <details><summary>4. (vzorová zkouška) Popiš všechna řešení: \(-2x_1+2x_2-x_3+5x_4=7\), \(-3x_1+x_2-2x_3-x_4=2\), \(-3x_1+4x_2-3x_3+10x_4=13\), \(-2x_1+x_2-x_3+x_4=3\)</summary><div><p>Redukovaný tvar: \(x_1+x_4=0\), \(x_2+4x_4=4\), \(x_3+x_4=1\). \(h=3\), \(n=4\), jeden parametr.</p><p class="res">\(x=(0,4,1,0)+t(-1,-4,-1,1)\)</p></div></details>
-<details><summary>5. \(U,V\) jsou podprostory \(\mathbb R^5\), \(\dim U=3\), \(\dim V=4\). Jakou nejmenší dimenzi má \(U\cap V\)?</summary><div><p>\(\dim(U\cap V)=3+4-\dim(U+V)\) a \(\dim(U+V)\le5\).</p><p class="res">Alespoň 2</p></div></details>
+<details><summary>5. (z přednášky) Jakou hodnost mají \(A=\begin{pmatrix}1&1\\10^{-99}&10^{-99}\end{pmatrix}\) a \(B=\begin{pmatrix}1&1\\10^{-98}&10^{-99}\end{pmatrix}\)?</summary><div><p>V \(A\) je druhý řádek násobkem prvního. V \(B\) ne: \(\det B=10^{-99}-10^{-98}\neq0\).</p><p class="res">\(h(A)=1\), \(h(B)=2\), ačkoli se matice liší jen velmi málo.</p></div></details>

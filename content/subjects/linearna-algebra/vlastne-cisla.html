@@ -1,11 +1,11 @@
-<div class="chips"><span>Predmet: LA, mechanika (hlavné napätia), kmitanie, PCA, kvantová fyzika</span><span>Predpoklad: T11, M8 komplexné čísla (korene môžu byť komplexné)</span></div>
+<div class="chips"><span>Predmet: LA</span><span>Predpoklad: T11, M8 komplexné čísla (korene môžu byť komplexné)</span></div>
 
 <h3>Prehľad</h3>
 <p>Vlastný vektor je smer, ktorý matica neotočí, len natiahne: \(Av=\lambda v\), \(v\neq o\). Číslo \(\lambda\) je vlastné číslo. Hľadajú sa z charakteristickej rovnice \(\det(A-\lambda I)=0\).</p>
 
 <h3>Intuícia</h3>
 <div class="idea">
-<p><b>Programátorsky:</b> ak \(v\) je vlastný vektor, opakované volanie <code>A(A(A(v)))</code> je len \(\lambda^3v\). Na tom stojí power iteration a PageRank: opakované násobenie maticou skonverguje k vlastnému vektoru najväčšieho \(|\lambda|\).</p>
+<p><b>Programátorsky:</b> ak \(v\) je vlastný vektor, opakované volanie <code>A(A(A(v)))</code> je len \(\lambda^3v\). Matica smer \(v\) nemení, len ho natiahne alebo skráti.</p>
 <p><b>Materiálovo:</b> tenzor napätia je symetrická \(3\times3\) matica. Jeho vlastné čísla sú <b>hlavné napätia</b> a vlastné vektory smery, v ktorých nepôsobí šmykové napätie.</p>
 <p class="warn"><b>Kde analógia zlyháva:</b> nie každá matica má dosť vlastných vektorov (napr. \(\begin{pmatrix}1&1\\0&1\end{pmatrix}\)) a reálna matica môže mať komplexné vlastné čísla (otočenie).</p>
 </div>
@@ -30,7 +30,7 @@
 <figure class="task" data-n="eigen"><figcaption>Otáčaj modrý vektor, kým jeho obraz nepadne na tú istú priamku. Pri symetrickej matici sú to osi elipsy.</figcaption></figure>
 
 <h3>Riešený príklad</h3>
-<div class="ex"><h4>\(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\)</h4>
+<div class="ex"><h4>(z prednášky) \(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\)</h4>
 <ol><li>\(\det\begin{pmatrix}2-\lambda&1\\1&2-\lambda\end{pmatrix}=(2-\lambda)^2-1=\lambda^2-4\lambda+3=(\lambda-1)(\lambda-3)\).</li>
 <li>Kontrola: \(1+3=4=\operatorname{tr}A\), \(1\cdot3=3=\det A\) ✓.</li>
 <li>\(\lambda=1\): \(\begin{pmatrix}1&1\\1&1\end{pmatrix}v=o\Rightarrow v=t(-1,1)\). \(\lambda=3\): \(\begin{pmatrix}-1&1\\1&-1\end{pmatrix}v=o\Rightarrow v=t(1,1)\).</li>
@@ -52,9 +52,9 @@
 <div class="q" data-id="t12q4" data-a="a"><p class="qt">Môže byť nulový vektor vlastným vektorom?</p>
 <label><input type="radio" value="a">nie, podľa definície \(v\neq o\)</label><label><input type="radio" value="b">áno, ku každému \(\lambda\)</label></div>
 </div>
-<details><summary>Príklad: \(A=\begin{pmatrix}2&0&0\\1&3&0\\0&1&4\end{pmatrix}\)</summary><div><p>Trojuholníková → \(\lambda=2,3,4\). <span class="res">\(\lambda=2: t(2,-2,1)\); \(\lambda=3: t(0,-1,1)\); \(\lambda=4: t(0,0,1)\)</span></p></div></details>
+<details><summary>(z prednášky) Geršgorinovou vetou ohranič vlastné čísla \(A=\begin{pmatrix}2&i&0\\1&3&1\\1&i&4\end{pmatrix}\)</summary><div><p>\(r_1=|i|+0=1\), \(r_2=1+1=2\), \(r_3=1+|i|=2\). Kruhy \(|x-2|\le1\), \(|x-3|\le2\), \(|x-4|\le2\).</p><p class="res">\(\sigma(A)\) leží v zjednotení kruhov. Nula v ňom nie je, takže \(A\) je regulárna.</p></div></details>
 <details><summary>Príklad (vzorová skúška VŠB): \(A=\begin{pmatrix}0&0&0\\0&0&1\\0&1&0\end{pmatrix}\)</summary><div><p>Char. polynóm \(-\lambda^3+\lambda\). <span class="res">\(\lambda=1: t(0,1,1)\); \(\lambda=0: t(1,0,0)\); \(\lambda=-1: t(0,-1,1)\)</span></p></div></details>
 <details><summary>(vzorová skúška) \(M=\begin{pmatrix}2&8\\2&2\end{pmatrix}\)</summary><div><p>\((2-\lambda)^2-16=0\Rightarrow2-\lambda=\pm4\). Kontrola: \(6-2=4=\operatorname{tr}M\).</p><p class="res">\(\lambda=6: t(2,1)\); \(\lambda=-2: t(-2,1)\), \(t\neq0\)</p></div></details>
 <details><summary>(vzorová skúška) Vlastné čísla \(M=\begin{pmatrix}1&-2&0\\-4&-1&-4\\2&2&3\end{pmatrix}\)</summary><div><p>Rozvoj \(|M-\lambda I|\) podľa 1. riadka: \((1-\lambda)\big[(-1-\lambda)(3-\lambda)+8\big]+2\big[-4(3-\lambda)+8\big]\) \(=(1-\lambda)(\lambda^2-2\lambda+5)+8\lambda-8\) \(=(1-\lambda)(\lambda^2-2\lambda-3)\). Spoločný činiteľ \((1-\lambda)\) neroznásobuj.</p><p class="res">\(\sigma(M)=\{-1,1,3\}\)</p></div></details>
 <details><summary>(zo zbierky) Je \(v_1=(1,1,2)\) alebo \(v_3=(2,0,1)\) vlastným vektorom \(A=\begin{pmatrix}1&0&1\\0&1&1\\2&2&1\end{pmatrix}\)?</summary><div><p>Netreba hľadať vlastné čísla, stačí násobiť: \(Av_1=(3,3,6)=3v_1\), \(Av_3=(3,1,5)\), to nie je násobok \(v_3\).</p><p class="res">\(v_1\) áno (\(\lambda=3\)), \(v_3\) nie</p></div></details>
-<details><summary>Nájdi \(\sqrt A\) pre \(A=\begin{pmatrix}5&4\\4&5\end{pmatrix}\)</summary><div><p>\(\lambda=9\) so smerom \((1,1)\), \(\lambda=1\) so smerom \((1,-1)\), \(U=\tfrac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}\). \(\sqrt A=U\begin{pmatrix}3&0\\0&1\end{pmatrix}U^T\).</p><p class="res">\(\sqrt A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\), skúška umocnením ✓</p></div></details>
+<details><summary>(z prednášky) Nájdi \(\sqrt A\) pre \(A=\begin{pmatrix}5&4\\4&5\end{pmatrix}\)</summary><div><p>\(\lambda=9\) so smerom \((1,1)\), \(\lambda=1\) so smerom \((1,-1)\), \(U=\tfrac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}\). \(\sqrt A=U\begin{pmatrix}3&0\\0&1\end{pmatrix}U^T\).</p><p class="res">\(\sqrt A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\), skúška umocnením ✓</p></div></details>

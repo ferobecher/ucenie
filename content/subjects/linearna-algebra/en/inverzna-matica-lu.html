@@ -1,4 +1,4 @@
-<div class="chips"><span>Courses: LA, Numerical LA</span><span>Prerequisite: T1, T2</span><span>NumPy: <code>np.linalg.inv</code>, <code>scipy.linalg.lu</code></span></div>
+<div class="chips"><span>Course: LA</span><span>Prerequisite: T1, T2</span></div>
 
 <h3>Overview</h3>
 <p>The inverse matrix \(A^{-1}\) “undoes” the effect of \(A\): \(A^{-1}A=AA^{-1}=I\). It is computed by Gauss-Jordan elimination on \((A\,|\,I)\to(I\,|\,A^{-1})\). The LU decomposition writes Gaussian elimination as a product \(A=LU\).</p>
@@ -7,7 +7,7 @@
 <div class="idea">
 <p><b>In programming terms:</b> \(A\) is <code>encode</code>, \(A^{-1}\) is <code>decode</code>. It exists only when \(A\) loses nothing (is injective). If two different inputs give the same output, decode does not know which one to return.</p>
 <p><b>LU decomposition</b> is a cache: you do the elimination once (\(O(n^3)\)) and for every new right-hand side \(b\) you only substitute twice (\(O(n^2)\)): \(Ly=b\), then \(Ux=y\).</p>
-<p class="warn"><b>Where the analogy fails:</b> in practice \(A^{-1}\) is almost never computed explicitly; you solve the system instead (MATLAB <code>A\b</code>). In the exam, however, you have to compute it.</p>
+<p class="warn"><b>Where the analogy fails:</b> according to the lecture, \(A^{-1}\) is mainly a theoretical tool. Finding it costs about \(n^3\) multiplications, so it does not pay off for a single system, and an expression \(A^{-1}c\) is computed as the solution of \(Ax=c\). In the exam, though, you have to compute it.</p>
 </div>
 
 <h3>Theory</h3>
@@ -27,14 +27,14 @@
 </ul></div>
 
 <h3>Worked example</h3>
-<div class="ex"><h4>Inverse of \(A=\begin{pmatrix}1&0&2\\2&1&0\\0&1&1\end{pmatrix}\)</h4>
-<ol><li>\(\left(\begin{array}{ccc|ccc}1&0&2&1&0&0\\2&1&0&0&1&0\\0&1&1&0&0&1\end{array}\right)\); \(R_2-2R_1\): \((0,1,-4\,|\,-2,1,0)\).</li>
-<li>\(R_3-R_2\): \((0,0,5\,|\,2,-1,1)\); \(R_3/5\): \((0,0,1\,|\,\tfrac25,-\tfrac15,\tfrac15)\).</li>
-<li>Going up: \(R_2+4R_3\): \((0,1,0\,|\,-\tfrac25,\tfrac15,\tfrac45)\); \(R_1-2R_3\): \((1,0,0\,|\,\tfrac15,\tfrac25,-\tfrac25)\).</li>
-<li class="res">\(A^{-1}=\frac15\begin{pmatrix}1&2&-2\\-2&1&4\\2&-1&1\end{pmatrix}\)</li></ol>
-<h4>LU decomposition of \(A=\begin{pmatrix}2&1&1\\4&3&3\\8&7&9\end{pmatrix}\)</h4>
-<ol><li>\(R_2-\mathbf{2}R_1\), \(R_3-\mathbf{4}R_1\): \(\begin{pmatrix}2&1&1\\0&1&1\\0&3&5\end{pmatrix}\); then \(R_3-\mathbf{3}R_2\): \(U=\begin{pmatrix}2&1&1\\0&1&1\\0&0&2\end{pmatrix}\).</li>
-<li>Write the multipliers (bold) below the diagonal: \(L=\begin{pmatrix}1&0&0\\2&1&0\\4&3&1\end{pmatrix}\). Check: \(LU=A\) ✓.</li></ol></div>
+<div class="ex"><h4>(from class) Inverse of \(A=\begin{pmatrix}0&1&1\\-1&2&-1\\1&-2&0\end{pmatrix}\)</h4>
+<ol><li>\(\left(\begin{array}{ccc|ccc}0&1&1&1&0&0\\-1&2&-1&0&1&0\\1&-2&0&0&0&1\end{array}\right)\). There is a zero at \(a_{11}\), swap \(R_1\leftrightarrow R_3\).</li>
+<li>\(R_2+R_1\): \((0,0,-1\,|\,0,1,1)\). Swap \(R_2\leftrightarrow R_3\) and multiply the new \(R_3\) by \(-1\): \((0,0,1\,|\,0,-1,-1)\).</li>
+<li>Upwards: \(R_2-R_3\): \((0,1,0\,|\,1,1,1)\); \(R_1+2R_2\): \((1,0,0\,|\,2,2,3)\).</li>
+<li class="res">\(A^{-1}=\begin{pmatrix}2&2&3\\1&1&1\\0&-1&-1\end{pmatrix}\). Determinants give the same result in the Determinants chapter.</li></ol>
+<h4>(from class) Solve \(x_1+2x_2+2x_3=9\), \(2x_1+x_2-2x_3=0\), \(2x_1-2x_2+x_3=0\) by LU decomposition</h4>
+<ol><li>\(R_2-\mathbf{2}R_1\), \(R_3-\mathbf{2}R_1\): \(\begin{pmatrix}1&2&2\\0&-3&-6\\0&-6&-3\end{pmatrix}\); then \(R_3-\mathbf{2}R_2\): \(U=\begin{pmatrix}1&2&2\\0&-3&-6\\0&0&9\end{pmatrix}\).</li>
+<li>Write the multipliers (bold) below the diagonal: \(L=\begin{pmatrix}1&0&0\\2&1&0\\2&2&1\end{pmatrix}\). \(Lz=b\): \(z=(9,-18,18)\). \(Ux=z\): \(x_3=2\), \(x_2=2\), \(x_1=1\).</li></ol></div>
 
 <h3>Try it: LU and the inverse step by step</h3>
 <figure class="task" data-n="lu"><figcaption>LU decomposition by the school procedure. Problems 1 and 2 come from the sample exams, 2 and 3 need a column swap.</figcaption></figure>
@@ -66,6 +66,6 @@
 <p>\((A|I)\), first the swap \(R_1\leftrightarrow R_2\), then elimination. \(\det A=-1\), so the result has integer entries.</p>
 <p class="res">\(A^{-1}=\begin{pmatrix}2&-1&0\\-2&2&1\\7&-6&-3\end{pmatrix}\)</p>
 <p>Check of the first row \(A\cdot A^{-1}\): \((0\cdot2+3\cdot(-2)+1\cdot7,\;\dots)=(1,0,0)\) ✓.</p></div></details>
-<details><summary>3. Inverse of \(\begin{pmatrix}2&1\\5&3\end{pmatrix}\) by the formula</summary><div><p>\(ad-bc=6-5=1\). <span class="res">\(\begin{pmatrix}3&-1\\-5&2\end{pmatrix}\)</span></p></div></details>
+<details><summary>3. (from the lecture) Compute \(A^{-1}\) for \(A=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}\) and use it to solve \(2x_1-x_2=1\), \(-x_1+2x_2=2\)</summary><div><p>\((A|I)\): \(R_2+\tfrac12R_1\), \(R_1+\tfrac23R_2\), then divide by the diagonal. Check with the formula: \(ad-bc=3\).</p><p class="res">\(A^{-1}=\frac13\begin{pmatrix}2&1\\1&2\end{pmatrix}\), \(x=\frac13\begin{pmatrix}2&1\\1&2\end{pmatrix}\begin{pmatrix}1\\2\end{pmatrix}=\left(\tfrac43,\tfrac53\right)\)</p></div></details>
 <details><summary>4. (from class) Solve by LU decomposition \(-x_1+3x_2=2\), \(3x_1-8x_2+3x_3=4\), \(3x_2+x_3=14\)</summary><div><p>\(L=\begin{pmatrix}1&0&0\\-3&1&0\\0&3&1\end{pmatrix}\), \(U=\begin{pmatrix}-1&3&0\\0&1&3\\0&0&-8\end{pmatrix}\). \(Lz=b\): \(z=(2,10,-16)\). \(Ux=z\): \(x_3=2\), \(x_2=10-6=4\), \(x_1=3\cdot4-2=10\).</p><p class="res">\(x=(10,4,2)\)</p></div></details>
 <details><summary>5. (from class) Compute \(C^{-1}Av+C^{-1}Bv\) economically for \(A=\begin{pmatrix}1&1&1\\0&1&0\\1&1&1\end{pmatrix}\), \(B=\begin{pmatrix}1&0&1\\2&1&1\\-1&1&0\end{pmatrix}\), \(C=\begin{pmatrix}1&2&0\\2&0&2\\-1&1&1\end{pmatrix}\), \(v=\begin{pmatrix}-1\\1\\0\end{pmatrix}\)</summary><div><p>The expression is \(C^{-1}(A+B)v\). First the vector \((A+B)v=(-1,0,2)^T\), then solve the system \(Cx=(-1,0,2)^T\) instead of inverting.</p><p class="res">\(x=(-1,0,1)^T\)</p></div></details>

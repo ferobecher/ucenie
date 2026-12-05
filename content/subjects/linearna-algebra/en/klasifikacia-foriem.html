@@ -1,13 +1,13 @@
-<div class="chips"><span>Courses: LA, MA2 (extrema of functions of several variables), optimisation</span><span>Prerequisite: T8, T11 (determinants of minors)</span></div>
+<div class="chips"><span>Course: LA</span><span>Prerequisite: T8, T11 (determinants of minors)</span></div>
 
 <h3>Overview</h3>
-<p>To classify a quadratic form means to find the sign of \(Q(x)\) for all \(x\neq o\). The school does it by <b>elementary congruences</b>: symmetric elimination to a diagonal matrix. Completing the square and the signs of eigenvalues do the same. <b>Sylvester's criterion</b> is a quick check, it is not in the school materials.</p>
+<p>To classify a quadratic form means to find the sign of \(Q(x)\) for all \(x\neq o\). The school does it by <b>elementary congruences</b>: symmetric elimination to a diagonal matrix. Completing the square does the same.</p>
 
 <h3>Intuition</h3>
 <div class="idea">
-<p><b>In programming terms:</b> it is an invariant of the type “for every \(x\neq o\): \(Q(x)>0\)”, that is <code>all(x =&gt; Q(x) &gt; 0)</code>. You cannot test all \(x\), so you need a theorem. Sylvester is a test on the “prefixes” of the matrix: the determinants of the upper left submatrices \(1\times1,2\times2,\dots\)</p>
+<p><b>In programming terms:</b> it is an invariant of the type “for every \(x\neq o\): \(Q(x)>0\)”, that is <code>all(x =&gt; Q(x) &gt; 0)</code>. You cannot test all \(x\), so you turn the matrix into a diagonal one by congruences and read the signs on the diagonal.</p>
 <p><b>Geometry:</b> a positive definite QF is a bowl (minimum), an indefinite one is a saddle (a Pringles crisp).</p>
-<p class="warn"><b>Where the analogy fails:</b> Sylvester reliably decides only PD and ND. If some minor is 0, the criterion does not decide and you have to diagonalise.</p>
+<p class="warn"><b>Where the analogy fails:</b> the diagonal of the original matrix is not enough. \(Q=x_1^2+x_2^2+x_3^2-4x_1x_2-4x_2x_3\) has only ones on the diagonal, and yet \(Q(1,1,0)=-2\): it is indefinite (from class).</p>
 </div>
 
 <h3>Theory</h3>
@@ -15,12 +15,12 @@
 <div class="df"><b>Elementary congruences:</b> do a row operation and <b>right away the same one with columns</b>. The matrix stays symmetric and \(A\) turns into \(TAT^T=D\). If you write \(I\) beside it and do only the row operations on it, you get \(T\): \([A|I]\to[D|T]\).</div>
 <div class="df"><b>When there is a zero on the diagonal:</b> swap the row and the column with another one whose diagonal entry is not zero. If all are zero, add the row and the column with a non-zero entry, twice that entry appears on the diagonal.</div>
 <div class="df"><b>The basis in which \(Q\) is diagonal</b> is formed by the rows of \(T\). For a positive definite matrix this also gives the decomposition \(A=LDL^T\) or the Cholesky decomposition \(A=LL^T\).</div>
-<div class="df"><b>Sylvester's criterion</b> (\(D_k\) = the determinant of the upper left \(k\times k\) submatrix of the symmetric matrix):<br>PD \(\iff D_1>0,D_2>0,\dots,D_n>0\).<br>ND \(\iff D_1<0,D_2>0,D_3<0,\dots\) (signs alternate, starting with minus).</div>
+<div class="df"><b>Matrix in a new basis.</b> If the new basis \(F\) is given by the transition matrix \(S\), then \([Q]_F=S^T[Q]_ES\). With congruences we look for an \(S\) that gives a diagonal \(D\).</div>
 <div class="thm"><h4>Theorems to remember</h4><ul>
-<li>If all \(D_k\neq0\) and it is neither the PD nor the ND pattern → <b>indefinite</b>. E.g. \(D_2<0\) always means indefinite.</li>
+<li>Completing the square also gives a diagonal. The numbers differ, the signs are the same.</li>
 <li>After diagonalisation by congruence \(Q=d_1y_1^2+\dots+d_ny_n^2\): all \(d_i>0\) PD; \(\ge0\) with a zero PSD; different signs indefinite.</li>
-<li><b>Sylvester's law of inertia:</b> the number of positive, negative and zero \(d_i\) does not depend on how you diagonalise.</li>
-<li>Shortcut: the signs of the eigenvalues of the symmetric matrix tell you the same (T12).</li>
+<li><b>Law of inertia:</b> the number of positive, negative and zero \(d_i\) does not depend on how you diagonalise.</li>
+<li>A nonnegative form need not be PD: \(Q(f)=f(1)^2+f(2)^2\) on functions is zero also for the nonzero \(f(x)=(x-1)(x-2)\) (from the lecture).</li>
 <li><b>At a glance:</b> a positive and a negative number on the diagonal mean indefinite, because \(Q(e_i)=a_{ii}\). So does a zero on the diagonal with a non-zero entry in its row.</li>
 </ul></div>
 
@@ -28,22 +28,22 @@
 <figure class="task" data-n="surface"><figcaption>The blue part of the surface is above zero, the red part below. A semidefinite form has a whole direction in which it is zero.</figcaption></figure>
 
 <h3>Worked example</h3>
-<div class="ex"><h4>\(Q=2x_1^2+2x_2^2+2x_3^2+2x_1x_2+2x_2x_3\)</h4>
-<ol><li>Matrix \(\begin{pmatrix}2&1&0\\1&2&1\\0&1&2\end{pmatrix}\).</li>
-<li>\(D_1=2>0\), \(D_2=4-1=3>0\), \(D_3=2(4-1)-1(2-0)+0=4>0\).</li>
-<li class="res">Positive definite.</li></ol>
+<div class="ex"><h4>(from class) Find a diagonal matrix congruent to \(A=\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}\)</h4>
+<ol><li>\(2r_2+r_1\) and right away \(2s_2+s_1\): \(\begin{pmatrix}2&0&0\\0&6&-2\\0&-2&2\end{pmatrix}\).</li>
+<li>\(3r_3+r_2\) and \(3s_3+s_2\): \(D=\begin{pmatrix}2&0&0\\0&6&0\\0&0&12\end{pmatrix}\). The same row operations on \(I\) give \(T=\begin{pmatrix}1&0&0\\1&2&0\\1&2&3\end{pmatrix}\), \(TAT^T=D\).</li>
+<li class="res">All \(d_i>0\): the form is positive definite, it is diagonal in the basis \((1,0,0),(1,2,0),(1,2,3)\).</li></ol>
 <h4>Completing the square: \(Q=x^2+4xy+5y^2\)</h4>
-<p>\(=(x+2y)^2-4y^2+5y^2=(x+2y)^2+y^2\). The substitution \(u=x+2y,\;v=y\) is regular: \(Q=u^2+v^2\). <span class="res">PD</span> (agrees with Sylvester: \(D_1=1\), \(D_2=5-4=1\)).</p></div>
+<p>\(=(x+2y)^2-4y^2+5y^2=(x+2y)^2+y^2\). The substitution \(u=x+2y,\;v=y\) is regular: \(Q=u^2+v^2\). <span class="res">PD</span></p></div>
 
 <h3>Try it: congruences step by step</h3>
 <figure class="task" data-n="congruence"><figcaption>Problems 1 and 2 come from the sample exams, the others from the lecture, classes and the problem book. \(r\) is a row operation, \(s\) the same operation on columns.</figcaption></figure>
 
 <h3>Mini-test</h3>
 <div class="quiz">
-<div class="q" data-id="t9q1" data-a="a"><p class="qt">\(D_1=3,\;D_2=-3,\;D_3=-18\). The QF is</p>
+<div class="q" data-id="t9q1" data-a="a"><p class="qt">(VŠB sample exam) The matrix of the QF \(\begin{pmatrix}3&3&3\\3&2&1\\3&1&5\end{pmatrix}\) after the first congruence step (\(r_2-r_1\), \(r_3-r_1\) also on columns) is \(\begin{pmatrix}3&0&0\\0&-1&-2\\0&-2&2\end{pmatrix}\). The QF is</p>
 <label><input type="radio" value="a">indefinite</label><label><input type="radio" value="b">ND</label><label><input type="radio" value="c">PD</label>
-<p class="why">\(D_2<0\) → indefinite. (The matrix \(\begin{pmatrix}3&3&3\\3&2&1\\3&1&5\end{pmatrix}\) from the VŠB sample exam.)</p></div>
-<div class="q" data-id="t9q2" data-a="b"><p class="qt">\(D_1<0,\;D_2>0,\;D_3<0\). The QF is</p>
+<p class="why">The diagonal already has a positive \(3\) and a negative \(-1\); further steps do not change them.</p></div>
+<div class="q" data-id="t9q2" data-a="b"><p class="qt">(from class) After congruences \(Q=-2x_1^2+2x_1x_2-3x_2^2\) has the diagonal \((-2,-10)\). The QF is</p>
 <label><input type="radio" value="a">PD</label><label><input type="radio" value="b">ND</label><label><input type="radio" value="c">indefinite</label></div>
 <div class="q" data-id="t9q3" data-a="c"><p class="qt">After congruence the diagonal is \((2,0,5)\). The QF is</p>
 <label><input type="radio" value="a">PD</label><label><input type="radio" value="b">indefinite</label><label><input type="radio" value="c">positive semidefinite</label>
@@ -52,7 +52,7 @@
 <label><input type="radio" value="a">indefinite</label><label><input type="radio" value="b">PSD</label>
 <p class="why">\(Q(1,0)=1>0\), \(Q(0,1)=-1<0\).</p></div>
 </div>
-<details><summary>Example: \(Q=x_1^2+x_3^2+2x_1x_2+4x_1x_3+2x_2x_3\)</summary><div><p>Matrix \(\begin{pmatrix}1&1&2\\1&0&1\\2&1&1\end{pmatrix}\), \(D_1=1\), \(D_2=0-1=-1<0\). <span class="res">Indefinite.</span></p></div></details>
+<details><summary>(from class) Classify \(Q=-3x_1^2-4x_2^2-2x_3^2+6x_1x_2+2x_1x_3-4x_2x_3\)</summary><div><p>Matrix \(\begin{pmatrix}-3&3&1\\3&-4&-2\\1&-2&-2\end{pmatrix}\). \(r_2+r_1\), \(3r_3+r_1\) also on columns: \(\begin{pmatrix}-3&0&0\\0&-1&-3\\0&-3&-15\end{pmatrix}\); then \(r_3-3r_2\), \(s_3-3s_2\): \(D=\mathrm{diag}(-3,-1,-6)\).</p><p class="res">Negative definite.</p></div></details>
 <details><summary>(from class) Find a basis in which \(Q=3x_1^2+2x_1x_2\) has a diagonal matrix</summary><div><p>\(\left(\begin{array}{cc|cc}3&1&1&0\\1&0&0&1\end{array}\right)\), \(3r_2-r_1\) and right away \(3s_2-s_1\): \(\left(\begin{array}{cc|cc}3&0&1&0\\0&-3&-1&3\end{array}\right)\).</p><p class="res">Basis \(((1,0),(-1,3))\), \(D=\begin{pmatrix}3&0\\0&-3\end{pmatrix}\), indefinite</p></div></details>
 <details><summary>(from class) The same for \(Q=2x_1^2+4x_2^2+29x_3^2+4x_1x_2-12x_1x_3-4x_2x_3\)</summary><div><p>The matrix \(\begin{pmatrix}2&2&-6\\2&4&-2\\-6&-2&29\end{pmatrix}\). \(r_2-r_1\), \(r_3+3r_1\) and the columns: \(\begin{pmatrix}2&0&0\\0&2&4\\0&4&11\end{pmatrix}\). \(r_3-2r_2\) and the columns: \(\operatorname{diag}(2,2,3)\).</p><p class="res">Basis \((1,0,0),(-1,1,0),(5,-2,1)\), positive definite</p></div></details>
 <details><summary>(problem book) Classify \(Q=x_1^2+4x_1x_2+5x_2^2+2x_2x_3+x_3^2\)</summary><div><p>Completing the square: \((x_1+2x_2)^2+x_2^2+2x_2x_3+x_3^2=(x_1+2x_2)^2+(x_2+x_3)^2\). These are only two squares for three variables, e.g. \((2,-1,1)\) gives zero.</p><p class="res">Positive semidefinite</p></div></details>

@@ -1,8 +1,6 @@
-<div class="chips"><span>Předmět: NOM, Numerická LA, Zpracování exp. dat, Strojové učení</span><span>Předpoklad: všechno</span></div>
+<div class="chips"><span>Předmět: LA</span><span>Předpoklad: všechno</span></div>
 <div class="idea">
-<p><b>Materiály (tvůj obor):</b> mřížkové vektory krystalu tvoří bázi, Millerovy indexy jsou souřadnice. Tenzory napětí a deformace jsou symetrické matice, hlavní napětí jsou jejich vlastní čísla. Hookův zákon pro anizotropní materiál je lineární zobrazení (matice tuhosti \(6\times6\)).</p>
-<p><b>Výpočty:</b> metoda konečných prvků končí obrovskou soustavou \(Kx=f\) (LU / iterační metody). Fit naměřených dat = nejmenší čtverce. PCA = vlastní vektory kovarianční matice.</p>
-<p><b>Kód:</b> NumPy <code>A @ B</code> je maticový součin, <code>A * B</code> po prvcích; <code>np.linalg.solve(A,b)</code>, <code>np.linalg.det</code>, <code>np.linalg.eig</code>; MATLAB <code>A\b</code>.</p>
+<p>Úvodní přednáška ukazuje, k čemu se lineární algebra hodí: geometrická zobrazení jsou násobení maticí, fyzikální úloha vede na soustavu rovnic, doprava na soustavu s parametry a vyhledávání na úhel vektorů.</p>
 </div>
 <h3>Příklady z úvodní přednášky</h3>
 <p><b>Geometrie.</b> Kapradina vznikne tak, že se jeden bod stále dokola zmenšuje, otáčí a posouvá. O tom, které ze čtyř zobrazení se použije, rozhoduje náhoda. Zkus některá vypnout.</p>
@@ -14,9 +12,9 @@
 
 <h3>Mini-test</h3>
 <div class="quiz">
-<div class="q" data-id="t13q1" data-a="b"><p class="qt">V NumPy je <code>A * B</code> pro dvě 2D pole</p>
-<label><input type="radio" value="a">maticový součin</label><label><input type="radio" value="b">součin po prvcích</label></div>
-<div class="q" data-id="t13q2" data-a="a"><p class="qt">Hlavní napětí v bodě tělesa jsou</p>
-<label><input type="radio" value="a">vlastní čísla tenzoru napětí</label><label><input type="radio" value="b">jeho diagonální prvky v libovolné soustavě</label><label><input type="radio" value="c">jeho determinant</label>
-<p class="why">Diagonála se s otočením souřadnic mění, vlastní čísla ne.</p></div>
+<div class="q" data-id="t13q1" data-a="b"><p class="qt">Středová souměrnost se středem \((0,0)\) je násobení maticí</p>
+<label><input type="radio" value="a">\(\begin{pmatrix}1&0\\0&-1\end{pmatrix}\)</label><label><input type="radio" value="b">\(\begin{pmatrix}-1&0\\0&-1\end{pmatrix}\)</label></div>
+<div class="q" data-id="t13q2" data-a="a"><p class="qt">Posunutí bodu \(P\) o vektor \(S\) se v přednášce zapisuje jako</p>
+<label><input type="radio" value="a">\(P'=P+S\)</label><label><input type="radio" value="b">\(P'=T\cdot P\) pro nějakou matici \(T\) typu \(2\times2\)</label><label><input type="radio" value="c">\(P'=S\cdot P\)</label>
+<p class="why">Posunutí je součet matic. Násobení maticí \(2\times2\) bod \((0,0)\) nechá na místě, posunutí ho posune.</p></div>
 </div>

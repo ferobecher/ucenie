@@ -1,4 +1,4 @@
-<div class="chips"><span>Predmet: LA, Spracovanie exp. dát (najmenšie štvorce), Fourierova analýza</span><span>Predpoklad: M7 skalárny súčin, T5</span></div>
+<div class="chips"><span>Predmet: LA</span><span>Predpoklad: M7 skalárny súčin, T5</span></div>
 
 <h3>Prehľad</h3>
 <p>Skalárny súčin dáva priestoru geometriu: dĺžku, uhol, kolmosť. Kolmé (ortogonálne) bázy sú najpohodlnejšie, lebo súradnice sa v nich počítajú bez riešenia sústavy. Gramov-Schmidtov proces vyrobí ortogonálnu bázu z ľubovoľnej, projekcia nájde najbližší bod podpriestoru.</p>
@@ -7,8 +7,7 @@
 <div class="idea">
 <p><b>Programátorsky:</b> <code>dot(a,b) = a.reduce((s,x,i)=&gt;s+x*b[i],0)</code>. Ortogonálne vektory sú nezávislé „kanály“: zmena v jednom sa vôbec neprejaví v druhom.</p>
 <p><b>Gram-Schmidt = deduplikácia:</b> z každého ďalšieho vektora odčítaš tú časť, ktorá už je obsiahnutá v predchádzajúcich (projekcie). Zostane len „nová informácia“.</p>
-<p><b>Najmenšie štvorce</b> sú presne <code>polyfit</code>: preložíš priamku cez namerané body tak, aby súčet štvorcov odchýlok bol minimálny.</p>
-<p class="warn"><b>Kde analógia zlyháva:</b> klasický GS je v počítači numericky nestabilný; v praxi sa používa modifikovaný GS alebo QR rozklad (Numerická LA).</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> kolmosť závisí od skalárneho súčinu. \((1,0,0)\) a \((0,1,0)\) sú kolmé v bežnom súčine, ale v súčine \((x,y)_A=x^TAy\) s \(A=\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}\) z prednášky vyjde \(-1\).</p>
 </div>
 
 <h3>Teória</h3>
@@ -22,22 +21,19 @@
 <div class="df"><b>Ortogonálna projekcia</b> \(b\) na \(W=\langle w_1,\dots,w_k\rangle\): \(p=W c\), kde \(W^TWc=W^Tb\) (normálne rovnice). Rozdiel \(b-p\perp W\).</div>
 <div class="thm"><h4>Vety na zapamätanie</h4><ul>
 <li>Nenulové navzájom kolmé vektory sú LN.</li>
-<li>Cauchy-Schwarz: \(|u\cdot v|\le\|u\|\|v\|\).</li>
-<li>Ortogonálna matica: \(Q^TQ=I\), teda \(Q^{-1}=Q^T\); zachováva dĺžky a uhly; \(\det Q=\pm1\).</li>
+<li>Schwarzova nerovnosť: \(|(u,v)|\le\|u\|\|v\|\).</li>
+<li>Ortogonálna matica: \(U^TU=I\), teda má ortonormálne stĺpce a \(U^{-1}=U^T\). Ekvivalentne zachováva skalárny súčin: \((Ux)^T(Uy)=x^Ty\), teda aj dĺžky.</li>
 <li>Vektory kolmé na \(a,b,\dots\) = riešenie homogénnej sústavy s riadkami \(a,b,\dots\)</li>
-<li>Najmenšie štvorce pre \(Ax\approx b\): \(A^TA\hat x=A^Tb\).</li>
 </ul></div>
 
 <figure class="task" data-n="gram"><figcaption>Jeden krok Schmidtovho procesu. Ťahaj vektory: červená projekcia je časť \(f_2\), ktorá už je v smere \(e_1\), zelený zvyšok je na ňu kolmý.</figcaption></figure>
 
 <h3>Riešený príklad</h3>
-<div class="ex"><h4>Gram-Schmidt na \(v_1=(1,1,0),\;v_2=(1,0,1),\;v_3=(0,1,1)\)</h4>
-<ol><li>\(u_1=(1,1,0)\), \(u_1\cdot u_1=2\).</li>
-<li>\(u_2=v_2-\tfrac{v_2\cdot u_1}{2}u_1=(1,0,1)-\tfrac12(1,1,0)=(\tfrac12,-\tfrac12,1)\); \(u_2\cdot u_2=\tfrac32\).</li>
-<li>\(v_3\cdot u_1=1\), \(v_3\cdot u_2=\tfrac12\). \(u_3=(0,1,1)-\tfrac12(1,1,0)-\tfrac{1/2}{3/2}(\tfrac12,-\tfrac12,1)=(-\tfrac23,\tfrac23,\tfrac23)\).</li>
-<li class="res">Ortogonálna báza: \((1,1,0),\;(1,-1,2)/2,\;(-1,1,1)\cdot\tfrac23\). Kontrola: \(u_1\cdot u_3=-\tfrac23+\tfrac23=0\) ✓</li></ol>
-<h4>Priamka \(y=a+bx\) metódou najmenších štvorcov cez \((0,1),(1,2),(2,2),(3,4)\)</h4>
-<p>\(A=\begin{pmatrix}1&0\\1&1\\1&2\\1&3\end{pmatrix}\), \(A^TA=\begin{pmatrix}4&6\\6&14\end{pmatrix}\), \(A^Tb=\begin{pmatrix}9\\20\end{pmatrix}\). Riešenie: <span class="res">\(y=0{,}9+0{,}9x\)</span>.</p></div>
+<div class="ex"><h4>(z cvičení) Ortonormálna báza \(\langle u_1,u_2,u_3\rangle\): \(u_1=(1,1,1,1)\), \(u_2=(0,1,-1,0)\), \(u_3=(1,3,-1,3)\)</h4>
+<ol><li>\(w_1=u_1\), \(w_1\cdot w_1=4\).</li>
+<li>\(u_2\cdot w_1=0\), takže \(w_2=u_2\), \(w_2\cdot w_2=2\).</li>
+<li>\(u_3\cdot w_1=6\), \(u_3\cdot w_2=4\). \(w_3=u_3-\tfrac64w_1-\tfrac42w_2=(-\tfrac12,-\tfrac12,-\tfrac12,\tfrac32)\), \(\|w_3\|=\sqrt3\).</li>
+<li class="res">\(e_1=\tfrac12(1,1,1,1)\), \(e_2=\tfrac1{\sqrt2}(0,1,-1,0)\), \(e_3=\tfrac1{2\sqrt3}(-1,-1,-1,3)\). Kontrola: \(e_1\cdot e_3=0\) ✓ (vo výsledkoch cvičenia je pri poslednej zložke chybné znamienko).</li></ol></div>
 
 <h3>Mini-test</h3>
 <div class="quiz">

@@ -1,4 +1,4 @@
-<div class="chips"><span>Předmět: LA, MA2 (Hessova matice), mechanika (energie deformace)</span><span>Předpoklad: T1, T7</span></div>
+<div class="chips"><span>Předmět: LA</span><span>Předpoklad: T1, T7</span></div>
 
 <h3>Přehled</h3>
 <p>Bilineární forma \(f(x,y)\) je funkce dvou vektorů, jejímž výsledkem je číslo, lineární v každém argumentu. Kvadratická forma \(Q(x)=f(x,x)\) je „polynom, kde má každý člen stupeň 2“, např. \(x_1^2+4x_1x_2+5x_2^2\). Obě se zapisují maticí: \(f(x,y)=x^TAy\), \(Q(x)=x^TAx\).</p>
@@ -23,9 +23,9 @@
 </ul></div>
 
 <h3>Řešený příklad</h3>
-<div class="ex"><h4>Rozklad matice BF \(A=\begin{pmatrix}1&2&0\\4&3&-1\\2&5&0\end{pmatrix}\)</h4>
-<ol><li>\(A^T=\begin{pmatrix}1&4&2\\2&3&5\\0&-1&0\end{pmatrix}\).</li>
-<li class="res">\(A_s=\tfrac12(A+A^T)=\begin{pmatrix}1&3&1\\3&3&2\\1&2&0\end{pmatrix},\quad A_a=\tfrac12(A-A^T)=\begin{pmatrix}0&-1&-1\\1&0&-3\\1&3&0\end{pmatrix}\)</li>
+<div class="ex"><h4>(ze cvičení) Rozklad matice BF \(A=\begin{pmatrix}3&6&2\\-2&0&3\\4&1&5\end{pmatrix}\)</h4>
+<ol><li>\(A^T=\begin{pmatrix}3&-2&4\\6&0&1\\2&3&5\end{pmatrix}\).</li>
+<li class="res">\(A_s=\tfrac12(A+A^T)=\begin{pmatrix}3&2&3\\2&0&2\\3&2&5\end{pmatrix},\quad A_a=\tfrac12(A-A^T)=\begin{pmatrix}0&4&-1\\-4&0&1\\1&-1&0\end{pmatrix}\)</li>
 <li>Kontrola: \(A_s+A_a=A\) ✓, diagonála \(A_a\) je nulová ✓.</li></ol>
 <h4>Matice KF \(Q(x)=x_1^2-2x_1x_2+3x_2^2+4x_2x_3\)</h4>
 <p>Diagonála \((1,3,0)\); \(-2x_1x_2\to-1\) na (1,2),(2,1); \(4x_2x_3\to2\) na (2,3),(3,2). <span class="res">\(\begin{pmatrix}1&-1&0\\-1&3&2\\0&2&0\end{pmatrix}\)</span></p></div>
@@ -49,4 +49,4 @@
 <details><summary>2. (vzorová zkouška) Matice \(B(x,y)=x_1y_1-x_2y_1+x_2y_3+2x_3y_2+x_3y_3\) ve standardní bázi</summary><div><p>Index u \(x\) je řádek, index u \(y\) sloupec.</p><p class="res">\(\begin{pmatrix}1&0&0\\-1&0&1\\0&2&1\end{pmatrix}\)</p></div></details>
 <details><summary>3. (ze cvičení) \(B(p,q)=p(0)q(0)+p(1)q(1)\) na polynomech stupně nejvýše 2. Matice v bázi \((1,x,x^2)\).</summary><div><p>Hodnoty v 0: \(1,0,0\). Hodnoty v 1: \(1,1,1\). Prvek \((i,j)\) je součin hodnot v nule plus součin hodnot v jedničce.</p><p class="res">\(\begin{pmatrix}2&1&1\\1&1&1\\1&1&1\end{pmatrix}\)</p></div></details>
 <details><summary>4. (ze cvičení) Která kvadratická forma patří k \(B(x,y)=x_1y_1+3x_1y_2+5x_2y_1-3x_2y_2\)?</summary><div><p>Dosaď \(y=x\): \(3x_1x_2+5x_2x_1=8x_1x_2\).</p><p class="res">\(Q(x)=x_1^2+8x_1x_2-3x_2^2\), \([Q]=\begin{pmatrix}1&4\\4&-3\end{pmatrix}\)</p></div></details>
-<details><summary>5. (podobné jako na zkoušce 2024) Najdi symetrickou bilineární formu ke \(Q(x)=x_1^2-2x_1x_2-x_2^2\)</summary><div><p>Smíšený člen rozpůl: \(-2x_1x_2\to-x_1y_2-x_2y_1\).</p><p class="res">\(B(x,y)=x_1y_1-x_1y_2-x_2y_1-x_2y_2\)</p></div></details>
+<details><summary>5. (ze cvičení) \(B(p,q)=p(2)q(3)\) na polynomech stupně nejvýše 2. Matice v bázi \((1,\;1-x,\;(1-x)^2)\).</summary><div><p>Hodnoty báze v 2: \(1,-1,1\). Hodnoty v 3: \(1,-2,4\). Prvek \((i,j)\) je \(p_i(2)\,p_j(3)\).</p><p class="res">\(\begin{pmatrix}1&-2&4\\-1&2&-4\\1&-2&4\end{pmatrix}\)</p></div></details>

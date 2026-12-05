@@ -1,13 +1,13 @@
-<div class="chips"><span>Predmet: LA, MA2 (extrémy funkcií viac premenných), optimalizácia</span><span>Predpoklad: T8, T11 (determinanty minorov)</span></div>
+<div class="chips"><span>Predmet: LA</span><span>Predpoklad: T8, T11 (determinanty minorov)</span></div>
 
 <h3>Prehľad</h3>
-<p>Klasifikovať KF znamená zistiť znamienko \(Q(x)\) pre všetky \(x\neq o\). V škole sa to robí <b>elementárnymi kongruenciami</b>: symetrickou elimináciou na diagonálnu maticu. To isté urobí doplnenie na štvorce a znamienka vlastných čísel. <b>Sylvestrovo kritérium</b> je rýchla kontrola, v školských materiáloch nie je.</p>
+<p>Klasifikovať KF znamená zistiť znamienko \(Q(x)\) pre všetky \(x\neq o\). V škole sa to robí <b>elementárnymi kongruenciami</b>: symetrickou elimináciou na diagonálnu maticu. To isté urobí doplnenie na štvorce.</p>
 
 <h3>Intuícia</h3>
 <div class="idea">
-<p><b>Programátorsky:</b> je to invariant typu „pre každé \(x\neq o\): \(Q(x)>0\)“, teda <code>all(x =&gt; Q(x) &gt; 0)</code>. Nevieš otestovať všetky \(x\), preto potrebuješ vetu. Sylvester je test na „prefixoch“ matice: determinanty ľavých horných podmatíc \(1\times1,2\times2,\dots\)</p>
+<p><b>Programátorsky:</b> je to invariant typu „pre každé \(x\neq o\): \(Q(x)>0\)“, teda <code>all(x =&gt; Q(x) &gt; 0)</code>. Nevieš otestovať všetky \(x\), preto maticu kongruenciami prevedieš na diagonálnu a prečítaš znamienka na diagonále.</p>
 <p><b>Geometria:</b> pozitívne definitná KF je miska (minimum), indefinitná je sedlo (pringles).</p>
-<p class="warn"><b>Kde analógia zlyháva:</b> Sylvester spoľahlivo rozhodne len PD a ND. Ak nejaký minor vyjde 0, kritérium nerozhodne a treba diagonalizovať.</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> diagonála pôvodnej matice nestačí. \(Q=x_1^2+x_2^2+x_3^2-4x_1x_2-4x_2x_3\) má na diagonále samé jednotky, a predsa \(Q(1,1,0)=-2\): je indefinitná (zo cvičení).</p>
 </div>
 
 <h3>Teória</h3>
@@ -15,12 +15,12 @@
 <div class="df"><b>Elementárne kongruencie:</b> urob riadkovú úpravu a <b>hneď tú istú so stĺpcami</b>. Matica ostane symetrická a \(A\) prejde na \(TAT^T=D\). Keď vedľa píšeš \(I\) a robíš na nej len riadkové úpravy, vznikne \(T\): \([A|I]\to[D|T]\).</div>
 <div class="df"><b>Keď je na diagonále nula:</b> vymeň riadok aj stĺpec s iným, ktorý ju nulovú nemá. Ak sú nuly všade, pripočítaj riadok aj stĺpec s nenulovým prvkom, na diagonále vznikne jeho dvojnásobok.</div>
 <div class="df"><b>Báza, v ktorej je \(Q\) diagonálna,</b> sú riadky matice \(T\). Pre pozitívne definitnú maticu z toho vznikne aj rozklad \(A=LDL^T\) alebo Choleského rozklad \(A=LL^T\).</div>
-<div class="df"><b>Sylvestrovo kritérium</b> (\(D_k\) = determinant ľavej hornej \(k\times k\) podmatice symetrickej matice):<br>PD \(\iff D_1>0,D_2>0,\dots,D_n>0\).<br>ND \(\iff D_1<0,D_2>0,D_3<0,\dots\) (striedajú sa, začína mínus).</div>
+<div class="df"><b>Matica v novej báze.</b> Ak je nová báza \(F\) daná maticou prechodu \(S\), platí \([Q]_F=S^T[Q]_ES\). Kongruenciami hľadáme takú \(S\), aby vyšla diagonálna \(D\).</div>
 <div class="thm"><h4>Vety na zapamätanie</h4><ul>
-<li>Ak sú všetky \(D_k\neq0\) a nie je to vzor PD ani ND → <b>indefinitná</b>. Napr. \(D_2<0\) znamená vždy indefinitnú.</li>
+<li>Diagonálu dá aj doplnenie na štvorce. Čísla vyjdú iné, znamienka rovnaké.</li>
 <li>Po diagonalizácii kongruenciou \(Q=d_1y_1^2+\dots+d_ny_n^2\): všetky \(d_i>0\) PD; \(\ge0\) s nulou PSD; rôzne znamienka indefinitná.</li>
-<li><b>Sylvestrov zákon zotrvačnosti:</b> počet kladných, záporných a nulových \(d_i\) nezávisí od spôsobu diagonalizácie.</li>
-<li>Skratka: znamienka vlastných čísel symetrickej matice dávajú to isté (T12).</li>
+<li><b>Zákon zotrvačnosti:</b> počet kladných, záporných a nulových \(d_i\) nezávisí od spôsobu diagonalizácie.</li>
+<li>Nezáporná forma nemusí byť PD: \(Q(f)=f(1)^2+f(2)^2\) na funkciách je nulová aj pre nenulovú \(f(x)=(x-1)(x-2)\) (z prednášky).</li>
 <li><b>Na jeden pohľad:</b> kladné aj záporné číslo na diagonále znamená indefinitnú, lebo \(Q(e_i)=a_{ii}\). Nula na diagonále a v jej riadku nenulový prvok tiež.</li>
 </ul></div>
 
@@ -28,22 +28,22 @@
 <figure class="task" data-n="surface"><figcaption>Modrá časť plochy je nad nulou, červená pod ňou. Semidefinitná forma má celý smer, v ktorom je nulová.</figcaption></figure>
 
 <h3>Riešený príklad</h3>
-<div class="ex"><h4>\(Q=2x_1^2+2x_2^2+2x_3^2+2x_1x_2+2x_2x_3\)</h4>
-<ol><li>Matica \(\begin{pmatrix}2&1&0\\1&2&1\\0&1&2\end{pmatrix}\).</li>
-<li>\(D_1=2>0\), \(D_2=4-1=3>0\), \(D_3=2(4-1)-1(2-0)+0=4>0\).</li>
-<li class="res">Pozitívne definitná.</li></ol>
+<div class="ex"><h4>(z cvičení) Nájdi diagonálnu maticu kongruentnú s \(A=\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}\)</h4>
+<ol><li>\(2r_2+r_1\) a hneď \(2s_2+s_1\): \(\begin{pmatrix}2&0&0\\0&6&-2\\0&-2&2\end{pmatrix}\).</li>
+<li>\(3r_3+r_2\) a \(3s_3+s_2\): \(D=\begin{pmatrix}2&0&0\\0&6&0\\0&0&12\end{pmatrix}\). Tie isté riadkové úpravy na \(I\) dajú \(T=\begin{pmatrix}1&0&0\\1&2&0\\1&2&3\end{pmatrix}\), \(TAT^T=D\).</li>
+<li class="res">Všetky \(d_i>0\): forma je pozitívne definitná, diagonálna je v báze \((1,0,0),(1,2,0),(1,2,3)\).</li></ol>
 <h4>Doplnenie na štvorce: \(Q=x^2+4xy+5y^2\)</h4>
-<p>\(=(x+2y)^2-4y^2+5y^2=(x+2y)^2+y^2\). Substitúcia \(u=x+2y,\;v=y\) je regulárna: \(Q=u^2+v^2\). <span class="res">PD</span> (súhlasí so Sylvestrom: \(D_1=1\), \(D_2=5-4=1\)).</p></div>
+<p>\(=(x+2y)^2-4y^2+5y^2=(x+2y)^2+y^2\). Substitúcia \(u=x+2y,\;v=y\) je regulárna: \(Q=u^2+v^2\). <span class="res">PD</span></p></div>
 
 <h3>Skús si to: kongruencie krok za krokom</h3>
 <figure class="task" data-n="congruence"><figcaption>Zadania 1 a 2 sú zo vzorových skúšok, ostatné z prednášky, cvičení a zbierky. \(r\) je úprava riadkov, \(s\) tá istá úprava stĺpcov.</figcaption></figure>
 
 <h3>Mini-test</h3>
 <div class="quiz">
-<div class="q" data-id="t9q1" data-a="a"><p class="qt">\(D_1=3,\;D_2=-3,\;D_3=-18\). KF je</p>
+<div class="q" data-id="t9q1" data-a="a"><p class="qt">(vzorová skúška VŠB) Matica KF \(\begin{pmatrix}3&3&3\\3&2&1\\3&1&5\end{pmatrix}\) po prvom kroku kongruencií (\(r_2-r_1\), \(r_3-r_1\) aj so stĺpcami) je \(\begin{pmatrix}3&0&0\\0&-1&-2\\0&-2&2\end{pmatrix}\). KF je</p>
 <label><input type="radio" value="a">indefinitná</label><label><input type="radio" value="b">ND</label><label><input type="radio" value="c">PD</label>
-<p class="why">\(D_2<0\) → indefinitná. (Matica \(\begin{pmatrix}3&3&3\\3&2&1\\3&1&5\end{pmatrix}\) zo vzorovej skúšky VŠB.)</p></div>
-<div class="q" data-id="t9q2" data-a="b"><p class="qt">\(D_1<0,\;D_2>0,\;D_3<0\). KF je</p>
+<p class="why">Na diagonále je už kladné \(3\) aj záporné \(-1\), ďalšie kroky ich nezmenia.</p></div>
+<div class="q" data-id="t9q2" data-a="b"><p class="qt">(z cvičení) \(Q=-2x_1^2+2x_1x_2-3x_2^2\) má po kongruencii diagonálu \((-2,-10)\). KF je</p>
 <label><input type="radio" value="a">PD</label><label><input type="radio" value="b">ND</label><label><input type="radio" value="c">indefinitná</label></div>
 <div class="q" data-id="t9q3" data-a="c"><p class="qt">Po kongruencii vyšla diagonála \((2,0,5)\). KF je</p>
 <label><input type="radio" value="a">PD</label><label><input type="radio" value="b">indefinitná</label><label><input type="radio" value="c">pozitívne semidefinitná</label>
@@ -52,7 +52,7 @@
 <label><input type="radio" value="a">indefinitná</label><label><input type="radio" value="b">PSD</label>
 <p class="why">\(Q(1,0)=1>0\), \(Q(0,1)=-1<0\).</p></div>
 </div>
-<details><summary>Príklad: \(Q=x_1^2+x_3^2+2x_1x_2+4x_1x_3+2x_2x_3\)</summary><div><p>Matica \(\begin{pmatrix}1&1&2\\1&0&1\\2&1&1\end{pmatrix}\), \(D_1=1\), \(D_2=0-1=-1<0\). <span class="res">Indefinitná.</span></p></div></details>
+<details><summary>(z cvičení) Klasifikuj \(Q=-3x_1^2-4x_2^2-2x_3^2+6x_1x_2+2x_1x_3-4x_2x_3\)</summary><div><p>Matica \(\begin{pmatrix}-3&3&1\\3&-4&-2\\1&-2&-2\end{pmatrix}\). \(r_2+r_1\), \(3r_3+r_1\) aj so stĺpcami: \(\begin{pmatrix}-3&0&0\\0&-1&-3\\0&-3&-15\end{pmatrix}\); potom \(r_3-3r_2\), \(s_3-3s_2\): \(D=\mathrm{diag}(-3,-1,-6)\).</p><p class="res">Negatívne definitná.</p></div></details>
 <details><summary>(z cvičení) Nájdi bázu, v ktorej má \(Q=3x_1^2+2x_1x_2\) diagonálnu maticu</summary><div><p>\(\left(\begin{array}{cc|cc}3&1&1&0\\1&0&0&1\end{array}\right)\), \(3r_2-r_1\) a hneď \(3s_2-s_1\): \(\left(\begin{array}{cc|cc}3&0&1&0\\0&-3&-1&3\end{array}\right)\).</p><p class="res">Báza \(((1,0),(-1,3))\), \(D=\begin{pmatrix}3&0\\0&-3\end{pmatrix}\), indefinitná</p></div></details>
 <details><summary>(z cvičení) To isté pre \(Q=2x_1^2+4x_2^2+29x_3^2+4x_1x_2-12x_1x_3-4x_2x_3\)</summary><div><p>Matica \(\begin{pmatrix}2&2&-6\\2&4&-2\\-6&-2&29\end{pmatrix}\). \(r_2-r_1\), \(r_3+3r_1\) aj stĺpce: \(\begin{pmatrix}2&0&0\\0&2&4\\0&4&11\end{pmatrix}\). \(r_3-2r_2\) aj stĺpce: \(\operatorname{diag}(2,2,3)\).</p><p class="res">Báza \((1,0,0),(-1,1,0),(5,-2,1)\), pozitívne definitná</p></div></details>
 <details><summary>(zo zbierky) Klasifikuj \(Q=x_1^2+4x_1x_2+5x_2^2+2x_2x_3+x_3^2\)</summary><div><p>Doplnenie na štvorce: \((x_1+2x_2)^2+x_2^2+2x_2x_3+x_3^2=(x_1+2x_2)^2+(x_2+x_3)^2\). Sú to len dva štvorce pre tri premenné, nulu dá napr. \((2,-1,1)\).</p><p class="res">Pozitívne semidefinitná</p></div></details>

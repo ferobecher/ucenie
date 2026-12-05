@@ -1,4 +1,4 @@
-<div class="chips"><span>Courses: LA, Experimental data processing</span><span>Prerequisite: T2, T5</span></div>
+<div class="chips"><span>Course: LA</span><span>Prerequisite: T2, T5</span></div>
 
 <h3>Overview</h3>
 <p>Dimension is the number of vectors in (any) basis. The rank of a matrix is the number of LI rows (= LI columns). Together they give a complete picture of what the solution set of a system looks like.</p>
@@ -12,7 +12,7 @@
 
 <h3>Theory</h3>
 <div class="df"><b>Dimension:</b> \(\dim\mathbb R^n=n\), \(\dim P_n=n\), \(\dim\mathbb R^{m\times n}=mn\), \(\dim\{o\}=0\).</div>
-<div class="df"><b>Why the dimension is a single number.</b> All bases of the same space have the same number of vectors (Steinitz theorem). The space of all functions has no finite basis, its dimension is infinite. For subspaces \(\dim(U+V)=\dim U+\dim V-\dim(U\cap V)\).</div>
+<div class="df"><b>Why dimension is a single number.</b> Dimension is the maximal number of independent vectors in the space. By a theorem from the lecture: if \(V\) has a basis of \(n\) vectors and \(f_1,\dots,f_m\) are independent in it, then \(m\le n\). So all bases have the same number of vectors. The space of all functions has no finite basis; its dimension is infinite.</div>
 <div class="df"><b>Row space and column space.</b> \(R(A)\) is the span of the rows, \(S(A)\) the span of the columns. Row operations do not change \(R(A)\), so its basis is formed by the <b>non-zero rows of the echelon form</b>. A basis of \(S(A)\) is formed by the <b>original columns</b> of \(A\) in the pivot positions. Both have dimension \(h(A)\).</div>
 <div class="df"><b>Rank</b> \(h(A)\) = max. number of LI rows = max. number of LI columns = number of pivots.</div>
 <div class="thm"><h4>Theorems to remember</h4><ul>
@@ -22,16 +22,16 @@
 <li>In an \(n\)-dimensional space, \(n\) LI vectors are automatically a basis.</li>
 <li>Frobenius theorem in other words: \(Ax=b\) has a solution exactly when \(b\in S(A)\), when \(b\) adds no new direction to the columns.</li>
 <li>\(h(AB)\le\min(h(A),h(B))\). A square \(A\) is regular \(\iff h(A)=n\).</li>
-<li>In a computer the rank is sensitive to rounding: \(\begin{pmatrix}1&1\\1&1+10^{-20}\end{pmatrix}\) has rank exactly 2, after rounding 1.</li>
+<li>If the entries are measured values, the rank often makes no sense: a tiny change of an entry changes it (example 5).</li>
 </ul></div>
 
 <h3>Worked example</h3>
-<div class="ex"><h4>All solutions: \(x_1+2x_2-x_3+x_4=2,\;2x_1+4x_2+x_3+5x_4=7,\;x_1+2x_2+2x_3+4x_4=5\)</h4>
-<ol><li>\(R_2-2R_1\): \((0,0,3,3\,|\,3)\); \(R_3-R_1\): \((0,0,3,3\,|\,3)\). The third row drops out.</li>
-<li>Reduced: \(x_1+2x_2+2x_4=3\), \(x_3+x_4=1\). \(h=2\), \(n=4\) → 2 parameters: \(x_2=s,\;x_4=t\).</li>
-<li>\(x_3=1-t\), \(x_1=3-2s-2t\).</li>
-<li class="res">\(x=(3,0,1,0)+s(-2,1,0,0)+t(-2,0,-1,1)\)</li>
-<li>\(x_p=(3,0,1,0)\) is a particular solution, the rest is a basis of the kernel (a 2D subspace).</li></ol></div>
+<div class="ex"><h4>(from class) All solutions: \(x_1+2x_2-x_3-x_4=2,\;2x_1-5x_2+x_3+3x_4=1,\;4x_1-x_2-x_3+2x_4=5\)</h4>
+<ol><li>\(R_2-2R_1\): \((0,-9,3,5\,|\,-3)\); \(R_3-4R_1\): \((0,-9,3,6\,|\,-3)\); then \(R_3-R_2\): \((0,0,0,1\,|\,0)\), so \(x_4=0\).</li>
+<li>\(h(A)=h(A|b)=3\), \(n=4\) → one parameter: \(x_2=p\).</li>
+<li>From \(-9p+3x_3=-3\): \(x_3=-1+3p\); from the first equation \(x_1=2-2p+x_3+x_4=1+p\).</li>
+<li class="res">\(x=(1+p,\;p,\;-1+3p,\;0)=(1,0,-1,0)+p(1,1,3,0)\)</li>
+<li>\(x_p=(1,0,-1,0)\) is a particular solution, \((1,1,3,0)\) is a basis of the solutions of \(Ax=o\) (dimension \(4-3=1\)). The solution with \(x_2=1\) is \((2,1,2,0)\).</li></ol></div>
 
 <h3>Mini-test</h3>
 <div class="quiz">
@@ -50,8 +50,8 @@
 </div>
 
 <h3>Examples</h3>
-<details><summary>1. Basis and dimension of \(U=\{x\in\mathbb R^4: x_1+x_2+x_3+x_4=0\}\)</summary><div><p>One equation, \(h=1\), \(\dim=4-1=3\). Free variables \(x_2,x_3,x_4\). <span class="res">Basis: \((-1,1,0,0),(-1,0,1,0),(-1,0,0,1)\); \(\dim U=3\).</span></p></div></details>
-<details><summary>2. For which \(a\) does \(\begin{pmatrix}1&2&1\\2&a&2\\1&2&a\end{pmatrix}\) have rank less than 3?</summary><div><p>\(\det=(a-1)(a-4)\). <span class="res">For \(a=1\) or \(a=4\) we get \(h=2\), otherwise \(h=3\).</span></p></div></details>
-<details><summary>3. Find bases of \(R(A)\) and \(S(A)\) for \(A=\begin{pmatrix}1&2&-1&1\\2&4&1&5\\1&2&2&4\end{pmatrix}\)</summary><div><p>\(r_2-2r_1=(0,0,3,3)\), \(r_3-r_1=(0,0,3,3)\), the third row disappears. The pivots are in columns 1 and 3.</p><p class="res">\(R(A)=\langle(1,2,-1,1),(0,0,1,1)\rangle\), \(S(A)=\langle(1,2,1),(-1,1,2)\rangle\), \(h(A)=2\)</p></div></details>
+<details><summary>1. (from class) Find \(U\cap V\) in \(\mathbb R^4\): \(U=\{u_1+u_2-u_3+u_4=0,\;-u_1-u_3=0\}\), \(V=\{u_2-2u_3+u_4=0\}\)</summary><div><p>All three equations at once. The sum of the equations of \(U\) is exactly the equation of \(V\), so \(h=2\) and \(\dim=4-2=2\). Free \(u_3=s\), \(u_4=t\): \(u_1=-s\), \(u_2=2s-t\).</p><p class="res">\(U\cap V=\langle(-1,2,1,0),(0,-1,0,1)\rangle\), dimension 2 (here \(U\subset V\)).</p></div></details>
+<details><summary>2. (from class) For which \(a,b\) does the system \(ax_1+2x_3=2\), \(5x_1+2x_2=1\), \(x_1-2x_2+bx_3=3\) have infinitely many solutions?</summary><div><p>Sum of equations 2 and 3: \(6x_1+bx_3=4\). Together with \(ax_1+2x_3=2\) they must be multiples, otherwise \(h=3\) and the solution is unique: \(\frac6a=\frac b2=\frac42\).</p><p class="res">\(a=3\), \(b=4\); \(x=\left(\frac{2-2p}3,\;\frac{-7+10p}6,\;p\right)\)</p></div></details>
+<details><summary>3. (from the lecture) Find a basis of \(R(A)\) and \(S(A)\) for \(A=\begin{pmatrix}1&-1&1&1\\1&0&-1&1\\0&1&-2&0\end{pmatrix}\)</summary><div><p>\(r_2-r_1=(0,1,-2,0)\), then \(r_3-r_2\) is zero and \(r_1+r_2=(1,0,-1,1)\). The pivots are in columns 1 and 2.</p><p class="res">\(R(A)=\langle(1,0,-1,1),(0,1,-2,0)\rangle\), \(S(A)=\langle(1,1,0),(-1,0,1)\rangle\) (original columns of \(A\)), \(h(A)=2\)</p></div></details>
 <details><summary>4. (sample exam) Describe all solutions: \(-2x_1+2x_2-x_3+5x_4=7\), \(-3x_1+x_2-2x_3-x_4=2\), \(-3x_1+4x_2-3x_3+10x_4=13\), \(-2x_1+x_2-x_3+x_4=3\)</summary><div><p>Reduced form: \(x_1+x_4=0\), \(x_2+4x_4=4\), \(x_3+x_4=1\). \(h=3\), \(n=4\), one parameter.</p><p class="res">\(x=(0,4,1,0)+t(-1,-4,-1,1)\)</p></div></details>
-<details><summary>5. \(U,V\) are subspaces of \(\mathbb R^5\), \(\dim U=3\), \(\dim V=4\). What is the smallest possible dimension of \(U\cap V\)?</summary><div><p>\(\dim(U\cap V)=3+4-\dim(U+V)\) and \(\dim(U+V)\le5\).</p><p class="res">At least 2</p></div></details>
+<details><summary>5. (from the lecture) What is the rank of \(A=\begin{pmatrix}1&1\\10^{-99}&10^{-99}\end{pmatrix}\) and \(B=\begin{pmatrix}1&1\\10^{-98}&10^{-99}\end{pmatrix}\)?</summary><div><p>In \(A\) the second row is a multiple of the first. In \(B\) it is not: \(\det B=10^{-99}-10^{-98}\neq0\).</p><p class="res">\(h(A)=1\), \(h(B)=2\), although the matrices differ only very slightly.</p></div></details>

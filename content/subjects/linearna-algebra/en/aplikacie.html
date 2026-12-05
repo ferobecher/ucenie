@@ -1,8 +1,6 @@
-<div class="chips"><span>Courses: NOM, Numerical LA, Experimental data processing, Machine learning</span><span>Prerequisite: everything</span></div>
+<div class="chips"><span>Course: LA</span><span>Prerequisite: everything</span></div>
 <div class="idea">
-<p><b>Materials (your field):</b> the lattice vectors of a crystal form a basis, Miller indices are coordinates. Stress and strain tensors are symmetric matrices, the principal stresses are their eigenvalues. Hooke's law for an anisotropic material is a linear mapping (the stiffness matrix \(6\times6\)).</p>
-<p><b>Computation:</b> the finite element method ends in a huge system \(Kx=f\) (LU / iterative methods). Fitting measured data = least squares. PCA = eigenvectors of the covariance matrix.</p>
-<p><b>Code:</b> in NumPy <code>A @ B</code> is the matrix product, <code>A * B</code> is element-wise; <code>np.linalg.solve(A,b)</code>, <code>np.linalg.det</code>, <code>np.linalg.eig</code>; MATLAB <code>A\b</code>.</p>
+<p>The introductory lecture shows what linear algebra is good for: geometric maps are multiplication by a matrix, a physics problem leads to a system of equations, transport to a system with parameters and search to the angle between vectors.</p>
 </div>
 <h3>Examples from the opening lecture</h3>
 <p><b>Geometry.</b> The fern appears when one point is shrunk, turned and shifted again and again. Chance decides which of the four maps is used. Try switching some off.</p>
@@ -14,9 +12,9 @@
 
 <h3>Mini-test</h3>
 <div class="quiz">
-<div class="q" data-id="t13q1" data-a="b"><p class="qt">In NumPy, for two 2D arrays, <code>A * B</code> is</p>
-<label><input type="radio" value="a">the matrix product</label><label><input type="radio" value="b">the element-wise product</label></div>
-<div class="q" data-id="t13q2" data-a="a"><p class="qt">The principal stresses at a point of a body are</p>
-<label><input type="radio" value="a">the eigenvalues of the stress tensor</label><label><input type="radio" value="b">its diagonal entries in any coordinate system</label><label><input type="radio" value="c">its determinant</label>
-<p class="why">The diagonal changes when you rotate the coordinates, the eigenvalues do not.</p></div>
+<div class="q" data-id="t13q1" data-a="b"><p class="qt">The point reflection about \((0,0)\) is multiplication by the matrix</p>
+<label><input type="radio" value="a">\(\begin{pmatrix}1&0\\0&-1\end{pmatrix}\)</label><label><input type="radio" value="b">\(\begin{pmatrix}-1&0\\0&-1\end{pmatrix}\)</label></div>
+<div class="q" data-id="t13q2" data-a="a"><p class="qt">In the lecture, the translation of a point \(P\) by a vector \(S\) is written as</p>
+<label><input type="radio" value="a">\(P'=P+S\)</label><label><input type="radio" value="b">\(P'=T\cdot P\) for some \(2\times2\) matrix \(T\)</label><label><input type="radio" value="c">\(P'=S\cdot P\)</label>
+<p class="why">Translation is a sum of matrices. Multiplication by a \(2\times2\) matrix leaves the point \((0,0)\) in place, a translation moves it.</p></div>
 </div>

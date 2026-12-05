@@ -1,4 +1,4 @@
-<div class="chips"><span>Předmět: LA, později Numerická LA</span><span>Předpoklad: T1, M2 (zlomky!)</span><span>U zkoušky: soustava 4–5 rovnic</span></div>
+<div class="chips"><span>Předmět: LA</span><span>Předpoklad: T1, M2 (zlomky!)</span><span>U zkoušky: soustava 4–5 rovnic</span></div>
 
 <h3>Přehled</h3>
 <p>Soustavu \(Ax=b\) zapíšeme jako rozšířenou matici \((A\,|\,b)\) a elementárními řádkovými úpravami ji převedeme na <b>stupňovitý tvar</b>. Potom jde zpětný chod odspodu nahoru.</p>
@@ -7,13 +7,13 @@
 <div class="idea">
 <p><b>Programátorsky:</b> Gaussova eliminace je algoritmus se třemi vnořenými cykly, \(O(n^3)\). Každá elementární úprava zachovává <b>invariant</b>: množinu řešení. Je to refaktoring, který nemění chování programu.</p>
 <p><b>Volné proměnné</b> jsou jako nepovinné parametry: můžeš si je zvolit libovolně a ostatní se dopočítají.</p>
-<p class="warn"><b>Kde analogie selhává:</b> v počítači se dělí malým pivotem a roste chyba zaokrouhlení (proto se vybírá největší pivot). Na papíře počítáš přesně se zlomky, ale chyby děláš v aritmetice.</p>
+<p class="warn"><b>Kde analogie selhává:</b> podle přednášky je Gaussova eliminace efektivní pro ruční řešení malých soustav a na počítači pro stovky až tisíce rovnic. Pro rozsáhlejší soustavy jsou efektivnější metody a pro paralelní výpočet se nehodí.</p>
 </div>
 
 <h3>Teorie</h3>
-<div class="df"><b>Elementární řádkové úpravy:</b> (1) výměna dvou řádků, (2) vynásobení řádku <i>nenulovým</i> číslem, (3) přičtení násobku jiného řádku.</div>
+<div class="df"><b>Elementární řádkové úpravy:</b> (1) výměna dvou řádků, (2) vynásobení řádku <b>nenulovým</b> číslem, (3) přičtení násobku jiného řádku.</div>
 <div class="df"><b>Proč nemění řešení.</b> Každou úpravu lze vrátit jinou elementární úpravou. Pozor na úpravy najednou: v jednom kroku můžeš změnit více řádků, ale všechny jen pomocí řádku, který se v tom kroku nemění. Současné \(r_1+r_2\) a \(r_2+r_1\) by daly dva stejné řádky a jedna rovnice by se ztratila.</div>
-<div class="df"><b>Stupňovitý tvar:</b> každý další řádek začíná více nulami než předchozí; první nenulový prvek řádku je <i>pivot</i>. Sloupce bez pivotu patří volným proměnným.</div>
+<div class="df"><b>Stupňovitý tvar:</b> každý další řádek začíná více nulami než předchozí; první nenulový prvek řádku je <b>pivot</b>. Sloupce bez pivotu patří volným proměnným.</div>
 <div class="df"><b>Postup ze školy:</b> (1) dopředná redukce na schodový tvar, (2) volným neznámým dej parametry, (3) zpětná substituce odspodu. Když pokračuješ, dokud nejsou nuly i nad pivoty a pivoty jsou 1, je to <b>Gaussova-Jordanova metoda</b> a řešení už jen přečteš.</div>
 <div class="df"><b>Cena:</b> dopředná redukce soustavy \(n\times n\) stojí přibližně \(\tfrac{n^3}{3}\) násobení, zpětná substituce jen \(\tfrac{n^2}{2}\).</div>
 <p>Dvě rovnice jsou dvě přímky. Posouvej \(a\) v rovnici \(y=ax+1\) a najdi hodnotu, při které soustava řešení nemá.</p>
@@ -29,11 +29,11 @@
 </ul></div>
 
 <h3>Řešený příklad</h3>
-<div class="ex"><h4>\(x+y+z=6,\;2x-y+z=3,\;x+2y-z=2\)</h4>
-<ol><li>\(\left(\begin{array}{ccc|c}1&1&1&6\\2&-1&1&3\\1&2&-1&2\end{array}\right)\); \(R_2-2R_1\), \(R_3-R_1\): \(\left(\begin{array}{ccc|c}1&1&1&6\\0&-3&-1&-9\\0&1&-2&-4\end{array}\right)\)</li>
-<li>\(3R_3+R_2\): třetí řádek \((0\;0\;-7\,|\,-21)\). Stupňovitý tvar, \(h(A)=h(A|b)=3=n\), řešení je jediné.</li>
-<li>Zpětný chod: \(z=3\); \(-3y-3=-9\Rightarrow y=2\); \(x=6-2-3=1\).</li>
-<li class="res">\(x=(1,2,3)\). Zkouška dosazením do všech tří rovnic: \(2-2+3=3\) ✓, \(1+4-3=2\) ✓.</li></ol></div>
+<div class="ex"><h4>(ze cvičení) \(x_1+2x_2+4x_3=5,\;2x_1-x_2+3x_3=5,\;-x_1+3x_2+x_3=0\)</h4>
+<ol><li>\(\left(\begin{array}{ccc|c}1&2&4&5\\2&-1&3&5\\-1&3&1&0\end{array}\right)\); \(R_2-2R_1\), \(R_3+R_1\): \(\left(\begin{array}{ccc|c}1&2&4&5\\0&-5&-5&-5\\0&5&5&5\end{array}\right)\)</li>
+<li>\(R_3+R_2\): třetí řádek \((0\;0\;0\,|\,0)\) vypadne. \(h(A)=h(A|b)=2\lt3\), jeden parametr \(x_3=p\).</li>
+<li>Zpětný chod: \(-5x_2-5p=-5\Rightarrow x_2=1-p\); \(x_1=5-2(1-p)-4p=3-2p\).</li>
+<li class="res">\(x=(3-2p,\;1-p,\;p)\), \(p\in\mathbb R\). Další úloha ze cvičení má stejnou levou stranu a pravé strany \(3,3,2\): poslední řádek vyjde \((0\;0\;0\,|\,2)\) a soustava nemá řešení.</li></ol></div>
 
 <h3>Zkus si to: soustava krok za krokem</h3>
 <p>Pět zadání ze vzorových zkoušek a možnost zapsat vlastní soustavu. Každý krok si nejprve zkus na papíře.</p>

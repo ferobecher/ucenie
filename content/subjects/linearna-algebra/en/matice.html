@@ -1,4 +1,4 @@
-<div class="chips"><span>Course: LA (470-2205)</span><span>Prerequisite: M2 algebra skills, M7 vectors</span><span>Next: all of LA, NumPy/MATLAB, Numerical LA</span></div>
+<div class="chips"><span>Course: LA (470-2205)</span><span>Prerequisite: M2 algebra skills, M7 vectors</span><span>Next: all of LA</span></div>
 
 <h3>Overview</h3>
 <p>A matrix of size \(m\times n\) is a table of numbers with \(m\) rows and \(n\) columns. We can add matrices, multiply them by a number, multiply them together and transpose them. Multiplication is the only operation that is not trivial: <b>row times column</b>.</p>
@@ -15,7 +15,7 @@
 <div class="df"><b>A matrix</b> \(A=[a_{ij}]\) of type \(m\times n\): \(i\) is the row, \(j\) the column. Addition and multiplication by a number also go entry by entry and the matrices must have the same type. The entries \(a_{ii}\) form the diagonal.</div>
 <div class="df"><b>Matrix times vector</b> is a combination of columns: \(Ax=x_1s_1+x_2s_2+\dots+x_ns_n\). That is why \(Ae_j\) is the \(j\)-th column of the matrix. The left-hand side of every system of equations is exactly this.</div>
 <div class="df"><b>Matrix product.</b> For \(A\) of type \(m\times k\) and \(B\) of type \(k\times n\), \(C=AB\) has type \(m\times n\), where \(c_{ij}=\sum_{l=1}^{k}a_{il}b_{lj}\), the \(i\)-th row of \(A\) times the \(j\)-th column of \(B\). The columns of the product are \(A\) times the columns of \(B\).</div>
-<div class="df"><b>Transpose.</b> \((A^T)_{ij}=a_{ji}\), rows become columns. A matrix is <i>symmetric</i> if \(A^T=A\), <i>antisymmetric</i> if \(A^T=-A\).</div>
+<div class="df"><b>Transpose.</b> \((A^T)_{ij}=a_{ji}\), rows become columns. A matrix is <b>symmetric</b> if \(A^T=A\), <b>antisymmetric</b> if \(A^T=-A\).</div>
 <div class="df"><b>The identity matrix</b> \(I\) has 1 on the diagonal and 0 elsewhere; \(AI=IA=A\). It is the neutral element, like <code>x =&gt; x</code>.</div>
 <div class="df"><b>Block matrices.</b> A matrix can be cut into blocks and multiplied as if they were numbers, provided the block types fit: \(\begin{pmatrix}A&B\\C&D\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}Ax+By\\Cx+Dy\end{pmatrix}\). The order of the products must not change.</div>
 <div class="df"><b>What it costs.</b> The product of two \(n\times n\) matrices needs \(n^3\) multiplications and \(n^3-n^2\) additions, \(2n^3-n^2\) operations in total. Doubling the size costs about eight times more. So compute \(ABx\) as \(A(Bx)\): two products with a vector instead of a product of matrices.</div>
@@ -30,10 +30,10 @@
 </ul></div>
 
 <h3>Worked example</h3>
-<div class="ex"><h4>Show that \(AB\neq BA\) for \(A=\begin{pmatrix}1&2\\3&4\end{pmatrix}\), \(B=\begin{pmatrix}0&1\\1&0\end{pmatrix}\)</h4>
-<ol><li>\(AB\): entry (1,1) = row 1 · column 1 = \(1\cdot0+2\cdot1=2\); (1,2) = \(1\cdot1+2\cdot0=1\); etc. \(AB=\begin{pmatrix}2&1\\4&3\end{pmatrix}\). Multiplying by \(B\) from the right <b>swapped the columns</b>.</li>
-<li>\(BA=\begin{pmatrix}3&4\\1&2\end{pmatrix}\). Multiplying by \(B\) from the left <b>swapped the rows</b>.</li>
-<li>Conclusion: \(AB\neq BA\). By the way, this is also the principle of permutation matrices in the LU decomposition.</li></ol></div>
+<div class="ex"><h4>(from the lecture) Can the matrices be multiplied in both orders? \(A=\begin{pmatrix}2&1\\0&-1\\-2&3\end{pmatrix}\), \(B=\begin{pmatrix}1&2\\0&1\end{pmatrix}\)</h4>
+<ol><li>\(A\) is \(3\times2\), \(B\) is \(2\times2\), the inner sizes match, \(AB\) is \(3\times2\).</li>
+<li>\(AB=\begin{pmatrix}2\cdot1+1\cdot0&2\cdot2+1\cdot1\\0\cdot1-1\cdot0&0\cdot2-1\cdot1\\-2\cdot1+3\cdot0&-2\cdot2+3\cdot1\end{pmatrix}=\begin{pmatrix}2&5\\0&-1\\-2&-1\end{pmatrix}\)</li>
+<li class="res">\(BA\) is not defined: \(B\) has 2 columns, \(A\) has 3 rows. In matrix multiplication the order matters.</li></ol></div>
 
 <h3>Mini-test</h3>
 <div class="quiz">
@@ -55,9 +55,8 @@
 <details><summary>1. (from the credit test) Multiply \(\begin{pmatrix}1&1&0\\1&0&-2\\1&1&1\end{pmatrix}\begin{pmatrix}1&1&1\\1&2&-2\\0&1&1\end{pmatrix}\)</summary><div>
 <p>Row 1 · columns: \((1+1+0,\;1+2+0,\;1-2+0)=(2,3,-1)\). Row 2: \((1+0+0,\;1+0-2,\;1+0-2)=(1,-1,-1)\). Row 3: \((1+1+0,\;1+2+1,\;1-2+1)=(2,4,0)\).</p>
 <p class="res">\(\begin{pmatrix}2&3&-1\\1&-1&-1\\2&4&0\end{pmatrix}\)</p></div></details>
-<details><summary>2. Compute \((1\;2\;3)\begin{pmatrix}1\\0\\-1\end{pmatrix}\) and \(\begin{pmatrix}1\\2\end{pmatrix}(3\;4)\)</summary><div>
+<details><summary>2. (from class) Compute \(Av\) for \(A=\begin{pmatrix}1&2&0\\2&0&2\\-1&1&1\end{pmatrix}\), \(v=\begin{pmatrix}-1\\1\\0\end{pmatrix}\)</summary><div><p>Each row times \(v\): \(-1+2+0\), \(-2+0+0\), \(1+1+0\).</p><p class="res">\(Av=\begin{pmatrix}1\\-2\\2\end{pmatrix}\)</p></div></details>
 <details><summary>3. (from class) Find \(C=2A-3B\) for \(A=\begin{pmatrix}1&2&2\\2&1&-2\\2&-2&1\end{pmatrix}\), \(B=\begin{pmatrix}0&1&1\\-1&2&-1\\1&-2&0\end{pmatrix}\)</summary><div><p>Entry by entry, e.g. \(c_{12}=2\cdot2-3\cdot1=1\), \(c_{21}=2\cdot2-3\cdot(-1)=7\).</p><p class="res">\(C=\begin{pmatrix}2&1&1\\7&-4&-1\\1&2&2\end{pmatrix}\)</p></div></details>
 <details><summary>4. (from class) Multiply \(\begin{pmatrix}1&1&0\\-1&1&2\\2&0&-1\end{pmatrix}\begin{pmatrix}1&0\\-2&2\\0&1\end{pmatrix}\)</summary><div><p>Type \((3\times3)(3\times2)=3\times2\).</p><p class="res">\(\begin{pmatrix}-1&2\\-3&4\\2&-1\end{pmatrix}\)</p></div></details>
 <details><summary>5. (from class) By which matrix must a \(3\times3\) matrix be multiplied to swap its 2nd and 3rd columns?</summary><div><p>Do the same swap on the identity matrix and multiply by it <b>from the right</b>. From the left it would swap rows.</p><p class="res">\(P=\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix}\), the result is \(AP\)</p></div></details>
 <details><summary>6. (from class) Find \(X\) if \(X\begin{pmatrix}1&1&4\\2&2&2\\3&3&3\end{pmatrix}=\begin{pmatrix}3&3&3\\1&1&4\\2&2&2\end{pmatrix}\)</summary><div><p>The right side has the same rows in another order: the first is the original third, the second is the first, the third is the second. No computation is needed.</p><p class="res">\(X=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}\)</p></div></details>
-<p>Row · column = a number: \(1-3=\) <span class="res">\(-2\)</span>. Column · row = the matrix \(2\times2\): <span class="res">\(\begin{pmatrix}3&4\\6&8\end{pmatrix}\)</span>.</p></div></details>

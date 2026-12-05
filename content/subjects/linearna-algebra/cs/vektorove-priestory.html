@@ -1,4 +1,4 @@
-<div class="chips"><span>Předmět: LA, MA2, Fourierova analýza</span><span>Předpoklad: M7 vektory, M1 logika (∀, ∃)</span><span>Klíčové pro: T5–T10</span></div>
+<div class="chips"><span>Předmět: LA</span><span>Předpoklad: M7 vektory, M1 logika (∀, ∃)</span><span>Klíčové pro: T5–T10</span></div>
 
 <h3>Přehled</h3>
 <p>Vektorový prostor je jakákoli množina, ve které umíme prvky sčítat a násobit číslem a platí 8 axiomů. Vektory nemusí být šipky: mohou to být polynomy, matice, funkce. Podprostor je podmnožina, která je sama prostorem.</p>
@@ -7,7 +7,7 @@
 <div class="idea">
 <p><b>Programátorsky:</b> vektorový prostor je <b>interface</b> s metodami <code>add(u,v)</code> a <code>scale(k,u)</code> a axiomy jsou jeho kontrakt (unit testy). \(\mathbb R^n\), polynomy \(P_n\) i matice \(\mathbb R^{m\times n}\) ho implementují.</p>
 <p><b>Podprostor</b> je podmnožina <b>uzavřená</b> na obě operace: ať děláš cokoli, z typu „nevyskočíš“. Jako filtr, po kterém <code>map</code> stále vrací prvky, které filtrem projdou.</p>
-<p class="warn"><b>Kde analogie selhává:</b> interface v Javě stačí deklarovat. V matematice je třeba axiomy <b>dokázat</b>, a u podprostoru to znamená ověřit uzavřenost pro <i>všechny</i> vektory, ne na příkladu.</p>
+<p class="warn"><b>Kde analogie selhává:</b> interface v Javě stačí deklarovat. V matematice je třeba axiomy <b>dokázat</b>, a u podprostoru to znamená ověřit uzavřenost pro <b>všechny</b> vektory, ne na příkladu.</p>
 </div>
 
 <h3>Teorie</h3>
@@ -55,8 +55,8 @@
 </div>
 
 <h3>Příklady</h3>
-<details><summary>1. Je \(\{(x,y)\in\mathbb R^2: xy\ge0\}\) podprostor?</summary><div><p>Obsahuje \(o\) i násobky, ale \((1,0)+(0,-1)=(1,-1)\) a \(1\cdot(-1)<0\). <span class="res">Ne, není uzavřená na součet.</span></p></div></details>
-<details><summary>2. Je \(\{p\in P_3: p(1)=0\}\) podprostor \(P_3\)?</summary><div><p>Nulový polynom: \(0(1)=0\) ✓; \((p+q)(1)=0+0\) ✓; \((\alpha p)(1)=\alpha\cdot0\) ✓. <span class="res">Ano.</span></p></div></details>
+<details><summary>1. (ze cvičení) Je \(W=\{ax^2+bx+c:\ a+c=0,\ a-b=0\}\) podprostor \(P_3\)?</summary><div><p>Obě podmínky jsou homogenní lineární rovnice pro koeficienty: nulový polynom je splňuje a součet i násobek je splňují také. Z \(b=a\), \(c=-a\) je \(W=\langle x^2+x-1\rangle\).</p><p class="res">Ano.</p></div></details>
+<details><summary>2. (ze cvičení) Je \(W=\{p\in P_n:\ 2p(0)+3p(1)=0\}\) podprostor \(P_n\)?</summary><div><p>Nulový polynom: \(0+0=0\) ✓; \(2(p+q)(0)+3(p+q)(1)=0+0\) ✓; \(2(\alpha p)(0)+3(\alpha p)(1)=\alpha\cdot0\) ✓.</p><p class="res">Ano.</p></div></details>
 <details><summary>3. (ze cvičení) Které množiny funkcí jsou podprostory? (a) \(f(0)=1\), (b) \(f(0)=0\), (c) \(2f(x)-f(0)=0\) pro všechna \(x\), (d) \(f(1)=0\) a zároveň \(f(-1)=0\)</summary><div><p>(a) neobsahuje nulovou funkci. Ostatní podmínky jsou lineární s nulou na pravé straně, součet i násobek je splňují.</p><p class="res">(a) ne, (b), (c), (d) ano</p></div></details>
 <details><summary>4. (ze cvičení) Je podprostorem \(W_1=\{p\in P_n: p(x)=p(-x)\}\), \(W_2=\{x^2+ax+b\}\) a \(W_3=\{x\in\mathbb R^n:\) složky jsou celá čísla\(\}\)?</summary><div><p>\(W_1\): sudé polynomy, součet i násobek jsou sudé. \(W_2\): nulový polynom má u \(x^2\) nulu, ne jedničku. \(W_3\): \(\tfrac12(1,0,\dots,0)\) už celé složky nemá.</p><p class="res">\(W_1\) ano, \(W_2\) ne, \(W_3\) ne</p></div></details>
 <details><summary>5. (ze cvičení) Najdi \(U\cap V\), pokud \(U=\{u_1+u_2+u_3-u_4=0\}\), \(V=\{u_3+u_4=0\}\) jsou v \(\mathbb R^4\)</summary><div><p>Obě rovnice najednou: \(u_4=t\), \(u_3=-t\), \(u_2=s\), \(u_1=-s+2t\).</p><p class="res">\(U\cap V=\langle(-1,1,0,0),(2,0,-1,1)\rangle\)</p></div></details>

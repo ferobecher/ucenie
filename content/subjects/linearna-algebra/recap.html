@@ -7,9 +7,9 @@
 <details><summary>Dimenzia a hodnosť (T6)</summary><div><p>\(\dim\mathbb R^n=n\), \(\dim P_n=n\). \(h(A)=h(A^T)\). Riešenia \(Ax=o\): dim \(n-h\). \(Ax=b\): \(x_p\) + jadro. \(P_n\) sú polynómy stupňa menšieho než \(n\).</p></div></details>
 <details><summary>Lineárne zobrazenia (T7)</summary><div><p>Stĺpce matice = obrazy bázových vektorov. Zadané na báze: \(A=CB^{-1}\) alebo dopočítaj \(A(e_i)\) z linearity. \(d(A)+h(A)=\dim U\). Vzor \(w\): rieš \(Ax=w\). Zmena bázy: \([x]_F=S^{-1}[x]_E\), \([A]_F=S^{-1}[A]_ES\).</p></div></details>
 <details><summary>BF a KF (T8)</summary><div><p>\(a_{ij}=f(e_i,e_j)\) (aj v inej báze!). KF: \(x_i^2\)→diagonála, \(x_ix_j\)→polovica na obe miesta. \(A_s=\tfrac12(A+A^T)\), \(A_a=\tfrac12(A-A^T)\). Indukovaná KF \(K(x)=B(x,x)\). Zmena bázy: \(S^T[B]S\).</p></div></details>
-<details><summary>Klasifikácia KF (T9)</summary><div><p>Sylvester: všetky \(D_k>0\) PD; \(-,+,-,\dots\) ND; \(D_2<0\) indefinitná; nula → diagonalizuj (doplnenie na štvorce). Znamienka diagonály = znamienka vlastných čísel. Školský postup: kongruencie \([A|I]\to[D|T]\), rovnaká úprava riadkov a hneď stĺpcov. Rôzne znamienka na diagonále → indefinitná bez počítania.</p></div></details>
+<details><summary>Klasifikácia KF (T9)</summary><div><p>Diagonalizuj a čítaj znamienka diagonály: všetky kladné PD, všetky záporné ND, kladné aj záporné indefinitná, s nulou semidefinitná. Školský postup: kongruencie \([A|I]\to[D|T]\), rovnaká úprava riadkov a hneď stĺpcov. Rôzne znamienka na diagonále → indefinitná bez počítania.</p></div></details>
 <details><summary>Ortogonalita (T10)</summary><div><p>Kolmé na \(a,b,\dots\) = jadro matice s riadkami \(a,b,\dots\). GS: \(u_k=v_k-\sum\tfrac{v_k\cdot u_j}{u_j\cdot u_j}u_j\). Projekcia: \(W^TWc=W^Tb\), \(p=Wc\). LSQ: \(A^TA\hat x=A^Tb\). Súradnice v ortogonálnej báze: \(\tfrac{(x,e_i)}{(e_i,e_i)}\).</p></div></details>
-<details><summary>Determinanty (T11)</summary><div><p>Sarrus pre 3×3; 4×4: nuly úpravami + Laplace. Výmena riadkov: \(-\); násobok riadku: \(\times k\); pripočítanie: bez zmeny. Úmerné riadky → 0. \(\det AB=\det A\det B\). \(A^{-1}=\tfrac1{|A|}\tilde A\), \(\tilde a_{ij}=A_{ji}\).</p></div></details>
+<details><summary>Determinanty (T11)</summary><div><p>3×3: rozvoj podľa riadka; 4×4: nuly úpravami + rozvoj. Výmena riadkov: \(-\); násobok riadku: \(\times k\); pripočítanie: bez zmeny. Úmerné riadky → 0. \(\det AB=\det A\det B\). \(A^{-1}=\tfrac1{|A|}\tilde A\), \(\tilde a_{ij}=A_{ji}\).</p></div></details>
 <details><summary>Vlastné čísla (T12)</summary><div><p>\(\det(A-\lambda I)=0\), potom \((A-\lambda I)v=o\), \(v\neq o\). Kontrola: \(\sum\lambda=\operatorname{tr}A\), \(\prod\lambda=\det A\). „Ukáž, že \(\lambda\) je vlastné číslo“ = ukáž \(\det(A-\lambda I)=0\). Geršgorin: kruhy so stredom \(a_{ii}\) a polomerom \(\sum_{j\neq i}|a_{ij}|\), pri symetrickej matici intervaly.</p></div></details>
 <details><summary>Teoretická otázka: časté pasce</summary><div><ul>
 <li>Súčin \(AB\) je definovaný, keď stĺpce \(A\) = riadky \(B\) (nie „rovnaký typ“).</li>
@@ -17,7 +17,7 @@
 <li>Každý priestor má podpriestory \(\{o\}\) a seba.</li>
 <li>Ortonormálne (aj nenulové ortogonálne) vektory sú LN.</li>
 <li>Regulárna = má inverziu (nie singulárna).</li>
-<li>Hodnosť = počet nenulových riadkov <i>v stupňovitom tvare</i>.</li>
+<li>Hodnosť = počet nenulových riadkov v stupňovitom tvare.</li>
 </ul></div></details>
 
 <h3 style="margin-top:26px;font-size:22px">Videá, kde je látka dobre a intuitívne vysvetlená</h3>

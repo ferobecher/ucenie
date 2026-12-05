@@ -1,4 +1,4 @@
-<div class="chips"><span>Predmet: LA, Numerická LA</span><span>Predpoklad: T1, T2</span><span>NumPy: <code>np.linalg.inv</code>, <code>scipy.linalg.lu</code></span></div>
+<div class="chips"><span>Predmet: LA</span><span>Predpoklad: T1, T2</span></div>
 
 <h3>Prehľad</h3>
 <p>Inverzná matica \(A^{-1}\) „vráti“ účinok \(A\): \(A^{-1}A=AA^{-1}=I\). Počíta sa Gaussovou-Jordanovou elimináciou na \((A\,|\,I)\to(I\,|\,A^{-1})\). LU rozklad zapíše Gaussovu elimináciu ako súčin \(A=LU\).</p>
@@ -7,7 +7,7 @@
 <div class="idea">
 <p><b>Programátorsky:</b> \(A\) je <code>encode</code>, \(A^{-1}\) je <code>decode</code>. Existuje len vtedy, keď \(A\) nič nestráca (je prosté). Ak dva rôzne vstupy dávajú rovnaký výstup, decode nevie, ktorý vrátiť.</p>
 <p><b>LU rozklad</b> je cache: elimináciu urobíš raz (\(O(n^3)\)) a pre každú novú pravú stranu \(b\) už len dvakrát spätne dosádzaš (\(O(n^2)\)): \(Ly=b\), potom \(Ux=y\).</p>
-<p class="warn"><b>Kde analógia zlyháva:</b> v praxi sa \(A^{-1}\) takmer nikdy nepočíta explicitne; rieši sa sústava (MATLAB <code>A\b</code>). Na skúške ju však počítať musíš.</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> podľa prednášky je \(A^{-1}\) skôr teoretický prostriedok. Nájsť ju stojí asi \(n^3\) násobení, takže jednu sústavu sa ňou riešiť neoplatí, a výraz \(A^{-1}c\) sa počíta ako riešenie sústavy \(Ax=c\). Na skúške ju však počítať musíš.</p>
 </div>
 
 <h3>Teória</h3>
@@ -27,14 +27,14 @@
 </ul></div>
 
 <h3>Riešený príklad</h3>
-<div class="ex"><h4>Inverzia \(A=\begin{pmatrix}1&0&2\\2&1&0\\0&1&1\end{pmatrix}\)</h4>
-<ol><li>\(\left(\begin{array}{ccc|ccc}1&0&2&1&0&0\\2&1&0&0&1&0\\0&1&1&0&0&1\end{array}\right)\); \(R_2-2R_1\): \((0,1,-4\,|\,-2,1,0)\).</li>
-<li>\(R_3-R_2\): \((0,0,5\,|\,2,-1,1)\); \(R_3/5\): \((0,0,1\,|\,\tfrac25,-\tfrac15,\tfrac15)\).</li>
-<li>Nahor: \(R_2+4R_3\): \((0,1,0\,|\,-\tfrac25,\tfrac15,\tfrac45)\); \(R_1-2R_3\): \((1,0,0\,|\,\tfrac15,\tfrac25,-\tfrac25)\).</li>
-<li class="res">\(A^{-1}=\frac15\begin{pmatrix}1&2&-2\\-2&1&4\\2&-1&1\end{pmatrix}\)</li></ol>
-<h4>LU rozklad \(A=\begin{pmatrix}2&1&1\\4&3&3\\8&7&9\end{pmatrix}\)</h4>
-<ol><li>\(R_2-\mathbf{2}R_1\), \(R_3-\mathbf{4}R_1\): \(\begin{pmatrix}2&1&1\\0&1&1\\0&3&5\end{pmatrix}\); potom \(R_3-\mathbf{3}R_2\): \(U=\begin{pmatrix}2&1&1\\0&1&1\\0&0&2\end{pmatrix}\).</li>
-<li>Multiplikátory (tučné) zapíšeš pod diagonálu: \(L=\begin{pmatrix}1&0&0\\2&1&0\\4&3&1\end{pmatrix}\). Skúška: \(LU=A\) ✓.</li></ol></div>
+<div class="ex"><h4>(z cvičení) Inverzia \(A=\begin{pmatrix}0&1&1\\-1&2&-1\\1&-2&0\end{pmatrix}\)</h4>
+<ol><li>\(\left(\begin{array}{ccc|ccc}0&1&1&1&0&0\\-1&2&-1&0&1&0\\1&-2&0&0&0&1\end{array}\right)\). Na mieste \(a_{11}\) je nula, vymeň \(R_1\leftrightarrow R_3\).</li>
+<li>\(R_2+R_1\): \((0,0,-1\,|\,0,1,1)\). Vymeň \(R_2\leftrightarrow R_3\) a vynásob nový \(R_3\) číslom \(-1\): \((0,0,1\,|\,0,-1,-1)\).</li>
+<li>Nahor: \(R_2-R_3\): \((0,1,0\,|\,1,1,1)\); \(R_1+2R_2\): \((1,0,0\,|\,2,2,3)\).</li>
+<li class="res">\(A^{-1}=\begin{pmatrix}2&2&3\\1&1&1\\0&-1&-1\end{pmatrix}\). Rovnaký výsledok dajú determinanty v kapitole Determinanty.</li></ol>
+<h4>(z cvičení) LU rozkladom vyrieš \(x_1+2x_2+2x_3=9\), \(2x_1+x_2-2x_3=0\), \(2x_1-2x_2+x_3=0\)</h4>
+<ol><li>\(R_2-\mathbf{2}R_1\), \(R_3-\mathbf{2}R_1\): \(\begin{pmatrix}1&2&2\\0&-3&-6\\0&-6&-3\end{pmatrix}\); potom \(R_3-\mathbf{2}R_2\): \(U=\begin{pmatrix}1&2&2\\0&-3&-6\\0&0&9\end{pmatrix}\).</li>
+<li>Multiplikátory (tučné) zapíšeš pod diagonálu: \(L=\begin{pmatrix}1&0&0\\2&1&0\\2&2&1\end{pmatrix}\). \(Lz=b\): \(z=(9,-18,18)\). \(Ux=z\): \(x_3=2\), \(x_2=2\), \(x_1=1\).</li></ol></div>
 
 <h3>Skús si to: LU a inverzia krok za krokom</h3>
 <figure class="task" data-n="lu"><figcaption>LU rozklad školským postupom. Zadania 1 a 2 sú zo vzorových skúšok, pri 2 a 3 treba vymeniť stĺpce.</figcaption></figure>
@@ -66,6 +66,6 @@
 <p>\((A|I)\), najprv výmena \(R_1\leftrightarrow R_2\), potom eliminácia. \(\det A=-1\), takže výsledok má celé čísla.</p>
 <p class="res">\(A^{-1}=\begin{pmatrix}2&-1&0\\-2&2&1\\7&-6&-3\end{pmatrix}\)</p>
 <p>Skúška prvého riadku \(A\cdot A^{-1}\): \((0\cdot2+3\cdot(-2)+1\cdot7,\;\dots)=(1,0,0)\) ✓.</p></div></details>
-<details><summary>3. Inverzia \(\begin{pmatrix}2&1\\5&3\end{pmatrix}\) vzorcom</summary><div><p>\(ad-bc=6-5=1\). <span class="res">\(\begin{pmatrix}3&-1\\-5&2\end{pmatrix}\)</span></p></div></details>
+<details><summary>3. (z prednášky) Vypočítaj \(A^{-1}\) pre \(A=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}\) a vyrieš ňou \(2x_1-x_2=1\), \(-x_1+2x_2=2\)</summary><div><p>\((A|I)\): \(R_2+\tfrac12R_1\), \(R_1+\tfrac23R_2\), potom vydeľ diagonálu. Kontrola vzorcom: \(ad-bc=3\).</p><p class="res">\(A^{-1}=\frac13\begin{pmatrix}2&1\\1&2\end{pmatrix}\), \(x=\frac13\begin{pmatrix}2&1\\1&2\end{pmatrix}\begin{pmatrix}1\\2\end{pmatrix}=\left(\tfrac43,\tfrac53\right)\)</p></div></details>
 <details><summary>4. (z cvičení) Rieš LU rozkladom \(-x_1+3x_2=2\), \(3x_1-8x_2+3x_3=4\), \(3x_2+x_3=14\)</summary><div><p>\(L=\begin{pmatrix}1&0&0\\-3&1&0\\0&3&1\end{pmatrix}\), \(U=\begin{pmatrix}-1&3&0\\0&1&3\\0&0&-8\end{pmatrix}\). \(Lz=b\): \(z=(2,10,-16)\). \(Ux=z\): \(x_3=2\), \(x_2=10-6=4\), \(x_1=3\cdot4-2=10\).</p><p class="res">\(x=(10,4,2)\)</p></div></details>
 <details><summary>5. (z cvičení) Vypočítaj výhodne \(C^{-1}Av+C^{-1}Bv\) pre \(A=\begin{pmatrix}1&1&1\\0&1&0\\1&1&1\end{pmatrix}\), \(B=\begin{pmatrix}1&0&1\\2&1&1\\-1&1&0\end{pmatrix}\), \(C=\begin{pmatrix}1&2&0\\2&0&2\\-1&1&1\end{pmatrix}\), \(v=\begin{pmatrix}-1\\1\\0\end{pmatrix}\)</summary><div><p>Výraz je \(C^{-1}(A+B)v\). Najprv vektor \((A+B)v=(-1,0,2)^T\), potom namiesto inverzie rieš sústavu \(Cx=(-1,0,2)^T\).</p><p class="res">\(x=(-1,0,1)^T\)</p></div></details>

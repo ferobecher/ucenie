@@ -1,4 +1,4 @@
-<div class="chips"><span>Courses: LA, Experimental data processing (least squares), Fourier analysis</span><span>Prerequisite: M7 dot product, T5</span></div>
+<div class="chips"><span>Course: LA</span><span>Prerequisite: M7 dot product, T5</span></div>
 
 <h3>Overview</h3>
 <p>The inner product gives a space its geometry: length, angle, perpendicularity. Perpendicular (orthogonal) bases are the most convenient, because coordinates in them are computed without solving a system. The Gram-Schmidt process makes an orthogonal basis from any basis, and a projection finds the nearest point of a subspace.</p>
@@ -7,8 +7,7 @@
 <div class="idea">
 <p><b>In programming terms:</b> <code>dot(a,b) = a.reduce((s,x,i)=&gt;s+x*b[i],0)</code>. Orthogonal vectors are independent “channels”: a change in one does not show up in the other at all.</p>
 <p><b>Gram-Schmidt = deduplication:</b> from each next vector you subtract the part already contained in the previous ones (the projection). Only “new information” remains.</p>
-<p><b>Least squares</b> are exactly <code>polyfit</code>: you fit a line to measured points so that the sum of squared deviations is minimal.</p>
-<p class="warn"><b>Where the analogy fails:</b> classical GS is numerically unstable on a computer; in practice modified GS or the QR decomposition is used (Numerical LA).</p>
+<p class="warn"><b>Where the analogy fails:</b> perpendicularity depends on the scalar product. \((1,0,0)\) and \((0,1,0)\) are perpendicular in the usual product, but in the product \((x,y)_A=x^TAy\) with \(A=\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}\) from the lecture you get \(-1\).</p>
 </div>
 
 <h3>Theory</h3>
@@ -22,22 +21,19 @@
 <div class="df"><b>Orthogonal projection</b> of \(b\) onto \(W=\langle w_1,\dots,w_k\rangle\): \(p=W c\), where \(W^TWc=W^Tb\) (normal equations). The difference \(b-p\perp W\).</div>
 <div class="thm"><h4>Theorems to remember</h4><ul>
 <li>Nonzero mutually perpendicular vectors are LI.</li>
-<li>Cauchy-Schwarz: \(|u\cdot v|\le\|u\|\|v\|\).</li>
-<li>Orthogonal matrix: \(Q^TQ=I\), that is \(Q^{-1}=Q^T\); it preserves lengths and angles; \(\det Q=\pm1\).</li>
+<li>Schwarz inequality: \(|(u,v)|\le\|u\|\|v\|\).</li>
+<li>Orthogonal matrix: \(U^TU=I\), so it has orthonormal columns and \(U^{-1}=U^T\). Equivalently it preserves the scalar product: \((Ux)^T(Uy)=x^Ty\), and so lengths too.</li>
 <li>Vectors perpendicular to \(a,b,\dots\) = solutions of the homogeneous system with rows \(a,b,\dots\)</li>
-<li>Least squares for \(Ax\approx b\): \(A^TA\hat x=A^Tb\).</li>
 </ul></div>
 
 <figure class="task" data-n="gram"><figcaption>One step of the Schmidt process. Drag the vectors: the red projection is the part of \(f_2\) already in the direction of \(e_1\), the green rest is perpendicular to it.</figcaption></figure>
 
 <h3>Worked example</h3>
-<div class="ex"><h4>Gram-Schmidt on \(v_1=(1,1,0),\;v_2=(1,0,1),\;v_3=(0,1,1)\)</h4>
-<ol><li>\(u_1=(1,1,0)\), \(u_1\cdot u_1=2\).</li>
-<li>\(u_2=v_2-\tfrac{v_2\cdot u_1}{2}u_1=(1,0,1)-\tfrac12(1,1,0)=(\tfrac12,-\tfrac12,1)\); \(u_2\cdot u_2=\tfrac32\).</li>
-<li>\(v_3\cdot u_1=1\), \(v_3\cdot u_2=\tfrac12\). \(u_3=(0,1,1)-\tfrac12(1,1,0)-\tfrac{1/2}{3/2}(\tfrac12,-\tfrac12,1)=(-\tfrac23,\tfrac23,\tfrac23)\).</li>
-<li class="res">Orthogonal basis: \((1,1,0),\;(1,-1,2)/2,\;(-1,1,1)\cdot\tfrac23\). Check: \(u_1\cdot u_3=-\tfrac23+\tfrac23=0\) ✓</li></ol>
-<h4>The least squares line \(y=a+bx\) through \((0,1),(1,2),(2,2),(3,4)\)</h4>
-<p>\(A=\begin{pmatrix}1&0\\1&1\\1&2\\1&3\end{pmatrix}\), \(A^TA=\begin{pmatrix}4&6\\6&14\end{pmatrix}\), \(A^Tb=\begin{pmatrix}9\\20\end{pmatrix}\). Solution: <span class="res">\(y=0{,}9+0{,}9x\)</span>.</p></div>
+<div class="ex"><h4>(from class) Orthonormal basis of \(\langle u_1,u_2,u_3\rangle\): \(u_1=(1,1,1,1)\), \(u_2=(0,1,-1,0)\), \(u_3=(1,3,-1,3)\)</h4>
+<ol><li>\(w_1=u_1\), \(w_1\cdot w_1=4\).</li>
+<li>\(u_2\cdot w_1=0\), so \(w_2=u_2\), \(w_2\cdot w_2=2\).</li>
+<li>\(u_3\cdot w_1=6\), \(u_3\cdot w_2=4\). \(w_3=u_3-\tfrac64w_1-\tfrac42w_2=(-\tfrac12,-\tfrac12,-\tfrac12,\tfrac32)\), \(\|w_3\|=\sqrt3\).</li>
+<li class="res">\(e_1=\tfrac12(1,1,1,1)\), \(e_2=\tfrac1{\sqrt2}(0,1,-1,0)\), \(e_3=\tfrac1{2\sqrt3}(-1,-1,-1,3)\). Check: \(e_1\cdot e_3=0\) ✓ (the class answer key has a wrong sign in the last component).</li></ol></div>
 
 <h3>Mini-test</h3>
 <div class="quiz">

@@ -1,4 +1,4 @@
-<div class="chips"><span>Predmet: LA, MA2 (Jacobián pri substitúcii), fyzika</span><span>Predpoklad: T2, T3</span></div>
+<div class="chips"><span>Predmet: LA</span><span>Predpoklad: T2, T3</span></div>
 
 <h3>Prehľad</h3>
 <p>Determinant štvorcovej matice je číslo, ktoré povie, ako zobrazenie mení objem (a či prevracia orientáciu). \(\det A=0\) presne vtedy, keď \(A\) „sploští“ priestor, a teda nemá inverziu.</p>
@@ -6,16 +6,16 @@
 <h3>Intuícia</h3>
 <div class="idea">
 <p><b>Geometricky:</b> jednotková kocka sa zobrazí na rovnobežnosten s objemom \(|\det A|\). Znamienko mínus = zrkadlenie.</p>
-<p><b>Programátorsky:</b> Laplaceov rozvoj je rekurzia \(O(n!)\); Gaussova eliminácia \(O(n^3)\). Na skúške pri \(4\times4\) najprv vyrob nuly úpravami, potom rozvíjaj.</p>
-<p class="warn"><b>Kde analógia zlyháva:</b> „malý determinant“ neznamená „takmer singulárna“. Mierou je číslo podmienenosti (Numerická LA).</p>
+<p><b>Programátorsky:</b> rozvoj podľa riadka je rekurzia: determinant rádu \(n\) volá \(n\) determinantov rádu \(n-1\). Gaussova eliminácia je rádovo \(n^3\). Na skúške pri \(4\times4\) najprv vyrob nuly úpravami, potom rozvíjaj.</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> pri meraných číslach rozhodnutie „\(\det=0\) alebo nie“ nemusí mať zmysel: \(\begin{pmatrix}1&1\\10^{-98}&10^{-99}\end{pmatrix}\) má nenulový determinant, hoci sa takmer nelíši od singulárnej \(\begin{pmatrix}1&1\\10^{-99}&10^{-99}\end{pmatrix}\) (príklad z prednášky o hodnosti).</p>
 </div>
 
 <h3>Teória</h3>
 <div class="df"><b>Definícia z prednášky</b> ide postupne: determinant matice \([a]\) je \(a\) a pre väčšiu maticu je to rozvoj podľa prvého riadka, \(|A|=a_{11}A_{11}+a_{12}A_{12}+\dots+a_{1n}A_{1n}\). <b>Minor</b> \(M_{ij}\) je matica bez \(i\)-teho riadka a \(j\)-teho stĺpca, <b>algebraický doplnok</b> je \(A_{ij}=(-1)^{i+j}|M_{ij}|\).</div>
-<div class="df"><b>2×2:</b> \(ad-bc\). <b>3×3 (Sarrus):</b> súčet troch „hlavných“ diagonál mínus súčet troch „vedľajších“.</div>
-<div class="df"><b>Laplaceov rozvoj</b> podľa \(i\)-tého riadku: \(\det A=\sum_j(-1)^{i+j}a_{ij}\det M_{ij}\) (\(M_{ij}\): vynechaj riadok \(i\) a stĺpec \(j\)). Šachovnica znamienok \(+,-,+,\dots\)</div>
+<div class="df"><b>2×2:</b> \(ad-bc\). <b>3×3:</b> rozvoj podľa riadka na tri determinanty \(2\times2\), alebo úpravy na trojuholníkový tvar.</div>
+<div class="df"><b>Rozvoj podľa ľubovoľného riadka</b> \(i\) (alebo stĺpca, lebo \(\det A^T=\det A\)): \(\det A=\sum_j(-1)^{i+j}a_{ij}\det M_{ij}\) (\(M_{ij}\): vynechaj riadok \(i\) a stĺpec \(j\)). Šachovnica znamienok \(+,-,+,\dots\)</div>
 <div class="df"><b>Adjungovaná matica</b> \(\tilde A\) má na mieste \((i,j)\) doplnok \(A_{ji}\) (pozor na prehodené indexy). Platí \(A\tilde A=|A|\,I\), teda \(A^{-1}=\tfrac1{|A|}\tilde A\). Hodí sa pre \(2\times2\) a \(3\times3\), pri väčších je lacnejšia eliminácia.</div>
-<div class="df"><b>Cena:</b> samotný rozvoj potrebuje rádovo \(n!\) násobení. Pre \(n=20\) je to viac než \(10^{18}\), eliminácia si vystačí s \(n^3/3\approx2700\).</div>
+<div class="df"><b>Cena:</b> podľa prednášky vyžaduje samotný rozvoj \(n!\) sčítancov, spolu \((n-1)\,n!\) súčinov. Pre \(n=20\) je to viac než \(10^{18}\), eliminácia si vystačí s \(n^3/3\approx2700\).</div>
 <div class="thm"><h4>Vety na zapamätanie</h4><ul>
 <li>Výmena dvoch riadkov: znamienko sa zmení. Násobok riadku \(k\): \(\det\) krát \(k\). Pripočítanie násobku iného riadku: bez zmeny.</li>
 <li>\(\det(AB)=\det A\det B\), \(\det A^T=\det A\), \(\det A^{-1}=1/\det A\), \(\det(kA)=k^n\det A\).</li>
@@ -25,10 +25,10 @@
 </ul></div>
 
 <h3>Riešený príklad</h3>
-<div class="ex"><h4>\(\det\begin{pmatrix}2&0&1\\1&3&2\\1&1&4\end{pmatrix}\)</h4>
-<ol><li>Rozvoj podľa 1. riadku (je tam nula): \(2\cdot\det\begin{pmatrix}3&2\\1&4\end{pmatrix}-0+1\cdot\det\begin{pmatrix}1&3\\1&1\end{pmatrix}\).</li>
-<li>\(=2(12-2)+1(1-3)=20-2\).</li>
-<li class="res">\(\det=18\)</li></ol>
+<div class="ex"><h4>(z prednášky) \(\det\begin{pmatrix}1&2&3\\1&-1&2\\-1&2&1\end{pmatrix}\)</h4>
+<ol><li>Rozvoj podľa 1. riadku: \(1\cdot\begin{vmatrix}-1&2\\2&1\end{vmatrix}-2\cdot\begin{vmatrix}1&2\\-1&1\end{vmatrix}+3\cdot\begin{vmatrix}1&-1\\-1&2\end{vmatrix}\).</li>
+<li>\(=1\cdot(-5)-2\cdot3+3\cdot1\).</li>
+<li class="res">\(\det=-8\)</li></ol>
 <h4>(vzorová skúška VŠB) \(\det\begin{pmatrix}1&1&0&0\\1&0&0&0\\0&0&0&1\\0&0&1&1\end{pmatrix}\)</h4>
 <p>Bloková diagonálna: \(\det=\det\begin{pmatrix}1&1\\1&0\end{pmatrix}\cdot\det\begin{pmatrix}0&1\\1&1\end{pmatrix}=(-1)(-1)=\) <span class="res">1</span>.</p></div>
 
@@ -49,7 +49,7 @@
 <div class="q" data-id="t11q4" data-a="a"><p class="qt">Determinant hornej trojuholníkovej matice s diagonálou \((2,-1,4)\):</p>
 <label><input type="radio" value="a">\(-8\)</label><label><input type="radio" value="b">\(5\)</label><label><input type="radio" value="c">nedá sa určiť bez ďalších prvkov</label></div>
 </div>
-<details><summary>Príklad: \(\det\begin{pmatrix}1&2&0&1\\0&1&3&0\\2&0&1&1\\1&1&0&2\end{pmatrix}\)</summary><div><p>\(R_3-2R_1\), \(R_4-R_1\), potom rozvoj podľa 1. stĺpca a eliminácia 3×3. <span class="res">\(\det=16\)</span></p></div></details>
+<details><summary>(z prednášky) Úpravami vypočítaj \(\det\begin{pmatrix}3&2&1\\2&0&2\\3&1&-1\end{pmatrix}\)</summary><div><p>\(r_1+r_3\), \(r_2+2r_3\): \(\begin{vmatrix}6&3&0\\8&2&0\\3&1&-1\end{vmatrix}=2\begin{vmatrix}6&3&0\\4&1&0\\3&1&-1\end{vmatrix}\); \(r_1-3r_2\): \(2\begin{vmatrix}-6&0&0\\4&1&0\\3&1&-1\end{vmatrix}\), trojuholníková. <span class="res">\(\det=2\cdot(-6)\cdot1\cdot(-1)=12\)</span></p></div></details>
 <details><summary>(z cvičení) Cramerovým pravidlom vypočítaj \(x_3\): \(3x_1-x_2+2x_3=7\), \(4x_1-3x_2+2x_3=4\), \(2x_1+x_2+3x_3=13\)</summary><div><p>\(|A|=-5\). Tretí stĺpec nahraď pravou stranou: \(\begin{vmatrix}3&-1&7\\4&-3&4\\2&1&13\end{vmatrix}=-15\).</p><p class="res">\(x_3=\tfrac{-15}{-5}=3\)</p></div></details>
 <details><summary>(z cvičení) Pomocou determinantov nájdi inverznú maticu k \(A=\begin{pmatrix}0&1&1\\-1&2&-1\\1&-2&0\end{pmatrix}\)</summary><div><p>\(|A|=-1\). Doplnky: \(A_{11}=-2\), \(A_{12}=-1\), \(A_{13}=0\); \(A_{21}=-2\), \(A_{22}=-1\), \(A_{23}=1\); \(A_{31}=-3\), \(A_{32}=-1\), \(A_{33}=1\). Do \(\tilde A\) idú do stĺpcov.</p><p class="res">\(A^{-1}=-\tilde A=\begin{pmatrix}2&2&3\\1&1&1\\0&-1&-1\end{pmatrix}\)</p></div></details>
 <details><summary>(vzorová skúška) \(\begin{vmatrix}0&0&2\\3&2&0\\2&2&3\end{vmatrix}\)</summary><div><p>V prvom riadku je jediný nenulový prvok: \(2\cdot(-1)^{1+3}\begin{vmatrix}3&2\\2&2\end{vmatrix}=2\cdot2\).</p><p class="res">4</p></div></details>
