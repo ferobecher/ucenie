@@ -1,0 +1,35 @@
+<h3>Overview</h3>
+<p>Just as we expand a vector in a basis, we expand a periodic signal into a sum of sines and cosines at multiples of the base frequency. The coefficients tell how much of each frequency the signal contains: that is its spectrum.</p>
+
+<h3>Intuition</h3>
+<div class="idea">
+<p>A piano chord is a sum of tones. Fourier analysis tells from the recording which keys were pressed.</p>
+<p class="warn"><b>Where the analogy fails:</b> a sharp jump in a signal needs infinitely many harmonics; with a finite number of terms overshoots remain at the jump.</p>
+</div>
+
+<h3>Theory</h3>
+<div class="df"><b>The Fourier series</b> of a function with period \(2\pi\): \(f(t)=\dfrac{a_0}2+\sum_{n\ge1}(a_n\cos nt+b_n\sin nt)\).</div>
+<div class="df"><b>The coefficients</b> are projections onto the basis functions, which are mutually orthogonal: \(b_n=\dfrac1\pi\int_{-\pi}^{\pi}f(t)\sin nt\,dt\), similarly \(a_n\) with \(\cos nt\).</div>
+<div class="thm"><h4>Theorems to remember</h4><ul>
+<li>The scalar product of functions is the integral of their product; \(\sin nt\) and \(\sin mt\) are orthogonal for \(n\neq m\).</li>
+<li>An odd function has only sine terms, an even one only cosine terms.</li>
+<li>The Fourier transform is the same for a non-periodic signal: the spectrum is continuous.</li>
+</ul></div>
+
+<h3>Worked example</h3>
+<div class="ex"><h4>Square wave: \(f=1\) on \((0,\pi)\), \(f=-1\) on \((-\pi,0)\)</h4>
+<ol>
+<li>The function is odd, \(a_n=0\).</li>
+<li>\(b_n=\dfrac2\pi\int_0^\pi\sin nt\,dt=\dfrac2{n\pi}(1-\cos n\pi)\): zero for even \(n\), \(\dfrac4{n\pi}\) for odd.</li>
+<li class="res">\(f(t)=\dfrac4\pi\left(\sin t+\dfrac{\sin3t}3+\dfrac{\sin5t}5+\dots\right)\), only odd harmonics.</li>
+</ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="zk11q1" data-a="a"><p class="qt">A Fourier coefficient is computed as</p>
+<label><input type="radio" value="a">a scalar product with a basis function</label><label><input type="radio" value="b">a derivative of the signal</label>
+<p class="why">Like a coordinate in an orthogonal basis.</p></div>
+<div class="q" data-id="zk11q2" data-a="a"><p class="qt">A symmetric square wave contains</p>
+<label><input type="radio" value="a">only odd harmonics</label><label><input type="radio" value="b">only one frequency</label>
+<p class="why">\(b_n=0\) for even \(n\).</p></div>
+</div>

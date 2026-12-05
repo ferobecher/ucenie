@@ -1,0 +1,34 @@
+<h3>Overview</h3>
+<p>Different systems often lead to the same equation. Solve one and you have the solution for the others. The symmetry of a problem tells you what the solution must look like and saves computation.</p>
+
+<h3>Intuition</h3>
+<div class="idea">
+<p>An analogy is a shared interface: a mass on a spring and an LC circuit both “implement” the same harmonic oscillator.</p>
+<p class="warn"><b>Where the analogy fails:</b> an analogy holds only for what the shared equation describes. Current in a wire and heat in a wall behave alike, but heat has nothing like inductance.</p>
+</div>
+
+<h3>Theory</h3>
+<div class="df"><b>Oscillator:</b> \(m\ddot x=-kx\) and \(L\ddot q=-q/C\). Mass corresponds to \(L\), stiffness to \(1/C\), hence \(\omega=\sqrt{k/m}\) and \(\omega=1/\sqrt{LC}\).</div>
+<div class="df"><b>Conduction of heat and current:</b> heat flow \(P=\Delta T/R\) with thermal resistance \(R=\dfrac d{\lambda S}\), exactly like \(I=U/R\).</div>
+<div class="thm"><h4>Theorems to remember</h4><ul>
+<li>If a problem is symmetric, so is its solution: the field of a uniformly charged sphere depends only on the distance from the centre.</li>
+<li>Symmetries are tied to conservation laws: independence of time gives conservation of energy, of translation conservation of momentum.</li>
+</ul></div>
+
+<h3>Worked example</h3>
+<div class="ex"><h4>A 1 m² wall: brick 0.3 m with \(\lambda=0.8\) and insulation 0.1 m with \(\lambda=0.04\,\mathrm{W/(m\,K)}\). What heat flow passes at a difference of 20 K?</h4>
+<ol>
+<li>Resistances: \(R_1=\frac{0.3}{0.8}=0.375\), \(R_2=\frac{0.1}{0.04}=2.5\,\mathrm{K/W}\).</li>
+<li>The layers are in series like resistors: \(R=2.875\,\mathrm{K/W}\).</li>
+<li class="res">\(P=20/2.875\approx7\,\mathrm W\). The thin insulation holds most of the temperature difference.</li>
+</ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="zk5q1" data-a="a"><p class="qt">In an LC circuit the spring stiffness \(k\) corresponds to</p>
+<label><input type="radio" value="a">\(1/C\)</label><label><input type="radio" value="b">\(L\)</label>
+<p class="why">\(L\) corresponds to mass.</p></div>
+<div class="q" data-id="zk5q2" data-a="a"><p class="qt">The thermal resistances of two layers in series</p>
+<label><input type="radio" value="a">add up</label><label><input type="radio" value="b">multiply</label>
+<p class="why">Just like resistors in series.</p></div>
+</div>

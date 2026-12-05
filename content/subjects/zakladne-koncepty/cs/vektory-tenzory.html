@@ -1,0 +1,47 @@
+<h3>Přehled</h3>
+<p>Skalár je jedno číslo (teplota, hmotnost), vektor má velikost a směr (síla, rychlost). Tenzor druhého řádu přiřadí vektoru jiný vektor, zapisuje se maticí \(3\times3\). V materiálech je to napětí, deformace nebo vodivost krystalu.</p>
+
+<h3>Intuice</h3>
+<div class="idea">
+<p>Tenzor je lineární zobrazení z Lineární algebry, které má fyzikální význam: z normály plošky udělá sílu na plošku.</p>
+<p class="warn"><b>Kde analogie selhává:</b> matice není tenzor sama o sobě. Tenzor je ta fyzikální věc; jeho matice se při otočení souřadnic změní, vlastnosti (např. hlavní napětí) ne.</p>
+</div>
+
+<h3>Teorie</h3>
+<div class="df"><b>Tenzor napětí</b> \(\sigma\): na plošku s jednotkovou normálou \(n\) působí napětí \(t=\sigma n\). Matice \(\sigma\) je symetrická.</div>
+<div class="df"><b>Anizotropie:</b> v krystalu je \(j=\sigma E\) s tenzorem vodivosti, proud nemusí jít ve směru pole.</div>
+<div class="df"><b>Einsteinovo sumační pravidlo:</b> přes index, který se v jednom členu opakuje dvakrát, se sčítá od 1 do 3 a znak \(\sum\) se nepíše. \(a_ib_i=a_1b_1+a_2b_2+a_3b_3\) je skalární součin, \(t_i=\sigma_{ij}n_j\) je \(t=\sigma n\), \(y_i=A_{ij}x_j\) je \(y=Ax\).</div>
+<div class="df"><b>Volný a sčítací index:</b> index, který se opakuje (sčítací, „němý“), lze přejmenovat: \(\sigma_{ij}n_j=\sigma_{ik}n_k\). Volný index (neopakuje se) musí být na obou stranách rovnice stejný. <b>Kroneckerovo delta</b> \(\delta_{ij}=1\) pro \(i=j\), jinak 0, je jednotková matice: \(\delta_{ij}x_j=x_i\).</div>
+<div class="thm"><h4>Věty k zapamatování</h4><ul>
+<li>Hlavní napětí jsou vlastní čísla \(\sigma\), hlavní směry její vlastní vektory.</li>
+<li>Normálová složka napětí je \(t\cdot n\), zbytek je smykové napětí.</li>
+<li>Index se v jednom členu nesmí objevit víc než dvakrát: \(a_ib_ic_i\) nemá v Einsteinově zápisu smysl.</li>
+<li>Stopa: \(\sigma_{ii}=\sigma_{11}+\sigma_{22}+\sigma_{33}\); \(\delta_{ii}=3\). Součin matic \((AB)_{ik}=A_{ij}B_{jk}\).</li>
+</ul></div>
+
+<h3>Řešený příklad</h3>
+<div class="ex"><h4>\(\sigma=\mathrm{diag}(100,50,0)\,\mathrm{MPa}\). Jaké napětí působí na plošku s normálou \(n=\tfrac1{\sqrt2}(1,1,0)\)?</h4>
+<ol>
+<li>\(t=\sigma n=\tfrac1{\sqrt2}(100,50,0)\approx(70{,}7;\,35{,}4;\,0)\,\mathrm{MPa}\), není rovnoběžné s \(n\).</li>
+<li>Normálová složka \(t\cdot n=\tfrac12(100+50)=75\,\mathrm{MPa}\).</li>
+<li class="res">Smyková složka \(\sqrt{|t|^2-75^2}=\sqrt{6250-5625}=25\,\mathrm{MPa}\).</li>
+</ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="zk8q1" data-a="a"><p class="qt">Teplota je</p>
+<label><input type="radio" value="a">skalár</label><label><input type="radio" value="b">vektor</label>
+<p class="why">Má jen velikost, ne směr.</p></div>
+<div class="q" data-id="zk8q2" data-a="a"><p class="qt">Tenzor druhého řádu ve 3D zapíšeme jako</p>
+<label><input type="radio" value="a">matici \(3\times3\)</label><label><input type="radio" value="b">trojici čísel</label>
+<p class="why">Trojice čísel je vektor.</p></div>
+<div class="q" data-id="zk8q3" data-a="b"><p class="qt">V zápisu \(y_i=A_{ij}x_j\) se sčítá přes</p>
+<label><input type="radio" value="a">\(i\)</label><label><input type="radio" value="b">\(j\)</label>
+<p class="why">\(j\) se v členu opakuje, \(i\) je volný a je i na levé straně.</p></div>
+</div>
+
+<h3>Příklady</h3>
+<details><summary>1. Rozepiš \(t_i=\sigma_{ij}n_j\) pro \(i=1\).</summary><div><p>\(j\) se opakuje, sčítá se přes \(j=1,2,3\); \(i\) je volný.</p><p class="res">\(t_1=\sigma_{11}n_1+\sigma_{12}n_2+\sigma_{13}n_3\)</p></div></details>
+<details><summary>2. Zapiš normálovou složku napětí \(t\cdot n\) indexy.</summary><div><p>\(t\cdot n=t_in_i\) a \(t_i=\sigma_{ij}n_j\).</p><p class="res">\(\sigma_n=\sigma_{ij}n_in_j\), dvojitý součet, výsledek je skalár (žádný volný index).</p></div></details>
+<details><summary>3. Pro \(\sigma=\mathrm{diag}(100,50,0)\,\mathrm{MPa}\) vypočítej \(\sigma_{ii}\) a střední napětí \(\tfrac13\sigma_{ii}\).</summary><div><p>\(\sigma_{ii}=100+50+0\). Stopa se při otočení souřadnic nemění.</p><p class="res">\(\sigma_{ii}=150\,\mathrm{MPa}\), střední napětí \(50\,\mathrm{MPa}\)</p></div></details>
+<details><summary>4. Zjednoduš \(\delta_{ij}\delta_{jk}\) a \(\delta_{ij}A_{jk}\).</summary><div><p>Delta „vymění“ sčítací index za volný: ze součtu přes \(j\) zůstane jen člen \(j=i\).</p><p class="res">\(\delta_{ij}\delta_{jk}=\delta_{ik}\), \(\delta_{ij}A_{jk}=A_{ik}\) (\(IA=A\))</p></div></details>

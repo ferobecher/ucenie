@@ -1,0 +1,77 @@
+<h3>Overview</h3>
+<p>Every quantity has a dimension built from the SI base units. Both sides of a correct formula have the same dimension. Dimensional analysis therefore does three things: it checks a formula, finds the unit of an unknown constant and guesses the form of a relation without solving equations. The procedure is always the same: rewrite every quantity in kg, m, s (and A, K if needed) and compare the exponents.</p>
+
+<h3>Intuition</h3>
+<div class="idea">
+<p>Dimensions are like types in a program: you cannot add metres and seconds, just as you cannot add text and a number. An equation whose types do not match is wrong before any number is substituted.</p>
+<p class="warn"><b>Where the analogy fails:</b> dimensions do not determine dimensionless constants. For a pendulum you find \(\sqrt{l/g}\) but not \(2\pi\), and a correct dimension does not yet guarantee a correct formula.</p>
+</div>
+
+<h3>Theory</h3>
+<div class="df"><b>SI</b> has seven base units: m, kg, s, A, K, mol, cd. The dimension of a quantity \(X\) is written \([X]\), e.g. \([F]=\mathrm{kg\,m\,s^{-2}}\).</div>
+<div class="df"><b>Guessing a relation:</b> assume \(Y=C\,a^\alpha b^\beta c^\gamma\), write the dimensions and compare the exponents for each base unit. You get a system of linear equations for \(\alpha,\beta,\gamma\).</div>
+<div class="df"><b>CGS</b> uses cm, g, s: \(1\,\mathrm N=10^5\,\mathrm{dyn}\), \(1\,\mathrm J=10^7\,\mathrm{erg}\).</div>
+<p><b>Basic formulas and their dimensions</b></p>
+<div class="scroll"><table>
+<thead><tr><th>Quantity</th><th>Formula</th><th>Unit</th><th>In base units</th></tr></thead>
+<tbody>
+<tr><td>velocity</td><td>\(v=s/t\)</td><td>m/s</td><td>\(\mathrm{m\,s^{-1}}\)</td></tr>
+<tr><td>acceleration</td><td>\(a=\Delta v/\Delta t\)</td><td>m/s²</td><td>\(\mathrm{m\,s^{-2}}\)</td></tr>
+<tr><td>force</td><td>\(F=ma\)</td><td>N</td><td>\(\mathrm{kg\,m\,s^{-2}}\)</td></tr>
+<tr><td>momentum</td><td>\(p=mv\)</td><td>kg·m/s</td><td>\(\mathrm{kg\,m\,s^{-1}}\)</td></tr>
+<tr><td>work, energy</td><td>\(W=Fs\)</td><td>J</td><td>\(\mathrm{kg\,m^2\,s^{-2}}\)</td></tr>
+<tr><td>kinetic energy</td><td>\(E_k=\tfrac12mv^2\)</td><td>J</td><td>\(\mathrm{kg\,m^2\,s^{-2}}\)</td></tr>
+<tr><td>potential energy (gravity)</td><td>\(E_p=mgh\)</td><td>J</td><td>\(\mathrm{kg\,m^2\,s^{-2}}\)</td></tr>
+<tr><td>spring energy</td><td>\(E_p=\tfrac12kx^2\)</td><td>J</td><td>\(\mathrm{kg\,m^2\,s^{-2}}\)</td></tr>
+<tr><td>spring stiffness</td><td>\(k=F/x\)</td><td>N/m</td><td>\(\mathrm{kg\,s^{-2}}\)</td></tr>
+<tr><td>power</td><td>\(P=W/t=Fv\)</td><td>W</td><td>\(\mathrm{kg\,m^2\,s^{-3}}\)</td></tr>
+<tr><td>pressure, stress</td><td>\(p=F/S\)</td><td>Pa</td><td>\(\mathrm{kg\,m^{-1}\,s^{-2}}\)</td></tr>
+<tr><td>density</td><td>\(\rho=m/V\)</td><td>kg/m³</td><td>\(\mathrm{kg\,m^{-3}}\)</td></tr>
+<tr><td>frequency</td><td>\(f=1/T\)</td><td>Hz</td><td>\(\mathrm{s^{-1}}\)</td></tr>
+<tr><td>gravitational constant</td><td>\(F=G\dfrac{m_1m_2}{r^2}\)</td><td>N·m²/kg²</td><td>\(\mathrm{m^3\,kg^{-1}\,s^{-2}}\)</td></tr>
+<tr><td>specific heat capacity</td><td>\(Q=mc\Delta T\)</td><td>J/(kg·K)</td><td>\(\mathrm{m^2\,s^{-2}\,K^{-1}}\)</td></tr>
+<tr><td>charge</td><td>\(Q=It\)</td><td>C</td><td>\(\mathrm{A\,s}\)</td></tr>
+<tr><td>voltage</td><td>\(U=W/Q\)</td><td>V</td><td>\(\mathrm{kg\,m^2\,s^{-3}\,A^{-1}}\)</td></tr>
+<tr><td>resistance</td><td>\(R=U/I\)</td><td>Ω</td><td>\(\mathrm{kg\,m^2\,s^{-3}\,A^{-2}}\)</td></tr>
+</tbody></table></div>
+<div class="thm"><h4>Theorems to remember</h4><ul>
+<li>Only quantities of the same dimension can be added, subtracted or compared.</li>
+<li>In products and quotients dimensions multiply and divide, in powers the exponents multiply: \([v^2]=\mathrm{m^2\,s^{-2}}\).</li>
+<li>The argument of \(\sin\), \(\exp\), \(\ln\) must be dimensionless, e.g. \(\sin(\omega t)\) with \([\omega]=\mathrm{s^{-1}}\).</li>
+<li>All kinds of energy have the same dimension \(\mathrm{kg\,m^2\,s^{-2}}\), which is why they can be compared: \(mgh=\tfrac12mv^2\).</li>
+<li>Unit conversion: multiply by one, e.g. \(72\,\mathrm{km/h}=72\cdot\frac{1000\,\mathrm m}{3600\,\mathrm s}=20\,\mathrm{m/s}\).</li>
+<li>Index (Einstein) notation for tensors is in the chapter <a href="/predmet/zakladne-koncepty/vektory-tenzory">Vectors and tensors</a>.</li>
+</ul></div>
+
+<h3>Worked example</h3>
+<div class="ex"><h4>What does the period of a pendulum depend on?</h4>
+<ol>
+<li>Assume \(T=C\,l^a m^b g^c\), where \(l\) is the length, \(m\) the mass, \(g\) the gravitational acceleration.</li>
+<li>Dimensions: \(\mathrm s=\mathrm m^a\,\mathrm{kg}^b\,(\mathrm{m\,s^{-2}})^c=\mathrm m^{a+c}\,\mathrm{kg}^b\,\mathrm s^{-2c}\).</li>
+<li>Exponents: kg: \(b=0\); s: \(1=-2c\); m: \(0=a+c\). So \(c=-\tfrac12\), \(a=\tfrac12\).</li>
+<li class="res">\(T=C\sqrt{l/g}\), independent of the mass. The full solution gives \(C=2\pi\).</li>
+</ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="zk3q1" data-a="a"><p class="qt">The dimension of force in SI is</p>
+<label><input type="radio" value="a">\(\mathrm{kg\,m\,s^{-2}}\)</label><label><input type="radio" value="b">\(\mathrm{kg\,m\,s^{-1}}\)</label>
+<p class="why">\(F=ma\): kilogram times \(\mathrm{m/s^2}\).</p></div>
+<div class="q" data-id="zk3q2" data-a="a"><p class="qt">Is the formula \(v=\sqrt{2gh}\) dimensionally correct?</p>
+<label><input type="radio" value="a">yes</label><label><input type="radio" value="b">no</label>
+<p class="why">\(\sqrt{\mathrm{m\,s^{-2}}\cdot\mathrm m}=\mathrm{m/s}\).</p></div>
+<div class="q" data-id="zk3q3" data-a="a"><p class="qt">The spring stiffness \(k\) in base units is</p>
+<label><input type="radio" value="a">\(\mathrm{kg\,s^{-2}}\)</label><label><input type="radio" value="b">\(\mathrm{kg\,m\,s^{-2}}\)</label>
+<p class="why">\(k=F/x\): \(\mathrm{kg\,m\,s^{-2}}/\mathrm m\).</p></div>
+<div class="q" data-id="zk3q4" data-a="b"><p class="qt">Which relation is dimensionally wrong?</p>
+<label><input type="radio" value="a">\(P=Fv\)</label><label><input type="radio" value="b">\(E=mv\)</label>
+<p class="why">\([mv]=\mathrm{kg\,m\,s^{-1}}\) is momentum, energy has \(\mathrm{kg\,m^2\,s^{-2}}\). \([Fv]=\mathrm{kg\,m^2\,s^{-3}}=\mathrm W\).</p></div>
+</div>
+
+<h3>Examples</h3>
+<details><summary>1. Check that \(E_p=mgh\) is an energy.</summary><div><p>\([m][g][h]=\mathrm{kg}\cdot\mathrm{m\,s^{-2}}\cdot\mathrm m\).</p><p class="res">\(\mathrm{kg\,m^2\,s^{-2}}=\mathrm J\), the same as \(\tfrac12mv^2\) and \(\tfrac12kx^2\).</p></div></details>
+<details><summary>2. What is the unit of the gravitational constant \(G\) in \(F=G\dfrac{m_1m_2}{r^2}\)?</summary><div><p>\(G=\dfrac{Fr^2}{m_1m_2}\): \(\dfrac{\mathrm{kg\,m\,s^{-2}}\cdot\mathrm{m^2}}{\mathrm{kg^2}}\).</p><p class="res">\([G]=\mathrm{m^3\,kg^{-1}\,s^{-2}}\)</p></div></details>
+<details><summary>3. The speed of a wave on a string depends on the tension \(F\) and the linear density \(\mu\) (kg/m). What is the relation?</summary><div><p>\(v=C\,F^a\mu^b\): \(\mathrm{m\,s^{-1}}=(\mathrm{kg\,m\,s^{-2}})^a(\mathrm{kg\,m^{-1}})^b\). kg: \(a+b=0\); s: \(-1=-2a\); m: \(1=a-b\). So \(a=\tfrac12\), \(b=-\tfrac12\), and the equation for m holds.</p><p class="res">\(v=C\sqrt{F/\mu}\) (exactly \(C=1\))</p></div></details>
+<details><summary>4. The drag force on a sphere in a flowing fluid depends on the density \(\rho\), the speed \(v\) and the diameter \(d\). Guess the relation.</summary><div><p>\(F=C\rho^a v^b d^c\): \(\mathrm{kg\,m\,s^{-2}}=\mathrm{kg}^a\,\mathrm m^{-3a+b+c}\,\mathrm s^{-b}\). kg: \(a=1\); s: \(b=2\); m: \(1=-3+2+c\Rightarrow c=2\).</p><p class="res">\(F=C\rho v^2d^2\): twice the speed means four times the drag.</p></div></details>
+<details><summary>5. Is \(x(t)=A\sin(\omega t)\) fine if \(A\) is in metres and \(t\) in seconds? What is the unit of \(\omega\)?</summary><div><p>The argument of the sine must be dimensionless: \([\omega][t]=1\). The sine is dimensionless, \(A\) carries the dimension of \(x\).</p><p class="res">Yes, \([\omega]=\mathrm{s^{-1}}\) (rad/s).</p></div></details>
+<details><summary>6. Convert: \(1\,\mathrm{kWh}\) to J, \(7.87\,\mathrm{g/cm^3}\) to \(\mathrm{kg/m^3}\), \(1\,\mathrm{bar}\) to Pa.</summary><div><p>\(1000\,\mathrm W\cdot3600\,\mathrm s\); \(\frac{10^{-3}\,\mathrm{kg}}{10^{-6}\,\mathrm{m^3}}=10^3\); the bar is defined as \(10^5\,\mathrm{Pa}\).</p><p class="res">\(3.6\cdot10^6\,\mathrm J\); \(7870\,\mathrm{kg/m^3}\); \(10^5\,\mathrm{Pa}\)</p></div></details>

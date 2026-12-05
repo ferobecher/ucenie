@@ -1,0 +1,47 @@
+<h3>Overview</h3>
+<p>A scalar is a single number (temperature, mass), a vector has a magnitude and a direction (force, velocity). A second-order tensor assigns a vector to another vector and is written as a \(3\times3\) matrix. In materials it is stress, strain or the conductivity of a crystal.</p>
+
+<h3>Intuition</h3>
+<div class="idea">
+<p>A tensor is a linear map from Linear Algebra with a physical meaning: it turns the normal of a surface element into the force on it.</p>
+<p class="warn"><b>Where the analogy fails:</b> a matrix is not a tensor by itself. The tensor is the physical object; its matrix changes when the axes rotate, its properties (e.g. principal stresses) do not.</p>
+</div>
+
+<h3>Theory</h3>
+<div class="df"><b>The stress tensor</b> \(\sigma\): a surface element with unit normal \(n\) carries the traction \(t=\sigma n\). The matrix \(\sigma\) is symmetric.</div>
+<div class="df"><b>Anisotropy:</b> in a crystal \(j=\sigma E\) with a conductivity tensor, so the current need not flow along the field.</div>
+<div class="df"><b>Einstein summation convention:</b> an index repeated twice in one term is summed from 1 to 3 and the \(\sum\) sign is not written. \(a_ib_i=a_1b_1+a_2b_2+a_3b_3\) is the scalar product, \(t_i=\sigma_{ij}n_j\) is \(t=\sigma n\), \(y_i=A_{ij}x_j\) is \(y=Ax\).</div>
+<div class="df"><b>Free and dummy index:</b> a repeated (dummy) index can be renamed: \(\sigma_{ij}n_j=\sigma_{ik}n_k\). A free index (not repeated) must be the same on both sides of an equation. <b>The Kronecker delta</b> \(\delta_{ij}=1\) for \(i=j\), otherwise 0, is the identity matrix: \(\delta_{ij}x_j=x_i\).</div>
+<div class="thm"><h4>Theorems to remember</h4><ul>
+<li>The principal stresses are the eigenvalues of \(\sigma\), the principal directions its eigenvectors.</li>
+<li>The normal component of the traction is \(t\cdot n\), the rest is shear stress.</li>
+<li>An index must not appear more than twice in one term: \(a_ib_ic_i\) is meaningless in Einstein notation.</li>
+<li>Trace: \(\sigma_{ii}=\sigma_{11}+\sigma_{22}+\sigma_{33}\); \(\delta_{ii}=3\). Matrix product \((AB)_{ik}=A_{ij}B_{jk}\).</li>
+</ul></div>
+
+<h3>Worked example</h3>
+<div class="ex"><h4>\(\sigma=\mathrm{diag}(100,50,0)\,\mathrm{MPa}\). What traction acts on a surface element with normal \(n=\tfrac1{\sqrt2}(1,1,0)\)?</h4>
+<ol>
+<li>\(t=\sigma n=\tfrac1{\sqrt2}(100,50,0)\approx(70.7;\,35.4;\,0)\,\mathrm{MPa}\), not parallel to \(n\).</li>
+<li>Normal component \(t\cdot n=\tfrac12(100+50)=75\,\mathrm{MPa}\).</li>
+<li class="res">Shear component \(\sqrt{|t|^2-75^2}=\sqrt{6250-5625}=25\,\mathrm{MPa}\).</li>
+</ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="zk8q1" data-a="a"><p class="qt">Temperature is</p>
+<label><input type="radio" value="a">a scalar</label><label><input type="radio" value="b">a vector</label>
+<p class="why">It has only a magnitude, no direction.</p></div>
+<div class="q" data-id="zk8q2" data-a="a"><p class="qt">In 3D a second-order tensor is written as</p>
+<label><input type="radio" value="a">a \(3\times3\) matrix</label><label><input type="radio" value="b">a triple of numbers</label>
+<p class="why">A triple of numbers is a vector.</p></div>
+<div class="q" data-id="zk8q3" data-a="b"><p class="qt">In \(y_i=A_{ij}x_j\) the sum runs over</p>
+<label><input type="radio" value="a">\(i\)</label><label><input type="radio" value="b">\(j\)</label>
+<p class="why">\(j\) is repeated in the term, \(i\) is free and appears on the left too.</p></div>
+</div>
+
+<h3>Examples</h3>
+<details><summary>1. Write out \(t_i=\sigma_{ij}n_j\) for \(i=1\).</summary><div><p>\(j\) is repeated, so we sum over \(j=1,2,3\); \(i\) is free.</p><p class="res">\(t_1=\sigma_{11}n_1+\sigma_{12}n_2+\sigma_{13}n_3\)</p></div></details>
+<details><summary>2. Write the normal component of the traction \(t\cdot n\) with indices.</summary><div><p>\(t\cdot n=t_in_i\) and \(t_i=\sigma_{ij}n_j\).</p><p class="res">\(\sigma_n=\sigma_{ij}n_in_j\), a double sum, the result is a scalar (no free index).</p></div></details>
+<details><summary>3. For \(\sigma=\mathrm{diag}(100,50,0)\,\mathrm{MPa}\) compute \(\sigma_{ii}\) and the mean stress \(\tfrac13\sigma_{ii}\).</summary><div><p>\(\sigma_{ii}=100+50+0\). The trace does not change when the axes rotate.</p><p class="res">\(\sigma_{ii}=150\,\mathrm{MPa}\), mean stress \(50\,\mathrm{MPa}\)</p></div></details>
+<details><summary>4. Simplify \(\delta_{ij}\delta_{jk}\) and \(\delta_{ij}A_{jk}\).</summary><div><p>The delta “swaps” the dummy index for the free one: of the sum over \(j\) only the term \(j=i\) remains.</p><p class="res">\(\delta_{ij}\delta_{jk}=\delta_{ik}\), \(\delta_{ij}A_{jk}=A_{ik}\) (\(IA=A\))</p></div></details>

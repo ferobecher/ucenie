@@ -1,0 +1,77 @@
+<h3>Přehled</h3>
+<p>Každá veličina má rozměr složený ze základních jednotek SI. Obě strany správného vzorce mají stejný rozměr. Rozměrová analýza tak dělá tři věci: zkontroluje vzorec, určí jednotku neznámé konstanty a odhadne tvar vztahu bez řešení rovnic. Postup je vždy stejný: každou veličinu přepiš na kg, m, s (případně A, K) a porovnej exponenty.</p>
+
+<h3>Intuice</h3>
+<div class="idea">
+<p>Rozměry jsou jako typy v programu: metry a sekundy nesečteš, stejně jako text a číslo. Rovnice, ve které typy nesedí, je chybná ještě před dosazením čísel.</p>
+<p class="warn"><b>Kde analogie selhává:</b> rozměr neurčí bezrozměrné konstanty. U kyvadla zjistíš \(\sqrt{l/g}\), ale ne \(2\pi\), a správný rozměr ještě nezaručí správný vzorec.</p>
+</div>
+
+<h3>Teorie</h3>
+<div class="df"><b>SI</b> má sedm základních jednotek: m, kg, s, A, K, mol, cd. Rozměr veličiny \(X\) se píše \([X]\), např. \([F]=\mathrm{kg\,m\,s^{-2}}\).</div>
+<div class="df"><b>Postup odhadu vztahu:</b> předpokládej \(Y=C\,a^\alpha b^\beta c^\gamma\), zapiš rozměry a pro každou základní jednotku porovnej exponenty. Dostaneš soustavu lineárních rovnic pro \(\alpha,\beta,\gamma\).</div>
+<div class="df"><b>CGS</b> používá cm, g, s: \(1\,\mathrm N=10^5\,\mathrm{dyn}\), \(1\,\mathrm J=10^7\,\mathrm{erg}\).</div>
+<p><b>Základní vzorce a jejich rozměry</b></p>
+<div class="scroll"><table>
+<thead><tr><th>Veličina</th><th>Vzorec</th><th>Jednotka</th><th>V základních jednotkách</th></tr></thead>
+<tbody>
+<tr><td>rychlost</td><td>\(v=s/t\)</td><td>m/s</td><td>\(\mathrm{m\,s^{-1}}\)</td></tr>
+<tr><td>zrychlení</td><td>\(a=\Delta v/\Delta t\)</td><td>m/s²</td><td>\(\mathrm{m\,s^{-2}}\)</td></tr>
+<tr><td>síla</td><td>\(F=ma\)</td><td>N</td><td>\(\mathrm{kg\,m\,s^{-2}}\)</td></tr>
+<tr><td>hybnost</td><td>\(p=mv\)</td><td>kg·m/s</td><td>\(\mathrm{kg\,m\,s^{-1}}\)</td></tr>
+<tr><td>práce, energie</td><td>\(W=Fs\)</td><td>J</td><td>\(\mathrm{kg\,m^2\,s^{-2}}\)</td></tr>
+<tr><td>kinetická energie</td><td>\(E_k=\tfrac12mv^2\)</td><td>J</td><td>\(\mathrm{kg\,m^2\,s^{-2}}\)</td></tr>
+<tr><td>potenciální energie (tíha)</td><td>\(E_p=mgh\)</td><td>J</td><td>\(\mathrm{kg\,m^2\,s^{-2}}\)</td></tr>
+<tr><td>energie pružiny</td><td>\(E_p=\tfrac12kx^2\)</td><td>J</td><td>\(\mathrm{kg\,m^2\,s^{-2}}\)</td></tr>
+<tr><td>tuhost pružiny</td><td>\(k=F/x\)</td><td>N/m</td><td>\(\mathrm{kg\,s^{-2}}\)</td></tr>
+<tr><td>výkon</td><td>\(P=W/t=Fv\)</td><td>W</td><td>\(\mathrm{kg\,m^2\,s^{-3}}\)</td></tr>
+<tr><td>tlak, mechanické napětí</td><td>\(p=F/S\)</td><td>Pa</td><td>\(\mathrm{kg\,m^{-1}\,s^{-2}}\)</td></tr>
+<tr><td>hustota</td><td>\(\rho=m/V\)</td><td>kg/m³</td><td>\(\mathrm{kg\,m^{-3}}\)</td></tr>
+<tr><td>frekvence</td><td>\(f=1/T\)</td><td>Hz</td><td>\(\mathrm{s^{-1}}\)</td></tr>
+<tr><td>gravitační konstanta</td><td>\(F=G\dfrac{m_1m_2}{r^2}\)</td><td>N·m²/kg²</td><td>\(\mathrm{m^3\,kg^{-1}\,s^{-2}}\)</td></tr>
+<tr><td>měrná tepelná kapacita</td><td>\(Q=mc\Delta T\)</td><td>J/(kg·K)</td><td>\(\mathrm{m^2\,s^{-2}\,K^{-1}}\)</td></tr>
+<tr><td>náboj</td><td>\(Q=It\)</td><td>C</td><td>\(\mathrm{A\,s}\)</td></tr>
+<tr><td>elektrické napětí</td><td>\(U=W/Q\)</td><td>V</td><td>\(\mathrm{kg\,m^2\,s^{-3}\,A^{-1}}\)</td></tr>
+<tr><td>odpor</td><td>\(R=U/I\)</td><td>Ω</td><td>\(\mathrm{kg\,m^2\,s^{-3}\,A^{-2}}\)</td></tr>
+</tbody></table></div>
+<div class="thm"><h4>Věty k zapamatování</h4><ul>
+<li>Sčítat, odčítat a porovnávat lze jen veličiny stejného rozměru.</li>
+<li>Při násobení a dělení se rozměry násobí a dělí, při mocnině se exponenty násobí: \([v^2]=\mathrm{m^2\,s^{-2}}\).</li>
+<li>Argument funkcí \(\sin\), \(\exp\), \(\ln\) musí být bezrozměrný, např. \(\sin(\omega t)\) s \([\omega]=\mathrm{s^{-1}}\).</li>
+<li>Všechny druhy energie mají stejný rozměr \(\mathrm{kg\,m^2\,s^{-2}}\), proto je lze porovnat: \(mgh=\tfrac12mv^2\).</li>
+<li>Převod jednotek: násob jedničkou, např. \(72\,\mathrm{km/h}=72\cdot\frac{1000\,\mathrm m}{3600\,\mathrm s}=20\,\mathrm{m/s}\).</li>
+<li>Indexový (Einsteinův) zápis tenzorů je v kapitole <a href="/predmet/zakladne-koncepty/vektory-tenzory">Vektory a tenzory</a>.</li>
+</ul></div>
+
+<h3>Řešený příklad</h3>
+<div class="ex"><h4>Na čem závisí perioda kyvadla?</h4>
+<ol>
+<li>Předpoklad: \(T=C\,l^a m^b g^c\), kde \(l\) je délka, \(m\) hmotnost, \(g\) tíhové zrychlení.</li>
+<li>Rozměry: \(\mathrm s=\mathrm m^a\,\mathrm{kg}^b\,(\mathrm{m\,s^{-2}})^c=\mathrm m^{a+c}\,\mathrm{kg}^b\,\mathrm s^{-2c}\).</li>
+<li>Exponenty: kg: \(b=0\); s: \(1=-2c\); m: \(0=a+c\). Tedy \(c=-\tfrac12\), \(a=\tfrac12\).</li>
+<li class="res">\(T=C\sqrt{l/g}\), na hmotnosti nezávisí. Úplné řešení dá \(C=2\pi\).</li>
+</ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="zk3q1" data-a="a"><p class="qt">Rozměr síly v SI je</p>
+<label><input type="radio" value="a">\(\mathrm{kg\,m\,s^{-2}}\)</label><label><input type="radio" value="b">\(\mathrm{kg\,m\,s^{-1}}\)</label>
+<p class="why">\(F=ma\): kilogram krát \(\mathrm{m/s^2}\).</p></div>
+<div class="q" data-id="zk3q2" data-a="a"><p class="qt">Je vzorec \(v=\sqrt{2gh}\) rozměrově správný?</p>
+<label><input type="radio" value="a">ano</label><label><input type="radio" value="b">ne</label>
+<p class="why">\(\sqrt{\mathrm{m\,s^{-2}}\cdot\mathrm m}=\mathrm{m/s}\).</p></div>
+<div class="q" data-id="zk3q3" data-a="a"><p class="qt">Tuhost pružiny \(k\) v základních jednotkách je</p>
+<label><input type="radio" value="a">\(\mathrm{kg\,s^{-2}}\)</label><label><input type="radio" value="b">\(\mathrm{kg\,m\,s^{-2}}\)</label>
+<p class="why">\(k=F/x\): \(\mathrm{kg\,m\,s^{-2}}/\mathrm m\).</p></div>
+<div class="q" data-id="zk3q4" data-a="b"><p class="qt">Který vztah je rozměrově chybný?</p>
+<label><input type="radio" value="a">\(P=Fv\)</label><label><input type="radio" value="b">\(E=mv\)</label>
+<p class="why">\([mv]=\mathrm{kg\,m\,s^{-1}}\) je hybnost, energie má \(\mathrm{kg\,m^2\,s^{-2}}\). \([Fv]=\mathrm{kg\,m^2\,s^{-3}}=\mathrm W\).</p></div>
+</div>
+
+<h3>Příklady</h3>
+<details><summary>1. Ověř, že \(E_p=mgh\) je energie.</summary><div><p>\([m][g][h]=\mathrm{kg}\cdot\mathrm{m\,s^{-2}}\cdot\mathrm m\).</p><p class="res">\(\mathrm{kg\,m^2\,s^{-2}}=\mathrm J\), stejně jako \(\tfrac12mv^2\) a \(\tfrac12kx^2\).</p></div></details>
+<details><summary>2. Jakou jednotku má gravitační konstanta \(G\) v \(F=G\dfrac{m_1m_2}{r^2}\)?</summary><div><p>\(G=\dfrac{Fr^2}{m_1m_2}\): \(\dfrac{\mathrm{kg\,m\,s^{-2}}\cdot\mathrm{m^2}}{\mathrm{kg^2}}\).</p><p class="res">\([G]=\mathrm{m^3\,kg^{-1}\,s^{-2}}\)</p></div></details>
+<details><summary>3. Rychlost vlny na struně závisí na napínací síle \(F\) a délkové hustotě \(\mu\) (kg/m). Jaký je vztah?</summary><div><p>\(v=C\,F^a\mu^b\): \(\mathrm{m\,s^{-1}}=(\mathrm{kg\,m\,s^{-2}})^a(\mathrm{kg\,m^{-1}})^b\). kg: \(a+b=0\); s: \(-1=-2a\); m: \(1=a-b\). Tedy \(a=\tfrac12\), \(b=-\tfrac12\) a rovnice pro m sedí.</p><p class="res">\(v=C\sqrt{F/\mu}\) (přesně \(C=1\))</p></div></details>
+<details><summary>4. Odporová síla na kouli v proudící tekutině závisí na hustotě \(\rho\), rychlosti \(v\) a průměru \(d\). Odhadni vztah.</summary><div><p>\(F=C\rho^a v^b d^c\): \(\mathrm{kg\,m\,s^{-2}}=\mathrm{kg}^a\,\mathrm m^{-3a+b+c}\,\mathrm s^{-b}\). kg: \(a=1\); s: \(b=2\); m: \(1=-3+2+c\Rightarrow c=2\).</p><p class="res">\(F=C\rho v^2d^2\): dvojnásobná rychlost znamená čtyřnásobný odpor.</p></div></details>
+<details><summary>5. Je \(x(t)=A\sin(\omega t)\) v pořádku, je-li \(A\) v metrech a \(t\) v sekundách? Jakou jednotku má \(\omega\)?</summary><div><p>Argument sinu musí být bezrozměrný: \([\omega][t]=1\). Sinus je bezrozměrný, rozměr \(x\) nese \(A\).</p><p class="res">Ano, \([\omega]=\mathrm{s^{-1}}\) (rad/s).</p></div></details>
+<details><summary>6. Převeď: \(1\,\mathrm{kWh}\) na J, \(7{,}87\,\mathrm{g/cm^3}\) na \(\mathrm{kg/m^3}\), \(1\,\mathrm{bar}\) na Pa.</summary><div><p>\(1000\,\mathrm W\cdot3600\,\mathrm s\); \(\frac{10^{-3}\,\mathrm{kg}}{10^{-6}\,\mathrm{m^3}}=10^3\); bar je definován jako \(10^5\,\mathrm{Pa}\).</p><p class="res">\(3{,}6\cdot10^6\,\mathrm J\); \(7870\,\mathrm{kg/m^3}\); \(10^5\,\mathrm{Pa}\)</p></div></details>

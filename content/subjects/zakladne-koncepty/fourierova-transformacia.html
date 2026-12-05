@@ -1,0 +1,35 @@
+<h3>Prehľad</h3>
+<p>Rovnako ako vektor rozložíme do bázy, periodický signál rozložíme do súčtu sínusov a kosínusov s násobkami základnej frekvencie. Koeficienty povedia, koľko ktorej frekvencie signál obsahuje: to je jeho spektrum.</p>
+
+<h3>Intuícia</h3>
+<div class="idea">
+<p>Akord na klavíri je súčet tónov. Fourierova analýza z nahrávky zistí, ktoré klávesy boli stlačené.</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> ostrý skok v signáli potrebuje nekonečne veľa harmonických; s konečným počtom členov ostanú pri skoku zákmity.</p>
+</div>
+
+<h3>Teória</h3>
+<div class="df"><b>Fourierov rad</b> funkcie s periódou \(2\pi\): \(f(t)=\dfrac{a_0}2+\sum_{n\ge1}(a_n\cos nt+b_n\sin nt)\).</div>
+<div class="df"><b>Koeficienty</b> sú projekcie na bázové funkcie, ktoré sú navzájom ortogonálne: \(b_n=\dfrac1\pi\int_{-\pi}^{\pi}f(t)\sin nt\,dt\), podobne \(a_n\) s \(\cos nt\).</div>
+<div class="thm"><h4>Vety na zapamätanie</h4><ul>
+<li>Skalárny súčin funkcií je integrál ich súčinu; \(\sin nt\) a \(\sin mt\) sú pre \(n\neq m\) kolmé.</li>
+<li>Nepárna funkcia má len sínusové členy, párna len kosínusové.</li>
+<li>Fourierova transformácia je to isté pre neperiodický signál: spektrum je spojité.</li>
+</ul></div>
+
+<h3>Riešený príklad</h3>
+<div class="ex"><h4>Pravouhlý signál: \(f=1\) na \((0,\pi)\), \(f=-1\) na \((-\pi,0)\)</h4>
+<ol>
+<li>Funkcia je nepárna, \(a_n=0\).</li>
+<li>\(b_n=\dfrac2\pi\int_0^\pi\sin nt\,dt=\dfrac2{n\pi}(1-\cos n\pi)\): pre párne \(n\) nula, pre nepárne \(\dfrac4{n\pi}\).</li>
+<li class="res">\(f(t)=\dfrac4\pi\left(\sin t+\dfrac{\sin3t}3+\dfrac{\sin5t}5+\dots\right)\), len nepárne harmonické.</li>
+</ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="zk11q1" data-a="a"><p class="qt">Fourierov koeficient sa počíta ako</p>
+<label><input type="radio" value="a">skalárny súčin s bázovou funkciou</label><label><input type="radio" value="b">derivácia signálu</label>
+<p class="why">Ako súradnica v ortogonálnej báze.</p></div>
+<div class="q" data-id="zk11q2" data-a="a"><p class="qt">Symetrický pravouhlý signál obsahuje</p>
+<label><input type="radio" value="a">len nepárne harmonické</label><label><input type="radio" value="b">len jednu frekvenciu</label>
+<p class="why">\(b_n=0\) pre párne \(n\).</p></div>
+</div>

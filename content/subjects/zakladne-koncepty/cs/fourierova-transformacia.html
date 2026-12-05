@@ -1,0 +1,35 @@
+<h3>Přehled</h3>
+<p>Stejně jako vektor rozložíme do báze, periodický signál rozložíme do součtu sinů a kosinů s násobky základní frekvence. Koeficienty řeknou, kolik které frekvence signál obsahuje: to je jeho spektrum.</p>
+
+<h3>Intuice</h3>
+<div class="idea">
+<p>Akord na klavíru je součet tónů. Fourierova analýza z nahrávky zjistí, které klávesy byly stisknuté.</p>
+<p class="warn"><b>Kde analogie selhává:</b> ostrý skok v signálu potřebuje nekonečně mnoho harmonických; s konečným počtem členů zůstanou u skoku překmity.</p>
+</div>
+
+<h3>Teorie</h3>
+<div class="df"><b>Fourierova řada</b> funkce s periodou \(2\pi\): \(f(t)=\dfrac{a_0}2+\sum_{n\ge1}(a_n\cos nt+b_n\sin nt)\).</div>
+<div class="df"><b>Koeficienty</b> jsou projekce na bázové funkce, které jsou navzájem ortogonální: \(b_n=\dfrac1\pi\int_{-\pi}^{\pi}f(t)\sin nt\,dt\), podobně \(a_n\) s \(\cos nt\).</div>
+<div class="thm"><h4>Věty k zapamatování</h4><ul>
+<li>Skalární součin funkcí je integrál jejich součinu; \(\sin nt\) a \(\sin mt\) jsou pro \(n\neq m\) kolmé.</li>
+<li>Lichá funkce má jen sinové členy, sudá jen kosinové.</li>
+<li>Fourierova transformace je totéž pro neperiodický signál: spektrum je spojité.</li>
+</ul></div>
+
+<h3>Řešený příklad</h3>
+<div class="ex"><h4>Obdélníkový signál: \(f=1\) na \((0,\pi)\), \(f=-1\) na \((-\pi,0)\)</h4>
+<ol>
+<li>Funkce je lichá, \(a_n=0\).</li>
+<li>\(b_n=\dfrac2\pi\int_0^\pi\sin nt\,dt=\dfrac2{n\pi}(1-\cos n\pi)\): pro sudá \(n\) nula, pro lichá \(\dfrac4{n\pi}\).</li>
+<li class="res">\(f(t)=\dfrac4\pi\left(\sin t+\dfrac{\sin3t}3+\dfrac{\sin5t}5+\dots\right)\), jen liché harmonické.</li>
+</ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="zk11q1" data-a="a"><p class="qt">Fourierův koeficient se počítá jako</p>
+<label><input type="radio" value="a">skalární součin s bázovou funkcí</label><label><input type="radio" value="b">derivace signálu</label>
+<p class="why">Jako souřadnice v ortogonální bázi.</p></div>
+<div class="q" data-id="zk11q2" data-a="a"><p class="qt">Symetrický obdélníkový signál obsahuje</p>
+<label><input type="radio" value="a">jen liché harmonické</label><label><input type="radio" value="b">jen jednu frekvenci</label>
+<p class="why">\(b_n=0\) pro sudá \(n\).</p></div>
+</div>

@@ -1,0 +1,34 @@
+<h3>Přehled</h3>
+<p>Přesné řešení je často zbytečně složité. Fyzik zanedbá malé vlivy, nahradí funkci jednodušší pro malé hodnoty a před výpočtem odhadne řád výsledku.</p>
+
+<h3>Intuice</h3>
+<div class="idea">
+<p>Řádový odhad je test jednotky před celým programem: když výsledek vyjde o tři řády jinde, někde je chyba.</p>
+<p class="warn"><b>Kde analogie selhává:</b> aproximace platí jen pro malý parametr. \(\sin x\approx x\) je při \(x=0{,}1\) výborná, při \(x=1\) chyba přesahuje 15 %.</p>
+</div>
+
+<h3>Teorie</h3>
+<div class="df"><b>Malý parametr</b> \(|x|\ll1\): \(\sin x\approx x\) (v radiánech), \(e^x\approx1+x\), \((1+x)^n\approx1+nx\).</div>
+<div class="df"><b>Řádový odhad:</b> každé číslo zaokrouhli na mocninu 10 a počítej jen s exponenty.</div>
+<div class="thm"><h4>Věty k zapamatování</h4><ul>
+<li>Při tepelné roztažnosti \(\Delta L=\alpha L\Delta T\) se objem změní o \((1+\alpha\Delta T)^3-1\approx3\alpha\Delta T\).</li>
+<li>Zanedbat lze člen, který je oproti ostatním malý, ne člen, který je malý sám o sobě.</li>
+</ul></div>
+
+<h3>Řešený příklad</h3>
+<div class="ex"><h4>Kolik atomů je v 1 cm³ železa?</h4>
+<ol>
+<li>Hustota \(7{,}87\,\mathrm{g/cm^3}\), molární hmotnost \(55{,}85\,\mathrm{g/mol}\): \(n=7{,}87/55{,}85\approx0{,}14\,\mathrm{mol}\).</li>
+<li>\(N=0{,}14\cdot6{,}02\cdot10^{23}\approx8{,}5\cdot10^{22}\).</li>
+<li class="res">Řádově \(10^{23}\) atomů. Na odhad stačilo vědět, že mol pevné látky zabírá řádově \(10\,\mathrm{cm^3}\).</li>
+</ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="zk6q1" data-a="a"><p class="qt">\((1{,}01)^{10}\) je přibližně</p>
+<label><input type="radio" value="a">1,1</label><label><input type="radio" value="b">1,01</label>
+<p class="why">\((1+x)^n\approx1+nx=1+10\cdot0{,}01\); přesně 1,105.</p></div>
+<div class="q" data-id="zk6q2" data-a="a"><p class="qt">Kdy je \(\sin x\approx x\) dobrá aproximace?</p>
+<label><input type="radio" value="a">pro malá \(x\) v radiánech</label><label><input type="radio" value="b">pro libovolné \(x\)</label>
+<p class="why">Ve stupních ani pro velká \(x\) neplatí.</p></div>
+</div>

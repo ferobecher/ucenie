@@ -1,0 +1,34 @@
+<h3>Přehled</h3>
+<p>Analytický výpočet dá přesný vzorec, ale umí vyřešit jen jednoduché úlohy. Numerický výpočet dá přibližné číslo pro téměř každou úlohu. Typicky opakuje krok, který výsledek zlepší, dokud není dost přesný.</p>
+
+<h3>Intuice</h3>
+<div class="idea">
+<p>Iterace je cyklus <code>while</code> s podmínkou přesnosti: zlepšuj odhad, dokud se další krok téměř neliší od předchozího.</p>
+<p class="warn"><b>Kde analogie selhává:</b> malá změna mezi kroky ještě není důkaz správného výsledku. Iterace může konvergovat pomalu nebo k jinému řešení, než čekáš.</p>
+</div>
+
+<h3>Teorie</h3>
+<div class="df"><b>Newtonova metoda</b> pro \(f(x)=0\): \(x_{k+1}=x_k-\dfrac{f(x_k)}{f'(x_k)}\). Blízko kořene se počet správných číslic v každém kroku zhruba zdvojnásobí.</div>
+<div class="df"><b>Cena výpočtu:</b> Gaussova eliminace soustavy \(n\) rovnic potřebuje asi \(n^3/3\) operací. Pro \(n=10^4\) je to \(3\cdot10^{11}\), při \(10^{10}\) operacích za sekundu asi půl minuty.</div>
+<div class="thm"><h4>Věty k zapamatování</h4><ul>
+<li>Optimalizace hledá minimum funkce; v minimu je derivace nulová, takže jde o řešení rovnice \(f'(x)=0\).</li>
+<li>Analytický výsledek je dobrý test numerického programu.</li>
+</ul></div>
+
+<h3>Řešený příklad</h3>
+<div class="ex"><h4>Newtonovou metodou vypočítej \(\sqrt2\) z \(x_0=1\).</h4>
+<ol>
+<li>\(f(x)=x^2-2\): \(x_{k+1}=x_k-\dfrac{x_k^2-2}{2x_k}=\tfrac12\left(x_k+\dfrac2{x_k}\right)\).</li>
+<li>\(x_1=1{,}5\), \(x_2=1{,}41667\), \(x_3=1{,}4142157\).</li>
+<li class="res">\(\sqrt2=1{,}4142136\dots\): chyba \(0{,}09\), \(0{,}0025\), \(0{,}000002\), počet platných číslic se zdvojuje.</li>
+</ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="zk12q1" data-a="a"><p class="qt">Newtonova metoda pro \(\sqrt2\) z \(x_0=1\) dá po prvním kroku</p>
+<label><input type="radio" value="a">1,5</label><label><input type="radio" value="b">2</label>
+<p class="why">\(\tfrac12(1+2)=1{,}5\).</p></div>
+<div class="q" data-id="zk12q2" data-a="b"><p class="qt">Soustava je 10krát větší. Gaussova eliminace potrvá přibližně</p>
+<label><input type="radio" value="a">10krát déle</label><label><input type="radio" value="b">1000krát déle</label>
+<p class="why">Cena roste jako \(n^3\).</p></div>
+</div>

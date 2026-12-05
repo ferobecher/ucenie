@@ -1,0 +1,34 @@
+<h3>Přehled</h3>
+<p>Hypotéza musí předpovídat něco, co lze změřit a co může vyjít jinak. Experiment ji může vyvrátit, ale nikdy ji definitivně nedokáže. Každé měření má chybu, proto k výsledku patří i nejistota.</p>
+
+<h3>Intuice</h3>
+<div class="idea">
+<p>Experiment je test programu: tisíc zelených testů nezaručí, že program je správný, jeden červený stačí jako důkaz chyby.</p>
+<p class="warn"><b>Kde analogie selhává:</b> i test může být chybný. Před závěrem „teorie neplatí“ je třeba vyloučit systematickou chybu měření.</p>
+</div>
+
+<h3>Teorie</h3>
+<div class="df"><b>Náhodná chyba</b> kolísá kolem správné hodnoty a zmenší se opakováním. <b>Systematická chyba</b> posouvá všechna měření stejně, např. špatně nastavená váha; opakování nepomůže.</div>
+<div class="df"><b>Nejistota průměru</b> z \(n\) měření: \(s_{\bar x}=\dfrac s{\sqrt n}\), kde \(s=\sqrt{\dfrac{\sum(x_i-\bar x)^2}{n-1}}\).</div>
+<div class="thm"><h4>Věty k zapamatování</h4><ul>
+<li>U součinu a podílu se relativní nejistoty skládají: \(\dfrac{\delta(ab)}{ab}=\sqrt{\left(\dfrac{\delta a}a\right)^2+\left(\dfrac{\delta b}b\right)^2}\).</li>
+<li>Výsledek zapisuj s nejistotou zaokrouhlenou na 1 až 2 platné číslice a hodnotu na stejný řád.</li>
+</ul></div>
+
+<h3>Řešený příklad</h3>
+<div class="ex"><h4>Délka tyče změřená pětkrát: 10,2; 10,4; 10,1; 10,3; 10,0 cm.</h4>
+<ol>
+<li>Průměr \(\bar x=51{,}0/5=10{,}2\,\mathrm{cm}\).</li>
+<li>Odchylky \(0;\,0{,}2;\,-0{,}1;\,0{,}1;\,-0{,}2\), součet čtverců \(0{,}10\). \(s=\sqrt{0{,}10/4}\approx0{,}16\).</li>
+<li class="res">\(s_{\bar x}=0{,}16/\sqrt5\approx0{,}07\): \(l=(10{,}20\pm0{,}07)\,\mathrm{cm}\).</li>
+</ol></div>
+
+<h3>Mini-test</h3>
+<div class="quiz">
+<div class="q" data-id="zk7q1" data-a="b"><p class="qt">Systematickou chybu zmenšíme</p>
+<label><input type="radio" value="a">opakováním měření</label><label><input type="radio" value="b">kalibrací nebo jinou metodou</label>
+<p class="why">Opakování posune všechna měření stejně.</p></div>
+<div class="q" data-id="zk7q2" data-a="a"><p class="qt">Stokrát více měření zmenší náhodnou nejistotu průměru přibližně</p>
+<label><input type="radio" value="a">10krát</label><label><input type="radio" value="b">100krát</label>
+<p class="why">\(s_{\bar x}=s/\sqrt n\) a \(\sqrt{100}=10\).</p></div>
+</div>

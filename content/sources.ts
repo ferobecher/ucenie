@@ -138,6 +138,25 @@ export const sources: Record<string, SubjectSources | undefined> = {
     },
   },
 
+  "zakladne-koncepty": {
+    list: { edison },
+    pages: {
+      "otazky-fyziky": o(5, "edison"),
+      "delenie-fyziky": o(5, "edison"),
+      "rozmerova-analyza": o(5, "edison"),
+      "zakony-zachovania": o(5, "edison"),
+      "analogie-symetrie": o(5, "edison"),
+      aproximacie: o(5, "edison"),
+      "teoria-experiment": o(5, "edison"),
+      "vektory-tenzory": o(5, "edison"),
+      "diferencialny-pocet": o(5, "edison"),
+      "komplexne-veliciny": o(5, "edison"),
+      "fourierova-transformacia": o(5, "edison"),
+      "numericke-vypocty": o(5, "edison"),
+      biasy: o(5, "edison"),
+    },
+  },
+
   "nauka-o-materialoch": {
     list: {
       prednasky: {
