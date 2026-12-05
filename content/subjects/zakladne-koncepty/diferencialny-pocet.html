@@ -8,11 +8,19 @@
 </div>
 
 <h3>Teória</h3>
+<div class="df"><b>Priemerná a okamžitá rýchlosť.</b> \(\dfrac{\Delta s}{\Delta t}\) je priemerná rýchlosť na konečnom kroku \(\Delta t\). Derivácia \(s'(t_0)=\dfrac{ds}{dt}=\lim_{\Delta t\to0}\dfrac{s(t_0+\Delta t)-s(t_0)}{\Delta t}\) je okamžitá rýchlosť. \(\Delta t\) je ľubovoľná zmena, \(dt\) je zmena idúca k nule.</div>
+<div class="df"><b>\(\Delta s\) a \(ds\).</b> Pre \(s=t^2\) je skutočný prírastok \(\Delta s=2t\,\Delta t+\Delta t^2\), diferenciál len lineárna časť \(ds=2t\,dt\). Rozdiel \(\Delta t^2\) pri malom kroku zmizne.</div>
 <div class="df"><b>Derivácia</b> \(\dfrac{dx}{dt}=\lim_{\Delta t\to0}\dfrac{x(t+\Delta t)-x(t)}{\Delta t}\). Geometricky smernica dotyčnice grafu.</div>
 <div class="df"><b>Integrál</b> \(W=\int_a^bF(x)\,dx\) je plocha pod grafom \(F\), súčet príspevkov \(F\,dx\).</div>
+<div class="df"><b>Integrál ako súčet.</b> Z \(ds=v\,dt\): rozdeľ čas na kroky, na každom \(\Delta s_i=v_i\Delta t\) (obdĺžnik pod grafom \(v(t)\)), a sčítaj: \(s=\lim_{n\to\infty}\sum_{i=1}^nv_i\Delta t=\int_a^bv\,dt\). <b>Určitý</b> integrál dá číslo na intervale, <b>neurčitý</b> funkciu (celý priebeh, plus konštanta). \(\int x^n\,dx=\dfrac{x^{n+1}}{n+1}+C\) pre \(n\neq-1\) a \(\int_a^bf\,dx=F(b)-F(a)\).</div>
+<div class="df"><b>Parciálna derivácia</b> \(\dfrac{\partial f}{\partial x}\): derivuj podľa \(x\), ostatné premenné ber ako konštanty. <b>Totálny diferenciál</b> \(df=\dfrac{\partial f}{\partial x}dx+\dfrac{\partial f}{\partial y}dy\). <b>Úplná derivácia</b> podľa času, keď sa mení aj poloha: \(\dfrac{df}{dt}=\dfrac{\partial f}{\partial t}+\dfrac{\partial f}{\partial x}\dfrac{dx}{dt}\).</div>
+<div class="df"><b>Operátor nabla</b> \(\nabla=\left(\dfrac{\partial}{\partial x},\dfrac{\partial}{\partial y},\dfrac{\partial}{\partial z}\right)\) sa správa ako vektor. <b>Gradient</b> \(\nabla f\) ukazuje, ako sa funkcia mení okolo bodu (smer najrýchlejšieho rastu). <b>Divergencia</b> \(\nabla\cdot E=\dfrac{\partial E_x}{\partial x}+\dfrac{\partial E_y}{\partial y}+\dfrac{\partial E_z}{\partial z}\) je skalár. <b>Rotácia</b> \(\nabla\times E=\left(\dfrac{\partial E_z}{\partial y}-\dfrac{\partial E_y}{\partial z},\ \dfrac{\partial E_x}{\partial z}-\dfrac{\partial E_z}{\partial x},\ \dfrac{\partial E_y}{\partial x}-\dfrac{\partial E_x}{\partial y}\right)\), rovnaká schéma ako vektorový súčin.</div>
+<div class="df"><b>Maxwellove rovnice</b> (elektromagnetizmus): \(\nabla\cdot E=\rho/\varepsilon_0\) (Gauss), \(\nabla\cdot B=0\), \(\nabla\times E=-\dfrac{\partial B}{\partial t}\) (Faraday), \(\nabla\times B=\mu_0J+\mu_0\varepsilon_0\dfrac{\partial E}{\partial t}\). <b>Viacnásobný integrál</b> \(\iiint f\,dx\,dy\,dz\) sčíta cez objem (objem gule z plátkov). \(\oint\) je integrál po uzavretej krivke, \(\oiint\) po uzavretej ploche; Gaussov zákon v tomto tvare je \(\oiint E\cdot dS=Q/\varepsilon_0\).</div>
 <div class="thm"><h4>Vety na zapamätanie</h4><ul>
 <li>Derivácia a integrál sú navzájom opačné: \(x(t)=x(0)+\int_0^tv\,dt\).</li>
 <li>Integrál treba, keď sa veličina počas deja mení; pri stálej sile stačí \(W=Fs\).</li>
+<li>Sila je derivácia energie podľa polohy: \(\dfrac{dE_k}{dx}=\tfrac12m\dfrac{d(v^2)}{dx}=mv\dfrac{dv}{dx}=m\dfrac{dv}{dt}=ma=F\). Pre potenciálnu energiu \(F=-\dfrac{dE_p}{dx}\), z \(E_p=mgh\) vyjde tiaž veľkosti \(mg\).</li>
+<li>Integrál treba aj vtedy, keď sa mení hustota: v kvapaline \(p=h\rho g\), v atmosfére hustota s výškou klesá, preto \(p=g\int\rho\,dh\).</li>
 </ul></div>
 
 <h3>Riešený príklad</h3>
@@ -31,4 +39,24 @@
 <div class="q" data-id="zk9q2" data-a="b"><p class="qt">\(x(t)=5t^2\). Rýchlosť v čase \(t=2\,\mathrm s\) je</p>
 <label><input type="radio" value="a">20 m</label><label><input type="radio" value="b">20 m/s</label>
 <p class="why">\(v=\dot x=10t=20\,\mathrm{m/s}\); 20 m je poloha.</p></div>
+<div class="q" data-id="zk9q3" data-a="a"><p class="qt">\(\dfrac{\partial}{\partial y}\left(x^2+3xy+y^2\right)=\)</p>
+<label><input type="radio" value="a">\(3x+2y\)</label><label><input type="radio" value="b">\(2x+3y\)</label>
+<p class="why">\(x\) je konštanta: \(x^2\to0\), \(3xy\to3x\), \(y^2\to2y\).</p></div>
+<div class="q" data-id="zk9q4" data-a="b"><p class="qt">Divergencia vektorového poľa je</p>
+<label><input type="radio" value="a">vektor</label><label><input type="radio" value="b">skalár</label>
+<p class="why">\(\nabla\cdot E\) je skalárny súčin, rotácia \(\nabla\times E\) je vektor.</p></div>
+<div class="q" data-id="zk9q5" data-a="a"><p class="qt">\(\int x^3\,dx=\)</p>
+<label><input type="radio" value="a">\(\tfrac14x^4+C\)</label><label><input type="radio" value="b">\(3x^2\)</label>
+<p class="why">\(3x^2\) je derivácia, nie integrál.</p></div>
 </div>
+
+<h3>Príklady</h3>
+<details><summary>1. (z poznámok) Graf \(s(t)\) má tri úseky: \(s=2t\), potom \(s=17\), potom \(s=t^2\). Aká je rýchlosť na každom?</summary><div><p>\(\dfrac{2(t+\Delta t)-2t}{\Delta t}=2\); \(\dfrac{17-17}{\Delta t}=0\); \(\dfrac{(t+\Delta t)^2-t^2}{\Delta t}=2t+\Delta t\to2t\).</p><p class="res">\(v=2\), \(v=0\) (stojí), \(v=2t\)</p></div></details>
+<details><summary>2. (z poznámok) \(s=3t^2+2t+7\). Nájdi \(\Delta s\) a \(s'\).</summary><div><p>\(\Delta s=s(t+\Delta t)-s(t)=6t\,\Delta t+3\Delta t^2+2\Delta t\) (skutočný prírastok); \(ds=(6t+2)\,dt\), konštanta 7 zmizne.</p><p class="res">\(s'=6t+2\)</p></div></details>
+<details><summary>3. (z poznámok) \(s=3t^2+2t\) (m, s). Porovnaj priemernú rýchlosť za prvé 2 s, rýchlosť na kroku \(\Delta t=0{,}01\,\mathrm s\) od \(t_0=2\,\mathrm s\) a okamžitú rýchlosť v \(t_0\).</summary><div><p>\(s(2)=16\,\mathrm m\), \(16/2=8\,\mathrm{m/s}\). \(s(2{,}01)=3\cdot4{,}0401+4{,}02=16{,}1403\), \(\Delta s/\Delta t=0{,}1403/0{,}01=14{,}03\). \(s'(2)=6\cdot2+2\).</p><p class="res">\(8\,\mathrm{m/s}\), \(14{,}03\,\mathrm{m/s}\), \(14\,\mathrm{m/s}\): priemer od začiatku nie je okamžitá rýchlosť</p></div></details>
+<details><summary>4. (z poznámok) Parciálne derivácie \(z=x^2+y^2\) a \(z=x^2+3xy+y^2\).</summary><div><p>Pri \(\partial/\partial x\) je \(y\) konštanta, takže \(3xy\to3y\) a \(y^2\to0\).</p><p class="res">\(2x,\ 2y\); \(2x+3y,\ 3x+2y\)</p></div></details>
+<details><summary>5. (z poznámok) Teplota tyče \(T=20+5x+2t\) (K, m, s). Ako rýchlo sa mení teplota, ktorú meria teplomer v pokoji a teplomer idúci rýchlosťou \(3\,\mathrm{m/s}\)?</summary><div><p>\(\partial T/\partial t=2\,\mathrm{K/s}\), \(\partial T/\partial x=5\,\mathrm{K/m}\). \(\dfrac{dT}{dt}=\dfrac{\partial T}{\partial t}+\dfrac{\partial T}{\partial x}v\). V pokoji \(v=0\), parciálna a úplná derivácia sú rovnaké.</p><p class="res">\(2\,\mathrm{K/s}\); \(2+5\cdot3=17\,\mathrm{K/s}\)</p></div></details>
+<details><summary>6. Gradient \(f=x^2+y^2\) v bode \((1,2)\), divergencia \(E=(x,y,z)\) a rotácia \(v=(-y,x,0)\).</summary><div><p>\(\nabla f=(2x,2y)\); \(\nabla\cdot E=1+1+1\); \(\nabla\times v=(0-0,\ 0-0,\ 1-(-1))\).</p><p class="res">\((2,4)\); \(3\); \((0,0,2)\): pole \(v\) krúži okolo osi \(z\)</p></div></details>
+<details><summary>7. (z poznámok) Teleso sa z pokoja rozbieha so zrýchlením \(a=5\,\mathrm{m/s^2}\). Akú dráhu prejde medzi \(t=1\,\mathrm s\) a \(t=3\,\mathrm s\)?</summary><div><p>\(v=at=5t\), \(s=\int v\,dt=\tfrac12at^2\). \(\int_1^3v\,dt=\tfrac12a\,t_b^2-\tfrac12a\,t_a^2=2{,}5\cdot(9-1)\).</p><p class="res">\(20\,\mathrm m\)</p></div></details>
+<details><summary>8. (z poznámok) Zrýchlenie rastie, \(a=3t\). Aká je rýchlosť a dráha z pokoja?</summary><div><p>Zrýchlenie nie je stále, preto neplatí \(s=\tfrac12at^2\) ani \(v=at\). \(v=\int3t\,dt=\tfrac32t^2\), \(s=\int\tfrac32t^2\,dt=\tfrac12t^3\).</p><p class="res">\(v=\tfrac32t^2\), \(s=\tfrac12t^3\)</p></div></details>
+<details><summary>9. (z poznámok) Tlak vody v hĺbke 10 m (\(\rho=1000\,\mathrm{kg/m^3}\), \(g=9{,}81\,\mathrm{m/s^2}\)). Prečo sa tlak vzduchu nepočíta rovnako?</summary><div><p>\(p=h\rho g=10\cdot1000\cdot9{,}81\). Voda je nestlačiteľná, \(\rho\) je všade rovnaké. Hustota vzduchu s výškou klesá, preto sa sčítajú tenké vrstvy: \(p=g\int\rho\,dh\).</p><p class="res">\(p=98\,100\,\mathrm{Pa}\approx0{,}98\,\mathrm{bar}\)</p></div></details>

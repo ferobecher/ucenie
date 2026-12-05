@@ -8,11 +8,19 @@
 </div>
 
 <h3>Theory</h3>
+<div class="df"><b>Average and instantaneous speed.</b> \(\dfrac{\Delta s}{\Delta t}\) is the average speed over a finite step \(\Delta t\). The derivative \(s'(t_0)=\dfrac{ds}{dt}=\lim_{\Delta t\to0}\dfrac{s(t_0+\Delta t)-s(t_0)}{\Delta t}\) is the instantaneous speed. \(\Delta t\) is any change, \(dt\) a change going to zero.</div>
+<div class="df"><b>\(\Delta s\) and \(ds\).</b> For \(s=t^2\) the true increment is \(\Delta s=2t\,\Delta t+\Delta t^2\), the differential only its linear part \(ds=2t\,dt\). The difference \(\Delta t^2\) vanishes for a small step.</div>
 <div class="df"><b>Derivative</b> \(\dfrac{dx}{dt}=\lim_{\Delta t\to0}\dfrac{x(t+\Delta t)-x(t)}{\Delta t}\). Geometrically the slope of the tangent to the graph.</div>
 <div class="df"><b>Integral</b> \(W=\int_a^bF(x)\,dx\) is the area under the graph of \(F\), the sum of contributions \(F\,dx\).</div>
+<div class="df"><b>The integral as a sum.</b> From \(ds=v\,dt\): split time into steps, on each \(\Delta s_i=v_i\Delta t\) (a rectangle under the graph of \(v(t)\)), and add: \(s=\lim_{n\to\infty}\sum_{i=1}^nv_i\Delta t=\int_a^bv\,dt\). A <b>definite</b> integral gives a number on an interval, an <b>indefinite</b> one a function (the whole course, plus a constant). \(\int x^n\,dx=\dfrac{x^{n+1}}{n+1}+C\) for \(n\neq-1\) and \(\int_a^bf\,dx=F(b)-F(a)\).</div>
+<div class="df"><b>Partial derivative</b> \(\dfrac{\partial f}{\partial x}\): differentiate with respect to \(x\) and treat the other variables as constants. <b>Total differential</b> \(df=\dfrac{\partial f}{\partial x}dx+\dfrac{\partial f}{\partial y}dy\). <b>Total derivative</b> with respect to time when the position changes too: \(\dfrac{df}{dt}=\dfrac{\partial f}{\partial t}+\dfrac{\partial f}{\partial x}\dfrac{dx}{dt}\).</div>
+<div class="df"><b>The nabla operator</b> \(\nabla=\left(\dfrac{\partial}{\partial x},\dfrac{\partial}{\partial y},\dfrac{\partial}{\partial z}\right)\) behaves like a vector. The <b>gradient</b> \(\nabla f\) shows how the function changes around a point (the direction of fastest growth). The <b>divergence</b> \(\nabla\cdot E=\dfrac{\partial E_x}{\partial x}+\dfrac{\partial E_y}{\partial y}+\dfrac{\partial E_z}{\partial z}\) is a scalar. The <b>curl</b> \(\nabla\times E=\left(\dfrac{\partial E_z}{\partial y}-\dfrac{\partial E_y}{\partial z},\ \dfrac{\partial E_x}{\partial z}-\dfrac{\partial E_z}{\partial x},\ \dfrac{\partial E_y}{\partial x}-\dfrac{\partial E_x}{\partial y}\right)\), the same scheme as the cross product.</div>
+<div class="df"><b>Maxwell's equations</b> (electromagnetism): \(\nabla\cdot E=\rho/\varepsilon_0\) (Gauss), \(\nabla\cdot B=0\), \(\nabla\times E=-\dfrac{\partial B}{\partial t}\) (Faraday), \(\nabla\times B=\mu_0J+\mu_0\varepsilon_0\dfrac{\partial E}{\partial t}\). A <b>multiple integral</b> \(\iiint f\,dx\,dy\,dz\) sums over a volume (the volume of a sphere from slices). \(\oint\) is the integral over a closed curve, \(\oiint\) over a closed surface; Gauss's law in this form is \(\oiint E\cdot dS=Q/\varepsilon_0\).</div>
 <div class="thm"><h4>Theorems to remember</h4><ul>
 <li>Derivative and integral are inverse to each other: \(x(t)=x(0)+\int_0^tv\,dt\).</li>
 <li>An integral is needed when a quantity changes during the process; for a constant force \(W=Fs\) is enough.</li>
+<li>Force is the derivative of energy with respect to position: \(\dfrac{dE_k}{dx}=\tfrac12m\dfrac{d(v^2)}{dx}=mv\dfrac{dv}{dx}=m\dfrac{dv}{dt}=ma=F\). For potential energy \(F=-\dfrac{dE_p}{dx}\); \(E_p=mgh\) gives a weight of magnitude \(mg\).</li>
+<li>An integral is also needed when the density changes: in a liquid \(p=h\rho g\), in the atmosphere the density falls with height, so \(p=g\int\rho\,dh\).</li>
 </ul></div>
 
 <h3>Worked example</h3>
@@ -31,4 +39,24 @@
 <div class="q" data-id="zk9q2" data-a="b"><p class="qt">\(x(t)=5t^2\). The velocity at \(t=2\,\mathrm s\) is</p>
 <label><input type="radio" value="a">20 m</label><label><input type="radio" value="b">20 m/s</label>
 <p class="why">\(v=\dot x=10t=20\,\mathrm{m/s}\); 20 m is the position.</p></div>
+<div class="q" data-id="zk9q3" data-a="a"><p class="qt">\(\dfrac{\partial}{\partial y}\left(x^2+3xy+y^2\right)=\)</p>
+<label><input type="radio" value="a">\(3x+2y\)</label><label><input type="radio" value="b">\(2x+3y\)</label>
+<p class="why">\(x\) is a constant: \(x^2\to0\), \(3xy\to3x\), \(y^2\to2y\).</p></div>
+<div class="q" data-id="zk9q4" data-a="b"><p class="qt">The divergence of a vector field is</p>
+<label><input type="radio" value="a">a vector</label><label><input type="radio" value="b">a scalar</label>
+<p class="why">\(\nabla\cdot E\) is a scalar product, the curl \(\nabla\times E\) is a vector.</p></div>
+<div class="q" data-id="zk9q5" data-a="a"><p class="qt">\(\int x^3\,dx=\)</p>
+<label><input type="radio" value="a">\(\tfrac14x^4+C\)</label><label><input type="radio" value="b">\(3x^2\)</label>
+<p class="why">\(3x^2\) is the derivative, not the integral.</p></div>
 </div>
+
+<h3>Examples</h3>
+<details><summary>1. (from notes) The graph of \(s(t)\) has three parts: \(s=2t\), then \(s=17\), then \(s=t^2\). What is the speed on each?</summary><div><p>\(\dfrac{2(t+\Delta t)-2t}{\Delta t}=2\); \(\dfrac{17-17}{\Delta t}=0\); \(\dfrac{(t+\Delta t)^2-t^2}{\Delta t}=2t+\Delta t\to2t\).</p><p class="res">\(v=2\), \(v=0\) (at rest), \(v=2t\)</p></div></details>
+<details><summary>2. (from notes) \(s=3t^2+2t+7\). Find \(\Delta s\) and \(s'\).</summary><div><p>\(\Delta s=s(t+\Delta t)-s(t)=6t\,\Delta t+3\Delta t^2+2\Delta t\) (the true increment); \(ds=(6t+2)\,dt\), the constant 7 disappears.</p><p class="res">\(s'=6t+2\)</p></div></details>
+<details><summary>3. (from notes) \(s=3t^2+2t\) (m, s). Compare the average speed over the first 2 s, the speed over the step \(\Delta t=0.01\,\mathrm s\) from \(t_0=2\,\mathrm s\) and the instantaneous speed at \(t_0\).</summary><div><p>\(s(2)=16\,\mathrm m\), \(16/2=8\,\mathrm{m/s}\). \(s(2.01)=3\cdot4.0401+4.02=16.1403\), \(\Delta s/\Delta t=0.1403/0.01=14.03\). \(s'(2)=6\cdot2+2\).</p><p class="res">\(8\,\mathrm{m/s}\), \(14.03\,\mathrm{m/s}\), \(14\,\mathrm{m/s}\): the average from the start is not the instantaneous speed</p></div></details>
+<details><summary>4. (from notes) Partial derivatives of \(z=x^2+y^2\) and \(z=x^2+3xy+y^2\).</summary><div><p>For \(\partial/\partial x\), \(y\) is a constant, so \(3xy\to3y\) and \(y^2\to0\).</p><p class="res">\(2x,\ 2y\); \(2x+3y,\ 3x+2y\)</p></div></details>
+<details><summary>5. (from notes) The temperature of a rod is \(T=20+5x+2t\) (K, m, s). How fast does the temperature change for a thermometer at rest and for one moving at \(3\,\mathrm{m/s}\)?</summary><div><p>\(\partial T/\partial t=2\,\mathrm{K/s}\), \(\partial T/\partial x=5\,\mathrm{K/m}\). \(\dfrac{dT}{dt}=\dfrac{\partial T}{\partial t}+\dfrac{\partial T}{\partial x}v\). At rest \(v=0\) and the partial and total derivatives coincide.</p><p class="res">\(2\,\mathrm{K/s}\); \(2+5\cdot3=17\,\mathrm{K/s}\)</p></div></details>
+<details><summary>6. The gradient of \(f=x^2+y^2\) at \((1,2)\), the divergence of \(E=(x,y,z)\) and the curl of \(v=(-y,x,0)\).</summary><div><p>\(\nabla f=(2x,2y)\); \(\nabla\cdot E=1+1+1\); \(\nabla\times v=(0-0,\ 0-0,\ 1-(-1))\).</p><p class="res">\((2,4)\); \(3\); \((0,0,2)\): the field \(v\) circles around the \(z\) axis</p></div></details>
+<details><summary>7. (from notes) A body starts from rest with acceleration \(a=5\,\mathrm{m/s^2}\). How far does it travel between \(t=1\,\mathrm s\) and \(t=3\,\mathrm s\)?</summary><div><p>\(v=at=5t\), \(s=\int v\,dt=\tfrac12at^2\). \(\int_1^3v\,dt=\tfrac12a\,t_b^2-\tfrac12a\,t_a^2=2.5\cdot(9-1)\).</p><p class="res">\(20\,\mathrm m\)</p></div></details>
+<details><summary>8. (from notes) The acceleration grows, \(a=3t\). What are the speed and distance from rest?</summary><div><p>The acceleration is not constant, so neither \(s=\tfrac12at^2\) nor \(v=at\) holds. \(v=\int3t\,dt=\tfrac32t^2\), \(s=\int\tfrac32t^2\,dt=\tfrac12t^3\).</p><p class="res">\(v=\tfrac32t^2\), \(s=\tfrac12t^3\)</p></div></details>
+<details><summary>9. (from notes) The water pressure at a depth of 10 m (\(\rho=1000\,\mathrm{kg/m^3}\), \(g=9.81\,\mathrm{m/s^2}\)). Why is air pressure not computed the same way?</summary><div><p>\(p=h\rho g=10\cdot1000\cdot9.81\). Water is incompressible, \(\rho\) is the same everywhere. Air density falls with height, so thin layers are added up: \(p=g\int\rho\,dh\).</p><p class="res">\(p=98\,100\,\mathrm{Pa}\approx0.98\,\mathrm{bar}\)</p></div></details>

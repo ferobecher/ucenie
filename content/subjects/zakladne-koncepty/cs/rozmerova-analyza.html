@@ -34,6 +34,18 @@
 <tr><td>elektrické napětí</td><td>\(U=W/Q\)</td><td>V</td><td>\(\mathrm{kg\,m^2\,s^{-3}\,A^{-1}}\)</td></tr>
 <tr><td>odpor</td><td>\(R=U/I\)</td><td>Ω</td><td>\(\mathrm{kg\,m^2\,s^{-3}\,A^{-2}}\)</td></tr>
 </tbody></table></div>
+<p><b>Elektřina a pružnost (z poznámek)</b></p>
+<div class="scroll"><table>
+<thead><tr><th>Veličina</th><th>Vzorec</th><th>Jednotka</th><th>V základních jednotkách</th></tr></thead>
+<tbody>
+<tr><td>Coulombova síla</td><td>\(F=\dfrac{1}{4\pi\varepsilon_0}\dfrac{q_1q_2}{r^2}\)</td><td>N</td><td>\(\mathrm{kg\,m\,s^{-2}}\)</td></tr>
+<tr><td>permitivita vakua</td><td>\(\varepsilon_0=\dfrac{q_1q_2}{4\pi Fr^2}\)</td><td>C²/(N·m²)</td><td>\(\mathrm{C^2\,kg^{-1}\,m^{-3}\,s^2}\)</td></tr>
+<tr><td>intenzita elektrického pole</td><td>\(E=F/q\)</td><td>N/C = V/m</td><td>\(\mathrm{kg\,m\,s^{-2}\,C^{-1}}\)</td></tr>
+<tr><td>elektrický potenciál</td><td>\(\varphi=\dfrac{1}{4\pi\varepsilon_0}\dfrac{q}{r}=Er\)</td><td>V = J/C</td><td>\(\mathrm{kg\,m^2\,s^{-2}\,C^{-1}}\)</td></tr>
+<tr><td>relativní prodloužení</td><td>\(\varepsilon=\Delta x/x_0\)</td><td>1</td><td>bezrozměrné</td></tr>
+<tr><td>Youngův modul</td><td>\(\sigma=E\varepsilon\)</td><td>Pa = N/m²</td><td>\(\mathrm{kg\,m^{-1}\,s^{-2}}\)</td></tr>
+</tbody></table></div>
+<p>Náboj lze nechat v coulombech, nebo přepsat na \(\mathrm{C=A\,s}\).</p>
 <div class="thm"><h4>Věty k zapamatování</h4><ul>
 <li>Sčítat, odčítat a porovnávat lze jen veličiny stejného rozměru.</li>
 <li>Při násobení a dělení se rozměry násobí a dělí, při mocnině se exponenty násobí: \([v^2]=\mathrm{m^2\,s^{-2}}\).</li>
@@ -41,15 +53,18 @@
 <li>Všechny druhy energie mají stejný rozměr \(\mathrm{kg\,m^2\,s^{-2}}\), proto je lze porovnat: \(mgh=\tfrac12mv^2\).</li>
 <li>Převod jednotek: násob jedničkou, např. \(72\,\mathrm{km/h}=72\cdot\frac{1000\,\mathrm m}{3600\,\mathrm s}=20\,\mathrm{m/s}\).</li>
 <li>Indexový (Einsteinův) zápis tenzorů je v kapitole <a href="/predmet/zakladne-koncepty/vektory-tenzory">Vektory a tenzory</a>.</li>
+<li>Nejčastější tvar fyzikálního zákona je součin mocnin \(Y=C\,V_1^\alpha V_2^\beta V_3^\gamma\). Proto stačí porovnat exponenty.</li>
+<li>Výkon \(P=W/t\) má \(\mathrm{J/s}=\mathrm{kg\,m^2\,s^{-3}}\). Při dělení časem se exponent sekundy sníží o jedna.</li>
 </ul></div>
 
 <h3>Řešený příklad</h3>
-<div class="ex"><h4>Na čem závisí perioda kyvadla?</h4>
+<div class="ex"><h4>(z poznámek) Koule s hmotností \(m\) a rychlostí \(v_0\) narazí do pružiny s tuhostí \(k\). O kolik ji nejvíc stlačí?</h4>
 <ol>
-<li>Předpoklad: \(T=C\,l^a m^b g^c\), kde \(l\) je délka, \(m\) hmotnost, \(g\) tíhové zrychlení.</li>
-<li>Rozměry: \(\mathrm s=\mathrm m^a\,\mathrm{kg}^b\,(\mathrm{m\,s^{-2}})^c=\mathrm m^{a+c}\,\mathrm{kg}^b\,\mathrm s^{-2c}\).</li>
-<li>Exponenty: kg: \(b=0\); s: \(1=-2c\); m: \(0=a+c\). Tedy \(c=-\tfrac12\), \(a=\tfrac12\).</li>
-<li class="res">\(T=C\sqrt{l/g}\), na hmotnosti nezávisí. Úplné řešení dá \(C=2\pi\).</li>
+<li>Tuhost z \(F=k\,\Delta x\): \([k]=\mathrm{kg\,m\,s^{-2}}/\mathrm m=\mathrm{kg\,s^{-2}}\).</li>
+<li>Předpoklad \(x_m=C\,m^\alpha v_0^\beta k^\gamma\): \(\mathrm m=\mathrm{kg}^\alpha\,(\mathrm{m\,s^{-1}})^\beta\,(\mathrm{kg\,s^{-2}})^\gamma\).</li>
+<li>m: \(1=\beta\); kg: \(0=\alpha+\gamma\); s: \(0=-\beta-2\gamma\). Tedy \(\beta=1\), \(\gamma=-\tfrac12\), \(\alpha=\tfrac12\).</li>
+<li>Kontrola energií: \(\tfrac12mv_0^2=\tfrac12kx_m^2\) (energie pružiny je plocha trojúhelníku pod grafem \(F(x)\)), z toho \(C=1\).</li>
+<li class="res">\(x_m=v_0\sqrt{m/k}\)</li>
 </ol></div>
 
 <h3>Mini-test</h3>
@@ -66,12 +81,23 @@
 <div class="q" data-id="zk3q4" data-a="b"><p class="qt">Který vztah je rozměrově chybný?</p>
 <label><input type="radio" value="a">\(P=Fv\)</label><label><input type="radio" value="b">\(E=mv\)</label>
 <p class="why">\([mv]=\mathrm{kg\,m\,s^{-1}}\) je hybnost, energie má \(\mathrm{kg\,m^2\,s^{-2}}\). \([Fv]=\mathrm{kg\,m^2\,s^{-3}}=\mathrm W\).</p></div>
+<div class="q" data-id="zk3q5" data-a="a"><p class="qt">Jednotka permitivity \(\varepsilon_0\) v Coulombově zákoně je</p>
+<label><input type="radio" value="a">\(\mathrm{C^2\,kg^{-1}\,m^{-3}\,s^2}\)</label><label><input type="radio" value="b">\(\mathrm{C^2\,kg\,m\,s^{-2}}\)</label>
+<p class="why">\(\varepsilon_0=q_1q_2/(4\pi Fr^2)\): \(\mathrm{C^2}\) děleno \(\mathrm{kg\,m\,s^{-2}\cdot m^2}\).</p></div>
+<div class="q" data-id="zk3q6" data-a="b"><p class="qt">Rozměr výkonu \(P=W/t\) je</p>
+<label><input type="radio" value="a">\(\mathrm{kg\,m^2\,s^{-1}}\)</label><label><input type="radio" value="b">\(\mathrm{kg\,m^2\,s^{-3}}\)</label>
+<p class="why">\(\mathrm{kg\,m^2\,s^{-2}}\) děleno sekundou.</p></div>
 </div>
 
 <h3>Příklady</h3>
-<details><summary>1. Ověř, že \(E_p=mgh\) je energie.</summary><div><p>\([m][g][h]=\mathrm{kg}\cdot\mathrm{m\,s^{-2}}\cdot\mathrm m\).</p><p class="res">\(\mathrm{kg\,m^2\,s^{-2}}=\mathrm J\), stejně jako \(\tfrac12mv^2\) a \(\tfrac12kx^2\).</p></div></details>
-<details><summary>2. Jakou jednotku má gravitační konstanta \(G\) v \(F=G\dfrac{m_1m_2}{r^2}\)?</summary><div><p>\(G=\dfrac{Fr^2}{m_1m_2}\): \(\dfrac{\mathrm{kg\,m\,s^{-2}}\cdot\mathrm{m^2}}{\mathrm{kg^2}}\).</p><p class="res">\([G]=\mathrm{m^3\,kg^{-1}\,s^{-2}}\)</p></div></details>
-<details><summary>3. Rychlost vlny na struně závisí na napínací síle \(F\) a délkové hustotě \(\mu\) (kg/m). Jaký je vztah?</summary><div><p>\(v=C\,F^a\mu^b\): \(\mathrm{m\,s^{-1}}=(\mathrm{kg\,m\,s^{-2}})^a(\mathrm{kg\,m^{-1}})^b\). kg: \(a+b=0\); s: \(-1=-2a\); m: \(1=a-b\). Tedy \(a=\tfrac12\), \(b=-\tfrac12\) a rovnice pro m sedí.</p><p class="res">\(v=C\sqrt{F/\mu}\) (přesně \(C=1\))</p></div></details>
-<details><summary>4. Odporová síla na kouli v proudící tekutině závisí na hustotě \(\rho\), rychlosti \(v\) a průměru \(d\). Odhadni vztah.</summary><div><p>\(F=C\rho^a v^b d^c\): \(\mathrm{kg\,m\,s^{-2}}=\mathrm{kg}^a\,\mathrm m^{-3a+b+c}\,\mathrm s^{-b}\). kg: \(a=1\); s: \(b=2\); m: \(1=-3+2+c\Rightarrow c=2\).</p><p class="res">\(F=C\rho v^2d^2\): dvojnásobná rychlost znamená čtyřnásobný odpor.</p></div></details>
-<details><summary>5. Je \(x(t)=A\sin(\omega t)\) v pořádku, je-li \(A\) v metrech a \(t\) v sekundách? Jakou jednotku má \(\omega\)?</summary><div><p>Argument sinu musí být bezrozměrný: \([\omega][t]=1\). Sinus je bezrozměrný, rozměr \(x\) nese \(A\).</p><p class="res">Ano, \([\omega]=\mathrm{s^{-1}}\) (rad/s).</p></div></details>
-<details><summary>6. Převeď: \(1\,\mathrm{kWh}\) na J, \(7{,}87\,\mathrm{g/cm^3}\) na \(\mathrm{kg/m^3}\), \(1\,\mathrm{bar}\) na Pa.</summary><div><p>\(1000\,\mathrm W\cdot3600\,\mathrm s\); \(\frac{10^{-3}\,\mathrm{kg}}{10^{-6}\,\mathrm{m^3}}=10^3\); bar je definován jako \(10^5\,\mathrm{Pa}\).</p><p class="res">\(3{,}6\cdot10^6\,\mathrm J\); \(7870\,\mathrm{kg/m^3}\); \(10^5\,\mathrm{Pa}\)</p></div></details>
+<details><summary>1. (z poznámek) Jakou jednotku má permitivita vakua \(\varepsilon_0\) z Coulombova zákona \(F=\dfrac{1}{4\pi\varepsilon_0}\dfrac{q_1q_2}{r^2}\)?</summary><div><p>\(4\pi\) je bezrozměrné: \(\mathrm{kg\,m\,s^{-2}}=\dfrac{1}{[\varepsilon_0]}\dfrac{\mathrm{C^2}}{\mathrm{m^2}}\), tedy \([\varepsilon_0]=\dfrac{\mathrm{C^2}}{\mathrm{kg\,m^3\,s^{-2}}}\).</p><p class="res">\([\varepsilon_0]=\mathrm{C^2\,kg^{-1}\,m^{-3}\,s^2}=\mathrm{C^2\,N^{-1}\,m^{-2}}\)</p></div></details>
+<details><summary>2. (z poznámek) Rozměr intenzity pole \(E=F/q\) a potenciálu \(\varphi=Er\).</summary><div><p>\([E]=\mathrm{N/C}=\mathrm{kg\,m\,s^{-2}\,C^{-1}}\); vynásobením metrem \([\varphi]=\mathrm{kg\,m^2\,s^{-2}\,C^{-1}}=\mathrm{J/C}\).</p><p class="res">\(\mathrm{J/C}=\mathrm V\), proto se \(E\) udává i ve \(\mathrm{V/m}\)</p></div></details>
+<details><summary>3. (z poznámek) Vztlaková síla na křídlo \(F_L\) závisí na ploše křídla \(S\), rychlosti \(v\) a hustotě vzduchu \(\rho\). Odhadni vztah.</summary><div><p>\(F_L=C\,S^\alpha v^\beta\rho^\gamma\): \(\mathrm{kg\,m\,s^{-2}}=\mathrm m^{2\alpha}\,\mathrm m^\beta\mathrm s^{-\beta}\,\mathrm{kg}^\gamma\mathrm m^{-3\gamma}\). kg: \(\gamma=1\); s: \(-2=-\beta\); m: \(1=2\alpha+\beta-3\gamma\Rightarrow\alpha=1\).</p><p class="res">\(F_L=C\,S\,v^2\rho\): dvojnásobná rychlost dá čtyřnásobný vztlak</p></div></details>
+<details><summary>4. (z poznámek) Rychlovarná konvice s výkonem 2 kW běží 180 s. Kolik energie spotřebuje a o kolik by ohřála 1 l vody bez ztrát (\(c=4180\,\mathrm{J\,kg^{-1}\,K^{-1}}\))?</summary><div><p>\(E=Pt=2000\,\mathrm W\cdot180\,\mathrm s=360\,000\,\mathrm J=\dfrac{360\,000}{3{,}6\cdot10^6}\,\mathrm{kWh}\). Z \(Q=mc\Delta T\): \(\Delta T=\dfrac{360\,000}{1\cdot4180}\,\mathrm K\).</p><p class="res">\(E=0{,}1\,\mathrm{kWh}\), \(\Delta T\approx86\,\mathrm K\)</p></div></details>
+<details><summary>5. Na čem závisí perioda kyvadla?</summary><div><p>Předpoklad: \(T=C\,l^a m^b g^c\), kde \(l\) je délka, \(m\) hmotnost, \(g\) tíhové zrychlení.<br>Rozměry: \(\mathrm s=\mathrm m^a\,\mathrm{kg}^b\,(\mathrm{m\,s^{-2}})^c=\mathrm m^{a+c}\,\mathrm{kg}^b\,\mathrm s^{-2c}\).<br>Exponenty: kg: \(b=0\); s: \(1=-2c\); m: \(0=a+c\). Tedy \(c=-\tfrac12\), \(a=\tfrac12\).</p><p class="res">\(T=C\sqrt{l/g}\), na hmotnosti nezávisí. Úplné řešení dá \(C=2\pi\).</p></div></details>
+<details><summary>6. Ověř, že \(E_p=mgh\) je energie.</summary><div><p>\([m][g][h]=\mathrm{kg}\cdot\mathrm{m\,s^{-2}}\cdot\mathrm m\).</p><p class="res">\(\mathrm{kg\,m^2\,s^{-2}}=\mathrm J\), stejně jako \(\tfrac12mv^2\) a \(\tfrac12kx^2\).</p></div></details>
+<details><summary>7. Jakou jednotku má gravitační konstanta \(G\) v \(F=G\dfrac{m_1m_2}{r^2}\)?</summary><div><p>\(G=\dfrac{Fr^2}{m_1m_2}\): \(\dfrac{\mathrm{kg\,m\,s^{-2}}\cdot\mathrm{m^2}}{\mathrm{kg^2}}\).</p><p class="res">\([G]=\mathrm{m^3\,kg^{-1}\,s^{-2}}\)</p></div></details>
+<details><summary>8. Rychlost vlny na struně závisí na napínací síle \(F\) a délkové hustotě \(\mu\) (kg/m). Jaký je vztah?</summary><div><p>\(v=C\,F^a\mu^b\): \(\mathrm{m\,s^{-1}}=(\mathrm{kg\,m\,s^{-2}})^a(\mathrm{kg\,m^{-1}})^b\). kg: \(a+b=0\); s: \(-1=-2a\); m: \(1=a-b\). Tedy \(a=\tfrac12\), \(b=-\tfrac12\) a rovnice pro m sedí.</p><p class="res">\(v=C\sqrt{F/\mu}\) (přesně \(C=1\))</p></div></details>
+<details><summary>9. Odporová síla na kouli v proudící tekutině závisí na hustotě \(\rho\), rychlosti \(v\) a průměru \(d\). Odhadni vztah.</summary><div><p>\(F=C\rho^a v^b d^c\): \(\mathrm{kg\,m\,s^{-2}}=\mathrm{kg}^a\,\mathrm m^{-3a+b+c}\,\mathrm s^{-b}\). kg: \(a=1\); s: \(b=2\); m: \(1=-3+2+c\Rightarrow c=2\).</p><p class="res">\(F=C\rho v^2d^2\): dvojnásobná rychlost znamená čtyřnásobný odpor.</p></div></details>
+<details><summary>10. Je \(x(t)=A\sin(\omega t)\) v pořádku, je-li \(A\) v metrech a \(t\) v sekundách? Jakou jednotku má \(\omega\)?</summary><div><p>Argument sinu musí být bezrozměrný: \([\omega][t]=1\). Sinus je bezrozměrný, rozměr \(x\) nese \(A\).</p><p class="res">Ano, \([\omega]=\mathrm{s^{-1}}\) (rad/s).</p></div></details>
+<details><summary>11. Převeď: \(1\,\mathrm{kWh}\) na J, \(7{,}87\,\mathrm{g/cm^3}\) na \(\mathrm{kg/m^3}\), \(1\,\mathrm{bar}\) na Pa.</summary><div><p>\(1000\,\mathrm W\cdot3600\,\mathrm s\); \(\frac{10^{-3}\,\mathrm{kg}}{10^{-6}\,\mathrm{m^3}}=10^3\); bar je definován jako \(10^5\,\mathrm{Pa}\).</p><p class="res">\(3{,}6\cdot10^6\,\mathrm J\); \(7870\,\mathrm{kg/m^3}\); \(10^5\,\mathrm{Pa}\)</p></div></details>

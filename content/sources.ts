@@ -139,17 +139,24 @@ export const sources: Record<string, SubjectSources | undefined> = {
   },
 
   "zakladne-koncepty": {
-    list: { edison },
+    list: {
+      edison,
+      poznamky: {
+        short: x("poznámky z prednášok", "poznámky z přednášek", "lecture notes"),
+        title: x("Vlastné rukou písané poznámky z prednášok", "Vlastní ručně psané poznámky z přednášek", "Own handwritten lecture notes"),
+        use: x("Príklady označené „z poznámok“: rozmery z elektriny, vztlak, pružina, skalárny a vektorový súčin, tenzory v materiáloch, derivácie, nabla a integrály", "Příklady označené „z poznámek“: rozměry z elektřiny, vztlak, pružina, skalární a vektorový součin, tenzory v materiálech, derivace, nabla a integrály", "Examples marked “from notes”: dimensions in electricity, lift, the spring, dot and cross products, tensors in materials, derivatives, nabla and integrals"),
+      },
+    },
     pages: {
       "otazky-fyziky": o(5, "edison"),
       "delenie-fyziky": o(5, "edison"),
-      "rozmerova-analyza": o(5, "edison"),
+      "rozmerova-analyza": o(45, "edison", "poznamky"),
       "zakony-zachovania": o(5, "edison"),
       "analogie-symetrie": o(5, "edison"),
       aproximacie: o(5, "edison"),
       "teoria-experiment": o(5, "edison"),
-      "vektory-tenzory": o(5, "edison"),
-      "diferencialny-pocet": o(5, "edison"),
+      "vektory-tenzory": o(50, "edison", "poznamky"),
+      "diferencialny-pocet": o(55, "edison", "poznamky"),
       "komplexne-veliciny": o(5, "edison"),
       "fourierova-transformacia": o(5, "edison"),
       "numericke-vypocty": o(5, "edison"),

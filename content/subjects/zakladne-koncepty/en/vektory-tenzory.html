@@ -8,11 +8,19 @@
 </div>
 
 <h3>Theory</h3>
+<div class="df"><b>A vector</b> \(u=[u_1,u_2,u_3]\) has magnitude \(|u|=\sqrt{u_1^2+u_2^2+u_3^2}\). Vectors are added component by component.</div>
+<div class="df"><b>Scalar (dot) product</b> \(u\cdot v=(u,v)=\langle u,v\rangle=u_1v_1+u_2v_2+u_3v_3=|u||v|\cos\alpha\). The result is a number. It is commutative, distributive and \(a(u\cdot v)=u\cdot(av)\). Perpendicular vectors have \(u\cdot v=0\). In physics: work \(W=F\cdot\Delta s\).</div>
+<div class="df"><b>Vector (cross) product</b> \(w=u\times v\): \(w_1=u_2v_3-u_3v_2\), \(w_2=u_3v_1-u_1v_3\), \(w_3=u_1v_2-u_2v_1\) (the \(i,j,k\) cross scheme). The result is a vector perpendicular to both \(u\) and \(v\), \(|u\times v|=|u||v|\sin\alpha\) is the area of the parallelogram. In physics: torque \(M=r\times F\), Lorentz force \(F_L=q\,(v\times B)\).</div>
 <div class="df"><b>The stress tensor</b> \(\sigma\): a surface element with unit normal \(n\) carries the traction \(t=\sigma n\). The matrix \(\sigma\) is symmetric.</div>
 <div class="df"><b>Anisotropy:</b> in a crystal \(j=\sigma E\) with a conductivity tensor, so the current need not flow along the field.</div>
 <div class="df"><b>Einstein summation convention:</b> an index repeated twice in one term is summed from 1 to 3 and the \(\sum\) sign is not written. \(a_ib_i=a_1b_1+a_2b_2+a_3b_3\) is the scalar product, \(t_i=\sigma_{ij}n_j\) is \(t=\sigma n\), \(y_i=A_{ij}x_j\) is \(y=Ax\).</div>
 <div class="df"><b>Free and dummy index:</b> a repeated (dummy) index can be renamed: \(\sigma_{ij}n_j=\sigma_{ik}n_k\). A free index (not repeated) must be the same on both sides of an equation. <b>The Kronecker delta</b> \(\delta_{ij}=1\) for \(i=j\), otherwise 0, is the identity matrix: \(\delta_{ij}x_j=x_i\).</div>
+<div class="df"><b>A spring in 3D.</b> The relative extension \(\varepsilon=\Delta x/x_0\) is dimensionless and \(F=k_\varepsilon\varepsilon\), where \(k_\varepsilon=ES\) (\(E\) Young's modulus, \(S\) the cross-section). In 3D \(\varepsilon\) is a vector and the stiffness a matrix: \(F_i=K_{ij}\varepsilon_j\), e.g. \(F_x=K_{xx}\varepsilon_x+K_{xy}\varepsilon_y+K_{xz}\varepsilon_z\). An off-diagonal entry \(K_{xy}\) means that a pull along \(y\) also gives a force along \(x\).</div>
+<div class="df"><b>Stress and strain.</b> \(\sigma=F/S\) in pascals. In 3D both stress and strain are \(3\times3\) matrices, linked by a fourth-order stiffness tensor: \(\sigma_{ij}=C_{ijkl}\varepsilon_{kl}\). <b>Polarisation</b> of a dielectric in a field: \(P_i=\chi_{ij}E_j\), \(\chi\) is the susceptibility tensor.</div>
+<div class="df"><b>The tensor (dyadic) product</b> \(a\otimes b\) is the matrix with entries \(a_ib_j\). Two matrices give a fourth-order tensor: \((A\otimes B)_{ijkl}=A_{ij}B_{kl}\). It is associative and distributive but not commutative.</div>
 <div class="thm"><h4>Theorems to remember</h4><ul>
+<li>\(u\times v=-(v\times u)\) and the cross product is not associative. Parallel vectors have \(u\times v=0\).</li>
+<li>The order of a tensor is the number of indices: scalar 0 (1 number), vector 1 (3), matrix 2 (9), \(C_{ijkl}\) 4 (\(3^4=81\) numbers).</li>
 <li>The principal stresses are the eigenvalues of \(\sigma\), the principal directions its eigenvectors.</li>
 <li>The normal component of the traction is \(t\cdot n\), the rest is shear stress.</li>
 <li>An index must not appear more than twice in one term: \(a_ib_ic_i\) is meaningless in Einstein notation.</li>
@@ -38,10 +46,27 @@
 <div class="q" data-id="zk8q3" data-a="b"><p class="qt">In \(y_i=A_{ij}x_j\) the sum runs over</p>
 <label><input type="radio" value="a">\(i\)</label><label><input type="radio" value="b">\(j\)</label>
 <p class="why">\(j\) is repeated in the term, \(i\) is free and appears on the left too.</p></div>
+<div class="q" data-id="zk8q4" data-a="a"><p class="qt">\(u=(1,2,3)\), \(v=(2,0,-1)\). The scalar product \(u\cdot v\) is</p>
+<label><input type="radio" value="a">\(-1\)</label><label><input type="radio" value="b">\((2,0,-3)\)</label>
+<p class="why">\(2+0-3=-1\); the scalar product is a number.</p></div>
+<div class="q" data-id="zk8q5" data-a="a"><p class="qt">If \(u\times v=0\) for nonzero vectors, they are</p>
+<label><input type="radio" value="a">parallel</label><label><input type="radio" value="b">perpendicular</label>
+<p class="why">\(|u\times v|=|u||v|\sin\alpha=0\) means \(\alpha=0^\circ\) or \(180^\circ\).</p></div>
+<div class="q" data-id="zk8q6" data-a="b"><p class="qt">How many components does the stiffness tensor \(C_{ijkl}\) have in 3D?</p>
+<label><input type="radio" value="a">9</label><label><input type="radio" value="b">81</label>
+<p class="why">Four indices, each 1 to 3: \(3^4\).</p></div>
 </div>
 
 <h3>Examples</h3>
-<details><summary>1. Write out \(t_i=\sigma_{ij}n_j\) for \(i=1\).</summary><div><p>\(j\) is repeated, so we sum over \(j=1,2,3\); \(i\) is free.</p><p class="res">\(t_1=\sigma_{11}n_1+\sigma_{12}n_2+\sigma_{13}n_3\)</p></div></details>
-<details><summary>2. Write the normal component of the traction \(t\cdot n\) with indices.</summary><div><p>\(t\cdot n=t_in_i\) and \(t_i=\sigma_{ij}n_j\).</p><p class="res">\(\sigma_n=\sigma_{ij}n_in_j\), a double sum, the result is a scalar (no free index).</p></div></details>
-<details><summary>3. For \(\sigma=\mathrm{diag}(100,50,0)\,\mathrm{MPa}\) compute \(\sigma_{ii}\) and the mean stress \(\tfrac13\sigma_{ii}\).</summary><div><p>\(\sigma_{ii}=100+50+0\). The trace does not change when the axes rotate.</p><p class="res">\(\sigma_{ii}=150\,\mathrm{MPa}\), mean stress \(50\,\mathrm{MPa}\)</p></div></details>
-<details><summary>4. Simplify \(\delta_{ij}\delta_{jk}\) and \(\delta_{ij}A_{jk}\).</summary><div><p>The delta “swaps” the dummy index for the free one: of the sum over \(j\) only the term \(j=i\) remains.</p><p class="res">\(\delta_{ij}\delta_{jk}=\delta_{ik}\), \(\delta_{ij}A_{jk}=A_{ik}\) (\(IA=A\))</p></div></details>
+<details><summary>1. (from notes) The magnitude of the force \(F=[0;\,2;\,3]\,\mathrm N\).</summary><div><p>\(|F|=\sqrt{0+4+9}\)</p><p class="res">\(|F|=\sqrt{13}\,\mathrm N\approx3.61\,\mathrm N\)</p></div></details>
+<details><summary>2. (from notes) The work of the force \(F=[0;\,3;\,2]\,\mathrm N\) along \(\Delta s=[3;\,0;\,0]\,\mathrm m\).</summary><div><p>\(W=F\cdot\Delta s=0\cdot3+3\cdot0+2\cdot0\)</p><p class="res">\(W=0\): the force is perpendicular to the displacement</p></div></details>
+<details><summary>3. (from notes) The same force and the displacement \(\Delta s=[0;\,1;\,0.5]\,\mathrm m\).</summary><div><p>\(W=0\cdot0+3\cdot1+2\cdot0.5\). The product of magnitudes \(|F||\Delta s|=\sqrt{13}\cdot\sqrt{1.25}\approx4.03\,\mathrm J\) would hold only for parallel vectors; here \(\cos\alpha=4/4.03\approx0.99\).</p><p class="res">\(W=4\,\mathrm J\)</p></div></details>
+<details><summary>4. (from notes) Are the velocities \(v_1=[3;\,0;\,4]\,\mathrm{m/s}\) and \(v_2=[0;\,5;\,0]\,\mathrm{m/s}\) perpendicular?</summary><div><p>\(v_1\cdot v_2=0+0+0=0\), \(|v_1|=|v_2|=5\,\mathrm{m/s}\)</p><p class="res">yes, they are perpendicular</p></div></details>
+<details><summary>5. (from notes) The torque \(M=r\times F\) for \(r=(1,2,3)\,\mathrm m\) and \(F=(20,40,60)\,\mathrm N\).</summary><div><p>\(F=20r\), the vectors are parallel. Component by component: \(2\cdot60-3\cdot40=0\), \(3\cdot20-1\cdot60=0\), \(1\cdot40-2\cdot20=0\).</p><p class="res">\(M=0\): the force points through the axis</p></div></details>
+<details><summary>6. (from notes) The Lorentz force on a charge \(q=1\,\mathrm C\) moving at \(100\,\mathrm{m/s}\) in a field \(B=0.5\,\mathrm T\) at an angle of \(30^\circ\).</summary><div><p>\(|F_L|=q\,|v|\,|B|\sin\alpha=1\cdot100\cdot0.5\cdot0.5\). The direction is perpendicular to both \(v\) and \(B\).</p><p class="res">\(|F_L|=25\,\mathrm N\)</p></div></details>
+<details><summary>7. Compute \(u\times v\) for \(u=(1,2,3)\), \(v=(4,5,6)\) and check perpendicularity.</summary><div><p>\(w_1=2\cdot6-3\cdot5=-3\), \(w_2=3\cdot4-1\cdot6=6\), \(w_3=1\cdot5-2\cdot4=-3\); \(w\cdot u=-3+12-9=0\), \(w\cdot v=-12+30-18=0\).</p><p class="res">\(u\times v=(-3,6,-3)\)</p></div></details>
+<details><summary>8. (from notes) The tensor products \(a\otimes b\) and \(b\otimes a\) for \(a=(1,2)\), \(b=(3,4)\).</summary><div><p>Entry \((i,j)\) is \(a_ib_j\): \(a\otimes b=\begin{pmatrix}3&4\\6&8\end{pmatrix}\), \(b\otimes a=\begin{pmatrix}3&6\\4&8\end{pmatrix}\).</p><p class="res">\(b\otimes a=(a\otimes b)^T\neq a\otimes b\): not commutative</p></div></details>
+<details><summary>9. Write out \(t_i=\sigma_{ij}n_j\) for \(i=1\).</summary><div><p>\(j\) is repeated, so we sum over \(j=1,2,3\); \(i\) is free.</p><p class="res">\(t_1=\sigma_{11}n_1+\sigma_{12}n_2+\sigma_{13}n_3\)</p></div></details>
+<details><summary>10. Write the normal component of the traction \(t\cdot n\) with indices.</summary><div><p>\(t\cdot n=t_in_i\) and \(t_i=\sigma_{ij}n_j\).</p><p class="res">\(\sigma_n=\sigma_{ij}n_in_j\), a double sum, the result is a scalar (no free index).</p></div></details>
+<details><summary>11. For \(\sigma=\mathrm{diag}(100,50,0)\,\mathrm{MPa}\) compute \(\sigma_{ii}\) and the mean stress \(\tfrac13\sigma_{ii}\).</summary><div><p>\(\sigma_{ii}=100+50+0\). The trace does not change when the axes rotate.</p><p class="res">\(\sigma_{ii}=150\,\mathrm{MPa}\), mean stress \(50\,\mathrm{MPa}\)</p></div></details>
+<details><summary>12. Simplify \(\delta_{ij}\delta_{jk}\) and \(\delta_{ij}A_{jk}\).</summary><div><p>The delta “swaps” the dummy index for the free one: of the sum over \(j\) only the term \(j=i\) remains.</p><p class="res">\(\delta_{ij}\delta_{jk}=\delta_{ik}\), \(\delta_{ij}A_{jk}=A_{ik}\) (\(IA=A\))</p></div></details>

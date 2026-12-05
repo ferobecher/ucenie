@@ -8,11 +8,19 @@
 </div>
 
 <h3>Teória</h3>
+<div class="df"><b>Vektor</b> \(u=[u_1,u_2,u_3]\) má veľkosť \(|u|=\sqrt{u_1^2+u_2^2+u_3^2}\). Sčítava sa po zložkách.</div>
+<div class="df"><b>Skalárny súčin</b> \(u\cdot v=(u,v)=\langle u,v\rangle=u_1v_1+u_2v_2+u_3v_3=|u||v|\cos\alpha\). Výsledok je číslo. Je komutatívny, distributívny a \(a(u\cdot v)=u\cdot(av)\). Kolmé vektory majú \(u\cdot v=0\). Fyzikálne: práca \(W=F\cdot\Delta s\).</div>
+<div class="df"><b>Vektorový súčin</b> \(w=u\times v\): \(w_1=u_2v_3-u_3v_2\), \(w_2=u_3v_1-u_1v_3\), \(w_3=u_1v_2-u_2v_1\) (krížová schéma \(i,j,k\)). Výsledok je vektor kolmý na \(u\) aj \(v\), \(|u\times v|=|u||v|\sin\alpha\) je plocha rovnobežníka. Fyzikálne: moment sily \(M=r\times F\), Lorentzova sila \(F_L=q\,(v\times B)\).</div>
 <div class="df"><b>Tenzor napätia</b> \(\sigma\): na plôšku s jednotkovou normálou \(n\) pôsobí napätie \(t=\sigma n\). Matica \(\sigma\) je symetrická.</div>
 <div class="df"><b>Anizotropia:</b> v kryštáli je \(j=\sigma E\) s tenzorom vodivosti, prúd nemusí ísť v smere poľa.</div>
 <div class="df"><b>Einsteinovo sumačné pravidlo:</b> cez index, ktorý sa v jednom člene opakuje dvakrát, sa sčítava od 1 do 3 a znak \(\sum\) sa nepíše. \(a_ib_i=a_1b_1+a_2b_2+a_3b_3\) je skalárny súčin, \(t_i=\sigma_{ij}n_j\) je \(t=\sigma n\), \(y_i=A_{ij}x_j\) je \(y=Ax\).</div>
 <div class="df"><b>Voľný a sčítací index:</b> index, ktorý sa opakuje (sčítací, „nemý“), sa dá premenovať: \(\sigma_{ij}n_j=\sigma_{ik}n_k\). Voľný index (neopakuje sa) musí byť na oboch stranách rovnice rovnaký. <b>Kroneckerovo delta</b> \(\delta_{ij}=1\) pre \(i=j\), inak 0, je jednotková matica: \(\delta_{ij}x_j=x_i\).</div>
+<div class="df"><b>Pružina v 3D.</b> Relatívne predĺženie \(\varepsilon=\Delta x/x_0\) je bezrozmerné a \(F=k_\varepsilon\varepsilon\), kde \(k_\varepsilon=ES\) (\(E\) Youngov modul, \(S\) prierez). V 3D je \(\varepsilon\) vektor a tuhosť matica: \(F_i=K_{ij}\varepsilon_j\), napr. \(F_x=K_{xx}\varepsilon_x+K_{xy}\varepsilon_y+K_{xz}\varepsilon_z\). Mimodiagonálny prvok \(K_{xy}\) znamená, že ťah v smere \(y\) dá silu aj v smere \(x\).</div>
+<div class="df"><b>Napätie a deformácia.</b> \(\sigma=F/S\) v pascaloch. V 3D sú napätie aj deformácia matice \(3\times3\) a spája ich tenzor tuhosti 4. rádu: \(\sigma_{ij}=C_{ijkl}\varepsilon_{kl}\). <b>Polarizácia</b> dielektrika v poli: \(P_i=\chi_{ij}E_j\), \(\chi\) je tenzor susceptibility.</div>
+<div class="df"><b>Tenzorový (dyadický) súčin</b> \(a\otimes b\) je matica s prvkami \(a_ib_j\). Z dvoch matíc vznikne tenzor 4. rádu: \((A\otimes B)_{ijkl}=A_{ij}B_{kl}\). Je asociatívny a distributívny, ale nie komutatívny.</div>
 <div class="thm"><h4>Vety na zapamätanie</h4><ul>
+<li>\(u\times v=-(v\times u)\) a vektorový súčin nie je asociatívny. Rovnobežné vektory majú \(u\times v=0\).</li>
+<li>Rád tenzora je počet indexov: skalár 0 (1 číslo), vektor 1 (3), matica 2 (9), \(C_{ijkl}\) 4 (\(3^4=81\) čísel).</li>
 <li>Hlavné napätia sú vlastné čísla \(\sigma\), hlavné smery jej vlastné vektory.</li>
 <li>Normálová zložka napätia je \(t\cdot n\), zvyšok je šmykové napätie.</li>
 <li>Index sa v jednom člene nesmie objaviť viac než dvakrát: \(a_ib_ic_i\) nemá v Einsteinovom zápise zmysel.</li>
@@ -38,10 +46,27 @@
 <div class="q" data-id="zk8q3" data-a="b"><p class="qt">V zápise \(y_i=A_{ij}x_j\) sa sčítava cez</p>
 <label><input type="radio" value="a">\(i\)</label><label><input type="radio" value="b">\(j\)</label>
 <p class="why">\(j\) sa v člene opakuje, \(i\) je voľný a je aj na ľavej strane.</p></div>
+<div class="q" data-id="zk8q4" data-a="a"><p class="qt">\(u=(1,2,3)\), \(v=(2,0,-1)\). Skalárny súčin \(u\cdot v\) je</p>
+<label><input type="radio" value="a">\(-1\)</label><label><input type="radio" value="b">\((2,0,-3)\)</label>
+<p class="why">\(2+0-3=-1\); skalárny súčin je číslo.</p></div>
+<div class="q" data-id="zk8q5" data-a="a"><p class="qt">Ak \(u\times v=0\) pre nenulové vektory, sú</p>
+<label><input type="radio" value="a">rovnobežné</label><label><input type="radio" value="b">kolmé</label>
+<p class="why">\(|u\times v|=|u||v|\sin\alpha=0\) znamená \(\alpha=0^\circ\) alebo \(180^\circ\).</p></div>
+<div class="q" data-id="zk8q6" data-a="b"><p class="qt">Koľko zložiek má tenzor tuhosti \(C_{ijkl}\) v 3D?</p>
+<label><input type="radio" value="a">9</label><label><input type="radio" value="b">81</label>
+<p class="why">Štyri indexy, každý 1 až 3: \(3^4\).</p></div>
 </div>
 
 <h3>Príklady</h3>
-<details><summary>1. Rozpíš \(t_i=\sigma_{ij}n_j\) pre \(i=1\).</summary><div><p>\(j\) sa opakuje, sčítava sa cez \(j=1,2,3\); \(i\) je voľný.</p><p class="res">\(t_1=\sigma_{11}n_1+\sigma_{12}n_2+\sigma_{13}n_3\)</p></div></details>
-<details><summary>2. Zapíš normálovú zložku napätia \(t\cdot n\) indexmi.</summary><div><p>\(t\cdot n=t_in_i\) a \(t_i=\sigma_{ij}n_j\).</p><p class="res">\(\sigma_n=\sigma_{ij}n_in_j\), dvojitý súčet, výsledok je skalár (žiadny voľný index).</p></div></details>
-<details><summary>3. Pre \(\sigma=\mathrm{diag}(100,50,0)\,\mathrm{MPa}\) vypočítaj \(\sigma_{ii}\) a stredné napätie \(\tfrac13\sigma_{ii}\).</summary><div><p>\(\sigma_{ii}=100+50+0\). Stopa sa pri otočení súradníc nemení.</p><p class="res">\(\sigma_{ii}=150\,\mathrm{MPa}\), stredné napätie \(50\,\mathrm{MPa}\)</p></div></details>
-<details><summary>4. Zjednoduš \(\delta_{ij}\delta_{jk}\) a \(\delta_{ij}A_{jk}\).</summary><div><p>Delta „vymení“ sčítací index za voľný: zo súčtu cez \(j\) ostane len člen \(j=i\).</p><p class="res">\(\delta_{ij}\delta_{jk}=\delta_{ik}\), \(\delta_{ij}A_{jk}=A_{ik}\) (\(IA=A\))</p></div></details>
+<details><summary>1. (z poznámok) Veľkosť sily \(F=[0;\,2;\,3]\,\mathrm N\).</summary><div><p>\(|F|=\sqrt{0+4+9}\)</p><p class="res">\(|F|=\sqrt{13}\,\mathrm N\approx3{,}61\,\mathrm N\)</p></div></details>
+<details><summary>2. (z poznámok) Práca sily \(F=[0;\,3;\,2]\,\mathrm N\) na posunutí \(\Delta s=[3;\,0;\,0]\,\mathrm m\).</summary><div><p>\(W=F\cdot\Delta s=0\cdot3+3\cdot0+2\cdot0\)</p><p class="res">\(W=0\): sila je kolmá na posunutie</p></div></details>
+<details><summary>3. (z poznámok) Tá istá sila a posunutie \(\Delta s=[0;\,1;\,0{,}5]\,\mathrm m\).</summary><div><p>\(W=0\cdot0+3\cdot1+2\cdot0{,}5\). Súčin veľkostí \(|F||\Delta s|=\sqrt{13}\cdot\sqrt{1{,}25}\approx4{,}03\,\mathrm J\) by platil len pre rovnobežné vektory, tu je \(\cos\alpha=4/4{,}03\approx0{,}99\).</p><p class="res">\(W=4\,\mathrm J\)</p></div></details>
+<details><summary>4. (z poznámok) Sú rýchlosti \(v_1=[3;\,0;\,4]\,\mathrm{m/s}\) a \(v_2=[0;\,5;\,0]\,\mathrm{m/s}\) kolmé?</summary><div><p>\(v_1\cdot v_2=0+0+0=0\), \(|v_1|=|v_2|=5\,\mathrm{m/s}\)</p><p class="res">áno, sú kolmé</p></div></details>
+<details><summary>5. (z poznámok) Moment sily \(M=r\times F\) pre \(r=(1,2,3)\,\mathrm m\) a \(F=(20,40,60)\,\mathrm N\).</summary><div><p>\(F=20r\), vektory sú rovnobežné. Po zložkách: \(2\cdot60-3\cdot40=0\), \(3\cdot20-1\cdot60=0\), \(1\cdot40-2\cdot20=0\).</p><p class="res">\(M=0\): sila mieri cez os otáčania</p></div></details>
+<details><summary>6. (z poznámok) Lorentzova sila na náboj \(q=1\,\mathrm C\) s rýchlosťou \(100\,\mathrm{m/s}\) v poli \(B=0{,}5\,\mathrm T\), ak zvierajú uhol \(30^\circ\).</summary><div><p>\(|F_L|=q\,|v|\,|B|\sin\alpha=1\cdot100\cdot0{,}5\cdot0{,}5\). Smer je kolmý na \(v\) aj \(B\).</p><p class="res">\(|F_L|=25\,\mathrm N\)</p></div></details>
+<details><summary>7. Vypočítaj \(u\times v\) pre \(u=(1,2,3)\), \(v=(4,5,6)\) a over kolmosť.</summary><div><p>\(w_1=2\cdot6-3\cdot5=-3\), \(w_2=3\cdot4-1\cdot6=6\), \(w_3=1\cdot5-2\cdot4=-3\); \(w\cdot u=-3+12-9=0\), \(w\cdot v=-12+30-18=0\).</p><p class="res">\(u\times v=(-3,6,-3)\)</p></div></details>
+<details><summary>8. (z poznámok) Tenzorový súčin \(a\otimes b\) a \(b\otimes a\) pre \(a=(1,2)\), \(b=(3,4)\).</summary><div><p>Prvok \((i,j)\) je \(a_ib_j\): \(a\otimes b=\begin{pmatrix}3&4\\6&8\end{pmatrix}\), \(b\otimes a=\begin{pmatrix}3&6\\4&8\end{pmatrix}\).</p><p class="res">\(b\otimes a=(a\otimes b)^T\neq a\otimes b\): nie je komutatívny</p></div></details>
+<details><summary>9. Rozpíš \(t_i=\sigma_{ij}n_j\) pre \(i=1\).</summary><div><p>\(j\) sa opakuje, sčítava sa cez \(j=1,2,3\); \(i\) je voľný.</p><p class="res">\(t_1=\sigma_{11}n_1+\sigma_{12}n_2+\sigma_{13}n_3\)</p></div></details>
+<details><summary>10. Zapíš normálovú zložku napätia \(t\cdot n\) indexmi.</summary><div><p>\(t\cdot n=t_in_i\) a \(t_i=\sigma_{ij}n_j\).</p><p class="res">\(\sigma_n=\sigma_{ij}n_in_j\), dvojitý súčet, výsledok je skalár (žiadny voľný index).</p></div></details>
+<details><summary>11. Pre \(\sigma=\mathrm{diag}(100,50,0)\,\mathrm{MPa}\) vypočítaj \(\sigma_{ii}\) a stredné napätie \(\tfrac13\sigma_{ii}\).</summary><div><p>\(\sigma_{ii}=100+50+0\). Stopa sa pri otočení súradníc nemení.</p><p class="res">\(\sigma_{ii}=150\,\mathrm{MPa}\), stredné napätie \(50\,\mathrm{MPa}\)</p></div></details>
+<details><summary>12. Zjednoduš \(\delta_{ij}\delta_{jk}\) a \(\delta_{ij}A_{jk}\).</summary><div><p>Delta „vymení“ sčítací index za voľný: zo súčtu cez \(j\) ostane len člen \(j=i\).</p><p class="res">\(\delta_{ij}\delta_{jk}=\delta_{ik}\), \(\delta_{ij}A_{jk}=A_{ik}\) (\(IA=A\))</p></div></details>
