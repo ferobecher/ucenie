@@ -74,9 +74,9 @@ function Live({ spec }: { spec: PhaseSpec }) {
           <svg ref={svg} className="phase-map" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${d.a}, ${d.b || d.of}. ${t.hint}`}
             onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); move(e); }} onPointerMove={(e) => { if (e.buttons) move(e); }}>
             <Base d={d} c={chart} plain={!open} />
-            {open && (parts ? d.parts! : tagsOf(d)).map(([a, b, s]) => {
+            {open && (parts ? d.parts! : tagsOf(d)).map(([a, b, s, ax, ay]) => {
               const w = tag(s), small = W < 420;
-              return <text key={s + a} x={X(a)} y={Y(b)} textAnchor="middle" className="tag" fontSize={small && w.length > 7 ? 10 : 14}>{parts && w.length > 12 ? w.split(" + ").map((u, i) => <tspan key={i} x={X(a)} dy={i ? 15 : 0}>{i ? `+ ${u}` : u}</tspan>) : w}</text>;
+              return <g key={s + a}>{ax !== undefined && ay !== undefined && <path d={`M${X(ax).toFixed(1)} ${Y(ay).toFixed(1)}L${(X(a) - w.length * 4 - 4).toFixed(1)} ${(Y(b) - 5).toFixed(1)}`} className="lead" />}<text x={X(a)} y={Y(b)} textAnchor="middle" className="tag" fontSize={small && w.length > 7 ? 10 : 14}>{parts && w.length > 12 ? w.split(" + ").map((u, i) => <tspan key={i} x={X(a)} dy={i ? 15 : 0}>{i ? `+ ${u}` : u}</tspan>) : w}</text></g>;
             })}
             <path d={`M${X(c)} ${m.t}V${H - m.b}`} className="alloy" />
             {open && now.length === 2 && <path d={path([[Math.max(now[0].c, x0), T], [Math.min(now[1].c, x1), T]])} className="tie" />}

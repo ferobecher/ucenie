@@ -623,6 +623,7 @@ tbody th { padding-top: 20px; font: 700 1.05rem var(--head) }
 .phase svg, .cell svg, .drawing svg { display: block; width: 100%; height: auto; font-family: var(--font-body), system-ui, sans-serif }
 .phase svg text { font-size: 13px; fill: var(--mut); user-select: none }
 .phase svg .tag { fill: var(--ink); font-weight: 600; font-size: inherit; paint-order: stroke; stroke: var(--bg); stroke-width: 3px }
+.phase svg .lead { stroke: var(--ink); stroke-width: 1; fill: none; opacity: .7 }
 .phase svg .el { fill: var(--ink); font-weight: 700 }
 .phase-map { cursor: crosshair; touch-action: pan-y }
 .phase .grid { stroke: var(--grid) }

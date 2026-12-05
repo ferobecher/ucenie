@@ -11,6 +11,7 @@ type Curve = number | number[][];
 type Piece = { p: string; l: Curve; r: Curve; from: number; to: number };
 type Kind = "eutectic" | "peritectic" | "eutectoid" | "peritectoid" | "modification";
 export type Reaction = { T: number; from: number; to: number; kind: Kind; eq: [string[], string[]] };
+export type Tag = [number, number, string] | [number, number, string, number, number];
 export type Diagram = {
   a: string; b: string;
   /** Prvok, ktorého hmotnostné percentá sú na osi. */
@@ -18,9 +19,10 @@ export type Diagram = {
   x: [number, number]; y: [number, number]; dx: number; dy: number; digits: number;
   pieces: Piece[]; reactions: Reaction[];
   /** Popisky oblastí: zloženie, teplota, text. Text z dvoch fáz sa píše a+b. */
-  tags: [number, number, string][];
+  /** [x, y, text] alebo [x, y, text, ax, ay]: pri úzkej oblasti vedie od textu čiara do bodu (ax, ay). */
+  tags: Tag[];
   /** Popisky v štruktúrnom opise (len železo-uhlík). Kľúče sú v slovníku phase.parts. */
-  parts?: [number, number, string][];
+  parts?: Tag[];
   /** Hodnoty sú vymyslené, dôležitý je tvar. */
   model?: boolean;
   /** Zliatina zo zadania, ktorou diagram začína. */
@@ -357,8 +359,8 @@ export const diagrams: Record<string, Diagram> = {
       { T: 1147, from: 2.14, to: 6.687, kind: "eutectic", eq: [["L"], ["γ", "Fe₃C"]] },
       { T: 727, from: .02, to: 6.687, kind: "eutectoid", eq: [["γ"], ["α", "Fe₃C"]] },
     ],
-    tags: [[3.7, 1470, "L"], [2.15, 1230, "L+γ"], [5.75, 1205, "L+Fe₃C"], [.65, 1080, "γ"], [3.6, 930, "γ+Fe₃C"], [3.4, 580, "α+Fe₃C"], [.27, 762, "α+γ"]],
-    parts: [[3.7, 1470, "L"], [2.15, 1230, "L+γ"], [5.75, 1205, "L+cementite1"], [.65, 1080, "γ"], [1.5, 860, "γ+cementite2"], [3.15, 1000, "γ+ledeburite0"], [5.5, 1000, "cementite1+ledeburite0"], [.27, 762, "α+γ"], [.4, 660, "ferrite+pearlite"], [1.45, 560, "pearlite+cementite2"], [3.2, 660, "pearlite+ledeburite"], [5.5, 560, "cementite1+ledeburite"]],
+    tags: [[3.7, 1470, "L"], [2.15, 1230, "L+γ"], [5.75, 1205, "L+Fe₃C"], [.65, 1080, "γ"], [3.6, 930, "γ+Fe₃C"], [3.4, 580, "α+Fe₃C"], [.27, 762, "α+γ"], [.55, 480, "α", .006, 520]],
+    parts: [[3.7, 1470, "L"], [2.15, 1230, "L+γ"], [5.75, 1205, "L+cementite1"], [.65, 1080, "γ"], [1.5, 860, "γ+cementite2"], [3.15, 1000, "γ+ledeburite0"], [5.5, 1000, "cementite1+ledeburite0"], [.27, 762, "α+γ"], [.4, 660, "ferrite+pearlite"], [1.45, 560, "pearlite+cementite2"], [3.2, 660, "pearlite+ledeburite"], [5.5, 560, "cementite1+ledeburite"], [.7, 450, "ferrite", .006, 500]],
     fill: {
       phases: [[3.7, 1480, "T"], [2.1, 1235, "T+A"], [5.75, 1210, "T+Cem"], [.7, 1080, "A"], [3.6, 930, "A+Cem"], [.25, 775, "F+A"], [3.4, 560, "F+Cem"]],
       parts: [[3.7, 1480, "T"], [2.1, 1235, "T+A"], [5.75, 1210, "T+CemI"], [.7, 1080, "A"], [1.55, 850, "A+CemII"], [3.2, 960, "A+L"], [4.3, 1060, "L"], [5.5, 960, "CemI+L"], [.25, 775, "F+A"], [.37, 620, "F+P"], [.765, 480, "P"], [1.5, 620, "P+CemII"], [3.2, 620, "P+Ltr"], [4.3, 480, "Ltr"], [5.5, 620, "CemI+Ltr"]],
@@ -366,8 +368,8 @@ export const diagrams: Record<string, Diagram> = {
   },
   "fe-c-ocel": {
     a: "Fe", b: "", of: "C", x: [0, 2.2], y: [500, 1600], dx: .2, dy: 100, digits: 3, pieces: [], reactions: [],
-    tags: [[1.5, 1500, "L"], [1.2, 1370, "L+γ"], [.8, 1080, "γ"], [1.75, 880, "γ+Fe₃C"], [1.2, 610, "α+Fe₃C"], [.22, 775, "α+γ"], [.19, 1522, "L+δ"]],
-    parts: [[1.5, 1500, "L"], [1.2, 1370, "L+γ"], [.8, 1080, "γ"], [1.75, 880, "γ+cementite2"], [.36, 610, "ferrite+pearlite"], [1.45, 610, "pearlite+cementite2"], [.22, 775, "α+γ"]],
+    tags: [[1.5, 1500, "L"], [1.2, 1370, "L+γ"], [.8, 1080, "γ"], [1.75, 880, "γ+Fe₃C"], [1.2, 610, "α+Fe₃C"], [.22, 775, "α+γ"], [.19, 1522, "L+δ"], [.2, 560, "α", .004, 600]],
+    parts: [[1.5, 1500, "L"], [1.2, 1370, "L+γ"], [.8, 1080, "γ"], [1.75, 880, "γ+cementite2"], [.36, 610, "ferrite+pearlite"], [1.45, 610, "pearlite+cementite2"], [.22, 775, "α+γ"], [.22, 540, "ferrite", .004, 580]],
   },
   "fe-c-peritektikum": {
     a: "Fe", b: "", of: "C", x: [0, .7], y: [1350, 1580], dx: .1, dy: 50, digits: 2, pieces: [], reactions: [peritecticFe],
@@ -388,7 +390,7 @@ export const diagrams: Record<string, Diagram> = {
       { T: 1153, from: 2.11, to: 100, kind: "eutectic", eq: [["L"], ["γ", "G"]] },
       { T: 738, from: .02, to: 100, kind: "eutectoid", eq: [["γ"], ["α", "G"]] },
     ],
-    tags: [[3.4, 1480, "L"], [2.15, 1230, "L+γ"], [5.3, 1300, "L+G"], [.65, 1080, "γ"], [3.6, 930, "γ+G"], [3.4, 580, "α+G"], [.27, 765, "α+γ"]],
+    tags: [[3.4, 1480, "L"], [2.15, 1230, "L+γ"], [5.3, 1300, "L+G"], [.65, 1080, "γ"], [3.6, 930, "γ+G"], [3.4, 580, "α+G"], [.27, 765, "α+γ"], [.5, 480, "α", .006, 520]],
   },
 };
 for (const k of ["fe-c-ocel", "fe-c-peritektikum"]) diagrams[k].pieces = diagrams["fe-c"].pieces;
