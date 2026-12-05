@@ -35,18 +35,18 @@
 <tr><th>Metóda</th><th>Teleso</th><th>Výpočet (\(F\) v N, rozmery v mm)</th><th>Na čo</th></tr>
 <tr><td>Brinell HBW</td><td>guľôčka zo spekaného karbidu</td><td>\(\dfrac{0{,}102\cdot2F}{\pi D\left(D-\sqrt{D^2-d^2}\right)}\)</td><td>mäkšie a hrubozrnné materiály, liatina</td></tr>
 <tr><td>Vickers HV</td><td>diamantový štvorboký ihlan, 136°</td><td>\(\dfrac{0{,}1891\,F}{u^2}\)</td><td>všetko, aj tenké vrstvy a jednotlivé zrná</td></tr>
-<tr><td>Rockwell HRC</td><td>diamantový kužeľ, 120°</td><td>\(100-\dfrac h{0{,}002}\)</td><td>kalené ocele, rýchla kontrola</td></tr>
+<tr><td>Rockwell HR</td><td>diamantový kužeľ alebo oceľová guľôčka</td><td>\(N-\dfrac hS\)</td><td>meria sa trvalá hĺbka, hodnota sa odčíta priamo na stupnici</td></tr>
 </table></div>
 <div class="thm"><h4>Podmienky, aby meranie platilo</h4><ul>
 <li>Brinell: \(0{,}24D&lt;d&lt;0{,}6D\), výdrž 10 až 15 s, vzorka hrubá aspoň osem hĺbok vtlačku, vtlačky aspoň \(3d\) od seba a \(2{,}5d\) od okraja.</li>
 <li>Vickers: vzorka hrubá aspoň 1,5 uhlopriečky. Makrotvrdosť od HV5, pod HV0,2 mikrotvrdosť. Meria sa ním aj priebeh tvrdosti cez cementovanú vrstvu alebo zvar.</li>
 <li>Rockwell: najprv predzaťaženie, potom prídavné zaťaženie. Hĺbka sa meria po jeho odľahčení.</li>
 <li>Odrazové metódy (Shore, Leeb) sú rýchle a prenosné, ale menej presné.</li></ul></div>
-<p>Z tvrdosti sa dá odhadnúť pevnosť: \(R_m\approx3\cdot\mathrm{HV}\) až \(3{,}5\cdot\mathrm{HBW}\) (v MPa). Zápis <b>210 HBW 2,5/187,5/20</b> znamená hodnotu, priemer guľôčky, zaťaženie v kp a výdrž v sekundách.</p>
+<p>Z tvrdosti sa dá odhadnúť pevnosť: \(\mathrm{HV}\approx(0{,}3\text{ až }0{,}35)\,R_m\), teda \(R_m\) je asi 2,9 až 3,3-násobok HV (v MPa). V Rockwellovom vzorci je \(h\) trvalá hĺbka v mm, \(S\) konštanta stupnice a \(N\) konštanta rozsahu. Zápis <b>210 HBW 2,5/187,5/20</b> znamená hodnotu, priemer guľôčky, zaťaženie v kp a výdrž v sekundách.</p>
 <h3>Charpyho skúška rázom v ohybe</h3>
 <div class="df"><b>Nárazová práca</b> \(K\) [J] je energia, ktorú kyvadlové kladivo spotrebuje na prerazenie tyče 10 × 10 × 55 mm s vrubom V (2 mm, 45°) alebo U. <b>Vrubová húževnatosť</b> \(KC=\frac K{S_0}\) [J·cm⁻²], kde \(S_0\) je plocha pod vrubom.</div>
 <figure class="drawing" data-n="charpy"><figcaption>Kladivo udiera na stranu oproti vrubu.</figcaption></figure>
-<div class="df"><b>Tranzitná teplota</b> oddeľuje húževnaté a krehké správanie. Prechod majú kovy s mriežkou kubickou priestorovo centrovanou, napríklad bežné ocele. Kovy s plošne centrovanou mriežkou (Al, Cu, austenitické ocele) ho nemajú. Konštrukcia má pracovať nad ňou.</div>
+<div class="df"><b>Tranzitná teplota</b> oddeľuje húževnaté a krehké správanie. Prechod majú kovy s mriežkou kubickou priestorovo centrovanou, napríklad bežné ocele. Kovy s plošne centrovanou mriežkou ho nemajú a liatiny sú krehké pri každej teplote. Konštrukcia má pracovať nad ňou.</div>
 <div class="df"><b>Ako sa určí:</b> teplota, pri ktorej \(KV=27\) J, alebo pri ktorej je práca v strede medzi hornou a dolnou úrovňou, alebo pri ktorej je na lome 50 % krehkej plochy, \(PKL=\frac{S_{KL}}{S_0}\cdot100\ \%\).</div>
 <figure class="plot" data-x="-120..140" data-y="0..240" data-f="10+200/(1+exp(-(x-a)/9)) | blue | \(\mathrm{KSC}\); 205+0.05x | green | \(\mathrm{KPC}\); 12+0.03x | amber | \(\mathrm{liatina}\); 27 | gray | dash" data-param="a: -60..90 = 0"><figcaption>Posúvaj tranzitnú teplotu ocele (a). Na osi x je teplota v °C, na osi y nárazová práca v J, čiarkovaná úroveň je 27 J. Krivky sú schematické.</figcaption></figure>
 <div class="scroll"><table>
@@ -62,13 +62,13 @@
 
 <h3>Riešený príklad</h3>
 <div class="ex"><h4>Vyhodnotenie ťahovej skúšky (ako v Programe 1)</h4>
-<p>Krátka kruhová tyč \(d_0=10\) mm, \(F_{eH}=27{,}5\) kN, \(F_{eL}=19{,}7\) kN, \(F_{max}=29{,}1\) kN, po pretrhnutí \(L_u=72{,}2\) mm a \(d_u=4{,}9\) mm.</p>
-<ol><li>\(L_0=5d_0=50\) mm, \(S_0=\frac{\pi\cdot10^2}4=78{,}54\ \mathrm{mm^2}\).</li>
-<li>\(R_{eH}=\frac{27\,500}{78{,}54}=350\) MPa, \(R_{eL}=\frac{19\,700}{78{,}54}=251\) MPa.</li>
-<li>\(R_m=\frac{29\,100}{78{,}54}=371\) MPa.</li>
-<li>\(A_5=\frac{72{,}2-50}{50}\cdot100=44{,}4\ \%\).</li>
-<li>\(S_u=\frac{\pi\cdot4{,}9^2}4=18{,}86\ \mathrm{mm^2}\), \(Z=\frac{78{,}54-18{,}86}{78{,}54}\cdot100=76\ \%\).</li>
-<li class="res">\(R_{eH}=350\) MPa, \(R_{eL}=251\) MPa, \(R_m=371\) MPa, \(A_5=44{,}4\ \%\), \(Z=76\ \%\): mäkká, veľmi tvárna oceľ.</li></ol></div>
+<p>Úloha z cvičenia: krátka kruhová tyč z ocele \(d_0=4\) mm, \(L_0=20\) mm, \(F_e=6250\) N, \(F_m=7700\) N, po pretrhnutí \(L_u=24{,}8\) mm a \(d_u=1{,}98\) mm.</p>
+<ol><li>\(L_0=5d_0\), krátka tyč. \(S_0=\frac{\pi\cdot4^2}4=12{,}57\ \mathrm{mm^2}\).</li>
+<li>\(R_e=\frac{6250}{12{,}57}=497\) MPa.</li>
+<li>\(R_m=\frac{7700}{12{,}57}=613\) MPa.</li>
+<li>\(A=\frac{24{,}8-20}{20}\cdot100=24\ \%\).</li>
+<li>\(Z=\left(1-\frac{d_u^2}{d_0^2}\right)\cdot100=\left(1-\frac{1{,}98^2}{4^2}\right)\cdot100=75{,}5\ \%\).</li>
+<li class="res">\(R_e=497\) MPa, \(R_m=613\) MPa, \(A=24\ \%\), \(Z=75{,}5\ \%\).</li></ol></div>
 <div class="ex"><h4>Vrubová húževnatosť</h4>
 <ol><li>Tyč s V-vrubom, \(K=121\) J. Plocha pod vrubom \(10\cdot(10-2)=80\ \mathrm{mm^2}=0{,}8\ \mathrm{cm^2}\).</li>
 <li class="res">\(KCV=\frac{121}{0{,}8}=151\ \mathrm{J\cdot cm^{-2}}\)</li></ol></div>
@@ -86,13 +86,13 @@
 <label><input type="radio" value="a">ešte húževnatejšia</label><label><input type="radio" value="b">krehká, lebo má tranzitnú teplotu</label><label><input type="radio" value="c">rovnaká, teplota nemá vplyv</label></div>
 <div class="q" data-id="q5" data-a="a"><p class="qt">Prečo je skutočné napätie pri plastickej deformácii väčšie než zmluvné?</p>
 <label><input type="radio" value="a">Prierez sa zmenšuje, ale \(R\) počíta so \(S_0\).</label><label><input type="radio" value="b">Sila sa meria inak.</label><label><input type="radio" value="c">Mení sa modul pružnosti.</label></div>
-<div class="q" data-id="q6" data-a="c"><p class="qt">Vtlačok kužeľa má hĺbku 0,08 mm. Tvrdosť je</p>
+<div class="q" data-id="q6" data-a="c"><p class="qt">Rockwell: \(N=100\), \(S=0{,}002\) mm, trvalá hĺbka \(h=0{,}08\) mm. Tvrdosť je</p>
 <label><input type="radio" value="a">40 HRC</label><label><input type="radio" value="b">80 HRC</label><label><input type="radio" value="c">60 HRC</label>
 <p class="why">\(100-\frac{0{,}08}{0{,}002}=60\).</p></div>
 </div>
 
 <h3>Príklady</h3>
-<details><summary>Brinell: guľôčka \(D=10\) mm, \(F=29\,420\) N, vtlačok \(d=4\) mm</summary><div><p>\(\sqrt{100-16}=9{,}165\), menovateľ \(\pi\cdot10\cdot0{,}835=26{,}23\), čitateľ \(0{,}102\cdot58\,840=6002\).</p><p class="res">229 HBW, odhad pevnosti asi 800 MPa.</p></div></details>
+<details><summary>Brinell: guľôčka \(D=10\) mm, \(F=29\,420\) N, vtlačok \(d=4\) mm</summary><div><p>\(\sqrt{100-16}=9{,}165\), menovateľ \(\pi\cdot10\cdot0{,}835=26{,}23\), čitateľ \(0{,}102\cdot58\,840=6002\).</p><p class="res">229 HBW, pevnosť asi \(\frac{229}{0{,}35}\) až \(\frac{229}{0{,}3}\), teda 650 až 760 MPa.</p></div></details>
 <details><summary>Vickers: \(F=294{,}2\) N, priemerná uhlopriečka \(u=0{,}5\) mm</summary><div><p>\(\frac{0{,}1891\cdot294{,}2}{0{,}25}\)</p><p class="res">223 HV30</p></div></details>
 <details><summary>Oceľová tyč dlhá 2 m s prierezom 100 mm² nesie 21 kN. O koľko sa predĺži?</summary><div><p>\(\sigma=\frac{21\,000}{100}=210\) MPa, \(\varepsilon=\frac{210}{210\,000}=0{,}001\).</p><p class="res">2 mm, ak je medza klzu vyššia než 210 MPa.</p></div></details>
 <details><summary>Zrno sa zmenší zo 64 µm na 16 µm. Čo sa stane s príspevkom hraníc k medzi klzu?</summary><div><p>\(d^{-1/2}\): pomer je \(\sqrt{\frac{64}{16}}=2\).</p><p class="res">Zdvojnásobí sa. Na dvojnásobok treba zrno zmenšiť štyrikrát.</p></div></details>

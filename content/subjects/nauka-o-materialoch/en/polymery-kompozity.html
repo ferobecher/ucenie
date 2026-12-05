@@ -1,4 +1,4 @@
-<div class="chips"><span>Lecture Polymers and composites</span><span>The rule of mixtures and critical length are an addition from the course text Progresivní materiály</span></div>
+<div class="chips"><span>Lecture Polymers and composites</span><span>Critical fibre length and the fibre tables also come from the course text Progresivní materiály</span></div>
 
 <h3>Overview</h3>
 <p>Polymers are long chains. A strong covalent bond holds within a chain, weak forces or cross-links hold between chains. <b>The number of cross-links</b> decides whether you get a thermoplastic, an elastomer or a thermoset. A composite joins two materials: the <b>reinforcement</b> carries the load, the <b>matrix</b> holds it together and transfers the force.</p>
@@ -42,33 +42,34 @@
 <tr><td></td><td>laminated and hybrid</td><td>layered boards</td></tr>
 <tr><td>by matrix</td><td>polymer</td><td>epoxy, polyester, PP</td></tr>
 <tr><td></td><td>metallic</td><td>Al, Mg, Ti</td></tr>
-<tr><td></td><td>ceramic and carbon</td><td>SiC, carbon-carbon (brakes, up to about 2000 °C)</td></tr>
+<tr><td></td><td>ceramic and carbon</td><td>SiC, carbon-carbon (brakes, dimensionally stable up to 2500 °C)</td></tr>
 </table></div>
 <div class="scroll"><table>
 <tr><th>Fibre</th><th>Density [kg·m⁻³]</th><th>\(E\) [GPa]</th><th>\(R_m\) [MPa]</th></tr>
 <tr><td>glass</td><td>2500</td><td>70 to 80</td><td>2500 to 4500</td></tr>
 <tr><td>carbon</td><td>1800</td><td>180 to 400</td><td>1900 to 3500</td></tr>
 <tr><td>Kevlar 49</td><td>1450</td><td>130</td><td>3600</td></tr>
-<tr><td>steel for comparison</td><td>7850</td><td>210</td><td>400 to 2000</td></tr>
+<tr><td>steel for comparison (density of iron)</td><td>7874</td><td>210</td><td>350 to 2000</td></tr>
 </table></div>
-<p>Glass fibres are drawn from the melt through platinum nozzles, carbon fibres come from pyrolysis of PAN, aramid fibres from spinning. A Boeing 787 is 50 % composites, 20 % aluminium, 15 % titanium and 10 % steel.</p>
+<p>Glass fibres are drawn through holes 1 to 2 mm across into fibres 5 to 15 µm thick, carbon fibres come from pyrolysis of PAN, aramid fibres from spinning. A Boeing 787 is 50 % composites, 20 % aluminium, 15 % titanium and 10 % steel.</p>
 <div class="thm"><h4>Formulas and sentences</h4><ul>
-<li><b>Rule of mixtures along the fibres</b> (equal strain): \(E=V_fE_f+V_mE_m\).</li>
-<li><b>Across the fibres</b> (equal stress): \(\frac1E=\frac{V_f}{E_f}+\frac{V_m}{E_m}\).</li>
-<li><b>Critical fibre length:</b> \(l_c=\frac{d\,R_{mV}}{\tau}\), where \(\tau\) is the shear strength of the interface. Callister has \(2\tau\) in the denominator. A shorter fibre is pulled out before it breaks.</li>
+<li><b>Long fibres</b> are at least 15 times longer than the critical length, usually tens of mm. <b>Short</b> ones are \(l_c\) to \(15\,l_c\), usually a few mm. Long fibres give better properties, but production is harder and more expensive.</li>
+<li><b>Critical fibre length:</b> \(l_c=\frac{d\,R_{mV}}{\tau}\), where \(\tau\) is the shear strength of the interface. It grows with the strength and the diameter of the fibre. A shorter fibre is pulled out before it breaks.</li>
 <li>A thin fibre is stronger than a thick piece of the same glass, because only small flaws fit into it.</li>
 <li>Composites win in specific strength \(\frac{R_m}\rho\) and stiffness \(\frac E\rho\), not in absolute strength.</li>
 </ul></div>
 
 <h3>Worked example</h3>
-<div class="ex"><h4>Epoxy with 60 vol. % carbon fibres (\(E_m=3\) GPa, \(E_f=230\) GPa)</h4>
-<ol><li>Along: \(E=0.6\cdot230+0.4\cdot3=139.2\) GPa.</li>
-<li>Across: \(\frac1E=\frac{0.6}{230}+\frac{0.4}3=0.1359\), \(E=7.4\) GPa.</li>
-<li class="res">139 GPa and 7.4 GPa. The same material is 19 times stiffer in one direction.</li></ol></div>
-<div class="ex"><h4>Density of the composite and specific modulus</h4>
-<ol><li>\(\rho=0.6\cdot1800+0.4\cdot1250=1580\ \mathrm{kg\cdot m^{-3}}\).</li>
-<li>\(\frac E\rho=\frac{139.2}{1580}=0.088\), steel \(\frac{210}{7850}=0.027\ \mathrm{GPa\cdot m^3\cdot kg^{-1}}\).</li>
-<li class="res">For the same mass it is about 3.3 times stiffer than steel along the fibres.</li></ol></div>
+<div class="ex"><h4>Critical length of a carbon fibre</h4>
+<ol><li>A fibre with diameter \(d=7\) µm and strength \(R_{mV}=3000\) MPa, interface shear strength \(\tau=40\) MPa.</li>
+<li>\(l_c=\frac{0.007\cdot3000}{40}=0.525\) mm.</li>
+<li>Long fibre: at least \(15\cdot0.525=7.9\) mm.</li>
+<li class="res">\(l_c\approx0.5\) mm. Fibres from 0.5 to about 8 mm are short, longer ones are long.</li></ol></div>
+<div class="ex"><h4>Specific strength and stiffness of the fibres in the table</h4>
+<ol><li>Glass 2500 MPa and 75 GPa, carbon 3500 MPa and 400 GPa, Kevlar 49 3600 MPa and 130 GPa, steel 2000 MPa and 210 GPa.</li>
+<li>\(\frac{R_m}\rho\): 1.00, 1.94, 2.48 and 0.25 MN·m·kg⁻¹.</li>
+<li>\(\frac E\rho\): 0.030, 0.222, 0.090 and 0.027 GPa·m³·kg⁻¹.</li>
+<li class="res">Per unit mass the fibres are 4 to 10 times stronger than the strongest steel. Carbon fibres are also the stiffest; glass fibres are about as stiff per unit mass as steel.</li></ol></div>
 
 <h3>Mini-test</h3>
 <div class="quiz">
@@ -88,7 +89,7 @@
 
 <h3>Examples</h3>
 <details><summary>Classify: PET bottle, car tyre, handle of an old pan, Kevlar vest</summary><div><p>Cross-linking and reinforcement decide.</p><p class="res">Thermoplastic, elastomer filled with carbon black (composite), thermoset, polymer fibres.</p></div></details>
-<details><summary>Polyester with 40 vol. % glass fibres: \(E_m=3\), \(E_f=75\) GPa. Modulus along and across?</summary><div><p>\(0.4\cdot75+0.6\cdot3=31.8\), \(\left(\frac{0.4}{75}+\frac{0.6}3\right)^{-1}\).</p><p class="res">31.8 GPa and 4.9 GPa</p></div></details>
-<details><summary>Critical length: \(d=10\) µm, \(R_{mV}=3000\) MPa, \(\tau=30\) MPa</summary><div><p>\(\frac{0.01\cdot3000}{30}\)</p><p class="res">1 mm, 0.5 mm by Callister's formula</p></div></details>
+<details><summary>A fibre 5 mm long with a critical length of 0.5 mm: is it long or short?</summary><div><p>A long one needs at least \(15\cdot0.5=7.5\) mm.</p><p class="res">Short.</p></div></details>
+<details><summary>Critical length: \(d=10\) µm, \(R_{mV}=3000\) MPa, \(\tau=30\) MPa</summary><div><p>\(\frac{0.01\cdot3000}{30}\)</p><p class="res">1 mm</p></div></details>
 <details><summary>Why does a PMMA headlight need \(T_g\) around 110 °C?</summary><div><p>In the sun and next to the bulb it heats up well above room temperature.</p><p class="res">It has to stay in the glassy state, otherwise it would soften and deform.</p></div></details>
-<details><summary>What percentage of the load do the fibres carry in the composite from the worked example loaded along the fibres?</summary><div><p>The strain is the same, the forces are in the ratio \(V_fE_f:V_mE_m=138:1.2\).</p><p class="res">99 %</p></div></details>
+<details><summary>Why are thermosets the most common matrix of fibre composites?</summary><div><p>See the plot of modulus against temperature.</p><p class="res">Their properties hardly change with temperature in the range where they are used.</p></div></details>

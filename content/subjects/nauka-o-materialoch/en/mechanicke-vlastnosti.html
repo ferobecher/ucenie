@@ -35,18 +35,18 @@
 <tr><th>Method</th><th>Indenter</th><th>Formula (\(F\) in N, dimensions in mm)</th><th>Used for</th></tr>
 <tr><td>Brinell HBW</td><td>sintered carbide ball</td><td>\(\dfrac{0.102\cdot2F}{\pi D\left(D-\sqrt{D^2-d^2}\right)}\)</td><td>softer and coarse-grained materials, cast iron</td></tr>
 <tr><td>Vickers HV</td><td>four-sided diamond pyramid, 136°</td><td>\(\dfrac{0.1891\,F}{u^2}\)</td><td>everything, including thin layers and single grains</td></tr>
-<tr><td>Rockwell HRC</td><td>diamond cone, 120°</td><td>\(100-\dfrac h{0.002}\)</td><td>hardened steels, quick checks</td></tr>
+<tr><td>Rockwell HR</td><td>diamond cone or steel ball</td><td>\(N-\dfrac hS\)</td><td>the permanent depth is measured, the value is read directly on the scale</td></tr>
 </table></div>
 <div class="thm"><h4>Conditions for a valid measurement</h4><ul>
 <li>Brinell: \(0.24D&lt;d&lt;0.6D\), held for 10 to 15 s, specimen at least eight indent depths thick, indents at least \(3d\) apart and \(2.5d\) from the edge.</li>
 <li>Vickers: specimen at least 1.5 diagonals thick. Macrohardness from HV5, microhardness below HV0.2. It is also used for hardness profiles across a case-hardened layer or a weld.</li>
 <li>Rockwell: first a preload, then the additional load. The depth is measured after the additional load is removed.</li>
 <li>Rebound methods (Shore, Leeb) are quick and portable but less accurate.</li></ul></div>
-<p>Hardness gives an estimate of strength: \(R_m\approx3\cdot\mathrm{HV}\) to \(3.5\cdot\mathrm{HBW}\) (in MPa). The notation <b>210 HBW 2.5/187.5/20</b> gives the value, ball diameter, load in kp and holding time in seconds.</p>
+<p>Hardness gives an estimate of strength: \(\mathrm{HV}\approx(0.3\text{ to }0.35)\,R_m\), so \(R_m\) is about 2.9 to 3.3 times HV (in MPa). In the Rockwell formula \(h\) is the permanent depth in mm, \(S\) the scale constant and \(N\) the range constant. The notation <b>210 HBW 2.5/187.5/20</b> gives the value, ball diameter, load in kp and holding time in seconds.</p>
 <h3>Charpy impact test</h3>
 <div class="df"><b>Impact energy</b> \(K\) [J] is the energy a pendulum hammer uses to break a 10 × 10 × 55 mm bar with a V notch (2 mm, 45°) or a U notch. <b>Notch toughness</b> \(KC=\frac K{S_0}\) [J·cm⁻²], where \(S_0\) is the area under the notch.</div>
 <figure class="drawing" data-n="charpy"><figcaption>The hammer strikes the side opposite the notch.</figcaption></figure>
-<div class="df"><b>The transition temperature</b> separates tough and brittle behaviour. Metals with a body-centred cubic lattice, such as common steels, have this transition. Metals with a face-centred lattice (Al, Cu, austenitic steels) do not. A structure should operate above it.</div>
+<div class="df"><b>The transition temperature</b> separates tough and brittle behaviour. Metals with a body-centred cubic lattice, such as common steels, have this transition. Metals with a face-centred lattice do not, and cast irons are brittle at every temperature. A structure should operate above it.</div>
 <div class="df"><b>How it is determined:</b> the temperature at which \(KV=27\) J, or at which the energy is halfway between the upper and lower shelf, or at which 50 % of the fracture surface is brittle, \(PKL=\frac{S_{KL}}{S_0}\cdot100\ \%\).</div>
 <figure class="plot" data-x="-120..140" data-y="0..240" data-f="10+200/(1+exp(-(x-a)/9)) | blue | \(\mathrm{KSC}\); 205+0.05x | green | \(\mathrm{KPC}\); 12+0.03x | amber | \(\mathrm{liatina}\); 27 | gray | dash" data-param="a: -60..90 = 0"><figcaption>Move the transition temperature of the steel (a). The x axis is temperature in °C, the y axis impact energy in J, the dashed level is 27 J. The curves are schematic.</figcaption></figure>
 <div class="scroll"><table>
@@ -62,13 +62,13 @@
 
 <h3>Worked example</h3>
 <div class="ex"><h4>Evaluating a tensile test (as in Program 1)</h4>
-<p>Short round bar \(d_0=10\) mm, \(F_{eH}=27.5\) kN, \(F_{eL}=19.7\) kN, \(F_{max}=29.1\) kN, after fracture \(L_u=72.2\) mm and \(d_u=4.9\) mm.</p>
-<ol><li>\(L_0=5d_0=50\) mm, \(S_0=\frac{\pi\cdot10^2}4=78.54\ \mathrm{mm^2}\).</li>
-<li>\(R_{eH}=\frac{27\,500}{78.54}=350\) MPa, \(R_{eL}=\frac{19\,700}{78.54}=251\) MPa.</li>
-<li>\(R_m=\frac{29\,100}{78.54}=371\) MPa.</li>
-<li>\(A_5=\frac{72.2-50}{50}\cdot100=44.4\ \%\).</li>
-<li>\(S_u=\frac{\pi\cdot4.9^2}4=18.86\ \mathrm{mm^2}\), \(Z=\frac{78.54-18.86}{78.54}\cdot100=76\ \%\).</li>
-<li class="res">\(R_{eH}=350\) MPa, \(R_{eL}=251\) MPa, \(R_m=371\) MPa, \(A_5=44.4\ \%\), \(Z=76\ \%\): a soft, very ductile steel.</li></ol></div>
+<p>A task from the class: a short round steel bar \(d_0=4\) mm, \(L_0=20\) mm, \(F_e=6250\) N, \(F_m=7700\) N, after fracture \(L_u=24.8\) mm and \(d_u=1.98\) mm.</p>
+<ol><li>\(L_0=5d_0\), krátka tyč. \(S_0=\frac{\pi\cdot4^2}4=12.57\ \mathrm{mm^2}\).</li>
+<li>\(R_e=\frac{6250}{12.57}=497\) MPa.</li>
+<li>\(R_m=\frac{7700}{12.57}=613\) MPa.</li>
+<li>\(A=\frac{24.8-20}{20}\cdot100=24\ \%\).</li>
+<li>\(Z=\left(1-\frac{d_u^2}{d_0^2}\right)\cdot100=\left(1-\frac{1.98^2}{4^2}\right)\cdot100=75.5\ \%\).</li>
+<li class="res">\(R_e=497\) MPa, \(R_m=613\) MPa, \(A=24\ \%\), \(Z=75.5\ \%\).</li></ol></div>
 <div class="ex"><h4>Notch toughness</h4>
 <ol><li>Bar with a V notch, \(K=121\) J. Area under the notch \(10\cdot(10-2)=80\ \mathrm{mm^2}=0.8\ \mathrm{cm^2}\).</li>
 <li class="res">\(KCV=\frac{121}{0.8}=151\ \mathrm{J\cdot cm^{-2}}\)</li></ol></div>
@@ -86,13 +86,13 @@
 <label><input type="radio" value="a">even tougher</label><label><input type="radio" value="b">brittle, because it has a transition temperature</label><label><input type="radio" value="c">the same, temperature has no effect</label></div>
 <div class="q" data-id="q5" data-a="a"><p class="qt">Why is true stress larger than engineering stress during plastic deformation?</p>
 <label><input type="radio" value="a">The cross-section shrinks, but \(R\) uses \(S_0\).</label><label><input type="radio" value="b">The force is measured differently.</label><label><input type="radio" value="c">Young's modulus changes.</label></div>
-<div class="q" data-id="q6" data-a="c"><p class="qt">A cone indentation is 0.08 mm deep. The hardness is</p>
+<div class="q" data-id="q6" data-a="c"><p class="qt">Rockwell: \(N=100\), \(S=0.002\) mm, permanent depth \(h=0.08\) mm. The hardness is</p>
 <label><input type="radio" value="a">40 HRC</label><label><input type="radio" value="b">80 HRC</label><label><input type="radio" value="c">60 HRC</label>
 <p class="why">\(100-\frac{0.08}{0.002}=60\).</p></div>
 </div>
 
 <h3>Examples</h3>
-<details><summary>Brinell: ball \(D=10\) mm, \(F=29\,420\) N, indentation \(d=4\) mm</summary><div><p>\(\sqrt{100-16}=9.165\), denominator \(\pi\cdot10\cdot0.835=26.23\), numerator \(0.102\cdot58\,840=6002\).</p><p class="res">229 HBW, estimated strength about 800 MPa.</p></div></details>
+<details><summary>Brinell: ball \(D=10\) mm, \(F=29\,420\) N, indentation \(d=4\) mm</summary><div><p>\(\sqrt{100-16}=9.165\), denominator \(\pi\cdot10\cdot0.835=26.23\), numerator \(0.102\cdot58\,840=6002\).</p><p class="res">229 HBW, strength about \(\frac{229}{0.35}\) to \(\frac{229}{0.3}\), so 650 to 760 MPa.</p></div></details>
 <details><summary>Vickers: \(F=294.2\) N, mean diagonal \(u=0.5\) mm</summary><div><p>\(\frac{0.1891\cdot294.2}{0.25}\)</p><p class="res">223 HV30</p></div></details>
 <details><summary>A steel bar 2 m long with a cross-section of 100 mm² carries 21 kN. How much does it stretch?</summary><div><p>\(\sigma=\frac{21\,000}{100}=210\) MPa, \(\varepsilon=\frac{210}{210\,000}=0.001\).</p><p class="res">2 mm, provided the yield strength is above 210 MPa.</p></div></details>
 <details><summary>The grain size drops from 64 µm to 16 µm. What happens to the grain boundary contribution to yield strength?</summary><div><p>\(d^{-1/2}\): the ratio is \(\sqrt{\frac{64}{16}}=2\).</p><p class="res">It doubles. Doubling it needs a grain four times smaller.</p></div></details>

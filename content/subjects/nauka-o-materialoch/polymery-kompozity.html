@@ -1,4 +1,4 @@
-<div class="chips"><span>Prednáška Polyméry a kompozity</span><span>Pravidlo zmesí a kritická dĺžka sú doplnok z opory Progresivní materiály</span></div>
+<div class="chips"><span>Prednáška Polyméry a kompozity</span><span>Kritická dĺžka vlákna a tabuľky vlákien sú aj z opory Progresivní materiály</span></div>
 
 <h3>Prehľad</h3>
 <p>Polyméry sú dlhé reťazce. V reťazci drží pevná kovalentná väzba, medzi reťazcami slabé sily alebo priečne spoje. <b>Počet priečnych spojov</b> rozhodne, či dostaneš termoplast, elastomér alebo reaktoplast. Kompozit spája dva materiály: <b>výstuž</b> nesie záťaž, <b>matrica</b> ju drží pokope a prenáša silu.</p>
@@ -42,33 +42,34 @@
 <tr><td></td><td>lamelárne a hybridné</td><td>vrstvené dosky</td></tr>
 <tr><td>podľa matrice</td><td>polymérna</td><td>epoxid, polyester, PP</td></tr>
 <tr><td></td><td>kovová</td><td>Al, Mg, Ti</td></tr>
-<tr><td></td><td>keramická a uhlíková</td><td>SiC, uhlík-uhlík (brzdy, do asi 2000 °C)</td></tr>
+<tr><td></td><td>keramická a uhlíková</td><td>SiC, uhlík-uhlík (brzdy, rozmerovo stály do 2500 °C)</td></tr>
 </table></div>
 <div class="scroll"><table>
 <tr><th>Vlákno</th><th>Hustota [kg·m⁻³]</th><th>\(E\) [GPa]</th><th>\(R_m\) [MPa]</th></tr>
 <tr><td>sklenené</td><td>2500</td><td>70 až 80</td><td>2500 až 4500</td></tr>
 <tr><td>uhlíkové</td><td>1800</td><td>180 až 400</td><td>1900 až 3500</td></tr>
 <tr><td>Kevlar 49</td><td>1450</td><td>130</td><td>3600</td></tr>
-<tr><td>oceľ na porovnanie</td><td>7850</td><td>210</td><td>400 až 2000</td></tr>
+<tr><td>oceľ na porovnanie (hustota železa)</td><td>7874</td><td>210</td><td>350 až 2000</td></tr>
 </table></div>
-<p>Sklenené vlákna sa ťahajú z taveniny cez platinové trysky, uhlíkové vznikajú pyrolýzou PAN, aramidové zvlákňovaním. Boeing 787 tvoria z 50 % kompozity, 20 % hliník, 15 % titán a 10 % oceľ.</p>
+<p>Sklenené vlákna sa ťahajú cez otvory s priemerom 1 až 2 mm na vlákna s priemerom 5 až 15 µm, uhlíkové vznikajú pyrolýzou PAN, aramidové zvlákňovaním. Boeing 787 tvoria z 50 % kompozity, 20 % hliník, 15 % titán a 10 % oceľ.</p>
 <div class="thm"><h4>Vzorce a vety</h4><ul>
-<li><b>Pravidlo zmesí pozdĺž vlákien</b> (rovnaká deformácia): \(E=V_fE_f+V_mE_m\).</li>
-<li><b>Kolmo na vlákna</b> (rovnaké napätie): \(\frac1E=\frac{V_f}{E_f}+\frac{V_m}{E_m}\).</li>
-<li><b>Kritická dĺžka vlákna:</b> \(l_c=\frac{d\,R_{mV}}{\tau}\), kde \(\tau\) je šmyková pevnosť rozhrania. Callister má v menovateli \(2\tau\). Kratšie vlákno sa vytrhne skôr, než sa zlomí.</li>
+<li><b>Dlhé vlákna</b> sú aspoň 15-krát dlhšie než kritická dĺžka, obvykle desiatky mm. <b>Krátke</b> majú \(l_c\) až \(15\,l_c\), obvykle jednotky mm. S dlhými má kompozit lepšie vlastnosti, ale výroba je náročnejšia a drahšia.</li>
+<li><b>Kritická dĺžka vlákna:</b> \(l_c=\frac{d\,R_{mV}}{\tau}\), kde \(\tau\) je šmyková pevnosť rozhrania. Je tým väčšia, čím pevnejšie je vlákno a hrubšie. Kratšie vlákno sa vytrhne skôr, než sa zlomí.</li>
 <li>Tenké vlákno je pevnejšie než hrubý kus toho istého skla, lebo sa doň zmestia len malé chyby.</li>
 <li>Kompozity vyhrávajú v špecifickej pevnosti \(\frac{R_m}\rho\) a tuhosti \(\frac E\rho\), nie v absolútnej pevnosti.</li>
 </ul></div>
 
 <h3>Riešený príklad</h3>
-<div class="ex"><h4>Epoxid so 60 obj. % uhlíkových vlákien (\(E_m=3\) GPa, \(E_f=230\) GPa)</h4>
-<ol><li>Pozdĺž: \(E=0{,}6\cdot230+0{,}4\cdot3=139{,}2\) GPa.</li>
-<li>Kolmo: \(\frac1E=\frac{0{,}6}{230}+\frac{0{,}4}3=0{,}1359\), \(E=7{,}4\) GPa.</li>
-<li class="res">139 GPa a 7,4 GPa. Ten istý materiál je v jednom smere 19-krát tuhší.</li></ol></div>
-<div class="ex"><h4>Hustota kompozitu a špecifický modul</h4>
-<ol><li>\(\rho=0{,}6\cdot1800+0{,}4\cdot1250=1580\ \mathrm{kg\cdot m^{-3}}\).</li>
-<li>\(\frac E\rho=\frac{139{,}2}{1580}=0{,}088\), oceľ \(\frac{210}{7850}=0{,}027\ \mathrm{GPa\cdot m^3\cdot kg^{-1}}\).</li>
-<li class="res">Pri rovnakej hmotnosti je pozdĺž vlákien asi 3,3-krát tuhší než oceľ.</li></ol></div>
+<div class="ex"><h4>Kritická dĺžka uhlíkového vlákna</h4>
+<ol><li>Vlákno s priemerom \(d=7\) µm a pevnosťou \(R_{mV}=3000\) MPa, šmyková pevnosť rozhrania \(\tau=40\) MPa.</li>
+<li>\(l_c=\frac{0{,}007\cdot3000}{40}=0{,}525\) mm.</li>
+<li>Dlhé vlákno: aspoň \(15\cdot0{,}525=7{,}9\) mm.</li>
+<li class="res">\(l_c\approx0{,}5\) mm. Vlákna od 0,5 do asi 8 mm sú krátke, dlhšie sú dlhé.</li></ol></div>
+<div class="ex"><h4>Špecifická pevnosť a tuhosť vlákien z tabuľky</h4>
+<ol><li>Sklenené 2500 MPa a 75 GPa, uhlíkové 3500 MPa a 400 GPa, Kevlar 49 3600 MPa a 130 GPa, oceľ 2000 MPa a 210 GPa.</li>
+<li>\(\frac{R_m}\rho\): 1,00, 1,94, 2,48 a 0,25 MN·m·kg⁻¹.</li>
+<li>\(\frac E\rho\): 0,030, 0,222, 0,090 a 0,027 GPa·m³·kg⁻¹.</li>
+<li class="res">Na hmotnosť sú vlákna 4 až 10-krát pevnejšie než najpevnejšia oceľ. Uhlíkové sú aj najtuhšie, sklenené sú na hmotnosť tuhé asi ako oceľ.</li></ol></div>
 
 <h3>Mini-test</h3>
 <div class="quiz">
@@ -88,7 +89,7 @@
 
 <h3>Príklady</h3>
 <details><summary>Zaraď: PET fľaša, pneumatika, rukoväť starej panvice, kevlarová vesta</summary><div><p>Rozhoduje zosieťovanie a výstuž.</p><p class="res">Termoplast, elastomér plnený sadzami (kompozit), reaktoplast, polymérne vlákna.</p></div></details>
-<details><summary>Polyester so 40 obj. % sklenených vlákien: \(E_m=3\), \(E_f=75\) GPa. Modul pozdĺž a kolmo?</summary><div><p>\(0{,}4\cdot75+0{,}6\cdot3=31{,}8\), \(\left(\frac{0{,}4}{75}+\frac{0{,}6}3\right)^{-1}\).</p><p class="res">31,8 GPa a 4,9 GPa</p></div></details>
-<details><summary>Kritická dĺžka: \(d=10\) µm, \(R_{mV}=3000\) MPa, \(\tau=30\) MPa</summary><div><p>\(\frac{0{,}01\cdot3000}{30}\)</p><p class="res">1 mm, podľa Callisterovho vzorca 0,5 mm</p></div></details>
+<details><summary>Vlákno dlhé 5 mm s kritickou dĺžkou 0,5 mm: je dlhé, alebo krátke?</summary><div><p>Dlhé musí mať aspoň \(15\cdot0{,}5=7{,}5\) mm.</p><p class="res">Krátke.</p></div></details>
+<details><summary>Kritická dĺžka: \(d=10\) µm, \(R_{mV}=3000\) MPa, \(\tau=30\) MPa</summary><div><p>\(\frac{0{,}01\cdot3000}{30}\)</p><p class="res">1 mm</p></div></details>
 <details><summary>Prečo svetlomet z PMMA potrebuje \(T_g\) okolo 110 °C?</summary><div><p>Na slnku a pri žiarovke sa zohreje vysoko nad izbovú teplotu.</p><p class="res">Musí ostať v sklenom stave, inak by zmäkol a zdeformoval sa.</p></div></details>
-<details><summary>Koľko percent záťaže nesú vlákna pozdĺžne namáhaného kompozitu z riešeného príkladu?</summary><div><p>Deformácia je rovnaká, sily sú v pomere \(V_fE_f:V_mE_m=138:1{,}2\).</p><p class="res">99 %</p></div></details>
+<details><summary>Prečo sú matricou vláknitých kompozitov najčastejšie reaktoplasty?</summary><div><p>Pozri graf modulu v závislosti od teploty.</p><p class="res">Ich vlastnosti sa s teplotou v rozsahu použitia takmer nemenia.</p></div></details>
