@@ -1,23 +1,34 @@
-<div class="chips"><span>Předmět: LA</span><span>Předpoklad: T5, T6, M3 funkce</span></div>
+<div class="chips"><span>Předmět: LA</span><span>Předpoklad: T5, T6, M3 funkce</span><span>Na zkoušce: obraz vektoru ze zadaných obrazů báze, matice zobrazení</span></div>
 
 <h3>Přehled</h3>
-<p>Lineární zobrazení zachovává sčítání a násobení číslem. Je celé určeno tím, kam pošle bázové vektory, a proto ho lze zapsat maticí. Jádro (nulový prostor) a obraz (obor hodnot) jsou dva podprostory, které o něm řeknou vše podstatné.</p>
+<p>Lineární zobrazení zachovává sčítání a násobení číslem. Je celé určeno tím, kam pošle bázové vektory, a proto se dá zapsat maticí. Jádro (nulový prostor) a obraz (obor hodnot) jsou dva podprostory, které o něm řeknou vše podstatné.</p>
 
 <h3>Intuice</h3>
+<h4>Obecný pohled: zobrazení zachovává recepty</h4>
 <div class="idea">
-<p><b>Programátorsky:</b> čistá funkce s vlastností <code>f(a+b)==f(a)+f(b)</code> a <code>f(k*a)==k*f(a)</code>. Matice je její kompletní <b>lookup tabulka</b> na bázových vektorech: \(j\)-tý sloupec = \(f(e_j)\). Pro ostatní vstupy si výstup dopočítáš z linearity.</p>
-<p><b>Jádro</b> = vstupy, které skončí v nule (informace, která se ztratí). <b>Obraz</b> = všechny výstupy, které funkce umí vrátit.</p>
-<p class="warn"><b>Kde analogie selhává:</b> \(x\mapsto x+1\) je v programování „jednoduchá“ funkce, ale lineární není: posouvá nulu. Lineární zobrazení musí poslat \(o\mapsto o\).</p>
+<p>Dvě pravidla \(A(u+v)=Au+Av\) a \(A(\alpha u)=\alpha Au\) se dají spojit do jednoho: <b>\(A\) zachovává lineární kombinace</b>, \(A(au_1+bu_2+cu_3)=aA(u_1)+bA(u_2)+cA(u_3)\).</p>
+<p>Báze je sada „ingrediencí“ a souřadnice jsou <b>recept</b>, kolik které je třeba. Lineární zobrazení recept nemění: když víš, na co se zobrazí každá ingredience, obraz vektoru dostaneš tak, že tentýž recept použiješ na obrazy. Proto stačí znát obrazy báze, a proto má každé lineární zobrazení matici: \(j\)-tý sloupec je obraz \(j\)-tého bázového vektoru.</p>
+<p>Většina úloh se tak rozpadne na dva kroky: <b>rozlož</b> vektor v bázi (najdi recept, těžší část) a <b>poskládej</b> obrazy se stejnými koeficienty (lehká část).</p>
+<p class="warn"><b>Kde analogie selhává:</b> funguje to jen tehdy, když zadané vektory tvoří bázi. Jsou-li závislé (např. \(u_3=u_1+u_2\)), obrazy musí splňovat \(A(u_3)=A(u_1)+A(u_2)\), jinak takové zobrazení neexistuje; a i když to sedí, vektory mimo jejich rovinu se z nich poskládat nedají a zobrazení není určeno jednoznačně. A \(x\mapsto x+1\) je sice „jednoduchá“ funkce, ale lineární není: posouvá nulu, lineární zobrazení musí poslat \(o\mapsto o\).</p>
 </div>
 
+<h4>Geometrický pohled: mřížka zůstane mřížkou</h4>
+<figure class="vec" data-size="220" data-x="-3..3" data-y="-3..3"><i data-t="původní mřížka" data-items="s -2,-2>-2,2 | gray | thin; s -2,-2>2,-2 | gray | thin; s -1,-2>-1,2 | gray | thin; s -2,-1>2,-1 | gray | thin; s 0,-2>0,2 | gray | thin; s -2,0>2,0 | gray | thin; s 1,-2>1,2 | gray | thin; s -2,1>2,1 | gray | thin; s 2,-2>2,2 | gray | thin; s -2,2>2,2 | gray | thin; v 1,0 | blue | bold | @s | e₁; v 0,1 | red | bold | @w | e₂"></i><i data-t="lineární zobrazení" data-items="s -3.0,-3.0>-1.0,1.8 | gray | thin; s -3.0,-3.0>1.0,-1.8 | gray | thin; s -2.0,-2.7>0.0,2.1 | gray | thin; s -2.5,-1.8>1.5,-0.6 | gray | thin; s -1.0,-2.4>1.0,2.4 | gray | thin; s -2.0,-0.6>2.0,0.6 | gray | thin; s 0.0,-2.1>2.0,2.7 | gray | thin; s -1.5,0.6>2.5,1.8 | gray | thin; s 1.0,-1.8>3.0,3.0 | gray | thin; s -1.0,1.8>3.0,3.0 | gray | thin; v 1,0.3 | blue | bold | @se | Ae₁; v 0.5,1.2 | red | bold | @nw | Ae₂"></i><i data-t="není lineární" data-items="s -1.4,-2.0>-1.663,-1.5 | gray | thin; s -1.663,-1.5>-1.85,-1.0 | gray | thin; s -1.85,-1.0>-1.962,-0.5 | gray | thin; s -1.962,-0.5>-2.0,0.0 | gray | thin; s -2.0,0.0>-1.962,0.5 | gray | thin; s -1.962,0.5>-1.85,1.0 | gray | thin; s -1.85,1.0>-1.663,1.5 | gray | thin; s -1.663,1.5>-1.4,2.0 | gray | thin; s -1.4,-2>2.6,-2 | gray | thin; s -0.4,-2.0>-0.663,-1.5 | gray | thin; s -0.663,-1.5>-0.85,-1.0 | gray | thin; s -0.85,-1.0>-0.963,-0.5 | gray | thin; s -0.963,-0.5>-1.0,0.0 | gray | thin; s -1.0,0.0>-0.963,0.5 | gray | thin; s -0.963,0.5>-0.85,1.0 | gray | thin; s -0.85,1.0>-0.663,1.5 | gray | thin; s -0.663,1.5>-0.4,2.0 | gray | thin; s -1.85,-1>2.15,-1 | gray | thin; s 0.6,-2.0>0.337,-1.5 | gray | thin; s 0.337,-1.5>0.15,-1.0 | gray | thin; s 0.15,-1.0>0.037,-0.5 | gray | thin; s 0.037,-0.5>0.0,0.0 | gray | thin; s 0.0,0.0>0.037,0.5 | gray | thin; s 0.037,0.5>0.15,1.0 | gray | thin; s 0.15,1.0>0.337,1.5 | gray | thin; s 0.337,1.5>0.6,2.0 | gray | thin; s -2.0,0>2.0,0 | gray | thin; s 1.6,-2.0>1.337,-1.5 | gray | thin; s 1.337,-1.5>1.15,-1.0 | gray | thin; s 1.15,-1.0>1.038,-0.5 | gray | thin; s 1.038,-0.5>1.0,0.0 | gray | thin; s 1.0,0.0>1.038,0.5 | gray | thin; s 1.038,0.5>1.15,1.0 | gray | thin; s 1.15,1.0>1.337,1.5 | gray | thin; s 1.337,1.5>1.6,2.0 | gray | thin; s -1.85,1>2.15,1 | gray | thin; s 2.6,-2.0>2.337,-1.5 | gray | thin; s 2.337,-1.5>2.15,-1.0 | gray | thin; s 2.15,-1.0>2.038,-0.5 | gray | thin; s 2.038,-0.5>2.0,0.0 | gray | thin; s 2.0,0.0>2.038,0.5 | gray | thin; s 2.038,0.5>2.15,1.0 | gray | thin; s 2.15,1.0>2.337,1.5 | gray | thin; s 2.337,1.5>2.6,2.0 | gray | thin; s -1.4,2>2.6,2 | gray | thin; v 1,0 | blue | bold | @s | f(e₁); v 0.15,1 | red | bold | @w | f(e₂)"></i><figcaption>Uprostřed \(A=\begin{pmatrix}1&0{,}5\\0{,}3&1{,}2\end{pmatrix}\): čtverce se změní na stejné rovnoběžníky, čáry zůstanou rovné a rovnoběžné, počátek je na místě. Sloupce matice jsou přesně obrazy \(e_1\), \(e_2\). Vpravo \(f(x,y)=(x+0{,}15y^2,\;y)\): čáry se ohnou, takže \(f\) lineární není.</figcaption></figure>
+
+<h4>Jádro a obraz v obrázku</h4>
+<p>Vezmi \(A=\begin{pmatrix}1&1\\1&1\end{pmatrix}\), tedy \(A(x,y)=(x+y,\;x+y)\). Výstup má vždy obě složky stejné, takže celá rovina se splácne na přímku \(y=x\).</p>
+<figure class="vec" data-x="-2..2" data-y="-2..2"><i data-t="vstup: jádro N(A)" data-items="l -2,2>2,-2 | red | bold | N(A); v 1,0 | blue | bold | @s | x = (1, 0); v 0,1 | blue | @e | x + k = (0, 1); v 1,0>0,1 | red | thin | dash; t 0.62,0.62 | red | k"></i><i data-t="výstup: obraz H(A)" data-items="l -2,-2>2,2 | blue | bold | H(A); v 1,1 | green | bold | @se | Ax = (1, 1); p 0,0 | red | @sw | A(N(A)) = o"></i><figcaption>Vektory \((1,0)\) i \((0,1)\) jdou na tentýž výstup \((1,1)\), protože jejich rozdíl \(k=(-1,1)\) leží v jádru a to se zobrazí na \(o\). Jádro je informace, která se ztratí. \(\dim N+\dim H=1+1=2\).</figcaption></figure>
+
 <h3>Teorie</h3>
-<div class="df"><b>Lineární zobrazení</b> \(A:U\to V\): \(A(u+v)=Au+Av\) a \(A(\alpha u)=\alpha Au\) (princip superpozice).</div>
+<div class="df"><b>Lineární zobrazení</b> \(A:U\to V\): \(A(u+v)=Au+Av\) a \(A(\alpha u)=\alpha Au\) (princip superpozice). Důsledek: \(A(o)=o\), stačí dát \(\alpha=0\).</div>
+<div class="df"><b>Proč sloupce = obrazy báze.</b> Pro \(x=(x_1,\dots,x_n)\) je \(x=x_1e_1+\dots+x_ne_n\), z linearity \(A(x)=x_1A(e_1)+\dots+x_nA(e_n)\). To je přesně součin matice se sloupci \(A(e_j)\) a vektoru \(x\).</div>
 <div class="df"><b>Nulový prostor</b> neboli jádro \(N(A)=\{u: Au=o\}\), <b>obor hodnot</b> neboli obraz \(H(A)=\{Au: u\in U\}\) je obal sloupců matice. Jejich dimenze jsou <b>defekt</b> \(d(A)\) a <b>hodnost</b> \(h(A)\). V jiných knihách \(\ker A\) a \(\operatorname{Im}A\).</div>
-<div class="df"><b>Zobrazení zadané na bázi:</b> pokud \(A(b_i)=c_i\), pak matice \(A=C\,B^{-1}\), kde \(B\) má ve sloupcích \(b_i\) a \(C\) má ve sloupcích \(c_i\).</div>
-<div class="df"><b>Totéž bez inverze</b> (běžný postup na zkoušce): vektor \(x\) zapiš jako \(k_1b_1+k_2b_2+k_3b_3\), potom \(A(x)=k_1c_1+k_2c_2+k_3c_3\). U vzorů jde postup naopak: nejdřív \(k_1c_1+k_2c_2+k_3c_3=w\), potom dosaď \(k_i\) do \(k_1b_1+k_2b_2+k_3b_3\).</div>
+<div class="df"><b>Zobrazení zadané na bázi:</b> je-li \(A(b_i)=c_i\), pak matice \(A=C\,B^{-1}\), kde \(B\) má ve sloupcích \(b_i\) a \(C\) má ve sloupcích \(c_i\). Čti zprava doleva: \(B^{-1}\) zjistí recept, \(C\) podle něj namíchá obrazy.</div>
+<div class="df"><b>Totéž bez inverze</b> (běžný postup na zkoušce): vektor \(x\) zapiš jako \(k_1b_1+k_2b_2+k_3b_3\), potom \(A(x)=k_1c_1+k_2c_2+k_3c_3\). U vzorů jde postup obráceně: nejdřív \(k_1c_1+k_2c_2+k_3c_3=w\), potom dosaď \(k_i\) do \(k_1b_1+k_2b_2+k_3b_3\).</div>
 <div class="df"><b>Matice v bázích</b> \(E\) (v \(U\)) a \(F\) (ve \(V\)): \(j\)-tý sloupec \([A]_{E,F}\) jsou souřadnice \(A(e_j)\) v bázi \(F\). Platí \([A(x)]_F=[A]_{E,F}\,[x]_E\).</div>
 <div class="df"><b>Změna báze.</b> \(S\) má ve sloupcích nové bázové vektory ve starých souřadnicích, \(T=S^{-1}\). Potom \([x]_F=T[x]_E\) a pro transformaci \([A]_F=T[A]_E\,S=S^{-1}[A]_E\,S\). Matice svázané tímto vztahem jsou <b>podobné</b>: popisují totéž zobrazení v jiné bázi.</div>
 <div class="thm"><h4>Věty k zapamatování</h4><ul>
+<li>Je-li \(b_1,\dots,b_n\) báze \(U\), pro libovolné \(c_1,\dots,c_n\in V\) existuje <b>právě jedno</b> lineární zobrazení s \(A(b_i)=c_i\).</li>
 <li><b>Věta o dimenzi:</b> \(\dim N(A)+\dim H(A)=\dim U\).</li>
 <li>\(\dim H(A)=h(A)\). Báze obrazu = LN sloupce matice.</li>
 <li>\(A\) je prosté \(\iff N(A)=\{o\}\).</li>
@@ -26,15 +37,70 @@
 <li>Matice téže transformace v různých bázích jsou podobné: \([A]_F=T[A]_ET^{-1}\), kde \(T\) je matice přechodu. Hodnost a defekt na bázi nezávisí.</li>
 </ul></div>
 
-<h3>Řešený příklad</h3>
+<h3>Řešený příklad 1: obraz vektoru ze zadaných obrazů báze</h3>
+<div class="ex"><h4>(zkouška) \(A:\mathbb R^3\to\mathbb R^3\), \(A(1,2,2)=(1,0,0)\), \(A(2,3,3)=(1,1,0)\), \(A(2,3,4)=(1,1,1)\). Najdi \(A(7,11,12)\).</h4>
+<p>Označme \(u_1=(1,2,2)\), \(u_2=(2,3,3)\), \(u_3=(2,3,4)\), \(v=(7,11,12)\).</p>
+<ol>
+<li><b>Je to báze?</b> \(\det\begin{pmatrix}1&2&2\\2&3&3\\2&3&4\end{pmatrix}=1(12-9)-2(8-6)+2(6-6)=3-4+0=-1\neq0\) ✓. Vektory neleží v jedné rovině, zobrazení je určeno jednoznačně.</li>
+<li><b>Soustava pro recept</b> \(au_1+bu_2+cu_3=v\). Každá složka dá jednu rovnici: \(a+2b+2c=7\), \(2a+3b+3c=11\), \(2a+3b+4c=12\). Bázové vektory jsou <b>sloupce</b> matice soustavy: neznámé násobí celé vektory, rovnice mluví o jedné souřadnici.</li>
+<li><b>Trik:</b> druhá a třetí rovnice začínají stejně \(2a+3b\). Rozdíl (III) − (II) dá \(c=1\). Dosazením \(a+2b=5\), \(2a+3b=8\), odtud \(b=2\), \(a=1\).</li>
+<li><b>Kontrola receptu hned teď:</b> \(1\cdot(1,2,2)+2\cdot(2,3,3)+1\cdot(2,3,4)=(7,11,12)\) ✓. Chyba tady by pokazila všechno další.</li>
+<li><b>Linearita:</b> \(A(v)=1\cdot A(u_1)+2\cdot A(u_2)+1\cdot A(u_3)=(1,0,0)+(2,2,0)+(1,1,1)\).</li>
+<li class="res">\(A(7,11,12)=(4,3,1)\)</li>
+</ol>
+<p><b>Častá chyba:</b> koeficienty \((1,2,1)\) jsi spočítal z <b>původních</b> \(u_i\), ale násobíš jimi <b>obrazy</b> \(A(u_i)\). Kdo je složí znovu s \(u_i\), dostane zpět \(v\), ne \(A(v)\).</p>
+<p>Bez triku: Gaussova eliminace \(\left(\begin{array}{ccc|c}1&2&2&7\\2&3&3&11\\2&3&4&12\end{array}\right)\sim\left(\begin{array}{ccc|c}1&2&2&7\\0&-1&-1&-3\\0&0&1&1\end{array}\right)\), zpětně \(c=1\), \(b=2\), \(a=1\).</p></div>
+<p>Tentýž recept v tabulce: horní řádek skládá \(v\), dolní \(A(v)\). Koeficienty jsou stejné, mění se jen ingredience.</p>
+<table>
+<tr><th></th><th>\(1\,	imes\)</th><th>\(2\,	imes\)</th><th>\(1\,	imes\)</th><th>výsledek</th></tr>
+<tr><td>vektory</td><td>\(u_1=(1,2,2)\)</td><td>\(u_2=(2,3,3)\)</td><td>\(u_3=(2,3,4)\)</td><td>\(v=(7,11,12)\)</td></tr>
+<tr><td>obrazy</td><td>\(A(u_1)=(1,0,0)\)</td><td>\(A(u_2)=(1,1,0)\)</td><td>\(A(u_3)=(1,1,1)\)</td><td>\(A(v)=(4,3,1)\)</td></tr>
+</table>
+
+<h3>Řešený příklad 2: matice téhož zobrazení</h3>
+<div class="ex"><h4>Najdi matici \(M\) zobrazení z příkladu 1, tedy \(A(x)=Mx\).</h4>
+<ol>
+<li><b>Podmínky po sloupcích:</b> \(Mu_1=A(u_1)\), \(Mu_2=A(u_2)\), \(Mu_3=A(u_3)\) najednou je \(MP=C\), kde \(P=\begin{pmatrix}1&2&2\\2&3&3\\2&3&4\end{pmatrix}\) (sloupce \(u_i\)) a \(C=\begin{pmatrix}1&1&1\\0&1&1\\0&0&1\end{pmatrix}\) (sloupce \(A(u_i)\)). Proto \(M=CP^{-1}\).</li>
+<li><b>Inverze</b> (\(\det P=-1\)): \(P^{-1}=\begin{pmatrix}-3&2&0\\2&0&-1\\0&-1&1\end{pmatrix}\). Kontrola 1. řádku \(P\) s 1. sloupcem \(P^{-1}\): \(-3+4+0=1\) ✓.</li>
+<li><b>Mimochodem</b> \(P^{-1}v=(-21+22,\;14-12,\;-11+12)=(1,2,1)\): násobení \(P^{-1}\) je totéž jako řešit soustavu z příkladu 1. \(P^{-1}\) převádí vektor na recept.</li>
+<li>\(M=CP^{-1}=\begin{pmatrix}1&1&1\\0&1&1\\0&0&1\end{pmatrix}\begin{pmatrix}-3&2&0\\2&0&-1\\0&-1&1\end{pmatrix}=\begin{pmatrix}-1&1&0\\2&-1&0\\0&-1&1\end{pmatrix}\)</li>
+<li><b>Kontroly:</b> \(Mv=(-7+11,\;14-11,\;-11+12)=(4,3,1)\) ✓ a \(Mu_1=(-1+2,\;2-2,\;-2+2)=(1,0,0)\) ✓.</li>
+<li class="res">\(M=\begin{pmatrix}-1&1&0\\2&-1&0\\0&-1&1\end{pmatrix}\). Sloupce jsou \(A(e_1)=(-1,2,0)\), \(A(e_2)=(1,-1,-1)\), \(A(e_3)=(0,0,1)\); \(\det M=-1\neq0\), takže \(N(A)=\{o\}\).</li>
+</ol>
+<p><b>Kterou metodu zvolit:</b> pro obraz jednoho vektoru stačí recept a linearita (příklad 1), je rychlejší. Když chtějí matici nebo obrazy více vektorů, udělej jednou \(P^{-1}\) a pak už jen násob.</p></div>
+
+<h3>Řešený příklad 3: matice, jádro a obraz ze vzorce</h3>
 <div class="ex"><h4>(ze cvičení) \(A(x_1,x_2,x_3)=(x_1-x_2,\;x_1+x_2,\;x_1+x_2+x_3)\), \(A:\mathbb R^3\to\mathbb R^3\). Matice, jádro, obraz.</h4>
 <ol><li>Sloupce = obrazy \(e_1,e_2,e_3\): \(A(1,0,0)=(1,1,1)\), \(A(0,1,0)=(-1,1,1)\), \(A(0,0,1)=(0,0,1)\). \(A=\begin{pmatrix}1&-1&0\\1&1&0\\1&1&1\end{pmatrix}\).</li>
-<li>Jádro: \(Ax=o\). \(\det A=1\cdot1-(-1)\cdot1=2\neq0\), soustava má jen nulové řešení: \(N(A)=\{o\}\), dimenze 0.</li>
-<li>Věta o dimenzi: \(\dim H(A)=3-0=3\), tedy \(H(A)=\mathbb R^3=\langle(1,1,1),(-1,1,1),(0,0,1)\rangle\) (sloupce matice).</li></ol></div>
+<li>Jádro: \(Ax=o\). \(\det A=1\cdot1-(-1)\cdot1=2\neq0\) (rozvoj podle 3. sloupce), soustava má jen nulové řešení: \(N(A)=\{o\}\), dimenze 0.</li>
+<li class="res">Věta o dimenzi: \(\dim H(A)=3-0=3\), tedy \(H(A)=\mathbb R^3=\langle(1,1,1),(-1,1,1),(0,0,1)\rangle\) (sloupce matice).</li></ol></div>
+
+<h3>Řešený příklad 4: zobrazení s netriviálním jádrem</h3>
+<div class="ex"><h4>Jádro a obraz \(A=\begin{pmatrix}1&1&2\\1&2&3\\2&3&5\end{pmatrix}\)</h4>
+<ol>
+<li>Eliminace: \(R_2-R_1=(0,1,1)\), \(R_3-2R_1=(0,1,1)\), potom \(R_3-R_2=o\). Hodnost 2, pivoty v 1. a 2. sloupci.</li>
+<li><b>Jádro:</b> volná \(x_3=t\); \(x_2=-t\); \(x_1=-x_2-2x_3=-t\). \(N(A)=\langle(1,1,-1)\rangle\) (vynásobeno \(-1\)). Kontrola: \(A(1,1,-1)=(1+1-2,\;1+2-3,\;2+3-5)=o\) ✓.</li>
+<li><b>Obraz:</b> původní sloupce na místech pivotů: \(H(A)=\langle(1,1,2),(1,2,3)\rangle\). Třetí sloupec je jejich součet, to je tentýž vztah, který říká vektor jádra: \(1\cdot a_1+1\cdot a_2-1\cdot a_3=o\).</li>
+<li class="res">\(\dim N=1\), \(\dim H=2\), celkem \(3=\dim\mathbb R^3\) ✓. Zobrazení není prosté: např. \(o\) i \((1,1,-1)\) jdou na \(o\).</li>
+</ol></div>
 
 <h3>Zkus si to: co dělá matice s rovinou</h3>
 <p>Vyber zobrazení z úvodní přednášky nebo si nastav vlastní matici. Sloupce matice jsou obrazy vektorů \((1,0)\) a \((0,1)\), tedy strany zeleného rovnoběžníku.</p>
-<figure class="task" data-n="plane"><figcaption>U projekce a singulární matice se celá rovina zploští na přímku: hodnost klesne na 1 a defekt stoupne na 1.</figcaption></figure>
+<figure class="task" data-n="plane"><figcaption>U projekce a singulární matice se celá rovina splácne na přímku: hodnost klesne na 1 a defekt stoupne na 1.</figcaption></figure>
+
+<h3>Jak to napsat na písemce</h3>
+<div class="ex"><h4>Vzorový zápis (obraz vektoru)</h4>
+<p>\(u_1,u_2,u_3\) tvoří bázi (\(\det=-1\neq0\)).<br>\(v=au_1+bu_2+cu_3\): \(a+2b+2c=7,\;2a+3b+3c=11,\;2a+3b+4c=12\Rightarrow a=1,\;b=2,\;c=1\).<br>Kontrola: \(u_1+2u_2+u_3=(7,11,12)\) ✓.<br>Z linearity: \(A(v)=A(u_1)+2A(u_2)+A(u_3)=(1,0,0)+(2,2,0)+(1,1,1)=(4,3,1)\).</p>
+</div>
+<p><b>Postup v hlavě:</b></p>
+<ol>
+<li>Ověř, zda zadané vektory tvoří bázi.</li>
+<li>Najdi souřadnice cílového vektoru v té bázi (soustava, bázové vektory jsou sloupce).</li>
+<li>Ověř souřadnice zpětným dosazením.</li>
+<li>Tytéž koeficienty použij na <b>obrazy</b>. Chtějí-li matici, \(M=CP^{-1}\) a ověř \(Mu_1=A(u_1)\).</li>
+</ol>
+
+<p><b>Co následuje:</b> bilineární formy. Lineární zobrazení bere jeden vektor a vrací vektor; bilineární forma bere dva vektory a vrací číslo, a také se dá zapsat maticí.</p>
 
 <h3>Mini-test</h3>
 <div class="quiz">

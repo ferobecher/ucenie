@@ -66,6 +66,7 @@ function parseItems(src: string, dim: number, where: string): Item[] {
       else if (o === "bold") it.w = 3.2;
       else if (o.startsWith("@") && DIRS.includes(o.slice(1).replace(/^m(?=.)/, ""))) it.at = o.slice(1);
       else if (o === "@m") it.at = "m";
+      else if (o.startsWith("@")) throw new Error(`${where}: neznámy smer popisu „${o}“ v „${raw}“`);
       else it.label = o;
     }
     return it;

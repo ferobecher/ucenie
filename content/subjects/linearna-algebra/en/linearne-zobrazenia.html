@@ -1,40 +1,106 @@
-<div class="chips"><span>Course: LA</span><span>Prerequisite: T5, T6, M3 functions</span></div>
+<div class="chips"><span>Subject: LA</span><span>Prerequisite: T5, T6, M3 function</span><span>In the exam: image of a vector from given images of a basis, matrix of a map</span></div>
 
 <h3>Overview</h3>
-<p>A linear mapping preserves addition and multiplication by a number. It is completely determined by where it sends the basis vectors, which is why it can be written as a matrix. The kernel (null space) and the image (range) are two subspaces that tell you everything essential about it.</p>
+<p>A linear map preserves addition and multiplication by a number. It is fully determined by where it sends the basis vectors, and that is why it can be written as a matrix. The kernel (null space) and the image (range) are two subspaces that tell you everything essential about it.</p>
 
 <h3>Intuition</h3>
+<h4>General view: a map preserves recipes</h4>
 <div class="idea">
-<p><b>In programming terms:</b> a pure function with the properties <code>f(a+b)==f(a)+f(b)</code> and <code>f(k*a)==k*f(a)</code>. The matrix is its complete <b>lookup table</b> on the basis vectors: the \(j\)-th column = \(f(e_j)\). For any other input you work out the output from linearity.</p>
-<p><b>Kernel</b> = the inputs that end up at zero (information that is lost). <b>Image</b> = all the outputs the function can return.</p>
-<p class="warn"><b>Where the analogy fails:</b> \(x\mapsto x+1\) is a “simple” function in programming, but it is not linear: it shifts zero. A linear mapping must send \(o\mapsto o\).</p>
+<p>The two rules \(A(u+v)=Au+Av\) and \(A(\alpha u)=\alpha Au\) combine into one: <b>\(A\) preserves linear combinations</b>, \(A(au_1+bu_2+cu_3)=aA(u_1)+bA(u_2)+cA(u_3)\).</p>
+<p>A basis is a set of “ingredients” and coordinates are the <b>recipe</b>, how much of each is needed. A linear map does not change the recipe: once you know what each ingredient maps to, you get the image of a vector by applying the same recipe to the images. That is why knowing the images of a basis is enough, and why every linear map has a matrix: the \(j\)-th column is the image of the \(j\)-th basis vector.</p>
+<p>Most problems therefore split into two steps: <b>decompose</b> the vector in the basis (find the recipe, the harder part) and <b>recombine</b> the images with the same coefficients (the easy part).</p>
+<p class="warn"><b>Where the analogy fails:</b> this works only if the given vectors form a basis. If they are dependent (e.g. \(u_3=u_1+u_2\)), the images must satisfy \(A(u_3)=A(u_1)+A(u_2)\), otherwise no such map exists; and even if it holds, vectors outside their plane cannot be built from them and the map is not uniquely determined. And \(x\mapsto x+1\) is a “simple” function, but not a linear one: it moves zero, while a linear map must send \(o\mapsto o\).</p>
 </div>
 
+<h4>Geometric view: a grid stays a grid</h4>
+<figure class="vec" data-size="220" data-x="-3..3" data-y="-3..3"><i data-t="original grid" data-items="s -2,-2>-2,2 | gray | thin; s -2,-2>2,-2 | gray | thin; s -1,-2>-1,2 | gray | thin; s -2,-1>2,-1 | gray | thin; s 0,-2>0,2 | gray | thin; s -2,0>2,0 | gray | thin; s 1,-2>1,2 | gray | thin; s -2,1>2,1 | gray | thin; s 2,-2>2,2 | gray | thin; s -2,2>2,2 | gray | thin; v 1,0 | blue | bold | @s | e₁; v 0,1 | red | bold | @w | e₂"></i><i data-t="linear map" data-items="s -3.0,-3.0>-1.0,1.8 | gray | thin; s -3.0,-3.0>1.0,-1.8 | gray | thin; s -2.0,-2.7>0.0,2.1 | gray | thin; s -2.5,-1.8>1.5,-0.6 | gray | thin; s -1.0,-2.4>1.0,2.4 | gray | thin; s -2.0,-0.6>2.0,0.6 | gray | thin; s 0.0,-2.1>2.0,2.7 | gray | thin; s -1.5,0.6>2.5,1.8 | gray | thin; s 1.0,-1.8>3.0,3.0 | gray | thin; s -1.0,1.8>3.0,3.0 | gray | thin; v 1,0.3 | blue | bold | @se | Ae₁; v 0.5,1.2 | red | bold | @nw | Ae₂"></i><i data-t="not linear" data-items="s -1.4,-2.0>-1.663,-1.5 | gray | thin; s -1.663,-1.5>-1.85,-1.0 | gray | thin; s -1.85,-1.0>-1.962,-0.5 | gray | thin; s -1.962,-0.5>-2.0,0.0 | gray | thin; s -2.0,0.0>-1.962,0.5 | gray | thin; s -1.962,0.5>-1.85,1.0 | gray | thin; s -1.85,1.0>-1.663,1.5 | gray | thin; s -1.663,1.5>-1.4,2.0 | gray | thin; s -1.4,-2>2.6,-2 | gray | thin; s -0.4,-2.0>-0.663,-1.5 | gray | thin; s -0.663,-1.5>-0.85,-1.0 | gray | thin; s -0.85,-1.0>-0.963,-0.5 | gray | thin; s -0.963,-0.5>-1.0,0.0 | gray | thin; s -1.0,0.0>-0.963,0.5 | gray | thin; s -0.963,0.5>-0.85,1.0 | gray | thin; s -0.85,1.0>-0.663,1.5 | gray | thin; s -0.663,1.5>-0.4,2.0 | gray | thin; s -1.85,-1>2.15,-1 | gray | thin; s 0.6,-2.0>0.337,-1.5 | gray | thin; s 0.337,-1.5>0.15,-1.0 | gray | thin; s 0.15,-1.0>0.037,-0.5 | gray | thin; s 0.037,-0.5>0.0,0.0 | gray | thin; s 0.0,0.0>0.037,0.5 | gray | thin; s 0.037,0.5>0.15,1.0 | gray | thin; s 0.15,1.0>0.337,1.5 | gray | thin; s 0.337,1.5>0.6,2.0 | gray | thin; s -2.0,0>2.0,0 | gray | thin; s 1.6,-2.0>1.337,-1.5 | gray | thin; s 1.337,-1.5>1.15,-1.0 | gray | thin; s 1.15,-1.0>1.038,-0.5 | gray | thin; s 1.038,-0.5>1.0,0.0 | gray | thin; s 1.0,0.0>1.038,0.5 | gray | thin; s 1.038,0.5>1.15,1.0 | gray | thin; s 1.15,1.0>1.337,1.5 | gray | thin; s 1.337,1.5>1.6,2.0 | gray | thin; s -1.85,1>2.15,1 | gray | thin; s 2.6,-2.0>2.337,-1.5 | gray | thin; s 2.337,-1.5>2.15,-1.0 | gray | thin; s 2.15,-1.0>2.038,-0.5 | gray | thin; s 2.038,-0.5>2.0,0.0 | gray | thin; s 2.0,0.0>2.038,0.5 | gray | thin; s 2.038,0.5>2.15,1.0 | gray | thin; s 2.15,1.0>2.337,1.5 | gray | thin; s 2.337,1.5>2.6,2.0 | gray | thin; s -1.4,2>2.6,2 | gray | thin; v 1,0 | blue | bold | @s | f(e₁); v 0.15,1 | red | bold | @w | f(e₂)"></i><figcaption>In the middle \(A=\begin{pmatrix}1&0.5\\0.3&1.2\end{pmatrix}\): squares turn into identical parallelograms, lines stay straight and parallel, the origin stays put. The columns of the matrix are exactly the images of \(e_1\), \(e_2\). On the right \(f(x,y)=(x+0.15y^2,\;y)\): lines bend, so \(f\) is not linear.</figcaption></figure>
+
+<h4>Kernel and image in a picture</h4>
+<p>Take \(A=\begin{pmatrix}1&1\\1&1\end{pmatrix}\), i.e. \(A(x,y)=(x+y,\;x+y)\). The output always has equal components, so the whole plane collapses onto the line \(y=x\).</p>
+<figure class="vec" data-x="-2..2" data-y="-2..2"><i data-t="input: kernel N(A)" data-items="l -2,2>2,-2 | red | bold | N(A); v 1,0 | blue | bold | @s | x = (1, 0); v 0,1 | blue | @e | x + k = (0, 1); v 1,0>0,1 | red | thin | dash; t 0.62,0.62 | red | k"></i><i data-t="output: image H(A)" data-items="l -2,-2>2,2 | blue | bold | H(A); v 1,1 | green | bold | @se | Ax = (1, 1); p 0,0 | red | @sw | A(N(A)) = o"></i><figcaption>Both \((1,0)\) and \((0,1)\) go to the same output \((1,1)\), because their difference \(k=(-1,1)\) lies in the kernel, which is mapped to \(o\). The kernel is the information that gets lost. \(\dim N+\dim H=1+1=2\).</figcaption></figure>
+
 <h3>Theory</h3>
-<div class="df"><b>Linear mapping</b> \(A:U\to V\): \(A(u+v)=Au+Av\) and \(A(\alpha u)=\alpha Au\) (the superposition principle).</div>
-<div class="df"><b>The null space</b> or kernel \(N(A)=\{u: Au=o\}\), <b>the range</b> or image \(H(A)=\{Au: u\in U\}\) is the span of the columns of the matrix. Their dimensions are the <b>defect</b> \(d(A)\) and the <b>rank</b> \(h(A)\). Other books write \(\ker A\) and \(\operatorname{Im}A\).</div>
-<div class="df"><b>A mapping given on a basis:</b> if \(A(b_i)=c_i\), then the matrix is \(A=C\,B^{-1}\), where \(B\) has \(b_i\) in its columns and \(C\) has \(c_i\) in its columns.</div>
-<div class="df"><b>The same without an inverse</b> (the usual way at the exam): write the vector \(x\) as \(k_1b_1+k_2b_2+k_3b_3\), then \(A(x)=k_1c_1+k_2c_2+k_3c_3\). For preimages go backwards: first \(k_1c_1+k_2c_2+k_3c_3=w\), then put \(k_i\) into \(k_1b_1+k_2b_2+k_3b_3\).</div>
-<div class="df"><b>The matrix in bases</b> \(E\) (of \(U\)) and \(F\) (of \(V\)): the \(j\)-th column of \([A]_{E,F}\) are the coordinates of \(A(e_j)\) in the basis \(F\). We have \([A(x)]_F=[A]_{E,F}\,[x]_E\).</div>
-<div class="df"><b>Change of basis.</b> \(S\) has the new basis vectors in old coordinates as its columns, \(T=S^{-1}\). Then \([x]_F=T[x]_E\) and for a transformation \([A]_F=T[A]_E\,S=S^{-1}[A]_E\,S\). Matrices related in this way are <b>similar</b>: they describe the same map in another basis.</div>
+<div class="df"><b>A linear map</b> \(A:U\to V\): \(A(u+v)=Au+Av\) and \(A(\alpha u)=\alpha Au\) (superposition principle). Consequence: \(A(o)=o\); just take \(\alpha=0\).</div>
+<div class="df"><b>Why columns = images of the basis.</b> For \(x=(x_1,\dots,x_n)\) we have \(x=x_1e_1+\dots+x_ne_n\), and by linearity \(A(x)=x_1A(e_1)+\dots+x_nA(e_n)\). That is exactly the product of the matrix with columns \(A(e_j)\) and the vector \(x\).</div>
+<div class="df"><b>The null space</b> or kernel \(N(A)=\{u: Au=o\}\); <b>the range</b> or image \(H(A)=\{Au: u\in U\}\) is the span of the columns of the matrix. Their dimensions are the <b>nullity</b> \(d(A)\) and the <b>rank</b> \(h(A)\). Other books write \(\ker A\) and \(\operatorname{Im}A\).</div>
+<div class="df"><b>A map given on a basis:</b> if \(A(b_i)=c_i\), then the matrix is \(A=C\,B^{-1}\), where \(B\) has the \(b_i\) as columns and \(C\) has the \(c_i\) as columns. Read right to left: \(B^{-1}\) finds the recipe, \(C\) mixes the images according to it.</div>
+<div class="df"><b>The same without the inverse</b> (the usual exam method): write \(x\) as \(k_1b_1+k_2b_2+k_3b_3\), then \(A(x)=k_1c_1+k_2c_2+k_3c_3\). For preimages the procedure goes the other way: first \(k_1c_1+k_2c_2+k_3c_3=w\), then substitute the \(k_i\) into \(k_1b_1+k_2b_2+k_3b_3\).</div>
+<div class="df"><b>Matrix in bases</b> \(E\) (in \(U\)) and \(F\) (in \(V\)): the \(j\)-th column of \([A]_{E,F}\) holds the coordinates of \(A(e_j)\) in the basis \(F\). Then \([A(x)]_F=[A]_{E,F}\,[x]_E\).</div>
+<div class="df"><b>Change of basis.</b> \(S\) has the new basis vectors in old coordinates as columns, \(T=S^{-1}\). Then \([x]_F=T[x]_E\) and for a transformation \([A]_F=T[A]_E\,S=S^{-1}[A]_E\,S\). Matrices related this way are <b>similar</b>: they describe the same map in a different basis.</div>
 <div class="thm"><h4>Theorems to remember</h4><ul>
-<li><b>Dimension theorem:</b> \(\dim N(A)+\dim H(A)=\dim U\).</li>
-<li>\(\dim H(A)=h(A)\). Basis of the image = the LI columns of the matrix.</li>
+<li>If \(b_1,\dots,b_n\) is a basis of \(U\), then for any \(c_1,\dots,c_n\in V\) there is <b>exactly one</b> linear map with \(A(b_i)=c_i\).</li>
+<li><b>Rank–nullity theorem:</b> \(\dim N(A)+\dim H(A)=\dim U\).</li>
+<li>\(\dim H(A)=h(A)\). A basis of the image = the LI columns of the matrix.</li>
 <li>\(A\) is injective \(\iff N(A)=\{o\}\).</li>
-<li>Preimage of a vector \(w\): solve the system \(Ax=w\) (solution = one preimage + kernel).</li>
-<li>Composing mappings = multiplying matrices.</li>
-<li>Matrices of the same transformation in different bases are similar: \([A]_F=T[A]_ET^{-1}\), where \(T\) is the transition matrix. Rank and defect do not depend on the basis.</li>
+<li>Preimage of a vector \(w\): solve \(Ax=w\) (solution = one preimage + the kernel).</li>
+<li>Composition of maps = matrix multiplication.</li>
+<li>Matrices of the same transformation in different bases are similar: \([A]_F=T[A]_ET^{-1}\), where \(T\) is the transition matrix. Rank and nullity do not depend on the basis.</li>
 </ul></div>
 
-<h3>Worked example</h3>
-<div class="ex"><h4>(from class) \(A(x_1,x_2,x_3)=(x_1-x_2,\;x_1+x_2,\;x_1+x_2+x_3)\), \(A:\mathbb R^3\to\mathbb R^3\). Matrix, kernel, image.</h4>
+<h3>Worked example 1: image of a vector from given images of a basis</h3>
+<div class="ex"><h4>(exam) \(A:\mathbb R^3\to\mathbb R^3\), \(A(1,2,2)=(1,0,0)\), \(A(2,3,3)=(1,1,0)\), \(A(2,3,4)=(1,1,1)\). Find \(A(7,11,12)\).</h4>
+<p>Let \(u_1=(1,2,2)\), \(u_2=(2,3,3)\), \(u_3=(2,3,4)\), \(v=(7,11,12)\).</p>
+<ol>
+<li><b>Is it a basis?</b> \(\det\begin{pmatrix}1&2&2\\2&3&3\\2&3&4\end{pmatrix}=1(12-9)-2(8-6)+2(6-6)=3-4+0=-1\neq0\) ✓. The vectors do not lie in one plane; the map is uniquely determined.</li>
+<li><b>System for the recipe</b> \(au_1+bu_2+cu_3=v\). Each component gives one equation: \(a+2b+2c=7\), \(2a+3b+3c=11\), \(2a+3b+4c=12\). The basis vectors are the <b>columns</b> of the system matrix: the unknowns multiply whole vectors, each equation talks about one coordinate.</li>
+<li><b>Trick:</b> the second and third equations start the same, \(2a+3b\). The difference (III) − (II) gives \(c=1\). Substituting, \(a+2b=5\), \(2a+3b=8\), hence \(b=2\), \(a=1\).</li>
+<li><b>Check the recipe right now:</b> \(1\cdot(1,2,2)+2\cdot(2,3,3)+1\cdot(2,3,4)=(7,11,12)\) ✓. A mistake here would ruin everything after.</li>
+<li><b>Linearity:</b> \(A(v)=1\cdot A(u_1)+2\cdot A(u_2)+1\cdot A(u_3)=(1,0,0)+(2,2,0)+(1,1,1)\).</li>
+<li class="res">\(A(7,11,12)=(4,3,1)\)</li>
+</ol>
+<p><b>Common mistake:</b> you computed the coefficients \((1,2,1)\) from the <b>original</b> \(u_i\), but you multiply the <b>images</b> \(A(u_i)\) by them. Whoever recombines them with the \(u_i\) again gets back \(v\), not \(A(v)\).</p>
+<p>Without the trick: Gaussian elimination \(\left(\begin{array}{ccc|c}1&2&2&7\\2&3&3&11\\2&3&4&12\end{array}\right)\sim\left(\begin{array}{ccc|c}1&2&2&7\\0&-1&-1&-3\\0&0&1&1\end{array}\right)\), back-substitution \(c=1\), \(b=2\), \(a=1\).</p></div>
+<p>The same recipe in a table: the top row builds \(v\), the bottom row \(A(v)\). The coefficients are the same; only the ingredients change.</p>
+<table>
+<tr><th></th><th>\(1\,	imes\)</th><th>\(2\,	imes\)</th><th>\(1\,	imes\)</th><th>result</th></tr>
+<tr><td>vectors</td><td>\(u_1=(1,2,2)\)</td><td>\(u_2=(2,3,3)\)</td><td>\(u_3=(2,3,4)\)</td><td>\(v=(7,11,12)\)</td></tr>
+<tr><td>images</td><td>\(A(u_1)=(1,0,0)\)</td><td>\(A(u_2)=(1,1,0)\)</td><td>\(A(u_3)=(1,1,1)\)</td><td>\(A(v)=(4,3,1)\)</td></tr>
+</table>
+
+<h3>Worked example 2: the matrix of the same map</h3>
+<div class="ex"><h4>Find the matrix \(M\) of the map from example 1, i.e. \(A(x)=Mx\).</h4>
+<ol>
+<li><b>Conditions column by column:</b> \(Mu_1=A(u_1)\), \(Mu_2=A(u_2)\), \(Mu_3=A(u_3)\) at once read \(MP=C\), where \(P=\begin{pmatrix}1&2&2\\2&3&3\\2&3&4\end{pmatrix}\) (columns \(u_i\)) and \(C=\begin{pmatrix}1&1&1\\0&1&1\\0&0&1\end{pmatrix}\) (columns \(A(u_i)\)). Hence \(M=CP^{-1}\).</li>
+<li><b>Inverse</b> (\(\det P=-1\)): \(P^{-1}=\begin{pmatrix}-3&2&0\\2&0&-1\\0&-1&1\end{pmatrix}\). Check row 1 of \(P\) against column 1 of \(P^{-1}\): \(-3+4+0=1\) ✓.</li>
+<li><b>By the way,</b> \(P^{-1}v=(-21+22,\;14-12,\;-11+12)=(1,2,1)\): multiplying by \(P^{-1}\) is the same as solving the system from example 1. \(P^{-1}\) turns a vector into its recipe.</li>
+<li>\(M=CP^{-1}=\begin{pmatrix}1&1&1\\0&1&1\\0&0&1\end{pmatrix}\begin{pmatrix}-3&2&0\\2&0&-1\\0&-1&1\end{pmatrix}=\begin{pmatrix}-1&1&0\\2&-1&0\\0&-1&1\end{pmatrix}\)</li>
+<li><b>Checks:</b> \(Mv=(-7+11,\;14-11,\;-11+12)=(4,3,1)\) ✓ and \(Mu_1=(-1+2,\;2-2,\;-2+2)=(1,0,0)\) ✓.</li>
+<li class="res">\(M=\begin{pmatrix}-1&1&0\\2&-1&0\\0&-1&1\end{pmatrix}\). The columns are \(A(e_1)=(-1,2,0)\), \(A(e_2)=(1,-1,-1)\), \(A(e_3)=(0,0,1)\); \(\det M=-1\neq0\), so \(N(A)=\{o\}\).</li>
+</ol>
+<p><b>Which method to choose:</b> for the image of one vector, the recipe and linearity (example 1) are faster. When they want the matrix or images of several vectors, compute \(P^{-1}\) once and then just multiply.</p></div>
+
+<h3>Worked example 3: matrix, kernel and image from a formula</h3>
+<div class="ex"><h4>(from the seminar) \(A(x_1,x_2,x_3)=(x_1-x_2,\;x_1+x_2,\;x_1+x_2+x_3)\), \(A:\mathbb R^3\to\mathbb R^3\). Matrix, kernel, image.</h4>
 <ol><li>Columns = images of \(e_1,e_2,e_3\): \(A(1,0,0)=(1,1,1)\), \(A(0,1,0)=(-1,1,1)\), \(A(0,0,1)=(0,0,1)\). \(A=\begin{pmatrix}1&-1&0\\1&1&0\\1&1&1\end{pmatrix}\).</li>
-<li>Kernel: \(Ax=o\). \(\det A=1\cdot1-(-1)\cdot1=2\neq0\), the system has only the zero solution: \(N(A)=\{o\}\), dimension 0.</li>
-<li>Dimension theorem: \(\dim H(A)=3-0=3\), so \(H(A)=\mathbb R^3=\langle(1,1,1),(-1,1,1),(0,0,1)\rangle\) (the columns of the matrix).</li></ol></div>
+<li>Kernel: \(Ax=o\). \(\det A=1\cdot1-(-1)\cdot1=2\neq0\) (expansion along column 3); the system has only the zero solution: \(N(A)=\{o\}\), dimension 0.</li>
+<li class="res">Rank–nullity: \(\dim H(A)=3-0=3\), so \(H(A)=\mathbb R^3=\langle(1,1,1),(-1,1,1),(0,0,1)\rangle\) (the columns of the matrix).</li></ol></div>
+
+<h3>Worked example 4: a map with a nontrivial kernel</h3>
+<div class="ex"><h4>Kernel and image of \(A=\begin{pmatrix}1&1&2\\1&2&3\\2&3&5\end{pmatrix}\)</h4>
+<ol>
+<li>Elimination: \(R_2-R_1=(0,1,1)\), \(R_3-2R_1=(0,1,1)\), then \(R_3-R_2=o\). Rank 2, pivots in columns 1 and 2.</li>
+<li><b>Kernel:</b> free \(x_3=t\); \(x_2=-t\); \(x_1=-x_2-2x_3=-t\). \(N(A)=\langle(1,1,-1)\rangle\) (multiplied by \(-1\)). Check: \(A(1,1,-1)=(1+1-2,\;1+2-3,\;2+3-5)=o\) ✓.</li>
+<li><b>Image:</b> the original columns at the pivot positions: \(H(A)=\langle(1,1,2),(1,2,3)\rangle\). The third column is their sum, which is the same relation the kernel vector expresses: \(1\cdot a_1+1\cdot a_2-1\cdot a_3=o\).</li>
+<li class="res">\(\dim N=1\), \(\dim H=2\), together \(3=\dim\mathbb R^3\) ✓. The map is not injective: e.g. both \(o\) and \((1,1,-1)\) go to \(o\).</li>
+</ol></div>
 
 <h3>Try it: what a matrix does to the plane</h3>
-<p>Pick a map from the opening lecture or set your own matrix. The columns of the matrix are the images of \((1,0)\) and \((0,1)\), the sides of the green parallelogram.</p>
-<figure class="task" data-n="plane"><figcaption>For the projection and the singular matrix the whole plane collapses to a line: the rank drops to 1 and the defect grows to 1.</figcaption></figure>
+<p>Choose a map from the introductory lecture or set your own matrix. The columns of the matrix are the images of \((1,0)\) and \((0,1)\), i.e. the sides of the green parallelogram.</p>
+<figure class="task" data-n="plane"><figcaption>For a projection and a singular matrix, the whole plane collapses onto a line: the rank drops to 1 and the nullity rises to 1.</figcaption></figure>
+
+<h3>How to write it in a test</h3>
+<div class="ex"><h4>Model answer (image of a vector)</h4>
+<p>\(u_1,u_2,u_3\) form a basis (\(\det=-1\neq0\)).<br>\(v=au_1+bu_2+cu_3\): \(a+2b+2c=7,\;2a+3b+3c=11,\;2a+3b+4c=12\Rightarrow a=1,\;b=2,\;c=1\).<br>Check: \(u_1+2u_2+u_3=(7,11,12)\) ✓.<br>By linearity: \(A(v)=A(u_1)+2A(u_2)+A(u_3)=(1,0,0)+(2,2,0)+(1,1,1)=(4,3,1)\).</p>
+</div>
+<p><b>The routine in your head:</b></p>
+<ol>
+<li>Check that the given vectors form a basis.</li>
+<li>Find the coordinates of the target vector in that basis (a system; basis vectors are columns).</li>
+<li>Check the coordinates by substituting back.</li>
+<li>Apply the same coefficients to the <b>images</b>. If they want the matrix, \(M=CP^{-1}\) and check \(Mu_1=A(u_1)\).</li>
+</ol>
+
+<p><b>What comes next:</b> bilinear forms. A linear map takes one vector and returns a vector; a bilinear form takes two vectors and returns a number, and it too can be written as a matrix.</p>
 
 <h3>Mini-test</h3>
 <div class="quiz">
