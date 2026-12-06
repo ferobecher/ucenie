@@ -1,42 +1,113 @@
-<div class="chips"><span>Course: LA</span><span>Prerequisite: M7 vectors, M1 logic (∀, ∃)</span><span>Key for: T5–T10</span></div>
+<div class="chips"><span>Subject: LA</span><span>Prerequisite: M7 vectors, M1 logic (∀, ∃)</span><span>Key for: T5–T10</span></div>
 
 <h3>Overview</h3>
-<p>A vector space is any set whose elements we can add and multiply by a number, with 8 axioms satisfied. Vectors do not have to be arrows: they can be polynomials, matrices, functions. A subspace is a subset that is itself a space.</p>
+<p>A vector space is any set in which we can add elements and multiply them by a number, and 8 axioms hold. Vectors do not have to be arrows: they can be polynomials, matrices, functions. A subspace is a subset that is a space itself. The test almost always asks “is this set a subspace?”, so we go through it in detail here, including the typical traps.</p>
 
 <h3>Intuition</h3>
+<h4>General view: a closed world</h4>
 <div class="idea">
-<p><b>In programming terms:</b> a vector space is an <b>interface</b> with the methods <code>add(u,v)</code> and <code>scale(k,u)</code>, and the axioms are its contract (unit tests). \(\mathbb R^n\), polynomials \(P_n\) and matrices \(\mathbb R^{m\times n}\) all implement it.</p>
-<p><b>A subspace</b> is a subset <b>closed</b> under both operations: whatever you do, you never “jump out” of the type. Like a filter after which <code>map</code> still returns elements that pass the filter.</p>
-<p class="warn"><b>Where the analogy fails:</b> in Java it is enough to declare an interface. In mathematics the axioms must be <b>proved</b>, and for a subspace that means checking closure for <b>all</b> vectors, not on an example.</p>
+<p>A vector space has two operations: <b>adding vectors</b> and <b>multiplying a vector by a number</b>. A subspace is a part of the space that <b>you cannot leave</b> using these operations. Whatever vectors you take from this part and however you add and scale them, the result always stays inside. Such a part is a full vector space in its own right, just smaller. Hence the name <b>sub</b>space.</p>
+<p>So the question “is \(U\) a subspace?” means: <b>is the condition defining \(U\) preserved under addition and under multiplication by a number?</b></p>
+<p class="warn"><b>Where intuition fails:</b> checking a few examples is not enough. If you try three concrete vectors and the condition holds, <b>you have proved nothing</b>, because it must hold for infinitely many vectors. If, on the other hand, it fails for one example, you have a counterexample and the answer <b>no</b> is certain. That is why “yes” is proved in general (with letters) and “no” by one concrete counterexample (with numbers).</p>
 </div>
 
+<figure class="vec"><i data-x="-1..4" data-y="-1..4" data-t="line through the origin: closed" data-items="l 0,0>1,1 | gray | y = x; v 1,1 | blue | @se | u; v 2,2 | blue | thin | @se | v; v 3,3 | green | @w | u+v; v -0.5,-0.5 | red | @w | −½u"></i><i data-x="-1..4" data-y="-1..4" data-t="shifted line: not closed" data-items="l 0,1>1,2 | gray | y = x+1; v 0,1 | blue | @w | u; v 1,2 | blue | @se | v; v 1,3 | red | @e | u+v outside; o 0,0 | red | @se | 0·u outside"></i><figcaption>On the left \(u=(1,1)\), \(v=(2,2)\); their sum and multiples stay on the line \(y=x\). On the right \(u=(0,1)\), \(v=(1,2)\) lie on \(y=x+1\), but \(u+v=(1,3)\) and \(0\cdot u=(0,0)\) do not.</figcaption></figure>
+
+<h4>Geometric view in \(\mathbb R^3\): only four possibilities</h4>
+<p>\(\mathbb R^3\) has exactly four kinds of subspaces: the point \(\{o\}\) (dimension 0), <b>a line through the origin</b> (1), <b>a plane through the origin</b> (2) and the whole \(\mathbb R^3\) (3). Nothing else is possible: no ball, half-space, shifted plane or “space with a hole”. If you can picture the set and it is not one of these four, it is not a subspace.</p>
+<figure class="vec" data-dim="3" data-size="180" data-r="0..2.5"><i data-t="dim 0: point" data-items="p 0,0,0 | blue | @ne | o"></i><i data-t="dim 1: line" data-items="s -1,-2,-1>1.2,2.4,1.2 | blue | bold; v 1,2,1 | blue | (1,2,1)"></i><i data-t="dim 2: plane x = z" data-items="f -1,-1.5,-1 2,-1.5,2 2,2,2 -1,2,-1 | blue; p 0,0,0 | ink"></i><i data-t="shifted z = 1: NO" data-items="f -1,-1,1 2,-1,1 2,2,1 -1,2,1 | red; p 0,0,0 | ink | @w | o"></i><figcaption>The subspaces of \(\mathbb R^3\) and, for contrast, the shifted plane \(z=1\), which misses the origin (black dot) and therefore is not a subspace.</figcaption></figure>
+<p><b>Why a subspace must pass through the origin:</b> if it contains a vector \(u\), it must also contain \(0\cdot u=o\). Multiplying by zero “pulls” every vector to the origin.</p>
+<div class="idea"><p class="warn"><b>Where pictures fail:</b> they only work in \(\mathbb R^2\) and \(\mathbb R^3\). The definition of a subspace also holds in \(\mathbb R^n\) and in spaces of polynomials or functions, where you cannot draw anything. There only checking the three conditions remains.</p></div>
+
 <h3>Theory</h3>
-<div class="df"><b>A vector space</b> over \(\mathbb R\) is a set \(V\) with addition and multiplication by a number such that for all \(u,v,w\in V\) and numbers \(\alpha,\beta\):<br>(1) \(u+v=v+u\), (2) \(u+(v+w)=(u+v)+w\), (3) there is \(o\) with \(u+o=u\), (4) for every \(u\) there is \(-u\) with \(u+(-u)=o\),<br>(5) \(\alpha(\beta u)=(\alpha\beta)u\), (6) \(1u=u\), (7) \((\alpha+\beta)u=\alpha u+\beta u\), (8) \(\alpha(u+v)=\alpha u+\alpha v\).</div>
-<div class="df"><b>The axioms give at once:</b> the zero vector and the opposite vector are unique, \(0u=o\), \(\alpha o=o\), \((-1)u=-u\). And if \(\alpha u=o\), then \(\alpha=0\) or \(u=o\).</div>
-<div class="df"><b>Examples of spaces:</b> \(\mathbb R^n\), matrices \(\mathbb R^{m\times n}\), all functions \(\mathbb R\to\mathbb R\) (the zero vector is the function equal to 0 everywhere) and polynomials. At the school \(P_n\) is the set of polynomials of degree <b>less than</b> \(n\), so \(P_3=\{ax^2+bx+c\}\). Older problem sheets write \(P_2\) for the same set, always read the definition in the problem.</div>
-<div class="df"><b>Subspace.</b> A nonempty \(U\subseteq V\) is a subspace if (1) \(o\in U\), (2) \(u,v\in U\Rightarrow u+v\in U\), (3) \(u\in U,\;\alpha\in\mathbb R\Rightarrow\alpha u\in U\).</div>
-<div class="df"><b>A linear combination</b> of the vectors \(v_1,\dots,v_k\) is \(\alpha_1v_1+\dots+\alpha_kv_k\). <b>The linear span</b> \(\langle v_1,\dots,v_k\rangle\) is the set of all their linear combinations, and it is always a subspace.</div>
-<div class="df"><b>Intersection and sum.</b> \(U\cap V\) are the vectors that satisfy the conditions of both, so all equations at once. \(U+V=\{u+v: u\in U,\,v\in V\}\) is the span of the generators put together. If \(U\cap V=\{o\}\), the sum is <b>direct</b>, written \(U\oplus V\), and the splitting \(w=u+v\) is unique.</div>
+<div class="df"><b>A vector space</b> over \(\mathbb R\) is a set \(V\) with addition and multiplication by a number such that for all \(u,v,w\in V\) and numbers \(\alpha,\beta\):<br>(1) \(u+v=v+u\), (2) \(u+(v+w)=(u+v)+w\), (3) there is \(o\) with \(u+o=u\), (4) every \(u\) has \(-u\) with \(u+(-u)=o\),<br>(5) \(\alpha(\beta u)=(\alpha\beta)u\), (6) \(1u=u\), (7) \((\alpha+\beta)u=\alpha u+\beta u\), (8) \(\alpha(u+v)=\alpha u+\alpha v\).<br>The axioms are just “the rules of arithmetic you know from numbers”. You need not memorise them word for word, but you should know that polynomials, matrices and functions satisfy them.</div>
+<div class="df"><b>It follows from the axioms</b> that the zero vector and the opposite vector are unique, \(0u=o\), \(\alpha o=o\), \((-1)u=-u\). And if \(\alpha u=o\), then \(\alpha=0\) or \(u=o\).</div>
+<div class="df"><b>Examples of spaces:</b> \(\mathbb R^n\), matrices \(\mathbb R^{m\times n}\), all functions \(\mathbb R\to\mathbb R\) (the zero vector is the function that is 0 everywhere) and polynomials. At school, \(P_n\) is the set of polynomials of degree <b>less than</b> \(n\), so \(P_3=\{ax^2+bx+c\}\). Older problem sheets write \(P_2\) for the same thing; always read the definition in the problem.<br><b>A polynomial as a vector:</b> you can think of \(ax^2+bx+c\) as the triple \((a,b,c)\). Adding polynomials is adding triples component by component, so \(P_3\) behaves exactly like \(\mathbb R^3\).</div>
+<div class="df"><b>Subspace.</b> A set \(U\subseteq V\) is a subspace if (1) \(o\in U\), (2) \(u,v\in U\Rightarrow u+v\in U\), (3) \(u\in U,\;\alpha\in\mathbb R\Rightarrow\alpha u\in U\).<br><b>Why is (1) there when it follows from (3)?</b> If \(U\) contains at least one vector \(u\), then (3) with \(\alpha=0\) gives \(o\in U\). Condition (1) really ensures that \(U\) is not empty, and it is the quickest test. Beware, the converse fails: \(o\in U\) is <b>necessary but not sufficient</b>.</div>
+<div class="df"><b>A linear combination</b> of vectors \(v_1,\dots,v_k\) is \(\alpha_1v_1+\dots+\alpha_kv_k\). <b>The linear span</b> \(\langle v_1,\dots,v_k\rangle\) is the set of all their linear combinations and it is always a subspace (the smallest one containing those vectors). The span of one nonzero vector is a line, the span of two non-parallel vectors is a plane.</div>
+<div class="df"><b>Intersection and sum.</b> \(U\cap V\) consists of the vectors satisfying the conditions of both, i.e. all equations at once. \(U+V=\{u+v: u\in U,\,v\in V\}\) is the span of the combined generators. If \(U\cap V=\{o\}\), the sum is <b>direct</b>, written \(U\oplus V\), and the decomposition \(w=u+v\) is unique.</div>
 
 <div class="thm"><h4>Theorems to remember</h4><ul>
 <li>Every subspace contains the zero vector. <b>Quick test:</b> if \(o\notin U\), it is not a subspace (e.g. \(x+y+z=1\)).</li>
-<li>The solution set of a <b>homogeneous</b> system \(Ax=o\) is a subspace; that of a nonhomogeneous one is not.</li>
-<li>The intersection of subspaces is a subspace; a union in general is not.</li>
+<li>The solution set of a <b>homogeneous</b> system \(Ax=o\) is a subspace; of a non-homogeneous one it is not.</li>
+<li>An intersection of subspaces is a subspace; a union in general is not.</li>
 <li>Subspaces of \(\mathbb R^3\): \(\{o\}\), lines through the origin, planes through the origin, \(\mathbb R^3\).</li>
 </ul></div>
 
-<h3>Worked example</h3>
-<div class="ex"><h4>(from the credit test) Is \(U=\{(x,y,z)\in\mathbb R^3: 2x+y=0\}\) a subspace of \(\mathbb R^3\)?</h4>
-<p style="font-size:15px">Note: the assignment said \(\in\mathbb R^2\), which is a typo; the triples lie in \(\mathbb R^3\).</p>
+<h3>Worked example 1: the plane \(U=\{[x,y,z]: x=z\}\)</h3>
+<div class="ex"><h4>(homework) Decide whether \(U=\{[x,y,z]\in\mathbb R^3: x=z\}\) is a subspace of \(\mathbb R^3\).</h4>
+<ol>
+<li><b>What it is geometrically:</b> \(x=z\) is \(x-z=0\), a plane with normal \(n=(1,0,-1)\) and <b>no constant term</b>. It is a plane through the origin, so we expect yes.</li>
+<li><b>Zero vector:</b> \(o=(0,0,0)\): \(0=0\), so \(o\in U\) ✓.</li>
+<li><b>Sum, in general:</b> take <b>arbitrary</b> \(u=(x_1,y_1,z_1)\), \(v=(x_2,y_2,z_2)\in U\), i.e. \(x_1=z_1\), \(x_2=z_2\). The sum \(u+v=(x_1+x_2,\,y_1+y_2,\,z_1+z_2)\) and \(x_1+x_2=z_1+z_2\) ✓. We do not check the second component; the condition says nothing about \(y\).</li>
+<li><b>Multiple:</b> \(\alpha u=(\alpha x_1,\alpha y_1,\alpha z_1)\) and \(\alpha x_1=\alpha z_1\) ✓.</li>
+<li class="res">\(U\) is a subspace.</li>
+<li><b>Bonus, a basis:</b> every vector of \(U\) is \((x,y,x)=x(1,0,1)+y(0,1,0)\). So \(U=\langle(1,0,1),(0,1,0)\rangle\); these two vectors are independent and \(\dim U=2\), which matches a plane.</li>
+</ol></div>
+<figure class="vec" data-dim="3" data-view="30,22" data-size="300" data-r="0..2.5" data-items="f -2,-2,-2 2,-2,2 2,2,2 -2,2,-2 | blue; g 1,0,1 0,1,0 2 | blue | thin; v 1,0,1 | blue | bold | b₁ = (1,0,1); v 0,1,0 | blue | bold | @e | b₂ = (0,1,0); v 1,0,-1 | red | @s | n = (1,0,−1); p 1.5,1,1.5 | green | @ne | 1.5·b₁ + b₂"><figcaption>The plane \(x=z\) with a slanted grid of multiples of \(b_1\) and \(b_2\). Every point of the plane is a combination \(x\,b_1+y\,b_2\), for example \((1.5,\,1,\,1.5)=1.5\,b_1+b_2\). The normal \(n\) is perpendicular to the plane.</figcaption></figure>
+
+<h3>Shortcut: the kernel of a matrix</h3>
+<p>The condition \(x-z=0\) is the homogeneous system \(A\mathbf x=o\) with \(A=\begin{pmatrix}1&0&-1\end{pmatrix}\). The solution set of \(A\mathbf x=o\) (the kernel \(N(A)\)) is <b>always</b> a subspace, and the proof has three lines: \(Ao=o\); if \(Au=Av=o\), then \(A(u+v)=o+o=o\); if \(Au=o\), then \(A(\alpha u)=\alpha o=o\).</p>
+<p>Geometrically: each homogeneous equation is a plane through the origin, and several equations give an intersection of such planes, which is again a line, a plane or a point through the origin.</p>
+<figure class="vec" data-dim="3" data-view="30,22" data-size="280" data-r="0..2.5" data-items="f -1,-1.5,-1 2.5,-1.5,2.5 2.5,2,2.5 -1,2,-1 | blue; f -1,0,-1.2 2.5,0,-1.2 2.5,0,2.7 -1,0,2.7 | amber; s -1,0,-1>2.5,0,2.5 | red | bold; v 1,0,1 | red | bold | @w | (1,0,1)"><figcaption>Two homogeneous equations \(x-z=0\) (blue) and \(y=0\) (orange) are two planes through the origin. Their intersection is the line \(\langle(1,0,1)\rangle\), again a subspace.</figcaption></figure>
+<p><b>In practice:</b> if the condition has the form “linear expressions \(=0\)”, you can write “it is the solution set of a homogeneous system, hence a subspace”. If that theorem has not been covered in the lectures yet, check the three conditions instead.</p>
+
+<h3>Worked example 2: a set with a hole</h3>
+<div class="ex"><h4>(homework) Is \(V=\{[x,y,z]: x^2+y^2+z^2>-x^2-y^2-z^2\}\) a subspace of \(\mathbb R^3\)?</h4>
+<ol>
+<li><b>Simplify first.</b> Move everything to the left: \(2(x^2+y^2+z^2)>0\iff x^2+y^2+z^2>0\).</li>
+<li><b>What it means:</b> \(x^2+y^2+z^2\) is the squared length of the vector. It is always \(\ge0\) and equals 0 <b>exactly when</b> \(x=y=z=0\). The condition says “the vector has nonzero length”, i.e. \(V=\mathbb R^3\setminus\{o\}\): the whole space with a single hole at the origin.</li>
+<li><b>Zero test:</b> \(o\): \(0>0\) is false, \(o\notin V\). That settles it.</li>
+<li><b>A concrete counterexample</b> (worth showing): \(u=(1,0,0)\in V\), but \(0\cdot u=o\notin V\). Or \(u=(1,0,0)\), \(v=(-1,0,0)\) are in \(V\), but \(u+v=o\notin V\).</li>
+<li class="res">\(V\) is not a subspace.</li>
+</ol></div>
+<figure class="vec" data-x="-2..2" data-y="-1.5..1.5" data-items="f -2,-1.5 2,-1.5 2,1.5 -2,1.5 | blue; v 1,0.5 | blue | @e | u; v -1,-0.5 | blue | @w | −u; o 0,0 | red | @se | u + (−u) = o ∉ V"><figcaption>The 2D analogue \(\mathbb R^2\setminus\{o\}\): a coloured plane with a hole at the origin. Both \(u\) and \(-u\) lie in \(V\), but their sum lands exactly in the hole.</figcaption></figure>
+
+<h3>Heuristics and where they fail</h3>
+<p>People often say: “inequalities, squares, absolute values or a right-hand side \(\neq0\) almost always mean it is not a subspace”. Here is more precisely when and why.</p>
+<table>
+<tr><th>set in \(\mathbb R^3\)</th><th>\(o\) in it?</th><th>subspace?</th><th>why / counterexample</th></tr>
+<tr><td>\(x=z+1\)</td><td>no</td><td>no</td><td>a shifted plane, fails at the zero vector</td></tr>
+<tr><td>\(x\ge0\)</td><td>yes</td><td>no</td><td>\(u=(1,0,0)\), but \((-1)u=(-1,0,0)\) violates \(x\ge0\)</td></tr>
+<tr><td>\(x^2=y^2\)</td><td>yes</td><td>no</td><td>two planes \(x=\pm y\): \((1,1,0)+(1,-1,0)=(2,0,0)\), \(4\neq0\)</td></tr>
+<tr><td>\(xy=0\)</td><td>yes</td><td>no</td><td>\((1,0,0)+(0,1,0)=(1,1,0)\), \(1\cdot1\neq0\)</td></tr>
+<tr><td>\(|x|=|z|\)</td><td>yes</td><td>no</td><td>\((1,0,1)+(1,0,-1)=(2,0,0)\), \(2\neq0\)</td></tr>
+<tr><td>\(x^2+y^2+z^2\le0\)</td><td>yes</td><td><b>yes</b></td><td>it is just \(\{o\}\), the trivial subspace</td></tr>
+<tr><td>\(x^2+z^2=0\)</td><td>yes</td><td><b>yes</b></td><td>means \(x=0\) and \(z=0\), i.e. the \(y\) axis</td></tr>
+</table>
+<figure class="vec"><i data-x="-2..2" data-y="-2..2" data-t="x ≥ 0: multiple −1 fails" data-items="f 0,-2 2,-2 2,2 0,2 | blue; v 1,1 | blue | u; v -1,-1 | red | @w | −u outside"></i><i data-x="-2..2" data-y="-2..2" data-t="y = ±x: the sum fails" data-items="l 0,0>1,1 | gray; l 0,0>1,-1 | gray; v 1,1 | blue | u; v 1,-1 | blue | v; s 1,1>2,0 | gray | thin | dash; s 1,-1>2,0 | gray | thin | dash; v 2,0 | red | @n | u+v outside"></i><i data-x="-2..2" data-y="-2..2" data-t="xy = 0: the sum fails" data-items="l 0,0>1,0 | gray; l 0,0>0,1 | gray; v 1,0 | blue | @s | u; v 0,1 | blue | @w | v; s 1,0>1,1 | gray | thin | dash; s 0,1>1,1 | gray | thin | dash; v 1,1 | red | @ne | u+v outside"></i><figcaption>A cut by the plane \(z=0\) (2D analogue). The half-plane contains zero but not opposite vectors. The pair of lines and the pair of axes contain zero and multiples, but the sum of vectors from different “branches” falls outside (parallelogram rule dashed).</figcaption></figure>
+<p><b>Lesson:</b> rows 2 to 5 contain the zero vector and still are not subspaces; the zero test does not catch them. The last two rows are exceptions: they look nonlinear but are linear after simplification. So <b>always simplify the condition first</b>. With an inequality, scaling by a negative number usually fails; with squares, absolute values and products, the sum of two vectors from different branches usually fails.</p>
+
+<h3>Worked example 3: a subspace from the credit test and a linear combination</h3>
+<div class="ex"><h4>(credit test) Is \(U=\{(x,y,z)\in\mathbb R^3: 2x+y=0\}\) a subspace of \(\mathbb R^3\)?</h4>
+<p style="font-size:15px">Note: the paper said \(\in\mathbb R^2\), which is a typo; triples lie in \(\mathbb R^3\).</p>
 <ol><li>\(o=(0,0,0)\): \(2\cdot0+0=0\) ✓, so \(o\in U\).</li>
 <li>Let \(u=(x_1,y_1,z_1),v=(x_2,y_2,z_2)\in U\), i.e. \(2x_1+y_1=0\), \(2x_2+y_2=0\). Then \(2(x_1+x_2)+(y_1+y_2)=0+0=0\), so \(u+v\in U\).</li>
 <li>\(2(\alpha x_1)+\alpha y_1=\alpha(2x_1+y_1)=0\), so \(\alpha u\in U\).</li>
 <li class="res">Yes, \(U\) is a subspace (a plane through the origin, \(U=\langle(1,-2,0),(0,0,1)\rangle\)).</li></ol>
-<h4>Is \(-x^2-2x-2\) a linear combination of \(e_1=x^2-3x+1,\;e_2=x+2,\;e_3=x-1\)? (from the credit test)</h4>
-<ol><li>\(a e_1+b e_2+c e_3=ax^2+(-3a+b+c)x+(a+2b-c)\). Compare the coefficients:</li>
-<li>\(x^2\): \(a=-1\); \(x\): \(3+b+c=-2\Rightarrow b+c=-5\); const.: \(-1+2b-c=-2\Rightarrow 2b-c=-1\).</li>
-<li>Adding up: \(3b=-6\Rightarrow b=-2,\;c=-3\).</li>
+<h4>Is \(-x^2-2x-2\) a linear combination of \(e_1=x^2-3x+1,\;e_2=x+2,\;e_3=x-1\)? (credit test)</h4>
+<ol><li><b>Idea:</b> we look for numbers \(a,b,c\) (a recipe) such that \(ae_1+be_2+ce_3\) is exactly the given polynomial. Two polynomials are equal when they have the same coefficient at every power.</li>
+<li>\(a e_1+b e_2+c e_3=ax^2+(-3a+b+c)x+(a+2b-c)\). Compare coefficients:</li>
+<li>\(x^2\): \(a=-1\); \(x\): \(3+b+c=-2\Rightarrow b+c=-5\); constant: \(-1+2b-c=-2\Rightarrow 2b-c=-1\).</li>
+<li>Adding: \(3b=-6\Rightarrow b=-2,\;c=-3\).</li>
+<li><b>Check:</b> \(-(x^2-3x+1)-2(x+2)-3(x-1)=-x^2+3x-1-2x-4-3x+3=-x^2-2x-2\) ✓.</li>
 <li class="res">Yes: \(-x^2-2x-2=-e_1-2e_2-3e_3\).</li></ol></div>
+
+<h3>How to write it in a test</h3>
+<div class="ex"><h4>If the answer is yes (model for \(U=\{x=z\}\))</h4>
+<p>\(o=(0,0,0)\): \(0=0\), so \(o\in U\).<br>Let \(u=(x_1,y_1,z_1),v=(x_2,y_2,z_2)\in U\), i.e. \(x_1=z_1\), \(x_2=z_2\). Then \(u+v=(x_1+x_2,y_1+y_2,z_1+z_2)\) and \(x_1+x_2=z_1+z_2\), so \(u+v\in U\).<br>Let \(\alpha\in\mathbb R\). Then \(\alpha u=(\alpha x_1,\alpha y_1,\alpha z_1)\) and \(\alpha x_1=\alpha z_1\), so \(\alpha u\in U\). \(U\) is a subspace.</p>
+<h4>If the answer is no (model for \(V\))</h4>
+<p>Simplify: \(V=\{u: x^2+y^2+z^2>0\}=\mathbb R^3\setminus\{o\}\). \(o\notin V\), because \(0>0\) is false. E.g. \(u=(1,0,0)\in V\), but \(0\cdot u=o\notin V\). \(V\) is not a subspace.</p>
+</div>
+<p><b>The routine in your head:</b></p>
+<ol>
+<li>Simplify the condition as much as possible.</li>
+<li>Is it a homogeneous linear equation or system? If so, the answer is yes (a kernel); write the check anyway.</li>
+<li>Is \(o\) in the set? If not, the answer is no.</li>
+<li>If \(o\) is there and the condition is not linear, look for a counterexample: with an inequality try the multiple \(-1\), with squares and products the sum of two vectors from different branches.</li>
+</ol>
+
+<p><b>What comes next:</b> linear independence, basis and dimension. You already tried them in example 1: \((1,0,1)\) and \((0,1,0)\) were a basis of the plane \(U\). The next chapter explains why exactly two vectors and how to tell.</p>
 
 <h3>Mini-test</h3>
 <div class="quiz">

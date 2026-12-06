@@ -69,8 +69,8 @@ export const sources: Record<string, SubjectSources | undefined> = {
     pages: {
       matice: o(55, "prednasky", "cvicenia", "zapocet"),
       sustavy: o(60, "prednasky", "cvicenia", "vzory", "zapocet", "vzor"),
-      "inverzna-matica-lu": o(90, "prednasky", "cvicenia", "vzory", "zapocet"),
-      "vektorove-priestory": o(90, "prednasky", "cvicenia", "zapocet"),
+      "inverzna-matica-lu": o(60, "prednasky", "cvicenia", "vzory", "zapocet"),
+      "vektorove-priestory": o(55, "prednasky", "cvicenia", "zapocet"),
       "nezavislost-baza": o(85, "prednasky", "cvicenia", "vzory"),
       "dimenzia-hodnost": o(85, "prednasky", "cvicenia", "vzory"),
       "linearne-zobrazenia": o(85, "prednasky", "cvicenia", "vzory", "vzor"),

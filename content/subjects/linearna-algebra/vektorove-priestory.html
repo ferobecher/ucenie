@@ -1,21 +1,30 @@
 <div class="chips"><span>Predmet: LA</span><span>Predpoklad: M7 vektory, M1 logika (∀, ∃)</span><span>Kľúčové pre: T5–T10</span></div>
 
 <h3>Prehľad</h3>
-<p>Vektorový priestor je akákoľvek množina, v ktorej vieme prvky sčítať a násobiť číslom a platí 8 axióm. Vektormi nemusia byť šípky: môžu to byť polynómy, matice, funkcie. Podpriestor je podmnožina, ktorá je sama priestorom.</p>
+<p>Vektorový priestor je akákoľvek množina, v ktorej vieme prvky sčítať a násobiť číslom a platí 8 axióm. Vektormi nemusia byť šípky: môžu to byť polynómy, matice, funkcie. Podpriestor je podmnožina, ktorá je sama priestorom. Na písomke takmer vždy príde otázka „je táto množina podpriestor?“, preto ju tu rozoberieme podrobne aj s typickými pascami.</p>
 
 <h3>Intuícia</h3>
+<h4>Všeobecný pohľad: uzavretý svet</h4>
 <div class="idea">
-<p><b>Programátorsky:</b> vektorový priestor je <b>interface</b> s metódami <code>add(u,v)</code> a <code>scale(k,u)</code> a axiómy sú jeho kontrakt (unit testy). \(\mathbb R^n\), polynómy \(P_n\) aj matice \(\mathbb R^{m\times n}\) ho implementujú.</p>
-<p><b>Podpriestor</b> je podmnožina <b>uzavretá</b> na obe operácie: nech robíš čokoľvek, z typu „nevyskočíš“. Ako filter, po ktorom <code>map</code> stále vracia prvky, čo filtrom prejdú.</p>
-<p class="warn"><b>Kde analógia zlyháva:</b> interface v Jave stačí deklarovať. V matematike treba axiómy <b>dokázať</b>, a pri podpriestore to znamená overiť uzavretosť pre <b>všetky</b> vektory, nie na príklade.</p>
+<p>Vo vektorovom priestore máš dve operácie: <b>sčítanie vektorov</b> a <b>násobenie vektora číslom</b>. Podpriestor je taká časť priestoru, z ktorej sa týmito operáciami <b>nedá dostať von</b>. Nech zoberieš akékoľvek vektory z tejto časti a akokoľvek ich sčítaš a násobíš, výsledok vždy ostane v nej. Taká časť je sama osebe plnohodnotný vektorový priestor, len menší. Odtiaľ názov <b>pod</b>priestor.</p>
+<p>Otázka „je \(U\) podpriestor?“ teda znamená: <b>zachová sa podmienka, ktorá \(U\) definuje, pri sčítaní a pri násobení číslom?</b></p>
+<p class="warn"><b>Kde intuícia zlyháva:</b> overiť to na pár príkladoch nestačí. Ak vyskúšaš tri konkrétne vektory a podmienka sa zachová, <b>nedokázal si nič</b>, lebo musí platiť pre nekonečne veľa vektorov. Ak sa naopak poruší na jednom príklade, máš protipríklad a odpoveď <b>nie</b> je istá. Preto sa „áno“ dokazuje všeobecne (s písmenami) a „nie“ jedným konkrétnym protipríkladom (s číslami).</p>
 </div>
 
+<figure class="vec"><i data-x="-1..4" data-y="-1..4" data-t="priamka cez počiatok: uzavretá" data-items="l 0,0>1,1 | gray | y = x; v 1,1 | blue | @se | u; v 2,2 | blue | thin | @se | v; v 3,3 | green | @w | u+v; v -0.5,-0.5 | red | @w | −½u"></i><i data-x="-1..4" data-y="-1..4" data-t="posunutá priamka: nie je" data-items="l 0,1>1,2 | gray | y = x+1; v 0,1 | blue | @w | u; v 1,2 | blue | @se | v; v 1,3 | red | @e | u+v mimo; o 0,0 | red | @se | 0·u mimo"></i><figcaption>Vľavo \(u=(1,1)\), \(v=(2,2)\), ich súčet aj násobok ostanú na priamke \(y=x\). Vpravo na priamke \(y=x+1\) ležia \(u=(0,1)\), \(v=(1,2)\), ale \(u+v=(1,3)\) a \(0\cdot u=(0,0)\) už nie.</figcaption></figure>
+
+<h4>Geometrický pohľad v \(\mathbb R^3\): len štyri možnosti</h4>
+<p>V \(\mathbb R^3\) existujú presne štyri druhy podpriestorov: bod \(\{o\}\) (dimenzia 0), <b>priamka cez počiatok</b> (1), <b>rovina cez počiatok</b> (2) a celé \(\mathbb R^3\) (3). Nič iné to byť nemôže: žiadna guľa, polpriestor, posunutá rovina ani „priestor s dierou“. Ak si vieš množinu predstaviť a nie je to jedna z týchto štyroch vecí, podpriestor to nie je.</p>
+<figure class="vec" data-dim="3" data-size="180" data-r="0..2.5"><i data-t="dim 0: bod" data-items="p 0,0,0 | blue | @ne | o"></i><i data-t="dim 1: priamka" data-items="s -1,-2,-1>1.2,2.4,1.2 | blue | bold; v 1,2,1 | blue | (1,2,1)"></i><i data-t="dim 2: rovina x = z" data-items="f -1,-1.5,-1 2,-1.5,2 2,2,2 -1,2,-1 | blue; p 0,0,0 | ink"></i><i data-t="posunutá z = 1: NIE" data-items="f -1,-1,1 2,-1,1 2,2,1 -1,2,1 | red; p 0,0,0 | ink | @w | o"></i><figcaption>Podpriestory \(\mathbb R^3\) a pre kontrast posunutá rovina \(z=1\), ktorá neprechádza počiatkom (čierny bod), preto podpriestorom nie je.</figcaption></figure>
+<p><b>Prečo musí podpriestor prechádzať počiatkom:</b> ak je v ňom vektor \(u\), musí v ňom byť aj \(0\cdot u=o\). Násobenie nulou „stiahne“ každý vektor do počiatku.</p>
+<div class="idea"><p class="warn"><b>Kde obrázky zlyhávajú:</b> fungujú len v \(\mathbb R^2\) a \(\mathbb R^3\). Definícia podpriestoru však platí aj v \(\mathbb R^n\), v priestoroch polynómov alebo funkcií, kde si nič nenakreslíš. Tam ostáva len overenie troch podmienok.</p></div>
+
 <h3>Teória</h3>
-<div class="df"><b>Vektorový priestor</b> nad \(\mathbb R\) je množina \(V\) so sčítaním a násobením číslom, kde pre všetky \(u,v,w\in V\) a čísla \(\alpha,\beta\) platí:<br>(1) \(u+v=v+u\), (2) \(u+(v+w)=(u+v)+w\), (3) existuje \(o\) s \(u+o=u\), (4) ku každému \(u\) existuje \(-u\) s \(u+(-u)=o\),<br>(5) \(\alpha(\beta u)=(\alpha\beta)u\), (6) \(1u=u\), (7) \((\alpha+\beta)u=\alpha u+\beta u\), (8) \(\alpha(u+v)=\alpha u+\alpha v\).</div>
+<div class="df"><b>Vektorový priestor</b> nad \(\mathbb R\) je množina \(V\) so sčítaním a násobením číslom, kde pre všetky \(u,v,w\in V\) a čísla \(\alpha,\beta\) platí:<br>(1) \(u+v=v+u\), (2) \(u+(v+w)=(u+v)+w\), (3) existuje \(o\) s \(u+o=u\), (4) ku každému \(u\) existuje \(-u\) s \(u+(-u)=o\),<br>(5) \(\alpha(\beta u)=(\alpha\beta)u\), (6) \(1u=u\), (7) \((\alpha+\beta)u=\alpha u+\beta u\), (8) \(\alpha(u+v)=\alpha u+\alpha v\).<br>Axiómy sú len „pravidlá počítania, aké poznáš z čísel“. Netreba ich memorovať doslova, ale treba vedieť, že ich polynómy, matice aj funkcie spĺňajú.</div>
 <div class="df"><b>Z axióm hneď vyplýva:</b> nulový aj opačný vektor sú len jeden, \(0u=o\), \(\alpha o=o\), \((-1)u=-u\). A ak \(\alpha u=o\), tak \(\alpha=0\) alebo \(u=o\).</div>
-<div class="df"><b>Príklady priestorov:</b> \(\mathbb R^n\), matice \(\mathbb R^{m\times n}\), všetky funkcie \(\mathbb R\to\mathbb R\) (nulový vektor je funkcia, ktorá je všade 0) a polynómy. V škole je \(P_n\) množina polynómov stupňa <b>menšieho než</b> \(n\), takže \(P_3=\{ax^2+bx+c\}\). Staršie listy úloh píšu \(P_2\) pre to isté, vždy si prečítaj definíciu v zadaní.</div>
-<div class="df"><b>Podpriestor.</b> Neprázdna \(U\subseteq V\) je podpriestor, ak (1) \(o\in U\), (2) \(u,v\in U\Rightarrow u+v\in U\), (3) \(u\in U,\;\alpha\in\mathbb R\Rightarrow\alpha u\in U\).</div>
-<div class="df"><b>Lineárna kombinácia</b> vektorov \(v_1,\dots,v_k\) je \(\alpha_1v_1+\dots+\alpha_kv_k\). <b>Lineárny obal</b> \(\langle v_1,\dots,v_k\rangle\) je množina všetkých ich lineárnych kombinácií a je to vždy podpriestor.</div>
+<div class="df"><b>Príklady priestorov:</b> \(\mathbb R^n\), matice \(\mathbb R^{m\times n}\), všetky funkcie \(\mathbb R\to\mathbb R\) (nulový vektor je funkcia, ktorá je všade 0) a polynómy. V škole je \(P_n\) množina polynómov stupňa <b>menšieho než</b> \(n\), takže \(P_3=\{ax^2+bx+c\}\). Staršie listy úloh píšu \(P_2\) pre to isté, vždy si prečítaj definíciu v zadaní.<br><b>Polynóm ako vektor:</b> \(ax^2+bx+c\) si môžeš predstaviť ako trojicu \((a,b,c)\). Sčítanie polynómov je sčítanie trojíc po zložkách, takže \(P_3\) sa správa presne ako \(\mathbb R^3\).</div>
+<div class="df"><b>Podpriestor.</b> Množina \(U\subseteq V\) je podpriestor, ak (1) \(o\in U\), (2) \(u,v\in U\Rightarrow u+v\in U\), (3) \(u\in U,\;\alpha\in\mathbb R\Rightarrow\alpha u\in U\).<br><b>Prečo je tam (1), keď vyplýva z (3)?</b> Ak je v \(U\) aspoň jeden vektor \(u\), podľa (3) s \(\alpha=0\) je \(o\in U\). Bod (1) v skutočnosti zabezpečuje, že \(U\) nie je prázdna, a je to najrýchlejší test. Pozor, opačne to neplatí: \(o\in U\) je <b>nutná, ale nie postačujúca</b> podmienka.</div>
+<div class="df"><b>Lineárna kombinácia</b> vektorov \(v_1,\dots,v_k\) je \(\alpha_1v_1+\dots+\alpha_kv_k\). <b>Lineárny obal</b> \(\langle v_1,\dots,v_k\rangle\) je množina všetkých ich lineárnych kombinácií a je to vždy podpriestor (najmenší, ktorý tie vektory obsahuje). Obal jedného nenulového vektora je priamka, obal dvoch nerovnobežných je rovina.</div>
 <div class="df"><b>Prienik a súčet.</b> \(U\cap V\) sú vektory, ktoré spĺňajú podmienky oboch, teda všetky rovnice naraz. \(U+V=\{u+v: u\in U,\,v\in V\}\) je obal spojených generátorov. Ak je \(U\cap V=\{o\}\), súčet je <b>priamy</b>, píše sa \(U\oplus V\) a rozklad \(w=u+v\) je jediný.</div>
 
 <div class="thm"><h4>Vety na zapamätanie</h4><ul>
@@ -25,7 +34,51 @@
 <li>Podpriestory \(\mathbb R^3\): \(\{o\}\), priamky cez počiatok, roviny cez počiatok, \(\mathbb R^3\).</li>
 </ul></div>
 
-<h3>Riešený príklad</h3>
+<h3>Riešený príklad 1: rovina \(U=\{[x,y,z]: x=z\}\)</h3>
+<div class="ex"><h4>(domáci úkol) Rozhodnite, či \(U=\{[x,y,z]\in\mathbb R^3: x=z\}\) je podpriestor \(\mathbb R^3\).</h4>
+<ol>
+<li><b>Čo to geometricky je:</b> \(x=z\) je \(x-z=0\), rovina s normálou \(n=(1,0,-1)\) a <b>bez absolútneho člena</b>. Je to rovina cez počiatok, očakávame áno.</li>
+<li><b>Nulový vektor:</b> \(o=(0,0,0)\): \(0=0\), teda \(o\in U\) ✓.</li>
+<li><b>Súčet, všeobecne:</b> zober <b>ľubovoľné</b> \(u=(x_1,y_1,z_1)\), \(v=(x_2,y_2,z_2)\in U\), teda \(x_1=z_1\), \(x_2=z_2\). Súčet \(u+v=(x_1+x_2,\,y_1+y_2,\,z_1+z_2)\) a \(x_1+x_2=z_1+z_2\) ✓. Druhú zložku nekontrolujeme, podmienka o \(y\) nič nehovorí.</li>
+<li><b>Násobok:</b> \(\alpha u=(\alpha x_1,\alpha y_1,\alpha z_1)\) a \(\alpha x_1=\alpha z_1\) ✓.</li>
+<li class="res">\(U\) je podpriestor.</li>
+<li><b>Bonus, báza:</b> každý vektor z \(U\) je \((x,y,x)=x(1,0,1)+y(0,1,0)\). Teda \(U=\langle(1,0,1),(0,1,0)\rangle\), tieto dva vektory sú nezávislé, \(\dim U=2\), čo sedí s rovinou.</li>
+</ol></div>
+<figure class="vec" data-dim="3" data-view="30,22" data-size="300" data-r="0..2.5" data-items="f -2,-2,-2 2,-2,2 2,2,2 -2,2,-2 | blue; g 1,0,1 0,1,0 2 | blue | thin; v 1,0,1 | blue | bold | b₁ = (1,0,1); v 0,1,0 | blue | bold | @e | b₂ = (0,1,0); v 1,0,-1 | red | @s | n = (1,0,−1); p 1.5,1,1.5 | green | @ne | 1,5·b₁ + b₂"><figcaption>Rovina \(x=z\) so šikmou mriežkou z násobkov \(b_1\) a \(b_2\). Každý bod roviny je kombinácia \(x\,b_1+y\,b_2\), napríklad \((1{,}5;\;1;\;1{,}5)=1{,}5\,b_1+b_2\). Normála \(n\) je na rovinu kolmá.</figcaption></figure>
+
+<h3>Skratka: jadro matice</h3>
+<p>Podmienka \(x-z=0\) je homogénna sústava \(A\mathbf x=o\) s maticou \(A=\begin{pmatrix}1&0&-1\end{pmatrix}\). Množina riešení \(A\mathbf x=o\) (jadro \(N(A)\)) je <b>vždy</b> podpriestor, dôkaz má tri riadky: \(Ao=o\); ak \(Au=Av=o\), tak \(A(u+v)=o+o=o\); ak \(Au=o\), tak \(A(\alpha u)=\alpha o=o\).</p>
+<p>Geometricky: každá homogénna rovnica je rovina cez počiatok a viac rovníc je prienik takých rovín, čo je znova priamka, rovina alebo bod cez počiatok.</p>
+<figure class="vec" data-dim="3" data-view="30,22" data-size="280" data-r="0..2.5" data-items="f -1,-1.5,-1 2.5,-1.5,2.5 2.5,2,2.5 -1,2,-1 | blue; f -1,0,-1.2 2.5,0,-1.2 2.5,0,2.7 -1,0,2.7 | amber; s -1,0,-1>2.5,0,2.5 | red | bold; v 1,0,1 | red | bold | @w | (1,0,1)"><figcaption>Dve homogénne rovnice \(x-z=0\) (modrá) a \(y=0\) (oranžová) sú dve roviny cez počiatok. Ich prienik je priamka \(\langle(1,0,1)\rangle\), znova podpriestor.</figcaption></figure>
+<p><b>Prakticky:</b> ak má podmienka tvar „lineárne výrazy \(=0\)“, môžeš napísať „je to množina riešení homogénnej sústavy, teda podpriestor“. Ak tú vetu na prednáške ešte nemali, radšej urob overenie troch podmienok.</p>
+
+<h3>Riešený príklad 2: množina s dierou</h3>
+<div class="ex"><h4>(domáci úkol) Je \(V=\{[x,y,z]: x^2+y^2+z^2>-x^2-y^2-z^2\}\) podpriestor \(\mathbb R^3\)?</h4>
+<ol>
+<li><b>Najprv upraviť.</b> Prehoď všetko doľava: \(2(x^2+y^2+z^2)>0\iff x^2+y^2+z^2>0\).</li>
+<li><b>Čo to znamená:</b> \(x^2+y^2+z^2\) je druhá mocnina dĺžky vektora. Je vždy \(\ge0\) a rovná sa 0 <b>práve vtedy</b>, keď \(x=y=z=0\). Podmienka hovorí „vektor má nenulovú dĺžku“, teda \(V=\mathbb R^3\setminus\{o\}\): celý priestor s jedinou dierou v počiatku.</li>
+<li><b>Test nuly:</b> \(o\): \(0>0\) neplatí, \(o\notin V\). Tým je hotovo.</li>
+<li><b>Konkrétny protipríklad</b> (oplatí sa ukázať): \(u=(1,0,0)\in V\), ale \(0\cdot u=o\notin V\). Alebo \(u=(1,0,0)\), \(v=(-1,0,0)\) sú v \(V\), ale \(u+v=o\notin V\).</li>
+<li class="res">\(V\) nie je podpriestor.</li>
+</ol></div>
+<figure class="vec" data-x="-2..2" data-y="-1.5..1.5" data-items="f -2,-1.5 2,-1.5 2,1.5 -2,1.5 | blue; v 1,0.5 | blue | @e | u; v -1,-0.5 | blue | @w | −u; o 0,0 | red | @se | u + (−u) = o ∉ V"><figcaption>2D analógia \(\mathbb R^2\setminus\{o\}\): vyfarbená rovina s dierou v počiatku. \(u\) aj \(-u\) ležia vo \(V\), ale ich súčet padne presne do diery.</figcaption></figure>
+
+<h3>Heuristiky a kde zlyhávajú</h3>
+<p>Často sa hovorí: „nerovnosti, druhé mocniny, absolútne hodnoty alebo pravá strana \(\neq0\) skoro vždy znamenajú, že to podpriestor nie je“. Tu je presnejšie, kedy a prečo.</p>
+<table>
+<tr><th>množina v \(\mathbb R^3\)</th><th>\(o\) v nej?</th><th>podpriestor?</th><th>prečo / protipríklad</th></tr>
+<tr><td>\(x=z+1\)</td><td>nie</td><td>nie</td><td>posunutá rovina, padá na nulovom vektore</td></tr>
+<tr><td>\(x\ge0\)</td><td>áno</td><td>nie</td><td>\(u=(1,0,0)\), ale \((-1)u=(-1,0,0)\) nesplní \(x\ge0\)</td></tr>
+<tr><td>\(x^2=y^2\)</td><td>áno</td><td>nie</td><td>dve roviny \(x=\pm y\): \((1,1,0)+(1,-1,0)=(2,0,0)\), \(4\neq0\)</td></tr>
+<tr><td>\(xy=0\)</td><td>áno</td><td>nie</td><td>\((1,0,0)+(0,1,0)=(1,1,0)\), \(1\cdot1\neq0\)</td></tr>
+<tr><td>\(|x|=|z|\)</td><td>áno</td><td>nie</td><td>\((1,0,1)+(1,0,-1)=(2,0,0)\), \(2\neq0\)</td></tr>
+<tr><td>\(x^2+y^2+z^2\le0\)</td><td>áno</td><td><b>áno</b></td><td>je to len \(\{o\}\), triviálny podpriestor</td></tr>
+<tr><td>\(x^2+z^2=0\)</td><td>áno</td><td><b>áno</b></td><td>znamená \(x=0\) a \(z=0\), teda os \(y\)</td></tr>
+</table>
+<figure class="vec"><i data-x="-2..2" data-y="-2..2" data-t="x ≥ 0: zlyhá násobok −1" data-items="f 0,-2 2,-2 2,2 0,2 | blue; v 1,1 | blue | u; v -1,-1 | red | @w | −u mimo"></i><i data-x="-2..2" data-y="-2..2" data-t="y = ±x: zlyhá súčet" data-items="l 0,0>1,1 | gray; l 0,0>1,-1 | gray; v 1,1 | blue | u; v 1,-1 | blue | v; s 1,1>2,0 | gray | thin | dash; s 1,-1>2,0 | gray | thin | dash; v 2,0 | red | @n | u+v mimo"></i><i data-x="-2..2" data-y="-2..2" data-t="xy = 0: zlyhá súčet" data-items="l 0,0>1,0 | gray; l 0,0>0,1 | gray; v 1,0 | blue | @s | u; v 0,1 | blue | @w | v; s 1,0>1,1 | gray | thin | dash; s 0,1>1,1 | gray | thin | dash; v 1,1 | red | @ne | u+v mimo"></i><figcaption>Rez rovinou \(z=0\) (2D analógia). Polrovina obsahuje nulu, ale nie opačné vektory. Dvojica priamok a dvojica osí obsahujú nulu aj násobky, ale súčet vektorov z rôznych „vetiev“ vypadne von (pravidlo rovnobežníka čiarkovane).</figcaption></figure>
+<p><b>Poučenie:</b> riadky 2 až 5 obsahujú nulový vektor, a predsa nejde o podpriestor, test nuly ich neodhalí. Posledné dva riadky sú výnimky: vyzerajú nelineárne, ale po úprave sú lineárne. Preto <b>vždy najprv uprav podmienku</b>. Pri nerovnosti zvyčajne zlyhá násobenie záporným číslom, pri štvorcoch, absolútnych hodnotách a súčinoch súčet dvoch vektorov z rôznych vetiev.</p>
+
+<h3>Riešený príklad 3: podpriestor zo zápočtu a lineárna kombinácia</h3>
 <div class="ex"><h4>(zo zápočtu) Je \(U=\{(x,y,z)\in\mathbb R^3: 2x+y=0\}\) podpriestor \(\mathbb R^3\)?</h4>
 <p style="font-size:15px">Pozn.: v zadaní bolo \(\in\mathbb R^2\), čo je preklep; trojice ležia v \(\mathbb R^3\).</p>
 <ol><li>\(o=(0,0,0)\): \(2\cdot0+0=0\) ✓, teda \(o\in U\).</li>
@@ -33,10 +86,28 @@
 <li>\(2(\alpha x_1)+\alpha y_1=\alpha(2x_1+y_1)=0\), teda \(\alpha u\in U\).</li>
 <li class="res">Áno, \(U\) je podpriestor (rovina cez počiatok, \(U=\langle(1,-2,0),(0,0,1)\rangle\)).</li></ol>
 <h4>Je \(-x^2-2x-2\) lineárnou kombináciou \(e_1=x^2-3x+1,\;e_2=x+2,\;e_3=x-1\)? (zo zápočtu)</h4>
-<ol><li>\(a e_1+b e_2+c e_3=ax^2+(-3a+b+c)x+(a+2b-c)\). Porovnaj koeficienty:</li>
+<ol><li><b>Myšlienka:</b> hľadáme čísla \(a,b,c\) (recept), aby \(ae_1+be_2+ce_3\) bol presne daný polynóm. Dva polynómy sa rovnajú, keď majú rovnaké koeficienty pri každej mocnine.</li>
+<li>\(a e_1+b e_2+c e_3=ax^2+(-3a+b+c)x+(a+2b-c)\). Porovnaj koeficienty:</li>
 <li>\(x^2\): \(a=-1\); \(x\): \(3+b+c=-2\Rightarrow b+c=-5\); konšt.: \(-1+2b-c=-2\Rightarrow 2b-c=-1\).</li>
 <li>Sčítaním: \(3b=-6\Rightarrow b=-2,\;c=-3\).</li>
+<li><b>Kontrola:</b> \(-(x^2-3x+1)-2(x+2)-3(x-1)=-x^2+3x-1-2x-4-3x+3=-x^2-2x-2\) ✓.</li>
 <li class="res">Áno: \(-x^2-2x-2=-e_1-2e_2-3e_3\).</li></ol></div>
+
+<h3>Ako to napísať na písomke</h3>
+<div class="ex"><h4>Ak je odpoveď áno (vzor pre \(U=\{x=z\}\))</h4>
+<p>\(o=(0,0,0)\): \(0=0\), teda \(o\in U\).<br>Nech \(u=(x_1,y_1,z_1),v=(x_2,y_2,z_2)\in U\), t. j. \(x_1=z_1\), \(x_2=z_2\). Potom \(u+v=(x_1+x_2,y_1+y_2,z_1+z_2)\) a \(x_1+x_2=z_1+z_2\), teda \(u+v\in U\).<br>Nech \(\alpha\in\mathbb R\). Potom \(\alpha u=(\alpha x_1,\alpha y_1,\alpha z_1)\) a \(\alpha x_1=\alpha z_1\), teda \(\alpha u\in U\). \(U\) je podpriestor.</p>
+<h4>Ak je odpoveď nie (vzor pre \(V\))</h4>
+<p>Úprava: \(V=\{u: x^2+y^2+z^2>0\}=\mathbb R^3\setminus\{o\}\). \(o\notin V\), lebo \(0>0\) neplatí. Napr. \(u=(1,0,0)\in V\), ale \(0\cdot u=o\notin V\). \(V\) nie je podpriestor.</p>
+</div>
+<p><b>Postup v hlave:</b></p>
+<ol>
+<li>Uprav podmienku do najjednoduchšieho tvaru.</li>
+<li>Je to homogénna lineárna rovnica alebo sústava? Ak áno, odpoveď je áno (jadro), overenie aj tak napíš.</li>
+<li>Je v množine \(o\)? Ak nie, odpoveď je nie.</li>
+<li>Ak tam \(o\) je a podmienka nie je lineárna, hľadaj protipríklad: pri nerovnosti skús násobok \(-1\), pri štvorcoch a súčinoch súčet dvoch vektorov z rôznych vetiev.</li>
+</ol>
+
+<p><b>Čo nasleduje:</b> lineárna nezávislosť, báza a dimenzia. V príklade 1 si ich už vyskúšal: \((1,0,1)\) a \((0,1,0)\) boli báza roviny \(U\). Ďalšia kapitola vysvetlí, prečo práve dva vektory a ako to spoznať.</p>
 
 <h3>Mini-test</h3>
 <div class="quiz">

@@ -1,44 +1,123 @@
-<div class="chips"><span>Course: LA</span><span>Prerequisite: T1, T2</span></div>
+<div class="chips"><span>Subject: LA</span><span>Prerequisite: T1, T2</span><span>In the exam: problem 2 (LU or inverse)</span></div>
 
 <h3>Overview</h3>
-<p>The inverse matrix \(A^{-1}\) “undoes” the effect of \(A\): \(A^{-1}A=AA^{-1}=I\). It is computed by Gauss-Jordan elimination on \((A\,|\,I)\to(I\,|\,A^{-1})\). The LU decomposition writes Gaussian elimination as a product \(A=LU\).</p>
+<p>The inverse matrix \(A^{-1}\) “undoes” the effect of \(A\): \(A^{-1}A=AA^{-1}=I\). It is computed by Gauss-Jordan elimination on \((A\,|\,I)\to(I\,|\,A^{-1})\). The LU decomposition writes Gaussian elimination as a product of triangular matrices so it can be reused for further right-hand sides. In this chapter you will see why the inverse sometimes does not exist, why the \((A|I)\) procedure works and how to do it without fractions.</p>
 
 <h3>Intuition</h3>
+<h4>General view: a step back</h4>
 <div class="idea">
-<p><b>In programming terms:</b> \(A\) is <code>encode</code>, \(A^{-1}\) is <code>decode</code>. It exists only when \(A\) loses nothing (is injective). If two different inputs give the same output, decode does not know which one to return.</p>
-<p><b>LU decomposition</b> is a cache: you do the elimination once (\(O(n^3)\)) and for every new right-hand side \(b\) you only substitute twice (\(O(n^2)\)): \(Ly=b\), then \(Ux=y\).</p>
-<p class="warn"><b>Where the analogy fails:</b> according to the lecture, \(A^{-1}\) is mainly a theoretical tool. Finding it costs about \(n^3\) multiplications, so it does not pay off for a single system, and an expression \(A^{-1}c\) is computed as the solution of \(Ax=c\). In the exam, though, you have to compute it.</p>
+<p>If a matrix \(A\) converts something (e.g. alloy compositions into prices, or a point of the plane into another point), the inverse matrix does exactly the opposite conversion. \(A^{-1}(Ax)=x\): first \(A\), then \(A^{-1}\), and you are back where you started.</p>
+<p>A step back is possible only if \(A\) <b>loses nothing</b>. If two different inputs give the same output, you cannot tell from the output which input it was. Exactly then the inverse does not exist and the matrix is <b>singular</b>.</p>
+<p class="warn"><b>Where the analogy fails:</b> “a step back” sounds as if the inverse could always be computed somehow. With a singular matrix the problem is not that the computation is hard. The information is really gone and no procedure brings it back.</p>
 </div>
 
+<h4>Geometric view: the inverse undoes a motion of the plane</h4>
+<p>The matrix \(A=\begin{pmatrix}2&-1\\1&1\end{pmatrix}\) from the chapter Matrices turns the unit square into a parallelogram. The inverse \(A^{-1}=\tfrac13\begin{pmatrix}1&1\\-1&2\end{pmatrix}\) turns it back. The vector \(u=(1,1)\) goes to \(Au=(1,2)\) and \(A^{-1}\) sends it back to \((1,1)\).</p>
+<figure class="vec"><i data-x="-2..3" data-y="-1..3" data-t="A: square → parallelogram" data-items="f 0,0 1,0 1,1 0,1 | gray | dash; f 0,0 2,1 1,2 -1,1 | blue; v 1,1 | gray | @e | u; v 1,2 | blue | bold | Au"></i><i data-x="-2..3" data-y="-1..3" data-t="A⁻¹: parallelogram → square" data-items="f 0,0 2,1 1,2 -1,1 | gray | dash; f 0,0 1,0 1,1 0,1 | green; v 1,2 | gray | Au; v 1,1 | green | bold | @e | A⁻¹(Au) = u"></i><figcaption>A regular matrix: the plane is only stretched and sheared (area 3), nothing merges. That is why it can be undone; \(A^{-1}\) shrinks the area back three times.</figcaption></figure>
+<p>Now the singular matrix \(S=\begin{pmatrix}1&2\\2&4\end{pmatrix}\). Its second column is twice the first, so it squeezes the whole plane onto the line \(y=2x\). The different vectors \((2,0)\) and \((0,1)\) end up at the same point \((2,4)\). Knowing only the result \((2,4)\), you cannot tell which vector it came from.</p>
+<figure class="vec"><i data-x="-1..4" data-y="-1..7" data-t="before: two different vectors" data-items="f 0,0 1,0 1,1 0,1 | blue; v 2,0 | blue | @n | u = (2,0); v 0,1 | red | @e | v = (0,1)"></i><i data-x="-1..4" data-y="-1..7" data-t="after S: both at the same point" data-items="l 0,0>1,2 | gray | dash | y = 2x; s 0,0>3,6 | blue | bold; v 2,4 | green | bold | @w | Su = Sv = (2,4)"></i><figcaption>A singular matrix squeezes the plane onto a line (the square becomes a segment with area 0, \(\det S=4-4=0\)). Two different inputs, one output: no step back exists.</figcaption></figure>
+<div class="idea"><p class="warn"><b>Where pictures fail:</b> for a \(4\times4\) matrix you do not see the “squeezing”. You recognise it algebraically: elimination produces a zero row, the rank is less than \(n\), the determinant is 0. All three are the same information.</p></div>
+
+<h4>Why the procedure \((A|I)\to(I|A^{-1})\) works</h4>
+<p>The columns of the inverse are the vectors that \(A\) sends to \(e_1,e_2,\dots\). The first column of \(A^{-1}\) is the solution of \(Ax=e_1\), the second the solution of \(Ax=e_2\), and so on. Writing \((A\,|\,I)\) and eliminating means <b>solving all these systems at once</b>, because they share the left-hand side. When \(I\) appears on the left, the solutions, i.e. the columns of \(A^{-1}\), are on the right.</p>
+<figure class="vec"><i data-x="-1..2" data-y="-1..2" data-t="columns of A⁻¹" data-items="v 0.333,-0.333 | blue | @se | c₁ = (⅓, −⅓); v 0.333,0.667 | red | @ne | c₂ = (⅓, ⅔)"></i><i data-x="-1..2" data-y="-1..2" data-t="after multiplying by A" data-items="v 1,0 | blue | @se | Ac₁ = e₁; v 0,1 | red | @ne | Ac₂ = e₂"></i><figcaption>\(A\) sends the columns of \(A^{-1}\) to the unit vectors: \(A\,(\tfrac13,-\tfrac13)=(\tfrac23+\tfrac13,\;\tfrac13-\tfrac13)=(1,0)\). Hence \(AA^{-1}=I\).</figcaption></figure>
+
 <h3>Theory</h3>
-<div class="df"><b>A regular matrix</b> is a square matrix that has an inverse. Otherwise it is <b>singular</b>.</div>
-<div class="df"><b>Elementary matrices.</b> Every row operation is a multiplication <b>from the left</b> by the matrix you get by doing the same operation on the identity matrix: the swap \(P_{ij}\), multiplying a row \(M_i(\alpha)\), adding a multiple \(G_{ij}(\alpha)\). All of them are regular. So \([A|I]\to[I|A^{-1}]\) looks for the matrix \(T\) of all operations with \(TA=I\). The same multiplication from the right changes columns.</div>
-<div class="df"><b>LU decomposition with column swaps</b> (as taught in the lectures): for every regular \(A\), \(AP=LU\). \(P\) is a permutation matrix, \(L\) is lower and \(U\) upper triangular. None of \(P\), \(L\), \(U\) is unique.</div>
-<div class="df"><b>Procedure:</b><br>(1) \([A|I]\to[U|\tilde L]\). You may only multiply a row and add a multiple of a <b>higher</b> row to a lower one. Rows are not swapped. If there is a zero in the pivot position, swap <b>columns</b> in the left part and do the same swap in the matrix \(P\), which starts as \(I\).<br>(2) We have \(\tilde LAP=U\), so \(L=\tilde L^{-1}\): \([\tilde L|I]\to[I|L]\).</div>
-<div class="df"><b>Shortcut:</b> if in step (1) you only subtracted multiples \(r_i-m\,r_j\) and multiplied nothing, \(L\) has ones on the diagonal and the number \(m\) itself at position \((i,j)\). Step (2) is not needed. Other books swap rows and write \(PA=LU\).</div>
-<div class="df"><b>What LU is for.</b> The system \(Ax=b\): solve \(Lz=b\) from the top, \(Uy=z\) from the bottom and \(x=Py\). The decomposition costs about \(\tfrac{n^3}3\), every further right-hand side only \(n^2\) multiplications. The inverse matrix is \(A^{-1}=PU^{-1}\tilde L\).</div>
+<div class="df"><b>A regular matrix</b> is a square matrix that has an inverse. Otherwise it is <b>singular</b>. The inverse is defined only for square matrices: a \(3\times2\) matrix takes a vector from the plane and returns a vector in space, and going back is not unique.</div>
+<div class="df"><b>Elementary matrices.</b> Each row operation is multiplication <b>from the left</b> by the matrix obtained by applying the same operation to the identity: a swap \(P_{ij}\), scaling a row \(M_i(\alpha)\), adding a multiple \(G_{ij}(\alpha)\). For example “\(R_2-2R_1\)” in \(3\times3\) is \(G=\begin{pmatrix}1&0&0\\-2&1&0\\0&0&1\end{pmatrix}\). All of them are regular. The procedure \([A|I]\to[I|A^{-1}]\) therefore looks for the matrix \(T\) of all operations with \(TA=I\), and the same \(T\) turns \(I\) on the right into exactly \(T=A^{-1}\). The same multiplication from the right operates on columns.</div>
+<div class="df"><b>LU decomposition with column swaps</b> (as taught in the lectures): every regular \(A\) satisfies \(AP=LU\). \(P\) is a permutation matrix, \(L\) lower and \(U\) upper triangular. \(P\), \(L\) and \(U\) are not unique.</div>
+<div class="df"><b>Procedure:</b><br>(1) \([A|I]\to[U|\tilde L]\). You may only scale a row and add a multiple of a <b>higher</b> row to a lower one. Rows are not swapped. If there is a zero in the pivot position, swap <b>columns</b> in the left part and record the same swap in the matrix \(P\), which starts as \(I\).<br>(2) Then \(\tilde LAP=U\), so \(L=\tilde L^{-1}\): \([\tilde L|I]\to[I|L]\).</div>
+<div class="df"><b>Why \(L\) is lower triangular:</b> you only add higher rows to lower ones. Each such operation is a lower triangular matrix with ones on the diagonal, and their products and inverses are of the same kind. That is why a lower triangular \(\tilde L\) appears on the right.</div>
+<div class="df"><b>Shortcut:</b> if in step (1) you only subtracted multiples \(r_i-m\,r_j\) and did not scale anything, \(L\) has ones on the diagonal and the number \(m\) directly at position \((i,j)\). Step (2) is not needed. Other books swap rows and write \(PA=LU\).</div>
+<div class="df"><b>What LU is for.</b> The system \(Ax=b\): solve \(Lz=b\) top-down, \(Uy=z\) bottom-up and \(x=Py\). The decomposition costs about \(\tfrac{n^3}3\), each further right-hand side only \(n^2\) multiplications. The inverse is \(A^{-1}=PU^{-1}\tilde L\).</div>
 
 <div class="thm"><h4>Theorems to remember</h4><ul>
-<li>For a square \(A\) of size \(n\times n\) these are equivalent: \(A\) is regular \(\iff \det A\neq0 \iff h(A)=n \iff Ax=o\) has only the trivial solution.</li>
+<li>For a square \(n\times n\) matrix \(A\) the following are equivalent: \(A\) is regular \(\iff \det A\neq0 \iff h(A)=n \iff Ax=o\) has only the trivial solution.</li>
 <li>\((AB)^{-1}=B^{-1}A^{-1}\), \((A^T)^{-1}=(A^{-1})^T\), \((A^{-1})^{-1}=A\).</li>
 <li>\(\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\dfrac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\)</li>
 <li>Always check \(A^{-1}A=I\) (at least one row).</li>
 <li>Permutation matrix: \(P^{-1}=P^T\). A product of regular matrices is regular.</li>
 </ul></div>
+<p><b>Why the order reverses in \((AB)^{-1}\):</b> \(AB\) means “first \(B\), then \(A\)”. The step back must undo \(A\) first and only then \(B\), like undressing: first the jacket, then the sweater. Check: \((B^{-1}A^{-1})(AB)=B^{-1}(A^{-1}A)B=B^{-1}B=I\).</p>
 
-<h3>Worked example</h3>
-<div class="ex"><h4>(from class) Inverse of \(A=\begin{pmatrix}0&1&1\\-1&2&-1\\1&-2&0\end{pmatrix}\)</h4>
-<ol><li>\(\left(\begin{array}{ccc|ccc}0&1&1&1&0&0\\-1&2&-1&0&1&0\\1&-2&0&0&0&1\end{array}\right)\). There is a zero at \(a_{11}\), swap \(R_1\leftrightarrow R_3\).</li>
-<li>\(R_2+R_1\): \((0,0,-1\,|\,0,1,1)\). Swap \(R_2\leftrightarrow R_3\) and multiply the new \(R_3\) by \(-1\): \((0,0,1\,|\,0,-1,-1)\).</li>
-<li>Upwards: \(R_2-R_3\): \((0,1,0\,|\,1,1,1)\); \(R_1+2R_2\): \((1,0,0\,|\,2,2,3)\).</li>
-<li class="res">\(A^{-1}=\begin{pmatrix}2&2&3\\1&1&1\\0&-1&-1\end{pmatrix}\). Determinants give the same result in the Determinants chapter.</li></ol>
-<h4>(from class) Solve \(x_1+2x_2+2x_3=9\), \(2x_1+x_2-2x_3=0\), \(2x_1-2x_2+x_3=0\) by LU decomposition</h4>
-<ol><li>\(R_2-\mathbf{2}R_1\), \(R_3-\mathbf{2}R_1\): \(\begin{pmatrix}1&2&2\\0&-3&-6\\0&-6&-3\end{pmatrix}\); then \(R_3-\mathbf{2}R_2\): \(U=\begin{pmatrix}1&2&2\\0&-3&-6\\0&0&9\end{pmatrix}\).</li>
-<li>Write the multipliers (bold) below the diagonal: \(L=\begin{pmatrix}1&0&0\\2&1&0\\2&2&1\end{pmatrix}\). \(Lz=b\): \(z=(9,-18,18)\). \(Ux=z\): \(x_3=2\), \(x_2=2\), \(x_1=1\).</li></ol></div>
+<h3>Worked example 1: a 2×2 inverse by elimination</h3>
+<div class="ex"><h4>\(A=\begin{pmatrix}2&-1\\1&1\end{pmatrix}\) (the matrix from the pictures)</h4>
+<ol>
+<li>\(\left(\begin{array}{cc|cc}2&-1&1&0\\1&1&0&1\end{array}\right)\). The pivot 2 would give fractions right away, so \(R_1\leftrightarrow R_2\): \(\left(\begin{array}{cc|cc}1&1&0&1\\2&-1&1&0\end{array}\right)\).</li>
+<li>\(R_2-2R_1\): \(\left(\begin{array}{cc|cc}1&1&0&1\\0&-3&1&-2\end{array}\right)\). The left part is upper triangular, the pivots \(1,-3\) are nonzero, so \(A\) is regular.</li>
+<li>\(R_2:(-3)\): \((0\;1\,|\,-\tfrac13\;\tfrac23)\). Now zeros <b>above</b> the pivot: \(R_1-R_2\): \((1\;0\,|\,\tfrac13\;\tfrac13)\).</li>
+<li class="res">\(A^{-1}=\begin{pmatrix}\tfrac13&\tfrac13\\-\tfrac13&\tfrac23\end{pmatrix}=\tfrac13\begin{pmatrix}1&1\\-1&2\end{pmatrix}\)</li>
+<li><b>Check with the 2×2 formula:</b> \(ad-bc=2+1=3\), \(\tfrac13\begin{pmatrix}1&1\\-1&2\end{pmatrix}\) ✓. <b>Check by the product</b> of row 1: \((2,-1)\cdot\tfrac13(1,-1)=\tfrac13(2+1)=1\), \((2,-1)\cdot\tfrac13(1,2)=\tfrac13(2-2)=0\) ✓.</li>
+</ol></div>
 
-<h3>Try it: LU and the inverse step by step</h3>
-<figure class="task" data-n="lu"><figcaption>LU decomposition by the school procedure. Problems 1 and 2 come from the sample exams, 2 and 3 need a column swap.</figcaption></figure>
-<figure class="task" data-n="inverse"><figcaption>The inverse matrix from \([A|I]\). Problem 1 comes from a sample exam, problem 4 shows what happens with a singular matrix.</figcaption></figure>
+<h3>Worked example 2: a 3×3 inverse with a zero in the pivot position</h3>
+<div class="ex"><h4>(from the exercises) Invert \(A=\begin{pmatrix}0&1&1\\-1&2&-1\\1&-2&0\end{pmatrix}\)</h4>
+<ol><li>\(\left(\begin{array}{ccc|ccc}0&1&1&1&0&0\\-1&2&-1&0&1&0\\1&-2&0&0&0&1\end{array}\right)\). There is a zero at \(a_{11}\), and you cannot eliminate with a zero. Swap \(R_1\leftrightarrow R_3\) (for the inverse, swapping rows is allowed; the whole row moves, including its right part).</li>
+<li>After the swap: \(\left(\begin{array}{ccc|ccc}1&-2&0&0&0&1\\-1&2&-1&0&1&0\\0&1&1&1&0&0\end{array}\right)\). \(R_2+R_1\): \((0,0,-1\,|\,0,1,1)\). Column 2 now has a zero, but \(R_3\) has 1: swap \(R_2\leftrightarrow R_3\).</li>
+<li>\(\left(\begin{array}{ccc|ccc}1&-2&0&0&0&1\\0&1&1&1&0&0\\0&0&-1&0&1&1\end{array}\right)\). Echelon form with pivots \(1,1,-1\), the matrix is regular. \(R_3\cdot(-1)\): \((0,0,1\,|\,0,-1,-1)\).</li>
+<li>Upwards, from the bottom: \(R_2-R_3\): \((0,1,0\,|\,1,1,1)\); \(R_1+2R_2\): \((1,0,0\,|\,2,2,3)\).</li>
+<li class="res">\(A^{-1}=\begin{pmatrix}2&2&3\\1&1&1\\0&-1&-1\end{pmatrix}\). Determinants in the chapter Determinants give the same result.</li>
+<li><b>Check</b> \(AA^{-1}\), row 2 of \(A\) times the columns: \((-2+2+0,\;-2+2+1,\;-3+2+1)=(0,1,0)\) ✓.</li></ol></div>
+
+<h3>Worked example 3: LU decomposition and a system</h3>
+<div class="ex"><h4>(from the exercises) Use LU to solve \(x_1+2x_2+2x_3=9\), \(2x_1+x_2-2x_3=0\), \(2x_1-2x_2+x_3=0\)</h4>
+<ol><li><b>Eliminate without swaps, record the multipliers:</b> \(R_2-\mathbf{2}R_1\), \(R_3-\mathbf{2}R_1\): \(\begin{pmatrix}1&2&2\\0&-3&-6\\0&-6&-3\end{pmatrix}\); then \(R_3-\mathbf{2}R_2\): \(U=\begin{pmatrix}1&2&2\\0&-3&-6\\0&0&9\end{pmatrix}\).</li>
+<li><b>\(L\) by the shortcut:</b> write the multipliers (bold) below the diagonal where the zero appeared: \(L=\begin{pmatrix}1&0&0\\\mathbf2&1&0\\\mathbf2&\mathbf2&1\end{pmatrix}\). No column swap was needed, \(P=I\).</li>
+<li><b>Check the decomposition:</b> row 3 of \(LU\): \(2\cdot(1,2,2)+2\cdot(0,-3,-6)+1\cdot(0,0,9)=(2,-2,1)\) ✓ (row 3 of \(A\)).</li>
+<li><b>Forward</b> \(Lz=b\): \(z_1=9\), \(2\cdot9+z_2=0\Rightarrow z_2=-18\), \(18-36+z_3=0\Rightarrow z_3=18\).</li>
+<li><b>Backward</b> \(Ux=z\): \(9x_3=18\Rightarrow x_3=2\); \(-3x_2-12=-18\Rightarrow x_2=2\); \(x_1+4+4=9\Rightarrow x_1=1\).</li>
+<li class="res">\(x=(1,2,2)\). Check in equation 2: \(2+2-4=0\) ✓.</li></ol></div>
+
+<h3>Worked example 4: a column swap (\(AP=LU\))</h3>
+<div class="ex"><h4>\(A=\begin{pmatrix}0&1\\2&3\end{pmatrix}\), solve \(Ax=(1,5)\)</h4>
+<ol>
+<li>There is a 0 in the pivot position. Following the school procedure we do not swap rows; we swap <b>columns</b> 1 and 2 and record it in \(P\): \(AP=\begin{pmatrix}1&0\\3&2\end{pmatrix}\), \(P=\begin{pmatrix}0&1\\1&0\end{pmatrix}\).</li>
+<li>\(R_2-\mathbf3R_1\): \(U=\begin{pmatrix}1&0\\0&2\end{pmatrix}\), \(L=\begin{pmatrix}1&0\\\mathbf3&1\end{pmatrix}\). Check \(LU=\begin{pmatrix}1&0\\3&2\end{pmatrix}=AP\) ✓.</li>
+<li>\(Lz=b\): \(z_1=1\), \(3+z_2=5\Rightarrow z_2=2\). \(Uy=z\): \(y_2=1\), \(y_1=1\).</li>
+<li><b>Do not forget \(P\):</b> \(x=Py=(y_2,y_1)=(1,1)\). The column swap reordered the unknowns and \(P\) restores the order.</li>
+<li class="res">\(x=(1,1)\). Check: \(A(1,1)=(0+1,\;2+3)=(1,5)\) ✓.</li>
+</ol></div>
+
+<h3>Matrix equations: where the inverse goes</h3>
+<p>Matrices are not divided. Instead of dividing you multiply by the inverse, <b>from the same side</b> on both sides of the equation:</p>
+<table>
+<tr><th>equation</th><th>solution</th><th>why</th></tr>
+<tr><td>\(AX=B\)</td><td>\(X=A^{-1}B\)</td><td>\(A^{-1}\) from the left: \(A^{-1}AX=X\)</td></tr>
+<tr><td>\(XA=B\)</td><td>\(X=BA^{-1}\)</td><td>\(A^{-1}\) from the right: \(XAA^{-1}=X\)</td></tr>
+<tr><td>\(AXB=C\)</td><td>\(X=A^{-1}CB^{-1}\)</td><td>\(A^{-1}\) from the left, \(B^{-1}\) from the right</td></tr>
+<tr><td>\(AX+X=B\)</td><td>\(X=(A+I)^{-1}B\)</td><td>factor \(X\) out to the right: \((A+I)X=B\); careful, not \((A+1)\)</td></tr>
+</table>
+<p>The expression \(B/A\) makes no sense, because \(A^{-1}B\neq BA^{-1}\).</p>
+
+<h3>Typical traps</h3>
+<table>
+<tr><th>claim</th><th>true?</th><th>counterexample or reason</th></tr>
+<tr><td>\((AB)^{-1}=A^{-1}B^{-1}\)</td><td>no</td><td>correct is \(B^{-1}A^{-1}\), the order reverses</td></tr>
+<tr><td>\((A+B)^{-1}=A^{-1}+B^{-1}\)</td><td>no</td><td>\(A=B=I\): \((2I)^{-1}=\tfrac12I\), but \(I+I=2I\)</td></tr>
+<tr><td>every nonzero matrix has an inverse</td><td>no</td><td>\(S=\begin{pmatrix}1&2\\2&4\end{pmatrix}\) from the picture, \(\det S=0\)</td></tr>
+<tr><td>the inverse of a triangular matrix is triangular</td><td>yes</td><td>if the diagonal entries are nonzero; the diagonal of \(A^{-1}\) has their reciprocals</td></tr>
+<tr><td>rows may be swapped in LU</td><td>not in the school version</td><td>the school writes \(AP=LU\) with column swaps; other books \(PA=LU\)</td></tr>
+</table>
+
+<h3>How to write it in a test</h3>
+<div class="ex"><h4>Model answer (inverse)</h4>
+<p>\(\left(\begin{array}{cc|cc}2&-1&1&0\\1&1&0&1\end{array}\right)\begin{matrix}R_1\leftrightarrow R_2\end{matrix}\sim\left(\begin{array}{cc|cc}1&1&0&1\\2&-1&1&0\end{array}\right)\begin{matrix}\\R_2-2R_1\end{matrix}\sim\left(\begin{array}{cc|cc}1&1&0&1\\0&-3&1&-2\end{array}\right)\sim\dots\sim\left(\begin{array}{cc|cc}1&0&\frac13&\frac13\\0&1&-\frac13&\frac23\end{array}\right)\)</p>
+<p>\(A^{-1}=\tfrac13\begin{pmatrix}1&1\\-1&2\end{pmatrix}\). Check: \(AA^{-1}=I\) ✓.</p>
+</div>
+<p><b>The routine in your head:</b></p>
+<ol>
+<li>Inverse: write \((A|I)\), go forward to echelon form. If a zero row appears on the left, the matrix is singular, stop.</li>
+<li>Then, from the bottom, zeros above the pivots and divide the pivots to 1. On the right is \(A^{-1}\).</li>
+<li>LU: eliminate without swapping rows, write the multipliers below the diagonal of \(L\). With a zero in the pivot position, swap columns and record it in \(P\).</li>
+<li>A system via LU: \(Lz=b\) from the top, \(Uy=z\) from the bottom, \(x=Py\).</li>
+<li>Check: one row of \(AA^{-1}\) or \(LU\), or substitute \(x\).</li>
+</ol>
+
+<h3>Try it: LU and inverse step by step</h3>
+<figure class="task" data-n="lu"><figcaption>LU decomposition by the school procedure. Problems 1 and 2 are from the sample exams, problems 2 and 3 need a column swap.</figcaption></figure>
+<figure class="task" data-n="inverse"><figcaption>The inverse from \([A|I]\). Problem 1 is from a sample exam; problem 4 shows what happens with a singular matrix.</figcaption></figure>
+
+<p><b>What comes next:</b> vector spaces. So far we have computed with concrete numbers; now we look at which sets of vectors “behave well” under addition and scaling. Later this explains why a singular matrix squeezes space: its columns are linearly dependent.</p>
 
 <h3>Mini-test</h3>
 <div class="quiz">

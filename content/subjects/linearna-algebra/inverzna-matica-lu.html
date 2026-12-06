@@ -1,20 +1,33 @@
-<div class="chips"><span>Predmet: LA</span><span>Predpoklad: T1, T2</span></div>
+<div class="chips"><span>Predmet: LA</span><span>Predpoklad: T1, T2</span><span>Na skúške: príklad 2 (LU alebo inverzia)</span></div>
 
 <h3>Prehľad</h3>
-<p>Inverzná matica \(A^{-1}\) „vráti“ účinok \(A\): \(A^{-1}A=AA^{-1}=I\). Počíta sa Gaussovou-Jordanovou elimináciou na \((A\,|\,I)\to(I\,|\,A^{-1})\). LU rozklad zapíše Gaussovu elimináciu ako súčin \(A=LU\).</p>
+<p>Inverzná matica \(A^{-1}\) „vráti“ účinok \(A\): \(A^{-1}A=AA^{-1}=I\). Počíta sa Gaussovou-Jordanovou elimináciou na \((A\,|\,I)\to(I\,|\,A^{-1})\). LU rozklad zapíše Gaussovu elimináciu ako súčin trojuholníkových matíc, aby sa dala použiť znova pre ďalšie pravé strany. V kapitole uvidíš, prečo inverzia niekedy neexistuje, prečo postup s \((A|I)\) funguje a ako ho robiť bez zlomkov.</p>
 
 <h3>Intuícia</h3>
+<h4>Všeobecný pohľad: krok späť</h4>
 <div class="idea">
-<p><b>Programátorsky:</b> \(A\) je <code>encode</code>, \(A^{-1}\) je <code>decode</code>. Existuje len vtedy, keď \(A\) nič nestráca (je prosté). Ak dva rôzne vstupy dávajú rovnaký výstup, decode nevie, ktorý vrátiť.</p>
-<p><b>LU rozklad</b> je cache: elimináciu urobíš raz (\(O(n^3)\)) a pre každú novú pravú stranu \(b\) už len dvakrát spätne dosádzaš (\(O(n^2)\)): \(Ly=b\), potom \(Ux=y\).</p>
-<p class="warn"><b>Kde analógia zlyháva:</b> podľa prednášky je \(A^{-1}\) skôr teoretický prostriedok. Nájsť ju stojí asi \(n^3\) násobení, takže jednu sústavu sa ňou riešiť neoplatí, a výraz \(A^{-1}c\) sa počíta ako riešenie sústavy \(Ax=c\). Na skúške ju však počítať musíš.</p>
+<p>Ak matica \(A\) niečo prepočíta (napr. zloženie zliatin na ceny, alebo bod roviny na iný bod), inverzná matica robí presne opačný prepočet. \(A^{-1}(Ax)=x\): najprv \(A\), potom \(A^{-1}\), a si späť tam, kde si začal.</p>
+<p>Krok späť je možný len vtedy, keď \(A\) <b>nič nestratí</b>. Ak dva rôzne vstupy dávajú rovnaký výstup, z výstupu sa nedá zistiť, ktorý vstup to bol. Presne vtedy inverzia neexistuje a matica je <b>singulárna</b>.</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> „krok späť“ znie, akoby sa inverzia dala vždy nejako vypočítať. Pri singulárnej matici nejde o to, že je výpočet ťažký. Informácia je naozaj preč a žiadny postup ju nevráti.</p>
 </div>
 
+<h4>Geometrický pohľad: inverzia vráti pohyb roviny</h4>
+<p>Matica \(A=\begin{pmatrix}2&-1\\1&1\end{pmatrix}\) z kapitoly Matice zmení jednotkový štvorec na rovnobežník. Inverzná matica \(A^{-1}=\tfrac13\begin{pmatrix}1&1\\-1&2\end{pmatrix}\) ho vráti späť. Vektor \(u=(1,1)\) ide na \(Au=(1,2)\) a \(A^{-1}\) ho pošle naspäť na \((1,1)\).</p>
+<figure class="vec"><i data-x="-2..3" data-y="-1..3" data-t="A: štvorec → rovnobežník" data-items="f 0,0 1,0 1,1 0,1 | gray | dash; f 0,0 2,1 1,2 -1,1 | blue; v 1,1 | gray | @e | u; v 1,2 | blue | bold | Au"></i><i data-x="-2..3" data-y="-1..3" data-t="A⁻¹: rovnobežník → štvorec" data-items="f 0,0 2,1 1,2 -1,1 | gray | dash; f 0,0 1,0 1,1 0,1 | green; v 1,2 | gray | Au; v 1,1 | green | bold | @e | A⁻¹(Au) = u"></i><figcaption>Regulárna matica: plocha sa len natiahne a skosí (obsah 3), nič nesplynie. Preto sa dá vrátiť, \(A^{-1}\) zmenší obsah späť trojnásobne.</figcaption></figure>
+<p>Teraz singulárna matica \(S=\begin{pmatrix}1&2\\2&4\end{pmatrix}\). Jej druhý stĺpec je dvojnásobok prvého, takže celú rovinu stlačí na priamku \(y=2x\). Rôzne vektory \((2,0)\) a \((0,1)\) skončia v tom istom bode \((2,4)\). Keď poznáš len výsledok \((2,4)\), nevieš, z ktorého vektora vznikol.</p>
+<figure class="vec"><i data-x="-1..4" data-y="-1..7" data-t="pred: dva rôzne vektory" data-items="f 0,0 1,0 1,1 0,1 | blue; v 2,0 | blue | @n | u = (2,0); v 0,1 | red | @e | v = (0,1)"></i><i data-x="-1..4" data-y="-1..7" data-t="po S: oba v tom istom bode" data-items="l 0,0>1,2 | gray | dash | y = 2x; s 0,0>3,6 | blue | bold; v 2,4 | green | bold | @w | Su = Sv = (2,4)"></i><figcaption>Singulárna matica stlačí rovinu na priamku (štvorec sa zmení na úsečku s obsahom 0, \(\det S=4-4=0\)). Dva rôzne vstupy, jeden výstup, krok späť neexistuje.</figcaption></figure>
+<div class="idea"><p class="warn"><b>Kde obrázky zlyhávajú:</b> pri matici \(4\times4\) „stlačenie“ nevidíš. Rozpoznáš ho algebrou: v eliminácii vyjde nulový riadok, hodnosť je menšia než \(n\), determinant je 0. Všetky tri sú tá istá informácia.</p></div>
+
+<h4>Prečo postup \((A|I)\to(I|A^{-1})\) funguje</h4>
+<p>Stĺpce inverznej matice sú vektory, ktoré \(A\) pošle na \(e_1,e_2,\dots\). Prvý stĺpec \(A^{-1}\) je riešenie sústavy \(Ax=e_1\), druhý riešenie \(Ax=e_2\), atď. Napísať \((A\,|\,I)\) a eliminovať znamená <b>vyriešiť všetky tieto sústavy naraz</b>, lebo majú rovnakú ľavú stranu. Keď vľavo vznikne \(I\), vpravo sú riešenia, teda stĺpce \(A^{-1}\).</p>
+<figure class="vec"><i data-x="-1..2" data-y="-1..2" data-t="stĺpce A⁻¹" data-items="v 0.333,-0.333 | blue | @se | c₁ = (⅓, −⅓); v 0.333,0.667 | red | @ne | c₂ = (⅓, ⅔)"></i><i data-x="-1..2" data-y="-1..2" data-t="po vynásobení A" data-items="v 1,0 | blue | @se | Ac₁ = e₁; v 0,1 | red | @ne | Ac₂ = e₂"></i><figcaption>\(A\) pošle stĺpce \(A^{-1}\) na jednotkové vektory: \(A\,(\tfrac13,-\tfrac13)=(\tfrac23+\tfrac13,\;\tfrac13-\tfrac13)=(1,0)\). Preto \(AA^{-1}=I\).</figcaption></figure>
+
 <h3>Teória</h3>
-<div class="df"><b>Regulárna matica</b> je štvorcová matica, ktorá má inverznú. Inak je <b>singulárna</b>.</div>
-<div class="df"><b>Elementárne matice.</b> Každá riadková úprava je násobenie <b>zľava</b> maticou, ktorú dostaneš rovnakou úpravou jednotkovej matice: výmena \(P_{ij}\), násobenie riadka \(M_i(\alpha)\), pripočítanie násobku \(G_{ij}(\alpha)\). Všetky sú regulárne. Postup \([A|I]\to[I|A^{-1}]\) teda hľadá maticu \(T\) všetkých úprav, pre ktorú \(TA=I\). Rovnaké násobenie sprava upravuje stĺpce.</div>
+<div class="df"><b>Regulárna matica</b> je štvorcová matica, ktorá má inverznú. Inak je <b>singulárna</b>. Inverzia sa definuje len pre štvorcové matice: matica \(3\times2\) berie vektor z roviny a dáva vektor z priestoru, späť to jednoznačne nejde.</div>
+<div class="df"><b>Elementárne matice.</b> Každá riadková úprava je násobenie <b>zľava</b> maticou, ktorú dostaneš rovnakou úpravou jednotkovej matice: výmena \(P_{ij}\), násobenie riadka \(M_i(\alpha)\), pripočítanie násobku \(G_{ij}(\alpha)\). Napríklad „\(R_2-2R_1\)“ v \(3\times3\) je \(G=\begin{pmatrix}1&0&0\\-2&1&0\\0&0&1\end{pmatrix}\). Všetky sú regulárne. Postup \([A|I]\to[I|A^{-1}]\) teda hľadá maticu \(T\) všetkých úprav, pre ktorú \(TA=I\), a tá istá \(T\) urobí z \(I\) vpravo práve \(T=A^{-1}\). Rovnaké násobenie sprava upravuje stĺpce.</div>
 <div class="df"><b>LU rozklad s výmenou stĺpcov</b> (tak sa učí na prednáške): pre každú regulárnu \(A\) platí \(AP=LU\). \(P\) je permutačná matica, \(L\) dolná a \(U\) horná trojuholníková. \(P\), \(L\) ani \(U\) nie sú určené jednoznačne.</div>
 <div class="df"><b>Postup:</b><br>(1) \([A|I]\to[U|\tilde L]\). Dovolené je len násobiť riadok a pripočítať násobok <b>vyššieho</b> riadka k nižšiemu. Riadky sa nevymieňajú. Ak je na mieste pivota nula, vymeň <b>stĺpce</b> v ľavej časti a rovnakú výmenu urob v matici \(P\), ktorá začína ako \(I\).<br>(2) Platí \(\tilde LAP=U\), teda \(L=\tilde L^{-1}\): \([\tilde L|I]\to[I|L]\).</div>
+<div class="df"><b>Prečo je \(L\) dolná trojuholníková:</b> pripočítavaš len vyššie riadky k nižším. Každá taká úprava je dolná trojuholníková matica s jednotkami na diagonále a ich súčin aj inverzia sú znova také. Preto vpravo vzniká dolná trojuholníková \(\tilde L\).</div>
 <div class="df"><b>Skratka:</b> ak sa v kroku (1) len odčítavali násobky \(r_i-m\,r_j\) a nič sa nenásobilo, má \(L\) na diagonále jednotky a na mieste \((i,j)\) priamo číslo \(m\). Krok (2) netreba. Iné knihy vymieňajú riadky a píšu \(PA=LU\).</div>
 <div class="df"><b>Načo je LU.</b> Sústava \(Ax=b\): vyrieš \(Lz=b\) zhora nadol, \(Uy=z\) zdola nahor a \(x=Py\). Rozklad stojí približne \(\tfrac{n^3}3\), každá ďalšia pravá strana len \(n^2\) násobení. Inverzná matica je \(A^{-1}=PU^{-1}\tilde L\).</div>
 
@@ -25,20 +38,86 @@
 <li>Vždy urob skúšku \(A^{-1}A=I\) (aspoň jeden riadok).</li>
 <li>Permutačná matica: \(P^{-1}=P^T\). Súčin regulárnych matíc je regulárny.</li>
 </ul></div>
+<p><b>Prečo sa pri \((AB)^{-1}\) otočí poradie:</b> \(AB\) znamená „najprv \(B\), potom \(A\)“. Krok späť musí najprv vrátiť \(A\) a až potom \(B\), ako keď sa vyzliekaš: najprv bunda, potom sveter. Skúška: \((B^{-1}A^{-1})(AB)=B^{-1}(A^{-1}A)B=B^{-1}B=I\).</p>
 
-<h3>Riešený príklad</h3>
+<h3>Riešený príklad 1: inverzia 2×2 elimináciou</h3>
+<div class="ex"><h4>\(A=\begin{pmatrix}2&-1\\1&1\end{pmatrix}\) (matica z obrázkov)</h4>
+<ol>
+<li>\(\left(\begin{array}{cc|cc}2&-1&1&0\\1&1&0&1\end{array}\right)\). Pivot 2 by dal zlomky hneď, preto \(R_1\leftrightarrow R_2\): \(\left(\begin{array}{cc|cc}1&1&0&1\\2&-1&1&0\end{array}\right)\).</li>
+<li>\(R_2-2R_1\): \(\left(\begin{array}{cc|cc}1&1&0&1\\0&-3&1&-2\end{array}\right)\). Ľavá časť je horná trojuholníková, pivoty \(1,-3\) sú nenulové, takže \(A\) je regulárna.</li>
+<li>\(R_2:(-3)\): \((0\;1\,|\,-\tfrac13\;\tfrac23)\). Teraz nuly <b>nad</b> pivotom: \(R_1-R_2\): \((1\;0\,|\,\tfrac13\;\tfrac13)\).</li>
+<li class="res">\(A^{-1}=\begin{pmatrix}\tfrac13&\tfrac13\\-\tfrac13&\tfrac23\end{pmatrix}=\tfrac13\begin{pmatrix}1&1\\-1&2\end{pmatrix}\)</li>
+<li><b>Kontrola vzorcom 2×2:</b> \(ad-bc=2+1=3\), \(\tfrac13\begin{pmatrix}1&1\\-1&2\end{pmatrix}\) ✓. <b>Kontrola súčinom</b> 1. riadka: \((2,-1)\cdot\tfrac13(1,-1)=\tfrac13(2+1)=1\), \((2,-1)\cdot\tfrac13(1,2)=\tfrac13(2-2)=0\) ✓.</li>
+</ol></div>
+
+<h3>Riešený príklad 2: inverzia 3×3 s nulou na mieste pivota</h3>
 <div class="ex"><h4>(z cvičení) Inverzia \(A=\begin{pmatrix}0&1&1\\-1&2&-1\\1&-2&0\end{pmatrix}\)</h4>
-<ol><li>\(\left(\begin{array}{ccc|ccc}0&1&1&1&0&0\\-1&2&-1&0&1&0\\1&-2&0&0&0&1\end{array}\right)\). Na mieste \(a_{11}\) je nula, vymeň \(R_1\leftrightarrow R_3\).</li>
-<li>\(R_2+R_1\): \((0,0,-1\,|\,0,1,1)\). Vymeň \(R_2\leftrightarrow R_3\) a vynásob nový \(R_3\) číslom \(-1\): \((0,0,1\,|\,0,-1,-1)\).</li>
-<li>Nahor: \(R_2-R_3\): \((0,1,0\,|\,1,1,1)\); \(R_1+2R_2\): \((1,0,0\,|\,2,2,3)\).</li>
-<li class="res">\(A^{-1}=\begin{pmatrix}2&2&3\\1&1&1\\0&-1&-1\end{pmatrix}\). Rovnaký výsledok dajú determinanty v kapitole Determinanty.</li></ol>
-<h4>(z cvičení) LU rozkladom vyrieš \(x_1+2x_2+2x_3=9\), \(2x_1+x_2-2x_3=0\), \(2x_1-2x_2+x_3=0\)</h4>
-<ol><li>\(R_2-\mathbf{2}R_1\), \(R_3-\mathbf{2}R_1\): \(\begin{pmatrix}1&2&2\\0&-3&-6\\0&-6&-3\end{pmatrix}\); potom \(R_3-\mathbf{2}R_2\): \(U=\begin{pmatrix}1&2&2\\0&-3&-6\\0&0&9\end{pmatrix}\).</li>
-<li>Multiplikátory (tučné) zapíšeš pod diagonálu: \(L=\begin{pmatrix}1&0&0\\2&1&0\\2&2&1\end{pmatrix}\). \(Lz=b\): \(z=(9,-18,18)\). \(Ux=z\): \(x_3=2\), \(x_2=2\), \(x_1=1\).</li></ol></div>
+<ol><li>\(\left(\begin{array}{ccc|ccc}0&1&1&1&0&0\\-1&2&-1&0&1&0\\1&-2&0&0&0&1\end{array}\right)\). Na mieste \(a_{11}\) je nula, nulou sa eliminovať nedá. Vymeň \(R_1\leftrightarrow R_3\) (pri inverzii je výmena riadkov dovolená, mení sa celý riadok aj s pravou časťou).</li>
+<li>Po výmene: \(\left(\begin{array}{ccc|ccc}1&-2&0&0&0&1\\-1&2&-1&0&1&0\\0&1&1&1&0&0\end{array}\right)\). \(R_2+R_1\): \((0,0,-1\,|\,0,1,1)\). V 2. stĺpci je teraz nula, ale v \(R_3\) je 1: vymeň \(R_2\leftrightarrow R_3\).</li>
+<li>\(\left(\begin{array}{ccc|ccc}1&-2&0&0&0&1\\0&1&1&1&0&0\\0&0&-1&0&1&1\end{array}\right)\). Stupňovitý tvar s pivotmi \(1,1,-1\), matica je regulárna. \(R_3\cdot(-1)\): \((0,0,1\,|\,0,-1,-1)\).</li>
+<li>Nahor, odspodu: \(R_2-R_3\): \((0,1,0\,|\,1,1,1)\); \(R_1+2R_2\): \((1,0,0\,|\,2,2,3)\).</li>
+<li class="res">\(A^{-1}=\begin{pmatrix}2&2&3\\1&1&1\\0&-1&-1\end{pmatrix}\). Rovnaký výsledok dajú determinanty v kapitole Determinanty.</li>
+<li><b>Skúška</b> \(AA^{-1}\), 2. riadok \(A\) krát stĺpce: \((-2+2+0,\;-2+2+1,\;-3+2+1)=(0,1,0)\) ✓.</li></ol></div>
+
+<h3>Riešený príklad 3: LU rozklad a sústava</h3>
+<div class="ex"><h4>(z cvičení) LU rozkladom vyrieš \(x_1+2x_2+2x_3=9\), \(2x_1+x_2-2x_3=0\), \(2x_1-2x_2+x_3=0\)</h4>
+<ol><li><b>Eliminácia bez výmen, multiplikátory si zapisuj:</b> \(R_2-\mathbf{2}R_1\), \(R_3-\mathbf{2}R_1\): \(\begin{pmatrix}1&2&2\\0&-3&-6\\0&-6&-3\end{pmatrix}\); potom \(R_3-\mathbf{2}R_2\): \(U=\begin{pmatrix}1&2&2\\0&-3&-6\\0&0&9\end{pmatrix}\).</li>
+<li><b>\(L\) zo skratky:</b> multiplikátory (tučné) zapíšeš pod diagonálu na miesto, kde vznikla nula: \(L=\begin{pmatrix}1&0&0\\\mathbf2&1&0\\\mathbf2&\mathbf2&1\end{pmatrix}\). Nebolo treba vymieňať stĺpce, \(P=I\).</li>
+<li><b>Kontrola rozkladu:</b> 3. riadok \(LU\): \(2\cdot(1,2,2)+2\cdot(0,-3,-6)+1\cdot(0,0,9)=(2,-2,1)\) ✓ (3. riadok \(A\)).</li>
+<li><b>Dopredu</b> \(Lz=b\): \(z_1=9\), \(2\cdot9+z_2=0\Rightarrow z_2=-18\), \(18-36+z_3=0\Rightarrow z_3=18\).</li>
+<li><b>Dozadu</b> \(Ux=z\): \(9x_3=18\Rightarrow x_3=2\); \(-3x_2-12=-18\Rightarrow x_2=2\); \(x_1+4+4=9\Rightarrow x_1=1\).</li>
+<li class="res">\(x=(1,2,2)\). Skúška v 2. rovnici: \(2+2-4=0\) ✓.</li></ol></div>
+
+<h3>Riešený príklad 4: výmena stĺpcov (\(AP=LU\))</h3>
+<div class="ex"><h4>\(A=\begin{pmatrix}0&1\\2&3\end{pmatrix}\), vyrieš \(Ax=(1,5)\)</h4>
+<ol>
+<li>Na mieste pivota je 0. Riadky podľa školského postupu nemeníme, vymeníme <b>stĺpce</b> 1 a 2 a zapíšeme to do \(P\): \(AP=\begin{pmatrix}1&0\\3&2\end{pmatrix}\), \(P=\begin{pmatrix}0&1\\1&0\end{pmatrix}\).</li>
+<li>\(R_2-\mathbf3R_1\): \(U=\begin{pmatrix}1&0\\0&2\end{pmatrix}\), \(L=\begin{pmatrix}1&0\\\mathbf3&1\end{pmatrix}\). Kontrola \(LU=\begin{pmatrix}1&0\\3&2\end{pmatrix}=AP\) ✓.</li>
+<li>\(Lz=b\): \(z_1=1\), \(3+z_2=5\Rightarrow z_2=2\). \(Uy=z\): \(y_2=1\), \(y_1=1\).</li>
+<li><b>Nezabudni na \(P\):</b> \(x=Py=(y_2,y_1)=(1,1)\). Výmena stĺpcov prehodila poradie neznámych a \(P\) ho vráti.</li>
+<li class="res">\(x=(1,1)\). Skúška: \(A(1,1)=(0+1,\;2+3)=(1,5)\) ✓.</li>
+</ol></div>
+
+<h3>Maticové rovnice: kam dať inverziu</h3>
+<p>Matice sa nedelia. Namiesto delenia násobíš inverziou, a to <b>z tej istej strany</b> na oboch stranách rovnice:</p>
+<table>
+<tr><th>rovnica</th><th>riešenie</th><th>prečo</th></tr>
+<tr><td>\(AX=B\)</td><td>\(X=A^{-1}B\)</td><td>zľava \(A^{-1}\): \(A^{-1}AX=X\)</td></tr>
+<tr><td>\(XA=B\)</td><td>\(X=BA^{-1}\)</td><td>sprava \(A^{-1}\): \(XAA^{-1}=X\)</td></tr>
+<tr><td>\(AXB=C\)</td><td>\(X=A^{-1}CB^{-1}\)</td><td>\(A^{-1}\) zľava, \(B^{-1}\) sprava</td></tr>
+<tr><td>\(AX+X=B\)</td><td>\(X=(A+I)^{-1}B\)</td><td>\(X\) vyjmi doprava: \((A+I)X=B\); pozor, nie \((A+1)\)</td></tr>
+</table>
+<p>Výraz \(B/A\) nedáva zmysel, lebo \(A^{-1}B\neq BA^{-1}\).</p>
+
+<h3>Typické pasce</h3>
+<table>
+<tr><th>tvrdenie</th><th>platí?</th><th>protipríklad alebo dôvod</th></tr>
+<tr><td>\((AB)^{-1}=A^{-1}B^{-1}\)</td><td>nie</td><td>správne \(B^{-1}A^{-1}\), poradie sa otočí</td></tr>
+<tr><td>\((A+B)^{-1}=A^{-1}+B^{-1}\)</td><td>nie</td><td>\(A=B=I\): \((2I)^{-1}=\tfrac12I\), ale \(I+I=2I\)</td></tr>
+<tr><td>každá nenulová matica má inverziu</td><td>nie</td><td>\(S=\begin{pmatrix}1&2\\2&4\end{pmatrix}\) z obrázka, \(\det S=0\)</td></tr>
+<tr><td>inverzia trojuholníkovej je trojuholníková</td><td>áno</td><td>ak sú na diagonále nenulové čísla; na diagonále \(A^{-1}\) sú prevrátené hodnoty</td></tr>
+<tr><td>pri LU sa smú vymieňať riadky</td><td>podľa školy nie</td><td>v škole sa píše \(AP=LU\) s výmenou stĺpcov; iné knihy \(PA=LU\)</td></tr>
+</table>
+
+<h3>Ako to napísať na písomke</h3>
+<div class="ex"><h4>Vzorový zápis (inverzia)</h4>
+<p>\(\left(\begin{array}{cc|cc}2&-1&1&0\\1&1&0&1\end{array}\right)\begin{matrix}R_1\leftrightarrow R_2\end{matrix}\sim\left(\begin{array}{cc|cc}1&1&0&1\\2&-1&1&0\end{array}\right)\begin{matrix}\\R_2-2R_1\end{matrix}\sim\left(\begin{array}{cc|cc}1&1&0&1\\0&-3&1&-2\end{array}\right)\sim\dots\sim\left(\begin{array}{cc|cc}1&0&\frac13&\frac13\\0&1&-\frac13&\frac23\end{array}\right)\)</p>
+<p>\(A^{-1}=\tfrac13\begin{pmatrix}1&1\\-1&2\end{pmatrix}\). Skúška: \(AA^{-1}=I\) ✓.</p>
+</div>
+<p><b>Postup v hlave:</b></p>
+<ol>
+<li>Inverzia: napíš \((A|I)\), dopredu na stupňovitý tvar. Ak vyjde nulový riadok vľavo, matica je singulárna, koniec.</li>
+<li>Potom odspodu nuly nad pivotmi a pivoty vydeľ na 1. Vpravo je \(A^{-1}\).</li>
+<li>LU: eliminuj bez výmen riadkov, multiplikátory zapisuj pod diagonálu do \(L\). Pri nule na mieste pivota vymeň stĺpce a zapíš to do \(P\).</li>
+<li>Sústava cez LU: \(Lz=b\) zhora, \(Uy=z\) zdola, \(x=Py\).</li>
+<li>Skúška: jeden riadok \(AA^{-1}\) alebo \(LU\), alebo dosadenie \(x\).</li>
+</ol>
 
 <h3>Skús si to: LU a inverzia krok za krokom</h3>
 <figure class="task" data-n="lu"><figcaption>LU rozklad školským postupom. Zadania 1 a 2 sú zo vzorových skúšok, pri 2 a 3 treba vymeniť stĺpce.</figcaption></figure>
 <figure class="task" data-n="inverse"><figcaption>Inverzná matica z \([A|I]\). Zadanie 1 je zo vzorovej skúšky, pri zadaní 4 uvidíš, čo sa stane so singulárnou maticou.</figcaption></figure>
+
+<p><b>Čo nasleduje:</b> vektorové priestory. Doteraz sme počítali s konkrétnymi číslami, teraz sa pozrieme, aké množiny vektorov sa „správajú slušne“ pri sčítaní a násobení. Z toho neskôr vyjde, prečo singulárna matica stláča priestor: jej stĺpce sú lineárne závislé.</p>
 
 <h3>Mini-test</h3>
 <div class="quiz">
