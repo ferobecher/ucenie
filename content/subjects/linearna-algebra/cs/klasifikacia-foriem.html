@@ -1,20 +1,27 @@
-<div class="chips"><span>Předmět: LA</span><span>Předpoklad: T8, T11 (determinanty minorů)</span></div>
+<div class="chips"><span>Předmět: LA</span><span>Předpoklad: T8, T11 (determinanty minorů)</span><span>Na zkoušce: kongruence na diagonální tvar, typ formy</span></div>
 
 <h3>Přehled</h3>
 <p>Klasifikovat KF znamená zjistit znaménko \(Q(x)\) pro všechna \(x\neq o\). Ve škole se to dělá <b>elementárními kongruencemi</b>: symetrickou eliminací na diagonální matici. Totéž udělá doplnění na čtverce.</p>
 
 <h3>Intuice</h3>
+<h4>Obecný pohled: změň souřadnice, aby zmizely smíšené členy</h4>
 <div class="idea">
-<p><b>Programátorsky:</b> je to invariant typu „pro každé \(x\neq o\): \(Q(x)>0\)“, tedy <code>all(x =&gt; Q(x) &gt; 0)</code>. Nemůžeš otestovat všechna \(x\), proto matici kongruencemi převedeš na diagonální a přečteš znaménka na diagonále.</p>
-<p><b>Geometrie:</b> pozitivně definitní KF je miska (minimum), indefinitní je sedlo (pringles).</p>
-<p class="warn"><b>Kde analogie selhává:</b> diagonála původní matice nestačí. \(Q=x_1^2+x_2^2+x_3^2-4x_1x_2-4x_2x_3\) má na diagonále samé jedničky, a přesto \(Q(1,1,0)=-2\): je indefinitní (ze cvičení).</p>
+<p>Z \(Q=3y_1^2+5y_2^2\) je znaménko vidět okamžitě: součet kladných násobků čtverců je kladný, dokud nejsou všechna \(y_i=0\). Problém dělají <b>smíšené členy</b> jako \(4x_1x_2\): mohou být záporné a přebít čtverce. Celá klasifikace je proto jeden nápad: najdi nové souřadnice, ve kterých smíšené členy nejsou, a přečti znaménka koeficientů.</p>
+<p>Doplnění na čtverce to dělá „ručně“: \(x^2+4xy+5y^2=(x+2y)^2+y^2\). Kongruence dělají totéž s maticí: řádková úprava změní souřadnice, stejná sloupcová úprava zachová symetrii.</p>
+<p class="warn"><b>Kde analogie selhává:</b> diagonála původní matice nestačí. \(Q=x_1^2+x_2^2+x_3^2-4x_1x_2-4x_2x_3\) má na diagonále samé jedničky, a přesto \(Q(1,1,0)=-2\): je indefinitní (ze cvičení). Diagonálu lze číst až po odstranění smíšených členů.</p>
 </div>
+
+<h4>Geometrický pohled: tři typy vrstevnic</h4>
+<figure class="vec" data-size="220" data-x="-2.5..2.5" data-y="-2.5..2.5"><i data-t="PD: x² + 2y² (elipsy)" data-items="s 1.0,0.0>0.991,0.092 | blue | bold; s 0.991,0.092>0.966,0.183 | blue | bold; s 0.966,0.183>0.924,0.271 | blue | bold; s 0.924,0.271>0.866,0.354 | blue | bold; s 0.866,0.354>0.793,0.43 | blue | bold; s 0.793,0.43>0.707,0.5 | blue | bold; s 0.707,0.5>0.609,0.561 | blue | bold; s 0.609,0.561>0.5,0.612 | blue | bold; s 0.5,0.612>0.383,0.653 | blue | bold; s 0.383,0.653>0.259,0.683 | blue | bold; s 0.259,0.683>0.131,0.701 | blue | bold; s 0.131,0.701>0.0,0.707 | blue | bold; s 0.0,0.707>-0.131,0.701 | blue | bold; s -0.131,0.701>-0.259,0.683 | blue | bold; s -0.259,0.683>-0.383,0.653 | blue | bold; s -0.383,0.653>-0.5,0.612 | blue | bold; s -0.5,0.612>-0.609,0.561 | blue | bold; s -0.609,0.561>-0.707,0.5 | blue | bold; s -0.707,0.5>-0.793,0.43 | blue | bold; s -0.793,0.43>-0.866,0.354 | blue | bold; s -0.866,0.354>-0.924,0.271 | blue | bold; s -0.924,0.271>-0.966,0.183 | blue | bold; s -0.966,0.183>-0.991,0.092 | blue | bold; s -0.991,0.092>-1.0,0.0 | blue | bold; s -1.0,0.0>-0.991,-0.092 | blue | bold; s -0.991,-0.092>-0.966,-0.183 | blue | bold; s -0.966,-0.183>-0.924,-0.271 | blue | bold; s -0.924,-0.271>-0.866,-0.354 | blue | bold; s -0.866,-0.354>-0.793,-0.43 | blue | bold; s -0.793,-0.43>-0.707,-0.5 | blue | bold; s -0.707,-0.5>-0.609,-0.561 | blue | bold; s -0.609,-0.561>-0.5,-0.612 | blue | bold; s -0.5,-0.612>-0.383,-0.653 | blue | bold; s -0.383,-0.653>-0.259,-0.683 | blue | bold; s -0.259,-0.683>-0.131,-0.701 | blue | bold; s -0.131,-0.701>-0.0,-0.707 | blue | bold; s -0.0,-0.707>0.131,-0.701 | blue | bold; s 0.131,-0.701>0.259,-0.683 | blue | bold; s 0.259,-0.683>0.383,-0.653 | blue | bold; s 0.383,-0.653>0.5,-0.612 | blue | bold; s 0.5,-0.612>0.609,-0.561 | blue | bold; s 0.609,-0.561>0.707,-0.5 | blue | bold; s 0.707,-0.5>0.793,-0.43 | blue | bold; s 0.793,-0.43>0.866,-0.354 | blue | bold; s 0.866,-0.354>0.924,-0.271 | blue | bold; s 0.924,-0.271>0.966,-0.183 | blue | bold; s 0.966,-0.183>0.991,-0.092 | blue | bold; s 0.991,-0.092>1.0,-0.0 | blue | bold; s 2.0,0.0>1.983,0.185 | blue; s 1.983,0.185>1.932,0.366 | blue; s 1.932,0.366>1.848,0.541 | blue; s 1.848,0.541>1.732,0.707 | blue; s 1.732,0.707>1.587,0.861 | blue; s 1.587,0.861>1.414,1.0 | blue; s 1.414,1.0>1.218,1.122 | blue; s 1.218,1.122>1.0,1.225 | blue; s 1.0,1.225>0.765,1.307 | blue; s 0.765,1.307>0.518,1.366 | blue; s 0.518,1.366>0.261,1.402 | blue; s 0.261,1.402>0.0,1.414 | blue; s 0.0,1.414>-0.261,1.402 | blue; s -0.261,1.402>-0.518,1.366 | blue; s -0.518,1.366>-0.765,1.307 | blue; s -0.765,1.307>-1.0,1.225 | blue; s -1.0,1.225>-1.218,1.122 | blue; s -1.218,1.122>-1.414,1.0 | blue; s -1.414,1.0>-1.587,0.861 | blue; s -1.587,0.861>-1.732,0.707 | blue; s -1.732,0.707>-1.848,0.541 | blue; s -1.848,0.541>-1.932,0.366 | blue; s -1.932,0.366>-1.983,0.185 | blue; s -1.983,0.185>-2.0,0.0 | blue; s -2.0,0.0>-1.983,-0.185 | blue; s -1.983,-0.185>-1.932,-0.366 | blue; s -1.932,-0.366>-1.848,-0.541 | blue; s -1.848,-0.541>-1.732,-0.707 | blue; s -1.732,-0.707>-1.587,-0.861 | blue; s -1.587,-0.861>-1.414,-1.0 | blue; s -1.414,-1.0>-1.218,-1.122 | blue; s -1.218,-1.122>-1.0,-1.225 | blue; s -1.0,-1.225>-0.765,-1.307 | blue; s -0.765,-1.307>-0.518,-1.366 | blue; s -0.518,-1.366>-0.261,-1.402 | blue; s -0.261,-1.402>-0.0,-1.414 | blue; s -0.0,-1.414>0.261,-1.402 | blue; s 0.261,-1.402>0.518,-1.366 | blue; s 0.518,-1.366>0.765,-1.307 | blue; s 0.765,-1.307>1.0,-1.225 | blue; s 1.0,-1.225>1.218,-1.122 | blue; s 1.218,-1.122>1.414,-1.0 | blue; s 1.414,-1.0>1.587,-0.861 | blue; s 1.587,-0.861>1.732,-0.707 | blue; s 1.732,-0.707>1.848,-0.541 | blue; s 1.848,-0.541>1.932,-0.366 | blue; s 1.932,-0.366>1.983,-0.185 | blue; s 1.983,-0.185>2.0,-0.0 | blue; t 1.3,0.55 | blue | Q = 1; t 1.6,1.75 | blue | Q = 4"></i><i data-t="indefinitní: x² − y²" data-items="s 2.577,-2.376>2.352,-2.129 | blue | bold; s 2.352,-2.129>2.151,-1.904 | blue | bold; s 2.151,-1.904>1.971,-1.698 | blue | bold; s 1.971,-1.698>1.811,-1.509 | blue | bold; s 1.811,-1.509>1.669,-1.336 | blue | bold; s 1.669,-1.336>1.543,-1.175 | blue | bold; s 1.543,-1.175>1.433,-1.027 | blue | bold; s 1.433,-1.027>1.337,-0.888 | blue | bold; s 1.337,-0.888>1.255,-0.759 | blue | bold; s 1.255,-0.759>1.185,-0.637 | blue | bold; s 1.185,-0.637>1.128,-0.521 | blue | bold; s 1.128,-0.521>1.081,-0.411 | blue | bold; s 1.081,-0.411>1.045,-0.305 | blue | bold; s 1.045,-0.305>1.02,-0.201 | blue | bold; s 1.02,-0.201>1.005,-0.1 | blue | bold; s 1.005,-0.1>1.0,0.0 | blue | bold; s 1.0,0.0>1.005,0.1 | blue | bold; s 1.005,0.1>1.02,0.201 | blue | bold; s 1.02,0.201>1.045,0.305 | blue | bold; s 1.045,0.305>1.081,0.411 | blue | bold; s 1.081,0.411>1.128,0.521 | blue | bold; s 1.128,0.521>1.185,0.637 | blue | bold; s 1.185,0.637>1.255,0.759 | blue | bold; s 1.255,0.759>1.337,0.888 | blue | bold; s 1.337,0.888>1.433,1.027 | blue | bold; s 1.433,1.027>1.543,1.175 | blue | bold; s 1.543,1.175>1.669,1.336 | blue | bold; s 1.669,1.336>1.811,1.509 | blue | bold; s 1.811,1.509>1.971,1.698 | blue | bold; s 1.971,1.698>2.151,1.904 | blue | bold; s 2.151,1.904>2.352,2.129 | blue | bold; s 2.352,2.129>2.577,2.376 | blue | bold; s -2.376,2.577>-2.129,2.352 | red | bold; s -2.129,2.352>-1.904,2.151 | red | bold; s -1.904,2.151>-1.698,1.971 | red | bold; s -1.698,1.971>-1.509,1.811 | red | bold; s -1.509,1.811>-1.336,1.669 | red | bold; s -1.336,1.669>-1.175,1.543 | red | bold; s -1.175,1.543>-1.027,1.433 | red | bold; s -1.027,1.433>-0.888,1.337 | red | bold; s -0.888,1.337>-0.759,1.255 | red | bold; s -0.759,1.255>-0.637,1.185 | red | bold; s -0.637,1.185>-0.521,1.128 | red | bold; s -0.521,1.128>-0.411,1.081 | red | bold; s -0.411,1.081>-0.305,1.045 | red | bold; s -0.305,1.045>-0.201,1.02 | red | bold; s -0.201,1.02>-0.1,1.005 | red | bold; s -0.1,1.005>0.0,1.0 | red | bold; s 0.0,1.0>0.1,1.005 | red | bold; s 0.1,1.005>0.201,1.02 | red | bold; s 0.201,1.02>0.305,1.045 | red | bold; s 0.305,1.045>0.411,1.081 | red | bold; s 0.411,1.081>0.521,1.128 | red | bold; s 0.521,1.128>0.637,1.185 | red | bold; s 0.637,1.185>0.759,1.255 | red | bold; s 0.759,1.255>0.888,1.337 | red | bold; s 0.888,1.337>1.027,1.433 | red | bold; s 1.027,1.433>1.175,1.543 | red | bold; s 1.175,1.543>1.336,1.669 | red | bold; s 1.336,1.669>1.509,1.811 | red | bold; s 1.509,1.811>1.698,1.971 | red | bold; s 1.698,1.971>1.904,2.151 | red | bold; s 1.904,2.151>2.129,2.352 | red | bold; s 2.129,2.352>2.376,2.577 | red | bold; s -2.577,-2.376>-2.352,-2.129 | blue | bold; s -2.352,-2.129>-2.151,-1.904 | blue | bold; s -2.151,-1.904>-1.971,-1.698 | blue | bold; s -1.971,-1.698>-1.811,-1.509 | blue | bold; s -1.811,-1.509>-1.669,-1.336 | blue | bold; s -1.669,-1.336>-1.543,-1.175 | blue | bold; s -1.543,-1.175>-1.433,-1.027 | blue | bold; s -1.433,-1.027>-1.337,-0.888 | blue | bold; s -1.337,-0.888>-1.255,-0.759 | blue | bold; s -1.255,-0.759>-1.185,-0.637 | blue | bold; s -1.185,-0.637>-1.128,-0.521 | blue | bold; s -1.128,-0.521>-1.081,-0.411 | blue | bold; s -1.081,-0.411>-1.045,-0.305 | blue | bold; s -1.045,-0.305>-1.02,-0.201 | blue | bold; s -1.02,-0.201>-1.005,-0.1 | blue | bold; s -1.005,-0.1>-1.0,0.0 | blue | bold; s -1.0,0.0>-1.005,0.1 | blue | bold; s -1.005,0.1>-1.02,0.201 | blue | bold; s -1.02,0.201>-1.045,0.305 | blue | bold; s -1.045,0.305>-1.081,0.411 | blue | bold; s -1.081,0.411>-1.128,0.521 | blue | bold; s -1.128,0.521>-1.185,0.637 | blue | bold; s -1.185,0.637>-1.255,0.759 | blue | bold; s -1.255,0.759>-1.337,0.888 | blue | bold; s -1.337,0.888>-1.433,1.027 | blue | bold; s -1.433,1.027>-1.543,1.175 | blue | bold; s -1.543,1.175>-1.669,1.336 | blue | bold; s -1.669,1.336>-1.811,1.509 | blue | bold; s -1.811,1.509>-1.971,1.698 | blue | bold; s -1.971,1.698>-2.151,1.904 | blue | bold; s -2.151,1.904>-2.352,2.129 | blue | bold; s -2.352,2.129>-2.577,2.376 | blue | bold; s -2.376,-2.577>-2.129,-2.352 | red | bold; s -2.129,-2.352>-1.904,-2.151 | red | bold; s -1.904,-2.151>-1.698,-1.971 | red | bold; s -1.698,-1.971>-1.509,-1.811 | red | bold; s -1.509,-1.811>-1.336,-1.669 | red | bold; s -1.336,-1.669>-1.175,-1.543 | red | bold; s -1.175,-1.543>-1.027,-1.433 | red | bold; s -1.027,-1.433>-0.888,-1.337 | red | bold; s -0.888,-1.337>-0.759,-1.255 | red | bold; s -0.759,-1.255>-0.637,-1.185 | red | bold; s -0.637,-1.185>-0.521,-1.128 | red | bold; s -0.521,-1.128>-0.411,-1.081 | red | bold; s -0.411,-1.081>-0.305,-1.045 | red | bold; s -0.305,-1.045>-0.201,-1.02 | red | bold; s -0.201,-1.02>-0.1,-1.005 | red | bold; s -0.1,-1.005>0.0,-1.0 | red | bold; s 0.0,-1.0>0.1,-1.005 | red | bold; s 0.1,-1.005>0.201,-1.02 | red | bold; s 0.201,-1.02>0.305,-1.045 | red | bold; s 0.305,-1.045>0.411,-1.081 | red | bold; s 0.411,-1.081>0.521,-1.128 | red | bold; s 0.521,-1.128>0.637,-1.185 | red | bold; s 0.637,-1.185>0.759,-1.255 | red | bold; s 0.759,-1.255>0.888,-1.337 | red | bold; s 0.888,-1.337>1.027,-1.433 | red | bold; s 1.027,-1.433>1.175,-1.543 | red | bold; s 1.175,-1.543>1.336,-1.669 | red | bold; s 1.336,-1.669>1.509,-1.811 | red | bold; s 1.509,-1.811>1.698,-1.971 | red | bold; s 1.698,-1.971>1.904,-2.151 | red | bold; s 1.904,-2.151>2.129,-2.352 | red | bold; s 2.129,-2.352>2.376,-2.577 | red | bold; l -1,-1>1,1 | gray | dash; l -1,1>1,-1 | gray | dash; t 2,0.35 | blue | Q = 1; t 0.65,1.9 | red | Q = −1; t 1.6,1.15 | gray | Q = 0"></i><i data-t="PSD: (x + y)²" data-items="l -2.5,3.5>2.5,-1.5 | blue | bold; l -2.5,2.5>2.5,-2.5 | gray | dash; l -3.5,2.5>1.5,-2.5 | blue | bold; t 1.95,-0.55 | blue | Q = 1; t -2,0.4 | blue | Q = 1; t -0.9,0.55 | gray | Q = 0; v 1,-1 | green | bold | @se | Q(1, −1) = 0"></i><figcaption>Vlevo pozitivně definitní forma: vrstevnice jsou elipsy kolem jediného minima v počátku. Uprostřed indefinitní: hyperboly, v jednom směru \(Q\) roste, v jiném klesá (sedlo). Vpravo pozitivně semidefinitní: \(Q\ge0\), ale na celé přímce \(x+y=0\) je \(Q=0\), i když \(x\neq o\).</figcaption></figure>
+
+<p>Totéž v prostoru: měň čísla a sleduj tvar plochy \(z=Q(x,y)\).</p>
+<figure class="task" data-n="surface"><figcaption>Modrá část plochy je nad nulou, červená pod ní. Semidefinitní forma má celý směr, ve kterém je nulová.</figcaption></figure>
 
 <h3>Teorie</h3>
 <div class="df"><b>Typy:</b> pozitivně definitní (PD): \(Q(x)>0\); pozitivně semidefinitní (PSD): \(Q(x)\ge0\) a ne PD; negativně (semi)definitní analogicky; indefinitní: nabývá kladných i záporných hodnot.</div>
-<div class="df"><b>Elementární kongruence:</b> udělej řádkovou úpravu a <b>hned tutéž se sloupci</b>. Matice zůstane symetrická a \(A\) přejde na \(TAT^T=D\). Když vedle píšeš \(I\) a děláš na ní jen řádkové úpravy, vznikne \(T\): \([A|I]\to[D|T]\).</div>
-<div class="df"><b>Když je na diagonále nula:</b> vyměň řádek i sloupec s jiným, který ji nulovou nemá. Pokud jsou nuly všude, přičti řádek i sloupec s nenulovým prvkem, na diagonále vznikne jeho dvojnásobek.</div>
-<div class="df"><b>Báze, ve které je \(Q\) diagonální,</b> jsou řádky matice \(T\). Pro pozitivně definitní matici z toho vznikne i rozklad \(A=LDL^T\) nebo Choleského rozklad \(A=LL^T\).</div>
+<div class="df"><b>Elementární kongruence:</b> udělej řádkovou úpravu a <b>hned tutéž se sloupci</b>. Matice zůstane symetrická a \(A\) přejde na \(TAT^T=D\). Když vedle píšeš \(I\) a děláš na ní jen řádkové úpravy, vznikne \(T\): \([A|I]\to[D|T]\).<br><b>Proč i sloupce:</b> z minulé kapitoly je matice formy v nové bázi \(S^TAS\). Řádková úprava je násobení zleva maticí \(T=S^T\), tatáž sloupcová je násobení zprava \(T^T=S\). Jen řádky by daly \(TA\), což není matice téže formy.</div>
+<div class="df"><b>Když je na diagonále nula:</b> vyměň řádek i sloupec s jiným, který ji nulovou nemá. Jsou-li nuly všude, přičti řádek i sloupec s nenulovým prvkem, na diagonále vznikne jeho dvojnásobek.</div>
+<div class="df"><b>Báze, v níž je \(Q\) diagonální,</b> jsou řádky matice \(T\). Pro pozitivně definitní matici z toho vznikne i rozklad \(A=LDL^T\) nebo Choleského rozklad \(A=LL^T\).</div>
 <div class="df"><b>Matice v nové bázi.</b> Je-li nová báze \(F\) dána maticí přechodu \(S\), platí \([Q]_F=S^T[Q]_ES\). Kongruencemi hledáme takovou \(S\), aby vyšla diagonální \(D\).</div>
 <div class="thm"><h4>Věty k zapamatování</h4><ul>
 <li>Diagonálu dá i doplnění na čtverce. Čísla vyjdou jiná, znaménka stejná.</li>
@@ -24,19 +31,77 @@
 <li><b>Na jeden pohled:</b> kladné i záporné číslo na diagonále znamená indefinitní, protože \(Q(e_i)=a_{ii}\). Nula na diagonále a v jejím řádku nenulový prvek také.</li>
 </ul></div>
 
-<p>Takto vypadají typy pro dvě proměnné. Měň čísla a sleduj vlastní čísla.</p>
-<figure class="task" data-n="surface"><figcaption>Modrá část plochy je nad nulou, červená pod ní. Semidefinitní forma má celý směr, ve kterém je nulová.</figcaption></figure>
-
-<h3>Řešený příklad</h3>
-<div class="ex"><h4>(ze cvičení) Najdi diagonální matici kongruentní s \(A=\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}\)</h4>
-<ol><li>\(2r_2+r_1\) a hned \(2s_2+s_1\): \(\begin{pmatrix}2&0&0\\0&6&-2\\0&-2&2\end{pmatrix}\).</li>
-<li>\(3r_3+r_2\) a \(3s_3+s_2\): \(D=\begin{pmatrix}2&0&0\\0&6&0\\0&0&12\end{pmatrix}\). Tytéž řádkové úpravy na \(I\) dají \(T=\begin{pmatrix}1&0&0\\1&2&0\\1&2&3\end{pmatrix}\), \(TAT^T=D\).</li>
+<h3>Řešený příklad 1: kongruence na diagonální tvar</h3>
+<div class="ex"><h4>(ze cvičení) Najdi diagonální matici kongruentní s \(A=\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}\) a urči typ formy</h4>
+<ol><li><b>Cíl:</b> vynulovat \(-1\) pod prvním pivotem. Aby nevznikly zlomky, \(r_2:=2r_2+r_1\): řádek 2 je \((0,3,-2)\). Hned totéž se sloupci, \(s_2:=2s_2+s_1\): \(\begin{pmatrix}2&0&0\\0&6&-2\\0&-2&2\end{pmatrix}\). Na \((2,2)\) vyšlo 6, protože sloupcová úprava zdvojnásobila i řádek 2.</li>
+<li>\(r_3:=3r_3+r_2\) a \(s_3:=3s_3+s_2\): \(D=\begin{pmatrix}2&0&0\\0&6&0\\0&0&12\end{pmatrix}\).</li>
+<li>Tytéž řádkové úpravy na \(I\): \(T=\begin{pmatrix}1&0&0\\1&2&0\\1&2&3\end{pmatrix}\). <b>Kontrola:</b> \(TAT^T=D\) ✓ (prvek \((2,2)\): \((1,2,0)A(1,2,0)^T=2-4+8=6\)).</li>
 <li class="res">Všechna \(d_i>0\): forma je pozitivně definitní, diagonální je v bázi \((1,0,0),(1,2,0),(1,2,3)\).</li></ol>
-<h4>Doplnění na čtverce: \(Q=x^2+4xy+5y^2\)</h4>
-<p>\(=(x+2y)^2-4y^2+5y^2=(x+2y)^2+y^2\). Substituce \(u=x+2y,\;v=y\) je regulární: \(Q=u^2+v^2\). <span class="res">PD</span></p></div>
+<p>Násobení řádku i sloupce číslem \(c\neq0\) (zde 2 a 3) vynásobí diagonální prvek číslem \(c^2>0\). Hodnoty na diagonále se změní, znaménka ne, a o typ formy jde právě ve znaménkách.</p></div>
+
+<h3>Řešený příklad 2: doplnění na čtverce</h3>
+<div class="ex"><h4>Typ formy \(Q=x^2+4xy+5y^2\)</h4>
+<ol>
+<li>Vezmi všechny členy s \(x\) a doplň na čtverec: \(x^2+4xy=(x+2y)^2-4y^2\).</li>
+<li>\(Q=(x+2y)^2-4y^2+5y^2=(x+2y)^2+y^2\).</li>
+<li>Substituce \(u=x+2y,\;v=y\) je regulární (trojúhelníková s jedničkami na diagonále): \(Q=u^2+v^2\).</li>
+<li class="res">PD. Matice \(\begin{pmatrix}1&2\\2&5\end{pmatrix}\) kongruencemi dá \(\operatorname{diag}(1,1)\), přesně jako příklad 4 v minulé kapitole.</li>
+</ol></div>
+
+<h3>Řešený příklad 3: diagonála klame</h3>
+<div class="ex"><h4>(ze cvičení) Typ formy \(Q=x_1^2+x_2^2+x_3^2-4x_1x_2-4x_2x_3\)</h4>
+<ol>
+<li>Členy s \(x_1\): \(x_1^2-4x_1x_2=(x_1-2x_2)^2-4x_2^2\). Zůstane \(-3x_2^2-4x_2x_3+x_3^2\).</li>
+<li>Členy s \(x_2\): \(-3x_2^2-4x_2x_3=-3\big(x_2^2+\tfrac43x_2x_3\big)=-3\big(x_2+\tfrac23x_3\big)^2+\tfrac43x_3^2\).</li>
+<li>\(Q=(x_1-2x_2)^2-3\big(x_2+\tfrac23x_3\big)^2+\tfrac73x_3^2\).</li>
+<li class="res">Koeficienty \(1,\;-3,\;\tfrac73\) mají různá znaménka: forma je <b>indefinitní</b>.</li>
+<li><b>Ověření konkrétními vektory:</b> \(Q(1,0,0)=1>0\) a \(Q(2,1,0)=4+1-8=-3<0\) ✓. Na písemce je dobré takovou dvojici uvést, je to nezpochybnitelný důkaz.</li>
+</ol></div>
+
+<h3>Řešený příklad 4: nuly na diagonále</h3>
+<div class="ex"><h4>Typ formy \(Q=2x_1x_2\), matice \(\begin{pmatrix}0&1\\1&0\end{pmatrix}\)</h4>
+<ol>
+<li>Na diagonále jsou samé nuly, výměna nepomůže. \(r_1:=r_1+r_2\), \(s_1:=s_1+s_2\): \(\begin{pmatrix}2&1\\1&0\end{pmatrix}\). Na \((1,1)\) vznikl dvojnásobek prvku \(1\).</li>
+<li>\(r_2:=2r_2-r_1\), \(s_2:=2s_2-s_1\): \(D=\begin{pmatrix}2&0\\0&-2\end{pmatrix}\).</li>
+<li class="res">\(2>0\), \(-2<0\): indefinitní. Kontrola \(Q(1,1)=2\), \(Q(1,-1)=-2\) ✓. Je to sedlo otočené o 45°, porovnej s \(x^2-y^2\) na obrázku.</li>
+</ol></div>
+
+<h3>Řešený příklad 5: forma s parametrem</h3>
+<div class="ex"><h4>Pro která \(a\) je \(Q=x^2+2axy+4y^2\) pozitivně definitní?</h4>
+<ol>
+<li>Doplnění: \(Q=(x+ay)^2-a^2y^2+4y^2=(x+ay)^2+(4-a^2)y^2\).</li>
+<li>PD \(\iff\) oba koeficienty kladné: \(1>0\) vždy, \(4-a^2>0\iff|a|<2\).</li>
+<li>Pro \(a=\pm2\) je \(Q=(x\pm2y)^2\), PSD; pro \(|a|>2\) indefinitní.</li>
+<li class="res">PD právě pro \(-2<a<2\). Kontrola minory: \(1>0\), \(\det\begin{pmatrix}1&a\\a&4\end{pmatrix}=4-a^2>0\) ✓.</li>
+</ol></div>
+
+<h3>Rychlé kontroly</h3>
+<table>
+<tr><th>co vidíš</th><th>závěr</th><th>pozor</th></tr>
+<tr><td>na diagonále kladné i záporné číslo</td><td>indefinitní</td><td>\(Q(e_i)=a_{ii}\)</td></tr>
+<tr><td>nula na diagonále, v jejím řádku nenula</td><td>indefinitní</td><td>jako v příkladu 4</td></tr>
+<tr><td>všechna \(a_{ii}>0\)</td><td>nic</td><td>příklad 3 je indefinitní</td></tr>
+<tr><td>\(\det A<0\) u \(2\times2\)</td><td>indefinitní</td><td>součin \(d_1d_2\) má znaménko \(\det\)</td></tr>
+<tr><td>hlavní minory \(\Delta_1,\Delta_2,\dots>0\)</td><td>PD</td><td>Sylvestrovo kritérium, jen jako kontrola</td></tr>
+<tr><td>\(\det A=0\)</td><td>není definitní</td><td>může být semidefinitní nebo indefinitní</td></tr>
+</table>
 
 <h3>Zkus si to: kongruence krok za krokem</h3>
 <figure class="task" data-n="congruence"><figcaption>Zadání 1 a 2 jsou ze vzorových zkoušek, ostatní z přednášky, cvičení a sbírky. \(r\) je úprava řádků, \(s\) tatáž úprava sloupců.</figcaption></figure>
+
+<h3>Jak to napsat na písemce</h3>
+<div class="ex"><h4>Vzorový zápis</h4>
+<p>\(\left(\begin{array}{ccc|ccc}2&-1&0&1&0&0\\-1&2&-1&0&1&0\\0&-1&2&0&0&1\end{array}\right)\overset{2r_2+r_1,\;2s_2+s_1}{\sim}\left(\begin{array}{ccc|ccc}2&0&0&1&0&0\\0&6&-2&1&2&0\\0&-2&2&0&0&1\end{array}\right)\overset{3r_3+r_2,\;3s_3+s_2}{\sim}\left(\begin{array}{ccc|ccc}2&0&0&1&0&0\\0&6&0&1&2&0\\0&0&12&1&2&3\end{array}\right)\)<br>\(D=\operatorname{diag}(2,6,12)\), všechna kladná → PD.</p>
+</div>
+<p><b>Postup v hlavě:</b></p>
+<ol>
+<li>Napiš symetrickou matici (smíšené členy rozpůlit).</li>
+<li>Rychlé kontroly z tabulky; pokud něco rozhodne, stejně dopočítej, ale víš, co má vyjít.</li>
+<li>Kongruence: každá řádková úprava hned i se sloupci; vpravo na \(I\) jen řádky.</li>
+<li>Přečti znaménka na diagonále. U indefinitní uveď dva vektory s opačným znaménkem \(Q\).</li>
+</ol>
+
+<p><b>Co následuje:</b> ortogonalita. Skalární součin je symetrická bilineární forma, jejíž kvadratická forma je pozitivně definitní. Právě proto má smysl délka \(\|x\|=\sqrt{(x,x)}\): pod odmocninou je vždy kladné číslo.</p>
 
 <h3>Mini-test</h3>
 <div class="quiz">

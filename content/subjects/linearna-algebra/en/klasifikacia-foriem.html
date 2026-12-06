@@ -1,42 +1,107 @@
-<div class="chips"><span>Course: LA</span><span>Prerequisite: T8, T11 (determinants of minors)</span></div>
+<div class="chips"><span>Subject: LA</span><span>Prerequisite: T8, T11 (determinants of minors)</span><span>In the exam: congruences to diagonal form, type of a form</span></div>
 
 <h3>Overview</h3>
-<p>To classify a quadratic form means to find the sign of \(Q(x)\) for all \(x\neq o\). The school does it by <b>elementary congruences</b>: symmetric elimination to a diagonal matrix. Completing the square does the same.</p>
+<p>Classifying a QF means finding the sign of \(Q(x)\) for all \(x\neq o\). At school this is done by <b>elementary congruences</b>: symmetric elimination to a diagonal matrix. Completing the square does the same.</p>
 
 <h3>Intuition</h3>
+<h4>General view: change coordinates so the mixed terms disappear</h4>
 <div class="idea">
-<p><b>In programming terms:</b> it is an invariant of the type “for every \(x\neq o\): \(Q(x)>0\)”, that is <code>all(x =&gt; Q(x) &gt; 0)</code>. You cannot test all \(x\), so you turn the matrix into a diagonal one by congruences and read the signs on the diagonal.</p>
-<p><b>Geometry:</b> a positive definite QF is a bowl (minimum), an indefinite one is a saddle (a Pringles crisp).</p>
-<p class="warn"><b>Where the analogy fails:</b> the diagonal of the original matrix is not enough. \(Q=x_1^2+x_2^2+x_3^2-4x_1x_2-4x_2x_3\) has only ones on the diagonal, and yet \(Q(1,1,0)=-2\): it is indefinite (from class).</p>
+<p>From \(Q=3y_1^2+5y_2^2\) the sign is obvious: a sum of positive multiples of squares is positive unless all \(y_i=0\). The trouble comes from <b>mixed terms</b> like \(4x_1x_2\): they can be negative and outweigh the squares. The whole classification is therefore a single idea: find new coordinates without mixed terms and read off the signs of the coefficients.</p>
+<p>Completing the square does it “by hand”: \(x^2+4xy+5y^2=(x+2y)^2+y^2\). Congruences do the same with the matrix: a row operation changes the coordinates, the same column operation keeps the matrix symmetric.</p>
+<p class="warn"><b>Where the analogy fails:</b> the diagonal of the original matrix is not enough. \(Q=x_1^2+x_2^2+x_3^2-4x_1x_2-4x_2x_3\) has only ones on the diagonal, yet \(Q(1,1,0)=-2\): it is indefinite (from the seminar). The diagonal can be read only after the mixed terms are removed.</p>
 </div>
+
+<h4>Geometric view: three types of level curves</h4>
+<figure class="vec" data-size="220" data-x="-2.5..2.5" data-y="-2.5..2.5"><i data-t="PD: x² + 2y² (ellipses)" data-items="s 1.0,0.0>0.991,0.092 | blue | bold; s 0.991,0.092>0.966,0.183 | blue | bold; s 0.966,0.183>0.924,0.271 | blue | bold; s 0.924,0.271>0.866,0.354 | blue | bold; s 0.866,0.354>0.793,0.43 | blue | bold; s 0.793,0.43>0.707,0.5 | blue | bold; s 0.707,0.5>0.609,0.561 | blue | bold; s 0.609,0.561>0.5,0.612 | blue | bold; s 0.5,0.612>0.383,0.653 | blue | bold; s 0.383,0.653>0.259,0.683 | blue | bold; s 0.259,0.683>0.131,0.701 | blue | bold; s 0.131,0.701>0.0,0.707 | blue | bold; s 0.0,0.707>-0.131,0.701 | blue | bold; s -0.131,0.701>-0.259,0.683 | blue | bold; s -0.259,0.683>-0.383,0.653 | blue | bold; s -0.383,0.653>-0.5,0.612 | blue | bold; s -0.5,0.612>-0.609,0.561 | blue | bold; s -0.609,0.561>-0.707,0.5 | blue | bold; s -0.707,0.5>-0.793,0.43 | blue | bold; s -0.793,0.43>-0.866,0.354 | blue | bold; s -0.866,0.354>-0.924,0.271 | blue | bold; s -0.924,0.271>-0.966,0.183 | blue | bold; s -0.966,0.183>-0.991,0.092 | blue | bold; s -0.991,0.092>-1.0,0.0 | blue | bold; s -1.0,0.0>-0.991,-0.092 | blue | bold; s -0.991,-0.092>-0.966,-0.183 | blue | bold; s -0.966,-0.183>-0.924,-0.271 | blue | bold; s -0.924,-0.271>-0.866,-0.354 | blue | bold; s -0.866,-0.354>-0.793,-0.43 | blue | bold; s -0.793,-0.43>-0.707,-0.5 | blue | bold; s -0.707,-0.5>-0.609,-0.561 | blue | bold; s -0.609,-0.561>-0.5,-0.612 | blue | bold; s -0.5,-0.612>-0.383,-0.653 | blue | bold; s -0.383,-0.653>-0.259,-0.683 | blue | bold; s -0.259,-0.683>-0.131,-0.701 | blue | bold; s -0.131,-0.701>-0.0,-0.707 | blue | bold; s -0.0,-0.707>0.131,-0.701 | blue | bold; s 0.131,-0.701>0.259,-0.683 | blue | bold; s 0.259,-0.683>0.383,-0.653 | blue | bold; s 0.383,-0.653>0.5,-0.612 | blue | bold; s 0.5,-0.612>0.609,-0.561 | blue | bold; s 0.609,-0.561>0.707,-0.5 | blue | bold; s 0.707,-0.5>0.793,-0.43 | blue | bold; s 0.793,-0.43>0.866,-0.354 | blue | bold; s 0.866,-0.354>0.924,-0.271 | blue | bold; s 0.924,-0.271>0.966,-0.183 | blue | bold; s 0.966,-0.183>0.991,-0.092 | blue | bold; s 0.991,-0.092>1.0,-0.0 | blue | bold; s 2.0,0.0>1.983,0.185 | blue; s 1.983,0.185>1.932,0.366 | blue; s 1.932,0.366>1.848,0.541 | blue; s 1.848,0.541>1.732,0.707 | blue; s 1.732,0.707>1.587,0.861 | blue; s 1.587,0.861>1.414,1.0 | blue; s 1.414,1.0>1.218,1.122 | blue; s 1.218,1.122>1.0,1.225 | blue; s 1.0,1.225>0.765,1.307 | blue; s 0.765,1.307>0.518,1.366 | blue; s 0.518,1.366>0.261,1.402 | blue; s 0.261,1.402>0.0,1.414 | blue; s 0.0,1.414>-0.261,1.402 | blue; s -0.261,1.402>-0.518,1.366 | blue; s -0.518,1.366>-0.765,1.307 | blue; s -0.765,1.307>-1.0,1.225 | blue; s -1.0,1.225>-1.218,1.122 | blue; s -1.218,1.122>-1.414,1.0 | blue; s -1.414,1.0>-1.587,0.861 | blue; s -1.587,0.861>-1.732,0.707 | blue; s -1.732,0.707>-1.848,0.541 | blue; s -1.848,0.541>-1.932,0.366 | blue; s -1.932,0.366>-1.983,0.185 | blue; s -1.983,0.185>-2.0,0.0 | blue; s -2.0,0.0>-1.983,-0.185 | blue; s -1.983,-0.185>-1.932,-0.366 | blue; s -1.932,-0.366>-1.848,-0.541 | blue; s -1.848,-0.541>-1.732,-0.707 | blue; s -1.732,-0.707>-1.587,-0.861 | blue; s -1.587,-0.861>-1.414,-1.0 | blue; s -1.414,-1.0>-1.218,-1.122 | blue; s -1.218,-1.122>-1.0,-1.225 | blue; s -1.0,-1.225>-0.765,-1.307 | blue; s -0.765,-1.307>-0.518,-1.366 | blue; s -0.518,-1.366>-0.261,-1.402 | blue; s -0.261,-1.402>-0.0,-1.414 | blue; s -0.0,-1.414>0.261,-1.402 | blue; s 0.261,-1.402>0.518,-1.366 | blue; s 0.518,-1.366>0.765,-1.307 | blue; s 0.765,-1.307>1.0,-1.225 | blue; s 1.0,-1.225>1.218,-1.122 | blue; s 1.218,-1.122>1.414,-1.0 | blue; s 1.414,-1.0>1.587,-0.861 | blue; s 1.587,-0.861>1.732,-0.707 | blue; s 1.732,-0.707>1.848,-0.541 | blue; s 1.848,-0.541>1.932,-0.366 | blue; s 1.932,-0.366>1.983,-0.185 | blue; s 1.983,-0.185>2.0,-0.0 | blue; t 1.3,0.55 | blue | Q = 1; t 1.6,1.75 | blue | Q = 4"></i><i data-t="indefinite: x² − y²" data-items="s 2.577,-2.376>2.352,-2.129 | blue | bold; s 2.352,-2.129>2.151,-1.904 | blue | bold; s 2.151,-1.904>1.971,-1.698 | blue | bold; s 1.971,-1.698>1.811,-1.509 | blue | bold; s 1.811,-1.509>1.669,-1.336 | blue | bold; s 1.669,-1.336>1.543,-1.175 | blue | bold; s 1.543,-1.175>1.433,-1.027 | blue | bold; s 1.433,-1.027>1.337,-0.888 | blue | bold; s 1.337,-0.888>1.255,-0.759 | blue | bold; s 1.255,-0.759>1.185,-0.637 | blue | bold; s 1.185,-0.637>1.128,-0.521 | blue | bold; s 1.128,-0.521>1.081,-0.411 | blue | bold; s 1.081,-0.411>1.045,-0.305 | blue | bold; s 1.045,-0.305>1.02,-0.201 | blue | bold; s 1.02,-0.201>1.005,-0.1 | blue | bold; s 1.005,-0.1>1.0,0.0 | blue | bold; s 1.0,0.0>1.005,0.1 | blue | bold; s 1.005,0.1>1.02,0.201 | blue | bold; s 1.02,0.201>1.045,0.305 | blue | bold; s 1.045,0.305>1.081,0.411 | blue | bold; s 1.081,0.411>1.128,0.521 | blue | bold; s 1.128,0.521>1.185,0.637 | blue | bold; s 1.185,0.637>1.255,0.759 | blue | bold; s 1.255,0.759>1.337,0.888 | blue | bold; s 1.337,0.888>1.433,1.027 | blue | bold; s 1.433,1.027>1.543,1.175 | blue | bold; s 1.543,1.175>1.669,1.336 | blue | bold; s 1.669,1.336>1.811,1.509 | blue | bold; s 1.811,1.509>1.971,1.698 | blue | bold; s 1.971,1.698>2.151,1.904 | blue | bold; s 2.151,1.904>2.352,2.129 | blue | bold; s 2.352,2.129>2.577,2.376 | blue | bold; s -2.376,2.577>-2.129,2.352 | red | bold; s -2.129,2.352>-1.904,2.151 | red | bold; s -1.904,2.151>-1.698,1.971 | red | bold; s -1.698,1.971>-1.509,1.811 | red | bold; s -1.509,1.811>-1.336,1.669 | red | bold; s -1.336,1.669>-1.175,1.543 | red | bold; s -1.175,1.543>-1.027,1.433 | red | bold; s -1.027,1.433>-0.888,1.337 | red | bold; s -0.888,1.337>-0.759,1.255 | red | bold; s -0.759,1.255>-0.637,1.185 | red | bold; s -0.637,1.185>-0.521,1.128 | red | bold; s -0.521,1.128>-0.411,1.081 | red | bold; s -0.411,1.081>-0.305,1.045 | red | bold; s -0.305,1.045>-0.201,1.02 | red | bold; s -0.201,1.02>-0.1,1.005 | red | bold; s -0.1,1.005>0.0,1.0 | red | bold; s 0.0,1.0>0.1,1.005 | red | bold; s 0.1,1.005>0.201,1.02 | red | bold; s 0.201,1.02>0.305,1.045 | red | bold; s 0.305,1.045>0.411,1.081 | red | bold; s 0.411,1.081>0.521,1.128 | red | bold; s 0.521,1.128>0.637,1.185 | red | bold; s 0.637,1.185>0.759,1.255 | red | bold; s 0.759,1.255>0.888,1.337 | red | bold; s 0.888,1.337>1.027,1.433 | red | bold; s 1.027,1.433>1.175,1.543 | red | bold; s 1.175,1.543>1.336,1.669 | red | bold; s 1.336,1.669>1.509,1.811 | red | bold; s 1.509,1.811>1.698,1.971 | red | bold; s 1.698,1.971>1.904,2.151 | red | bold; s 1.904,2.151>2.129,2.352 | red | bold; s 2.129,2.352>2.376,2.577 | red | bold; s -2.577,-2.376>-2.352,-2.129 | blue | bold; s -2.352,-2.129>-2.151,-1.904 | blue | bold; s -2.151,-1.904>-1.971,-1.698 | blue | bold; s -1.971,-1.698>-1.811,-1.509 | blue | bold; s -1.811,-1.509>-1.669,-1.336 | blue | bold; s -1.669,-1.336>-1.543,-1.175 | blue | bold; s -1.543,-1.175>-1.433,-1.027 | blue | bold; s -1.433,-1.027>-1.337,-0.888 | blue | bold; s -1.337,-0.888>-1.255,-0.759 | blue | bold; s -1.255,-0.759>-1.185,-0.637 | blue | bold; s -1.185,-0.637>-1.128,-0.521 | blue | bold; s -1.128,-0.521>-1.081,-0.411 | blue | bold; s -1.081,-0.411>-1.045,-0.305 | blue | bold; s -1.045,-0.305>-1.02,-0.201 | blue | bold; s -1.02,-0.201>-1.005,-0.1 | blue | bold; s -1.005,-0.1>-1.0,0.0 | blue | bold; s -1.0,0.0>-1.005,0.1 | blue | bold; s -1.005,0.1>-1.02,0.201 | blue | bold; s -1.02,0.201>-1.045,0.305 | blue | bold; s -1.045,0.305>-1.081,0.411 | blue | bold; s -1.081,0.411>-1.128,0.521 | blue | bold; s -1.128,0.521>-1.185,0.637 | blue | bold; s -1.185,0.637>-1.255,0.759 | blue | bold; s -1.255,0.759>-1.337,0.888 | blue | bold; s -1.337,0.888>-1.433,1.027 | blue | bold; s -1.433,1.027>-1.543,1.175 | blue | bold; s -1.543,1.175>-1.669,1.336 | blue | bold; s -1.669,1.336>-1.811,1.509 | blue | bold; s -1.811,1.509>-1.971,1.698 | blue | bold; s -1.971,1.698>-2.151,1.904 | blue | bold; s -2.151,1.904>-2.352,2.129 | blue | bold; s -2.352,2.129>-2.577,2.376 | blue | bold; s -2.376,-2.577>-2.129,-2.352 | red | bold; s -2.129,-2.352>-1.904,-2.151 | red | bold; s -1.904,-2.151>-1.698,-1.971 | red | bold; s -1.698,-1.971>-1.509,-1.811 | red | bold; s -1.509,-1.811>-1.336,-1.669 | red | bold; s -1.336,-1.669>-1.175,-1.543 | red | bold; s -1.175,-1.543>-1.027,-1.433 | red | bold; s -1.027,-1.433>-0.888,-1.337 | red | bold; s -0.888,-1.337>-0.759,-1.255 | red | bold; s -0.759,-1.255>-0.637,-1.185 | red | bold; s -0.637,-1.185>-0.521,-1.128 | red | bold; s -0.521,-1.128>-0.411,-1.081 | red | bold; s -0.411,-1.081>-0.305,-1.045 | red | bold; s -0.305,-1.045>-0.201,-1.02 | red | bold; s -0.201,-1.02>-0.1,-1.005 | red | bold; s -0.1,-1.005>0.0,-1.0 | red | bold; s 0.0,-1.0>0.1,-1.005 | red | bold; s 0.1,-1.005>0.201,-1.02 | red | bold; s 0.201,-1.02>0.305,-1.045 | red | bold; s 0.305,-1.045>0.411,-1.081 | red | bold; s 0.411,-1.081>0.521,-1.128 | red | bold; s 0.521,-1.128>0.637,-1.185 | red | bold; s 0.637,-1.185>0.759,-1.255 | red | bold; s 0.759,-1.255>0.888,-1.337 | red | bold; s 0.888,-1.337>1.027,-1.433 | red | bold; s 1.027,-1.433>1.175,-1.543 | red | bold; s 1.175,-1.543>1.336,-1.669 | red | bold; s 1.336,-1.669>1.509,-1.811 | red | bold; s 1.509,-1.811>1.698,-1.971 | red | bold; s 1.698,-1.971>1.904,-2.151 | red | bold; s 1.904,-2.151>2.129,-2.352 | red | bold; s 2.129,-2.352>2.376,-2.577 | red | bold; l -1,-1>1,1 | gray | dash; l -1,1>1,-1 | gray | dash; t 2,0.35 | blue | Q = 1; t 0.65,1.9 | red | Q = −1; t 1.6,1.15 | gray | Q = 0"></i><i data-t="PSD: (x + y)²" data-items="l -2.5,3.5>2.5,-1.5 | blue | bold; l -2.5,2.5>2.5,-2.5 | gray | dash; l -3.5,2.5>1.5,-2.5 | blue | bold; t 1.95,-0.55 | blue | Q = 1; t -2,0.4 | blue | Q = 1; t -0.9,0.55 | gray | Q = 0; v 1,-1 | green | bold | @se | Q(1, −1) = 0"></i><figcaption>Left, a positive definite form: the level curves are ellipses around a single minimum at the origin. Middle, indefinite: hyperbolas; \(Q\) grows in one direction and decreases in another (a saddle). Right, positive semidefinite: \(Q\ge0\), but \(Q=0\) on the whole line \(x+y=0\), even though \(x\neq o\).</figcaption></figure>
+
+<p>The same in space: change the numbers and watch the shape of the surface \(z=Q(x,y)\).</p>
+<figure class="task" data-n="surface"><figcaption>The blue part of the surface is above zero, the red part below. A semidefinite form has a whole direction in which it is zero.</figcaption></figure>
 
 <h3>Theory</h3>
 <div class="df"><b>Types:</b> positive definite (PD): \(Q(x)>0\); positive semidefinite (PSD): \(Q(x)\ge0\) and not PD; negative (semi)definite analogously; indefinite: takes both positive and negative values.</div>
-<div class="df"><b>Elementary congruences:</b> do a row operation and <b>right away the same one with columns</b>. The matrix stays symmetric and \(A\) turns into \(TAT^T=D\). If you write \(I\) beside it and do only the row operations on it, you get \(T\): \([A|I]\to[D|T]\).</div>
-<div class="df"><b>When there is a zero on the diagonal:</b> swap the row and the column with another one whose diagonal entry is not zero. If all are zero, add the row and the column with a non-zero entry, twice that entry appears on the diagonal.</div>
+<div class="df"><b>Elementary congruences:</b> do a row operation and <b>immediately the same with the columns</b>. The matrix stays symmetric and \(A\) turns into \(TAT^T=D\). If you write \(I\) alongside and apply only the row operations to it, you get \(T\): \([A|I]\to[D|T]\).<br><b>Why the columns too:</b> from the previous chapter, the matrix of a form in a new basis is \(S^TAS\). A row operation is multiplication from the left by \(T=S^T\), the same column operation is multiplication from the right by \(T^T=S\). Rows alone would give \(TA\), which is not a matrix of the same form.</div>
+<div class="df"><b>When there is a zero on the diagonal:</b> swap the row and the column with another one whose diagonal entry is nonzero. If all are zero, add a row and a column with a nonzero entry; twice that entry appears on the diagonal.</div>
 <div class="df"><b>The basis in which \(Q\) is diagonal</b> is formed by the rows of \(T\). For a positive definite matrix this also gives the decomposition \(A=LDL^T\) or the Cholesky decomposition \(A=LL^T\).</div>
 <div class="df"><b>Matrix in a new basis.</b> If the new basis \(F\) is given by the transition matrix \(S\), then \([Q]_F=S^T[Q]_ES\). With congruences we look for an \(S\) that gives a diagonal \(D\).</div>
 <div class="thm"><h4>Theorems to remember</h4><ul>
 <li>Completing the square also gives a diagonal. The numbers differ, the signs are the same.</li>
-<li>After diagonalisation by congruence \(Q=d_1y_1^2+\dots+d_ny_n^2\): all \(d_i>0\) PD; \(\ge0\) with a zero PSD; different signs indefinite.</li>
-<li><b>Law of inertia:</b> the number of positive, negative and zero \(d_i\) does not depend on how you diagonalise.</li>
+<li>After diagonalisation by congruence \(Q=d_1y_1^2+\dots+d_ny_n^2\): all \(d_i>0\) PD; \(\ge0\) with a zero PSD; mixed signs indefinite.</li>
+<li><b>Law of inertia:</b> the numbers of positive, negative and zero \(d_i\) do not depend on how you diagonalise.</li>
 <li>A nonnegative form need not be PD: \(Q(f)=f(1)^2+f(2)^2\) on functions is zero also for the nonzero \(f(x)=(x-1)(x-2)\) (from the lecture).</li>
-<li><b>At a glance:</b> a positive and a negative number on the diagonal mean indefinite, because \(Q(e_i)=a_{ii}\). So does a zero on the diagonal with a non-zero entry in its row.</li>
+<li><b>At a glance:</b> a positive and a negative number on the diagonal mean indefinite, because \(Q(e_i)=a_{ii}\). So does a zero on the diagonal with a nonzero entry in its row.</li>
 </ul></div>
 
-<p>This is what the types look like for two variables. Change the numbers and watch the eigenvalues.</p>
-<figure class="task" data-n="surface"><figcaption>The blue part of the surface is above zero, the red part below. A semidefinite form has a whole direction in which it is zero.</figcaption></figure>
+<h3>Worked example 1: congruences to diagonal form</h3>
+<div class="ex"><h4>(from the seminar) Find a diagonal matrix congruent to \(A=\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}\) and determine the type of the form</h4>
+<ol><li><b>Goal:</b> eliminate the \(-1\) below the first pivot. To avoid fractions, \(r_2:=2r_2+r_1\): row 2 becomes \((0,3,-2)\). Immediately the same with columns, \(s_2:=2s_2+s_1\): \(\begin{pmatrix}2&0&0\\0&6&-2\\0&-2&2\end{pmatrix}\). The entry \((2,2)\) is 6 because the column operation doubled row 2 as well.</li>
+<li>\(r_3:=3r_3+r_2\) and \(s_3:=3s_3+s_2\): \(D=\begin{pmatrix}2&0&0\\0&6&0\\0&0&12\end{pmatrix}\).</li>
+<li>The same row operations on \(I\): \(T=\begin{pmatrix}1&0&0\\1&2&0\\1&2&3\end{pmatrix}\). <b>Check:</b> \(TAT^T=D\) ✓ (entry \((2,2)\): \((1,2,0)A(1,2,0)^T=2-4+8=6\)).</li>
+<li class="res">All \(d_i>0\): the form is positive definite; it is diagonal in the basis \((1,0,0),(1,2,0),(1,2,3)\).</li></ol>
+<p>Multiplying a row and a column by \(c\neq0\) (here 2 and 3) multiplies the diagonal entry by \(c^2>0\). The values on the diagonal change, the signs do not, and the type of the form is all about the signs.</p></div>
 
-<h3>Worked example</h3>
-<div class="ex"><h4>(from class) Find a diagonal matrix congruent to \(A=\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}\)</h4>
-<ol><li>\(2r_2+r_1\) and right away \(2s_2+s_1\): \(\begin{pmatrix}2&0&0\\0&6&-2\\0&-2&2\end{pmatrix}\).</li>
-<li>\(3r_3+r_2\) and \(3s_3+s_2\): \(D=\begin{pmatrix}2&0&0\\0&6&0\\0&0&12\end{pmatrix}\). The same row operations on \(I\) give \(T=\begin{pmatrix}1&0&0\\1&2&0\\1&2&3\end{pmatrix}\), \(TAT^T=D\).</li>
-<li class="res">All \(d_i>0\): the form is positive definite, it is diagonal in the basis \((1,0,0),(1,2,0),(1,2,3)\).</li></ol>
-<h4>Completing the square: \(Q=x^2+4xy+5y^2\)</h4>
-<p>\(=(x+2y)^2-4y^2+5y^2=(x+2y)^2+y^2\). The substitution \(u=x+2y,\;v=y\) is regular: \(Q=u^2+v^2\). <span class="res">PD</span></p></div>
+<h3>Worked example 2: completing the square</h3>
+<div class="ex"><h4>Type of the form \(Q=x^2+4xy+5y^2\)</h4>
+<ol>
+<li>Take all terms with \(x\) and complete the square: \(x^2+4xy=(x+2y)^2-4y^2\).</li>
+<li>\(Q=(x+2y)^2-4y^2+5y^2=(x+2y)^2+y^2\).</li>
+<li>The substitution \(u=x+2y,\;v=y\) is regular (triangular with ones on the diagonal): \(Q=u^2+v^2\).</li>
+<li class="res">PD. Congruences turn the matrix \(\begin{pmatrix}1&2\\2&5\end{pmatrix}\) into \(\operatorname{diag}(1,1)\), exactly as in example 4 of the previous chapter.</li>
+</ol></div>
+
+<h3>Worked example 3: the diagonal deceives</h3>
+<div class="ex"><h4>(from the seminar) Type of the form \(Q=x_1^2+x_2^2+x_3^2-4x_1x_2-4x_2x_3\)</h4>
+<ol>
+<li>Terms with \(x_1\): \(x_1^2-4x_1x_2=(x_1-2x_2)^2-4x_2^2\). What remains is \(-3x_2^2-4x_2x_3+x_3^2\).</li>
+<li>Terms with \(x_2\): \(-3x_2^2-4x_2x_3=-3\big(x_2^2+\tfrac43x_2x_3\big)=-3\big(x_2+\tfrac23x_3\big)^2+\tfrac43x_3^2\).</li>
+<li>\(Q=(x_1-2x_2)^2-3\big(x_2+\tfrac23x_3\big)^2+\tfrac73x_3^2\).</li>
+<li class="res">The coefficients \(1,\;-3,\;\tfrac73\) have mixed signs: the form is <b>indefinite</b>.</li>
+<li><b>Confirmation with concrete vectors:</b> \(Q(1,0,0)=1>0\) and \(Q(2,1,0)=4+1-8=-3<0\) ✓. In a test it is good to give such a pair; it is an indisputable proof.</li>
+</ol></div>
+
+<h3>Worked example 4: zeros on the diagonal</h3>
+<div class="ex"><h4>Type of the form \(Q=2x_1x_2\), matrix \(\begin{pmatrix}0&1\\1&0\end{pmatrix}\)</h4>
+<ol>
+<li>The diagonal is all zeros; swapping does not help. \(r_1:=r_1+r_2\), \(s_1:=s_1+s_2\): \(\begin{pmatrix}2&1\\1&0\end{pmatrix}\). Twice the entry \(1\) appeared at \((1,1)\).</li>
+<li>\(r_2:=2r_2-r_1\), \(s_2:=2s_2-s_1\): \(D=\begin{pmatrix}2&0\\0&-2\end{pmatrix}\).</li>
+<li class="res">\(2>0\), \(-2<0\): indefinite. Check \(Q(1,1)=2\), \(Q(1,-1)=-2\) ✓. It is a saddle rotated by 45°; compare with \(x^2-y^2\) in the picture.</li>
+</ol></div>
+
+<h3>Worked example 5: a form with a parameter</h3>
+<div class="ex"><h4>For which \(a\) is \(Q=x^2+2axy+4y^2\) positive definite?</h4>
+<ol>
+<li>Completing the square: \(Q=(x+ay)^2-a^2y^2+4y^2=(x+ay)^2+(4-a^2)y^2\).</li>
+<li>PD \(\iff\) both coefficients positive: \(1>0\) always, \(4-a^2>0\iff|a|<2\).</li>
+<li>For \(a=\pm2\), \(Q=(x\pm2y)^2\) is PSD; for \(|a|>2\) it is indefinite.</li>
+<li class="res">PD exactly for \(-2<a<2\). Check with minors: \(1>0\), \(\det\begin{pmatrix}1&a\\a&4\end{pmatrix}=4-a^2>0\) ✓.</li>
+</ol></div>
+
+<h3>Quick checks</h3>
+<table>
+<tr><th>what you see</th><th>conclusion</th><th>beware</th></tr>
+<tr><td>a positive and a negative number on the diagonal</td><td>indefinite</td><td>\(Q(e_i)=a_{ii}\)</td></tr>
+<tr><td>a zero on the diagonal, nonzero in its row</td><td>indefinite</td><td>as in example 4</td></tr>
+<tr><td>all \(a_{ii}>0\)</td><td>nothing</td><td>example 3 is indefinite</td></tr>
+<tr><td>\(\det A<0\) for \(2\times2\)</td><td>indefinite</td><td>the product \(d_1d_2\) has the sign of \(\det\)</td></tr>
+<tr><td>leading minors \(\Delta_1,\Delta_2,\dots>0\)</td><td>PD</td><td>Sylvester's criterion, only as a check</td></tr>
+<tr><td>\(\det A=0\)</td><td>not definite</td><td>may be semidefinite or indefinite</td></tr>
+</table>
 
 <h3>Try it: congruences step by step</h3>
-<figure class="task" data-n="congruence"><figcaption>Problems 1 and 2 come from the sample exams, the others from the lecture, classes and the problem book. \(r\) is a row operation, \(s\) the same operation on columns.</figcaption></figure>
+<figure class="task" data-n="congruence"><figcaption>Problems 1 and 2 are from sample exams, the others from the lecture, the seminars and the problem book. \(r\) is a row operation, \(s\) the same column operation.</figcaption></figure>
+
+<h3>How to write it in a test</h3>
+<div class="ex"><h4>Model answer</h4>
+<p>\(\left(\begin{array}{ccc|ccc}2&-1&0&1&0&0\\-1&2&-1&0&1&0\\0&-1&2&0&0&1\end{array}\right)\overset{2r_2+r_1,\;2s_2+s_1}{\sim}\left(\begin{array}{ccc|ccc}2&0&0&1&0&0\\0&6&-2&1&2&0\\0&-2&2&0&0&1\end{array}\right)\overset{3r_3+r_2,\;3s_3+s_2}{\sim}\left(\begin{array}{ccc|ccc}2&0&0&1&0&0\\0&6&0&1&2&0\\0&0&12&1&2&3\end{array}\right)\)<br>\(D=\operatorname{diag}(2,6,12)\), all positive → PD.</p>
+</div>
+<p><b>The routine in your head:</b></p>
+<ol>
+<li>Write the symmetric matrix (halve the mixed terms).</li>
+<li>Quick checks from the table; if one decides, still finish the computation, but you know what should come out.</li>
+<li>Congruences: every row operation immediately with the columns too; on \(I\) on the right, rows only.</li>
+<li>Read the signs on the diagonal. For an indefinite form, give two vectors with opposite signs of \(Q\).</li>
+</ol>
+
+<p><b>What comes next:</b> orthogonality. An inner product is a symmetric bilinear form whose quadratic form is positive definite. That is exactly why the length \(\|x\|=\sqrt{(x,x)}\) makes sense: the number under the root is always positive.</p>
 
 <h3>Mini-test</h3>
 <div class="quiz">

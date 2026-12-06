@@ -75,7 +75,7 @@ export const sources: Record<string, SubjectSources | undefined> = {
       "dimenzia-hodnost": o(55, "prednasky", "cvicenia", "vzory"),
       "linearne-zobrazenia": o(50, "prednasky", "cvicenia", "vzory", "vzor"),
       "bilinearne-formy": o(55, "prednasky", "cvicenia", "vzory"),
-      "klasifikacia-foriem": o(85, "prednasky", "cvicenia", "zbierka", "vzory"),
+      "klasifikacia-foriem": o(55, "prednasky", "cvicenia", "zbierka", "vzory"),
       ortogonalita: o(85, "prednasky", "cvicenia", "zbierka", "vzor"),
       determinanty: o(85, "prednasky", "cvicenia", "zbierka", "vzory", "vzor"),
       "vlastne-cisla": o(85, "prednasky", "cvicenia", "zbierka", "vzory", "vzor"),
