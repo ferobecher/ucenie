@@ -1,39 +1,107 @@
-<div class="chips"><span>Course: LA</span><span>Prerequisite: T2, T4</span></div>
+<div class="chips"><span>Subject: LA</span><span>Prerequisite: T2, T4</span><span>In the exam: problem 2, coordinates in a basis</span></div>
 
 <h3>Overview</h3>
-<p>Vectors are linearly independent (LI) if none of them is redundant, i.e. none can be built from the others. A basis is an LI set that generates the whole space. The coordinates of a vector in a basis are the coefficients you use to build it from the basis.</p>
+<p>Vectors are linearly independent (LI) if none of them is redundant, i.e. none can be built from the others. A basis is an LI set that spans the whole space. The coordinates of a vector in a basis are the coefficients you use to build it from the basis. These three notions come back in every later chapter, so it pays to have them “in a picture” too.</p>
 
 <h3>Intuition</h3>
+<h4>General view: no vector too many</h4>
 <div class="idea">
-<p><b>In programming terms:</b> a basis is a minimal set of “primitives” from which everything can be built, with no duplicates. Coordinates are <b>serialisation</b>: you encode a vector (e.g. a polynomial) into an array of numbers with respect to the chosen basis. Different basis = different format, same object.</p>
-<p><b>LD</b> = there is redundancy in the list: some vector is a combination of the others (like a table column that is the sum of other columns).</p>
-<p class="warn"><b>Where the analogy fails:</b> serialisation is unique only if the basis really is a basis (LI and generating). In an LD set the same vector has infinitely many “encodings”.</p>
+<p>Imagine giving someone directions to a target: “go \(a\) times in direction \(u\) and \(b\) times in direction \(v\)”. If \(u\) and \(v\) are different directions, you can reach anywhere in the plane. If you added a third direction \(w\) that can be built from \(u\) and \(v\), you would gain nothing: \(w\) is <b>redundant</b>. A set with a redundant vector is <b>linearly dependent</b>.</p>
+<p><b>A basis</b> is a set of directions with two properties at once: it gets you everywhere (it spans) and no direction is extra (LI). <b>Coordinates</b> are then a recipe: how many steps in which direction. Because nothing is extra, the recipe is unique.</p>
+<p class="warn"><b>Where the analogy fails:</b> “different directions” is not enough for three or more vectors. Three vectors in space can point in pairwise different directions and still lie in one plane, i.e. be dependent. Dependence is a property of the whole group, not of pairs.</p>
 </div>
 
+<h4>Geometric view in the plane</h4>
+<figure class="vec"><i data-x="-1..3" data-y="-1..3" data-t="LI: they cover the plane" data-items="g 2,1 0,1 | blue | thin; v 2,1 | blue | bold | u; v 0,1 | red | bold | @w | v"></i><i data-x="-1..3" data-y="-1..3" data-t="LD: just a line" data-items="l 0,0>2,1 | gray | dash; v 2,1 | blue | bold | u; v 1,0.5 | red | bold | @se | v = ½u"></i><i data-x="-1..3" data-y="-1..4" data-t="three vectors in ℝ²: always LD" data-items="v 2,1 | blue | u; v 0,1 | red | @w | v; v 0,0>2,1 | blue | thin | dash; v 2,1>2,3 | red | thin | dash; v 2,3 | green | bold | @w | w = u + 2v"></i><figcaption>Two non-parallel vectors span a grid over the whole plane. Parallel vectors cover only a line. A third vector in the plane can already be built from two independent ones (dashed: the path \(u+2v\)), so three vectors in \(\mathbb R^2\) are always dependent.</figcaption></figure>
+
+<h4>Geometric view in space</h4>
+<p>In \(\mathbb R^3\), three vectors are dependent exactly when they lie in one plane through the origin. An example from the credit test: \(u=(1,2,1)\), \(v=(2,1,0)\), \(w=(1,-1,-1)\). We have \(w=v-u\), so \(w\) lies in the plane spanned by \(u\) and \(v\).</p>
+<figure class="vec" data-dim="3" data-view="20,25" data-size="300" data-r="0..2.5" data-items="f -2.3,-3.1,-1.3 0.3,2.1,1.3 3.9,3.9,1.3 1.3,-1.3,-1.3 | blue; v 1,2,1 | blue | bold | u; v 2,1,0 | blue | bold | @e | v; v 1,-1,-1 | red | bold | @s | w = v − u; s 1,2,1>2,1,0 | red | thin | dash"><figcaption>The plane \(\langle u,v\rangle\) and the vector \(w\) lying in it (dashed: \(w\) is parallel to the segment joining the tips of \(u\) and \(v\)). Three vectors in one plane span only a plane, not the whole space, and the parallelepiped they form has volume 0, hence \(\det=0\).</figcaption></figure>
+<div class="idea"><p class="warn"><b>Where pictures fail:</b> in \(\mathbb R^4\) or with polynomials you do not see the plane. The definition remains: look for a nontrivial combination that gives zero. If one exists, the vectors are dependent.</p></div>
+
+<h4>Coordinates: the same vector, a different recipe</h4>
+<p>The vector \(v=(3,1)\) has coordinates \((3,1)\) in the standard basis: 3 steps right, 1 up. In the basis \(B=(b_1,b_2)\) with \(b_1=(1,1)\), \(b_2=(1,-1)\) we have \(v=2b_1+1\cdot b_2\), so \([v]_B=(2,1)\). The point did not move; only the grid you describe it in changed.</p>
+<figure class="vec"><i data-x="-1..4" data-y="-2..3" data-t="standard basis: (3, 1)" data-items="g 1,0 0,1 | gray | thin; v 1,0 | blue | @s | e₁; v 0,1 | red | @w | e₂; v 3,1 | green | bold | v"></i><i data-x="-1..4" data-y="-2..3" data-t="basis B: [v]_B = (2, 1)" data-items="g 1,1 1,-1 | gray | thin; v 1,1 | blue | @nw | b₁; v 1,-1 | red | @sw | b₂; v 0,0>2,2 | blue | thin | dash; v 2,2>3,1 | red | thin | dash; v 3,1 | green | bold | v"></i><figcaption>On the left \(v=3e_1+1e_2\), on the right \(v=2b_1+1b_2\) (dashed: two steps along \(b_1\), one along \(b_2\)). Coordinates depend on the basis, the vector does not.</figcaption></figure>
+
 <h3>Theory</h3>
-<div class="df"><b>Linear independence.</b> \(v_1,\dots,v_k\) are LI if \(\alpha_1v_1+\dots+\alpha_kv_k=o\) implies \(\alpha_1=\dots=\alpha_k=0\). Otherwise they are LD.</div>
-<div class="df"><b>A basis</b> of a space \(V\) is an ordered LI set whose linear span is \(V\). <b>Coordinates</b> \([v]_B=(\alpha_1,\dots,\alpha_n)\), if \(v=\alpha_1b_1+\dots+\alpha_nb_n\).</div>
-<div class="df"><b>Procedure (LI test):</b> put the vectors into the rows (or columns) of a matrix and find the rank by elimination. Rank = number of vectors \(\iff\) LI. For \(n\) vectors in \(\mathbb R^n\), \(\det\neq0\) is enough.</div>
-<div class="df"><b>Polynomials and other vectors:</b> write the coordinates in some basis and compute with \(n\)-tuples. Dependence, bases and linear combinations stay the same. For functions put as many numbers \(x\) into \(\alpha_1f_1(x)+\dots+\alpha_kf_k(x)=0\) as there are functions. If the system has only the zero solution, the functions are independent.</div>
-<p>Drag the red vectors and watch the coordinates of the blue one change. Then put both red ones on one line.</p>
-<figure class="task" data-n="coords"><figcaption>The green grid is the grid of the basis. The coordinates say how many steps to take along \(e_1\) and how many along \(e_2\).</figcaption></figure>
+<div class="df"><b>Linear independence.</b> \(v_1,\dots,v_k\) are LI if \(\alpha_1v_1+\dots+\alpha_kv_k=o\) implies \(\alpha_1=\dots=\alpha_k=0\). Otherwise they are LD.<br><b>Why the definition looks so odd:</b> “you can build zero only by taking nothing” is the same as “no vector is a combination of the others”. Indeed, if \(\alpha_1v_1+\dots+\alpha_kv_k=o\) with, say, \(\alpha_k\neq0\), you can divide: \(v_k=-\tfrac{1}{\alpha_k}(\alpha_1v_1+\dots+\alpha_{k-1}v_{k-1})\). The definition with zero is just more convenient to compute: it is a homogeneous system.</div>
+<div class="df"><b>A basis</b> of a space \(V\) is an ordered LI set whose linear span is \(V\). <b>Coordinates</b> \([v]_B=(\alpha_1,\dots,\alpha_n)\) if \(v=\alpha_1b_1+\dots+\alpha_nb_n\). “Ordered” because swapping basis vectors swaps the coordinates too.</div>
+<div class="df"><b>Procedure (LI test):</b> put the vectors into the rows (or columns) of a matrix and find the rank by elimination. Rank = number of vectors \(\iff\) LI. For \(n\) vectors in \(\mathbb R^n\), \(\det\neq0\) is enough. If you also want an explicit dependence relation, put the vectors into <b>columns</b> and solve \(Ax=o\): the solution \(x\) gives the coefficients \(\alpha_i\).</div>
+<div class="df"><b>Polynomials and other vectors:</b> write their coordinates in some basis and compute with \(n\)-tuples. Dependence, bases and linear combinations do not change. For functions, substitute into \(\alpha_1f_1(x)+\dots+\alpha_kf_k(x)=0\) as many numbers \(x\) as there are functions. If the system has only the zero solution, the functions are independent. (If it has a nonzero one too, that proves nothing yet; try other points.)</div>
+<p>Drag the red vectors and watch the coordinates of the blue one change. Then put both red vectors on one line.</p>
+<figure class="task" data-n="coords"><figcaption>The green grid is the grid of the basis. The coordinates say how many steps to take in the direction \(e_1\) and how many in the direction \(e_2\).</figcaption></figure>
 
 <div class="thm"><h4>Theorems to remember</h4><ul>
 <li>Coordinates in a given basis are <b>unique</b>.</li>
 <li>A set containing \(o\) is always LD. More than \(n\) vectors in an \(n\)-dimensional space are always LD.</li>
 <li>Vectors are LD \(\iff\) at least one of them is a linear combination of the others.</li>
 <li>A subset of an LI set is LI; a superset of an LD set is LD.</li>
-<li>Compare polynomials by their coefficients: \(p=a+bx+cx^2\leftrightarrow(a,b,c)\) in the basis \((1,x,x^2)\).</li>
-<li>A basis can be chosen from every set that generates the space. Every independent set can be extended to a basis.</li>
-<li>Rows of a matrix in echelon form: the non-zero rows are independent.</li>
+<li>Compare polynomials through coefficients: \(p=a+bx+cx^2\leftrightarrow(a,b,c)\) in the basis \((1,x,x^2)\).</li>
+<li>A basis can be chosen from every spanning set. Every LI set can be extended to a basis.</li>
+<li>Rows of a matrix in echelon form: the nonzero rows are LI.</li>
 </ul></div>
+<p><b>Why coordinates are unique:</b> if \(v=\sum\alpha_ib_i=\sum\beta_ib_i\), subtracting gives \(o=\sum(\alpha_i-\beta_i)b_i\). The basis is LI, so all \(\alpha_i-\beta_i=0\). This is exactly where independence “pays off”.</p>
 
-<h3>Worked example</h3>
+<h3>Worked example 1: are the vectors independent?</h3>
+<div class="ex"><h4>(credit test, variant) Are \(u=(1,2,1),\;v=(2,1,0),\;w=(1,-1,-1)\) LI? If not, express one of them through the others.</h4>
+<ol>
+<li><b>Quick determinant test</b> (3 vectors in \(\mathbb R^3\)): \(\det\begin{pmatrix}1&2&1\\2&1&0\\1&-1&-1\end{pmatrix}=1\cdot(-1-0)-2\cdot(-2-0)+1\cdot(-2-1)=-1+4-3=0\). The vectors are <b>LD</b>.</li>
+<li><b>The dependence relation:</b> we look for \(\alpha u+\beta v+\gamma w=o\). Vectors into columns: \(\begin{pmatrix}1&2&1\\2&1&-1\\1&0&-1\end{pmatrix}\begin{pmatrix}\alpha\\\beta\\\gamma\end{pmatrix}=o\).</li>
+<li>Elimination: \(R_2-2R_1\): \((0,-3,-3)\); \(R_3-R_1\): \((0,-2,-2)\); after dividing, both are \((0,1,1)\) and one drops out. Rank 2, one parameter: \(\gamma=t\), \(\beta=-t\), \(\alpha=-2\beta-\gamma=t\).</li>
+<li>For \(t=1\): \(u-v+w=o\). <b>Check:</b> \((1-2+1,\;2-1-1,\;1-0-1)=(0,0,0)\) ✓.</li>
+<li class="res">LD, \(w=v-u\) (or \(u=v-w\), \(v=u+w\)). Geometrically they lie in one plane, see the picture above.</li>
+</ol></div>
+
+<h3>Worked example 2: coordinates in a basis of \(\mathbb R^3\)</h3>
+<div class="ex"><h4>(credit test, variant) Coordinates of \(v=(1,2,3)\) in the basis \(F=((1,1,0),(0,1,1),(1,0,1))\)</h4>
+<ol>
+<li><b>First check that it is a basis:</b> \(\det\begin{pmatrix}1&0&1\\1&1&0\\0&1&1\end{pmatrix}=1\cdot1-0+1\cdot1=2\neq0\) ✓ (vectors in columns).</li>
+<li><b>The equation:</b> \(a(1,1,0)+b(0,1,1)+c(1,0,1)=(1,2,3)\), component-wise \(a+c=1,\;a+b=2,\;b+c=3\).</li>
+<li><b>Trick:</b> add all three: \(2(a+b+c)=6\Rightarrow a+b+c=3\). Subtract the individual equations: \(b=3-1=2\), \(c=3-2=1\), \(a=3-3=0\).</li>
+<li><b>Check:</b> \(0\cdot(1,1,0)+2\cdot(0,1,1)+1\cdot(1,0,1)=(1,2,3)\) ✓.</li>
+<li class="res">\([v]_F=(0,2,1)\)</li>
+</ol></div>
+
+<h3>Worked example 3: coordinates of a polynomial</h3>
 <div class="ex"><h4>(from the lecture) Coordinates of \(p(x)=x^2-1\) in the basis \(P=(1,\;x+1,\;x^2+x+1)\)</h4>
-<ol><li>Coordinates in the basis \(E=(1,x,x^2)\): \([p]_E=(-1,0,1)\), \([p_1]_E=(1,0,0)\), \([p_2]_E=(1,1,0)\), \([p_3]_E=(1,1,1)\).</li>
-<li>We look for \(\alpha_1[p_1]_E+\alpha_2[p_2]_E+\alpha_3[p_3]_E=[p]_E\): \(\alpha_1+\alpha_2+\alpha_3=-1,\;\alpha_2+\alpha_3=0,\;\alpha_3=1\).</li>
+<ol><li><b>Translate into numbers:</b> coordinates in the basis \(E=(1,x,x^2)\): \([p]_E=(-1,0,1)\), \([p_1]_E=(1,0,0)\), \([p_2]_E=(1,1,0)\), \([p_3]_E=(1,1,1)\). The polynomial \(x^2-1\) is \(-1\cdot1+0\cdot x+1\cdot x^2\).</li>
+<li>We look for \(\alpha_1[p_1]_E+\alpha_2[p_2]_E+\alpha_3[p_3]_E=[p]_E\): \(\alpha_1+\alpha_2+\alpha_3=-1,\;\alpha_2+\alpha_3=0,\;\alpha_3=1\). The system is already triangular, because each further basis polynomial adds a higher power.</li>
 <li>From the bottom: \(\alpha_3=1\), \(\alpha_2=-1\), \(\alpha_1=-1\).</li>
 <li class="res">\([p]_P=(-1,-1,1)\). Check: \(-1-(x+1)+(x^2+x+1)=x^2-1\) ✓</li></ol></div>
+
+<h3>Worked example 4: independence of functions</h3>
+<div class="ex"><h4>Are \(\sin x\) and \(\cos x\) linearly independent?</h4>
+<ol>
+<li>Assume \(\alpha\sin x+\beta\cos x=0\) <b>for all</b> \(x\).</li>
+<li>Substitute \(x=0\): \(\alpha\cdot0+\beta\cdot1=0\Rightarrow\beta=0\). Substitute \(x=\tfrac\pi2\): \(\alpha\cdot1+0=0\Rightarrow\alpha=0\).</li>
+<li class="res">Only the trivial combination gives the zero function; \(\sin\) and \(\cos\) are LI.</li>
+</ol>
+<p><b>Beware of the other direction:</b> had you substituted \(x=0\) and \(x=\pi\), you would get only \(\beta=0\) twice and nothing about \(\alpha\). That does not prove dependence; you just picked bad points.</p></div>
+
+<h3>How to recognise dependence quickly</h3>
+<table>
+<tr><th>situation</th><th>conclusion</th><th>beware</th></tr>
+<tr><td>\(o\) is among the vectors</td><td>LD</td><td>\(1\cdot o=o\) is a nontrivial combination</td></tr>
+<tr><td>two vectors</td><td>LD \(\iff\) one is a multiple of the other</td><td>for three this is no longer enough</td></tr>
+<tr><td>more than \(n\) vectors in \(\mathbb R^n\)</td><td>LD</td><td>nothing to compute</td></tr>
+<tr><td>\(n\) vectors in \(\mathbb R^n\)</td><td>LI \(\iff\det\neq0\)</td><td>for another count the determinant makes no sense</td></tr>
+<tr><td>vectors “in steps” (each is nonzero where the previous ones are zero)</td><td>LI</td><td>e.g. \((1,2,3),(0,1,5),(0,0,2)\)</td></tr>
+<tr><td>fewer than \(n\) vectors in \(\mathbb R^n\)</td><td>may be LI</td><td>but never a basis</td></tr>
+</table>
+
+<h3>How to write it in a test</h3>
+<div class="ex"><h4>Model answer (coordinates)</h4>
+<p>\(F\) is a basis, because \(\det(f_1|f_2|f_3)=2\neq0\).<br>\(a f_1+b f_2+c f_3=v\): \(a+c=1,\;a+b=2,\;b+c=3\Rightarrow a=0,\;b=2,\;c=1\).<br>Check: \(0f_1+2f_2+1f_3=(1,2,3)\) ✓. \([v]_F=(0,2,1)\).</p>
+</div>
+<p><b>The routine in your head:</b></p>
+<ol>
+<li>Translate everything into \(n\)-tuples of numbers (polynomials via coefficients).</li>
+<li>LI? Vectors into a matrix, rank or determinant. If LD, solve \(Ax=o\) with the vectors in columns and write the relation.</li>
+<li>Coordinates? Basis vectors into <b>columns</b>, solve \(Bx=v\).</li>
+<li>Check: rebuild the vector from its coordinates.</li>
+</ol>
+
+<p><b>What comes next:</b> dimension and rank. The dimension is the number of basis vectors (how many “independent directions” the space has), and the rank of a matrix is the dimension of the space spanned by its rows or columns.</p>
 
 <h3>Mini-test</h3>
 <div class="quiz">

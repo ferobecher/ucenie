@@ -1,20 +1,33 @@
-<div class="chips"><span>Předmět: LA</span><span>Předpoklad: T2, T4</span></div>
+<div class="chips"><span>Předmět: LA</span><span>Předpoklad: T2, T4</span><span>Na zkoušce: příklad 2, souřadnice v bázi</span></div>
 
 <h3>Přehled</h3>
-<p>Vektory jsou lineárně nezávislé (LN), pokud žádný z nich není zbytečný, tj. nejde poskládat z ostatních. Báze je LN množina, která generuje celý prostor. Souřadnice vektoru v bázi jsou koeficienty, kterými ho z báze poskládáš.</p>
+<p>Vektory jsou lineárně nezávislé (LN), pokud žádný z nich není zbytečný, tj. nedá se poskládat z ostatních. Báze je LN množina, která generuje celý prostor. Souřadnice vektoru v bázi jsou koeficienty, kterými ho z báze poskládáš. Tyto tři pojmy se opakují ve všech dalších kapitolách, proto se vyplatí mít je i „v obrázku“.</p>
 
 <h3>Intuice</h3>
+<h4>Obecný pohled: žádný vektor navíc</h4>
 <div class="idea">
-<p><b>Programátorsky:</b> báze je minimální sada „primitiv“, ze kterých jde složit všechno a nic není duplicitní. Souřadnice jsou <b>serializace</b>: vektor (např. polynom) zakóduješ do pole čísel vzhledem ke zvolené bázi. Jiná báze = jiný formát, stejný objekt.</p>
-<p><b>LZ</b> = v seznamu je redundance: některý vektor je kombinací ostatních (jako sloupec v tabulce, který je součtem jiných sloupců).</p>
-<p class="warn"><b>Kde analogie selhává:</b> serializace je jednoznačná, jen pokud je báze opravdu báze (LN a generuje). U LZ množiny má tentýž vektor nekonečně mnoho „zápisů“.</p>
+<p>Představ si, že dáváš někomu pokyny, jak se dostat do cíle: „jdi \(a\)-krát směrem \(u\) a \(b\)-krát směrem \(v\)“. Jsou-li \(u\) a \(v\) různé směry, dostaneš se kamkoli v rovině. Kdybys přidal třetí směr \(w\), který se dá poskládat z \(u\) a \(v\), nic nového nezískáš: \(w\) je <b>nadbytečný</b>. Množina s nadbytečným vektorem je <b>lineárně závislá</b>.</p>
+<p><b>Báze</b> je sada směrů, která má dvě vlastnosti najednou: dostaneš se jí všude (generuje) a žádný směr není navíc (LN). <b>Souřadnice</b> jsou potom recept: kolik kroků kterým směrem. Protože nic není navíc, je recept jediný.</p>
+<p class="warn"><b>Kde analogie selhává:</b> „různé směry“ nestačí u tří a více vektorů. Tři vektory v prostoru mohou mít po dvou různé směry, a přesto ležet v jedné rovině, tedy být závislé. Závislost je vlastnost celé skupiny, ne dvojic.</p>
 </div>
 
+<h4>Geometrický pohled v rovině</h4>
+<figure class="vec"><i data-x="-1..3" data-y="-1..3" data-t="LN: pokryjí rovinu" data-items="g 2,1 0,1 | blue | thin; v 2,1 | blue | bold | u; v 0,1 | red | bold | @w | v"></i><i data-x="-1..3" data-y="-1..3" data-t="LZ: jen přímka" data-items="l 0,0>2,1 | gray | dash; v 2,1 | blue | bold | u; v 1,0.5 | red | bold | @se | v = ½u"></i><i data-x="-1..3" data-y="-1..4" data-t="tři vektory v ℝ²: vždy LZ" data-items="v 2,1 | blue | u; v 0,1 | red | @w | v; v 0,0>2,1 | blue | thin | dash; v 2,1>2,3 | red | thin | dash; v 2,3 | green | bold | @w | w = u + 2v"></i><figcaption>Dva nerovnoběžné vektory napnou mřížku přes celou rovinu. Rovnoběžné vektory pokryjí jen přímku. Třetí vektor v rovině se už dá poskládat ze dvou nezávislých (čárkovaně cesta \(u+2v\)), proto jsou tři vektory v \(\mathbb R^2\) vždy závislé.</figcaption></figure>
+
+<h4>Geometrický pohled v prostoru</h4>
+<p>V \(\mathbb R^3\) jsou tři vektory závislé právě tehdy, když leží v jedné rovině počátkem. Ilustruje to příklad ze zápočtu: \(u=(1,2,1)\), \(v=(2,1,0)\), \(w=(1,-1,-1)\). Platí \(w=v-u\), takže \(w\) leží v rovině napnuté \(u\) a \(v\).</p>
+<figure class="vec" data-dim="3" data-view="20,25" data-size="300" data-r="0..2.5" data-items="f -2.3,-3.1,-1.3 0.3,2.1,1.3 3.9,3.9,1.3 1.3,-1.3,-1.3 | blue; v 1,2,1 | blue | bold | u; v 2,1,0 | blue | bold | @e | v; v 1,-1,-1 | red | bold | @s | w = v − u; s 1,2,1>2,1,0 | red | thin | dash"><figcaption>Rovina \(\langle u,v\rangle\) a vektor \(w\), který v ní leží (čárkovaně: \(w\) je rovnoběžný se spojnicí hrotů \(u\) a \(v\)). Tři vektory v jedné rovině napnou jen rovinu, ne celý prostor, a rovnoběžnostěn z nich má objem 0, proto \(\det=0\).</figcaption></figure>
+<div class="idea"><p class="warn"><b>Kde obrázky selhávají:</b> v \(\mathbb R^4\) nebo u polynomů rovinu nevidíš. Zbývá definice: hledáš netriviální kombinaci, která dá nulu. Pokud existuje, vektory jsou závislé.</p></div>
+
+<h4>Souřadnice: tentýž vektor, jiný recept</h4>
+<p>Vektor \(v=(3,1)\) má ve standardní bázi souřadnice \((3,1)\): 3 kroky vpravo, 1 nahoru. V bázi \(B=(b_1,b_2)\) s \(b_1=(1,1)\), \(b_2=(1,-1)\) je \(v=2b_1+1\cdot b_2\), tedy \([v]_B=(2,1)\). Bod se nepohnul, změnila se jen mřížka, ve které ho popisuješ.</p>
+<figure class="vec"><i data-x="-1..4" data-y="-2..3" data-t="standardní báze: (3, 1)" data-items="g 1,0 0,1 | gray | thin; v 1,0 | blue | @s | e₁; v 0,1 | red | @w | e₂; v 3,1 | green | bold | v"></i><i data-x="-1..4" data-y="-2..3" data-t="báze B: [v]_B = (2, 1)" data-items="g 1,1 1,-1 | gray | thin; v 1,1 | blue | @nw | b₁; v 1,-1 | red | @sw | b₂; v 0,0>2,2 | blue | thin | dash; v 2,2>3,1 | red | thin | dash; v 3,1 | green | bold | v"></i><figcaption>Vlevo \(v=3e_1+1e_2\), vpravo \(v=2b_1+1b_2\) (čárkovaně: dva kroky po \(b_1\), jeden po \(b_2\)). Souřadnice závisí na bázi, vektor ne.</figcaption></figure>
+
 <h3>Teorie</h3>
-<div class="df"><b>Lineární nezávislost.</b> \(v_1,\dots,v_k\) jsou LN, pokud z \(\alpha_1v_1+\dots+\alpha_kv_k=o\) vyplývá \(\alpha_1=\dots=\alpha_k=0\). Jinak jsou LZ.</div>
-<div class="df"><b>Báze</b> prostoru \(V\) je uspořádaná LN množina, jejíž lineární obal je \(V\). <b>Souřadnice</b> \([v]_B=(\alpha_1,\dots,\alpha_n)\), pokud \(v=\alpha_1b_1+\dots+\alpha_nb_n\).</div>
-<div class="df"><b>Postup (test LN):</b> vektory dej do řádků (nebo sloupců) matice a eliminací zjisti hodnost. Hodnost = počet vektorů \(\iff\) LN. Pro \(n\) vektorů v \(\mathbb R^n\) stačí \(\det\neq0\).</div>
-<div class="df"><b>Polynomy a jiné vektory:</b> zapiš souřadnice v nějaké bázi a počítej s \(n\)-ticemi. Závislost, báze i lineární kombinace se tím nezmění. U funkcí dosaď do \(\alpha_1f_1(x)+\dots+\alpha_kf_k(x)=0\) tolik čísel \(x\), kolik je funkcí. Pokud má soustava jen nulové řešení, funkce jsou nezávislé.</div>
+<div class="df"><b>Lineární nezávislost.</b> \(v_1,\dots,v_k\) jsou LN, pokud z \(\alpha_1v_1+\dots+\alpha_kv_k=o\) plyne \(\alpha_1=\dots=\alpha_k=0\). Jinak jsou LZ.<br><b>Proč je definice takto zvláštní:</b> „nulu poskládáš jen tak, že nic nevezmeš“ je totéž jako „žádný vektor není kombinací ostatních“. Kdyby totiž \(\alpha_1v_1+\dots+\alpha_kv_k=o\) a například \(\alpha_k\neq0\), dá se vydělit: \(v_k=-\tfrac{1}{\alpha_k}(\alpha_1v_1+\dots+\alpha_{k-1}v_{k-1})\). Definice s nulou je jen pohodlnější na výpočet: je to homogenní soustava.</div>
+<div class="df"><b>Báze</b> prostoru \(V\) je uspořádaná LN množina, jejíž lineární obal je \(V\). <b>Souřadnice</b> \([v]_B=(\alpha_1,\dots,\alpha_n)\), když \(v=\alpha_1b_1+\dots+\alpha_nb_n\). „Uspořádaná“ proto, že při prohození vektorů báze se prohodí i souřadnice.</div>
+<div class="df"><b>Postup (test LN):</b> vektory dej do řádků (nebo sloupců) matice a eliminací zjisti hodnost. Hodnost = počet vektorů \(\iff\) LN. Pro \(n\) vektorů v \(\mathbb R^n\) stačí \(\det\neq0\). Chceš-li i konkrétní vztah závislosti, dej vektory do <b>sloupců</b> a vyřeš \(Ax=o\): řešení \(x\) jsou koeficienty \(\alpha_i\).</div>
+<div class="df"><b>Polynomy a jiné vektory:</b> zapiš souřadnice v nějaké bázi a počítej s \(n\)-ticemi. Závislost, báze ani lineární kombinace se tím nezmění. U funkcí dosaď do \(\alpha_1f_1(x)+\dots+\alpha_kf_k(x)=0\) tolik čísel \(x\), kolik je funkcí. Má-li soustava jen nulové řešení, funkce jsou nezávislé. (Má-li i nenulové, ještě to nic nedokazuje, zkus jiné body.)</div>
 <p>Táhni červené vektory a sleduj, jak se mění souřadnice modrého. Potom polož oba červené na jednu přímku.</p>
 <figure class="task" data-n="coords"><figcaption>Zelená mřížka je mřížka báze. Souřadnice říkají, kolik kroků je třeba udělat ve směru \(e_1\) a kolik ve směru \(e_2\).</figcaption></figure>
 
@@ -24,16 +37,71 @@
 <li>Vektory jsou LZ \(\iff\) aspoň jeden z nich je lineární kombinací ostatních.</li>
 <li>Podmnožina LN množiny je LN; nadmnožina LZ množiny je LZ.</li>
 <li>Polynomy porovnávej přes koeficienty: \(p=a+bx+cx^2\leftrightarrow(a,b,c)\) v bázi \((1,x,x^2)\).</li>
-<li>Z každé množiny, která generuje prostor, lze vybrat bázi. Každou LN množinu lze na bázi doplnit.</li>
-<li>Řádky matice ve schodovém tvaru: nenulové řádky jsou LN.</li>
+<li>Z každé množiny, která generuje prostor, se dá vybrat báze. Každá LN množina se dá na bázi doplnit.</li>
+<li>Řádky matice ve schodovitém tvaru: nenulové řádky jsou LN.</li>
 </ul></div>
+<p><b>Proč jsou souřadnice jednoznačné:</b> kdyby \(v=\sum\alpha_ib_i=\sum\beta_ib_i\), odečtením \(o=\sum(\alpha_i-\beta_i)b_i\). Báze je LN, proto všechna \(\alpha_i-\beta_i=0\). Právě na tomto místě se nezávislost „platí“.</p>
 
-<h3>Řešený příklad</h3>
+<h3>Řešený příklad 1: jsou vektory nezávislé?</h3>
+<div class="ex"><h4>(zápočet, varianta) Jsou \(u=(1,2,1),\;v=(2,1,0),\;w=(1,-1,-1)\) LN? Pokud ne, vyjádři jeden pomocí ostatních.</h4>
+<ol>
+<li><b>Rychlý test determinantem</b> (3 vektory v \(\mathbb R^3\)): \(\det\begin{pmatrix}1&2&1\\2&1&0\\1&-1&-1\end{pmatrix}=1\cdot(-1-0)-2\cdot(-2-0)+1\cdot(-2-1)=-1+4-3=0\). Vektory jsou <b>LZ</b>.</li>
+<li><b>Vztah závislosti:</b> hledáme \(\alpha u+\beta v+\gamma w=o\). Vektory do sloupců: \(\begin{pmatrix}1&2&1\\2&1&-1\\1&0&-1\end{pmatrix}\begin{pmatrix}\alpha\\\beta\\\gamma\end{pmatrix}=o\).</li>
+<li>Eliminace: \(R_2-2R_1\): \((0,-3,-3)\); \(R_3-R_1\): \((0,-2,-2)\); po vydělení jsou oba \((0,1,1)\), jeden vypadne. Hodnost 2, jeden parametr: \(\gamma=t\), \(\beta=-t\), \(\alpha=-2\beta-\gamma=t\).</li>
+<li>Pro \(t=1\): \(u-v+w=o\). <b>Kontrola:</b> \((1-2+1,\;2-1-1,\;1-0-1)=(0,0,0)\) ✓.</li>
+<li class="res">LZ, \(w=v-u\) (nebo \(u=v-w\), \(v=u+w\)). Geometricky leží v jedné rovině, viz obrázek výše.</li>
+</ol></div>
+
+<h3>Řešený příklad 2: souřadnice v bázi \(\mathbb R^3\)</h3>
+<div class="ex"><h4>(zápočet, varianta) Souřadnice \(v=(1,2,3)\) v bázi \(F=((1,1,0),(0,1,1),(1,0,1))\)</h4>
+<ol>
+<li><b>Nejdřív ověř, že je to báze:</b> \(\det\begin{pmatrix}1&0&1\\1&1&0\\0&1&1\end{pmatrix}=1\cdot1-0+1\cdot1=2\neq0\) ✓ (vektory ve sloupcích).</li>
+<li><b>Rovnice:</b> \(a(1,1,0)+b(0,1,1)+c(1,0,1)=(1,2,3)\), po složkách \(a+c=1,\;a+b=2,\;b+c=3\).</li>
+<li><b>Trik:</b> sečti všechny tři: \(2(a+b+c)=6\Rightarrow a+b+c=3\). Odečti jednotlivé rovnice: \(b=3-1=2\), \(c=3-2=1\), \(a=3-3=0\).</li>
+<li><b>Kontrola:</b> \(0\cdot(1,1,0)+2\cdot(0,1,1)+1\cdot(1,0,1)=(1,2,3)\) ✓.</li>
+<li class="res">\([v]_F=(0,2,1)\)</li>
+</ol></div>
+
+<h3>Řešený příklad 3: souřadnice polynomu</h3>
 <div class="ex"><h4>(z přednášky) Souřadnice \(p(x)=x^2-1\) v bázi \(P=(1,\;x+1,\;x^2+x+1)\)</h4>
-<ol><li>Souřadnice v bázi \(E=(1,x,x^2)\): \([p]_E=(-1,0,1)\), \([p_1]_E=(1,0,0)\), \([p_2]_E=(1,1,0)\), \([p_3]_E=(1,1,1)\).</li>
-<li>Hledáme \(\alpha_1[p_1]_E+\alpha_2[p_2]_E+\alpha_3[p_3]_E=[p]_E\): \(\alpha_1+\alpha_2+\alpha_3=-1,\;\alpha_2+\alpha_3=0,\;\alpha_3=1\).</li>
-<li>Odspodu: \(\alpha_3=1\), \(\alpha_2=-1\), \(\alpha_1=-1\).</li>
+<ol><li><b>Překlad do čísel:</b> souřadnice v bázi \(E=(1,x,x^2)\): \([p]_E=(-1,0,1)\), \([p_1]_E=(1,0,0)\), \([p_2]_E=(1,1,0)\), \([p_3]_E=(1,1,1)\). Polynom \(x^2-1\) je \(-1\cdot1+0\cdot x+1\cdot x^2\).</li>
+<li>Hledáme \(\alpha_1[p_1]_E+\alpha_2[p_2]_E+\alpha_3[p_3]_E=[p]_E\): \(\alpha_1+\alpha_2+\alpha_3=-1,\;\alpha_2+\alpha_3=0,\;\alpha_3=1\). Soustava je už trojúhelníková, protože každý další polynom báze přidává vyšší mocninu.</li>
+<li>Zdola: \(\alpha_3=1\), \(\alpha_2=-1\), \(\alpha_1=-1\).</li>
 <li class="res">\([p]_P=(-1,-1,1)\). Zkouška: \(-1-(x+1)+(x^2+x+1)=x^2-1\) ✓</li></ol></div>
+
+<h3>Řešený příklad 4: nezávislost funkcí</h3>
+<div class="ex"><h4>Jsou \(\sin x\) a \(\cos x\) lineárně nezávislé?</h4>
+<ol>
+<li>Předpokládej \(\alpha\sin x+\beta\cos x=0\) <b>pro všechna</b> \(x\).</li>
+<li>Dosaď \(x=0\): \(\alpha\cdot0+\beta\cdot1=0\Rightarrow\beta=0\). Dosaď \(x=\tfrac\pi2\): \(\alpha\cdot1+0=0\Rightarrow\alpha=0\).</li>
+<li class="res">Jen triviální kombinace dá nulovou funkci, \(\sin\) a \(\cos\) jsou LN.</li>
+</ol>
+<p><b>Pozor na opačný směr:</b> kdybys dosadil \(x=0\) a \(x=\pi\), dostaneš jen \(\beta=0\) dvakrát a o \(\alpha\) nic. To nedokazuje závislost, jen jsi vybral špatné body.</p></div>
+
+<h3>Jak rychle poznat závislost</h3>
+<table>
+<tr><th>situace</th><th>závěr</th><th>pozor</th></tr>
+<tr><td>mezi vektory je \(o\)</td><td>LZ</td><td>\(1\cdot o=o\) je netriviální kombinace</td></tr>
+<tr><td>dva vektory</td><td>LZ \(\iff\) jeden je násobkem druhého</td><td>u tří to už nestačí</td></tr>
+<tr><td>více než \(n\) vektorů v \(\mathbb R^n\)</td><td>LZ</td><td>není třeba nic počítat</td></tr>
+<tr><td>\(n\) vektorů v \(\mathbb R^n\)</td><td>LN \(\iff\det\neq0\)</td><td>pro jiný počet determinant nemá smysl</td></tr>
+<tr><td>vektory ve „schodech“ (každý má nenulu tam, kde předchozí mají nuly)</td><td>LN</td><td>např. \((1,2,3),(0,1,5),(0,0,2)\)</td></tr>
+<tr><td>méně než \(n\) vektorů v \(\mathbb R^n\)</td><td>mohou být LN</td><td>ale nikdy netvoří bázi</td></tr>
+</table>
+
+<h3>Jak to napsat na písemce</h3>
+<div class="ex"><h4>Vzorový zápis (souřadnice)</h4>
+<p>\(F\) je báze, protože \(\det(f_1|f_2|f_3)=2\neq0\).<br>\(a f_1+b f_2+c f_3=v\): \(a+c=1,\;a+b=2,\;b+c=3\Rightarrow a=0,\;b=2,\;c=1\).<br>Zkouška: \(0f_1+2f_2+1f_3=(1,2,3)\) ✓. \([v]_F=(0,2,1)\).</p>
+</div>
+<p><b>Postup v hlavě:</b></p>
+<ol>
+<li>Přelož vše na \(n\)-tice čísel (polynomy přes koeficienty).</li>
+<li>LN? Vektory do matice, hodnost nebo determinant. U LZ vyřeš \(Ax=o\) s vektory ve sloupcích a napiš vztah.</li>
+<li>Souřadnice? Vektory báze do <b>sloupců</b>, vyřeš \(Bx=v\).</li>
+<li>Zkouška: poskládej vektor ze souřadnic zpět.</li>
+</ol>
+
+<p><b>Co následuje:</b> dimenze a hodnost. Dimenze je počet vektorů báze (kolik „nezávislých směrů“ prostor má) a hodnost matice je dimenze prostoru, který napnou její řádky nebo sloupce.</p>
 
 <h3>Mini-test</h3>
 <div class="quiz">

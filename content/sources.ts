@@ -71,7 +71,7 @@ export const sources: Record<string, SubjectSources | undefined> = {
       sustavy: o(60, "prednasky", "cvicenia", "vzory", "zapocet", "vzor"),
       "inverzna-matica-lu": o(60, "prednasky", "cvicenia", "vzory", "zapocet"),
       "vektorove-priestory": o(55, "prednasky", "cvicenia", "zapocet"),
-      "nezavislost-baza": o(85, "prednasky", "cvicenia", "vzory"),
+      "nezavislost-baza": o(55, "prednasky", "cvicenia", "vzory"),
       "dimenzia-hodnost": o(85, "prednasky", "cvicenia", "vzory"),
       "linearne-zobrazenia": o(85, "prednasky", "cvicenia", "vzory", "vzor"),
       "bilinearne-formy": o(85, "prednasky", "cvicenia", "vzory"),
