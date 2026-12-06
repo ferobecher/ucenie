@@ -1,37 +1,108 @@
-<div class="chips"><span>Course: LA</span><span>Prerequisite: T2, T5</span></div>
+<div class="chips"><span>Subject: LA</span><span>Prerequisite: T2, T5</span><span>In the exam: rank with a parameter, all solutions of a system</span></div>
 
 <h3>Overview</h3>
-<p>Dimension is the number of vectors in (any) basis. The rank of a matrix is the number of LI rows (= LI columns). Together they give a complete picture of what the solution set of a system looks like.</p>
+<p>The dimension is the number of vectors in (any) basis, i.e. the number of independent directions of the space. The rank of a matrix is the number of LI rows (= LI columns). Together they give the full picture of the solution set of a system: how many parameters it has and whether it exists at all.</p>
 
 <h3>Intuition</h3>
+<h4>General view: degrees of freedom</h4>
 <div class="idea">
-<p><b>In programming terms:</b> dimension = <b>degrees of freedom</b>, how many independent parameters you need to describe an element. Rank = how much “real information” is in the matrix once duplicate rows are removed.</p>
-<p><b>Solution of a system = offset + all no-op changes:</b> \(x=x_p+x_h\), where \(x_p\) is one solution and \(x_h\) runs through the solutions of the homogeneous system (changes of the input that do not change the output).</p>
-<p class="warn"><b>Where the analogy fails:</b> the “number of rows” is not the rank. You get the rank only after elimination, when the dependent rows drop out.</p>
+<p><b>Dimension</b> = how many numbers you need to pin down an element of the space. A point on a line takes one number, a point in the plane two, a polynomial \(a+bx+cx^2\) three. Hence \(\dim P_3=3\).</p>
+<p><b>Rank</b> = how much “real information” the matrix holds. The equations \(x+y=1\) and \(2x+2y=2\) are two, but they say the same thing; the rank is 1. Each independent equation takes away one degree of freedom, so <b>number of parameters = number of unknowns − rank</b>.</p>
+<p class="warn"><b>Where the analogy fails:</b> “number of rows” is not the rank. The rank appears only after elimination, once the dependent rows drop out. And dependence need not be visible at first sight: the third row can be the sum of the first two.</p>
 </div>
 
+<h4>Geometric view: dimension as “size”</h4>
+<figure class="vec" data-size="200"><i data-dim="3" data-r="0..2" data-t="dim 0: just o" data-items="p 0,0,0 | red | o"></i><i data-dim="3" data-r="0..2" data-t="dim 1: line ⟨u⟩" data-items="s -0.8,-1.6,-0.8>1.2,2.4,1.2 | gray | dash; v 1,2,1 | blue | bold | u"></i><i data-dim="3" data-r="0..2" data-t="dim 2: plane ⟨u, v⟩" data-items="f -0.9,-0.9,-0.3 0.6,2.1,1.2 3.6,3.6,1.2 2.1,0.6,-0.3 | blue; v 1,2,1 | blue | bold | u; v 2,1,0 | blue | bold | @e | v"></i><figcaption>Subspaces of \(\mathbb R^3\) by dimension: the point \(\{o\}\), a line through the origin, a plane through the origin and the whole \(\mathbb R^3\) (dimension 3). There are no other subspaces of \(\mathbb R^3\).</figcaption></figure>
+
+<h4>Rank in a picture: where \(Ax\) can reach</h4>
+<p>The product \(Ax\) is a combination of columns: \(Ax=x_1a_1+x_2a_2\). The rank says how many dimensions these combinations cover.</p>
+<figure class="vec"><i data-x="-1..3" data-y="-1..5" data-t="h = 1: columns on a line" data-items="l 0,0>1,2 | gray | dash; v 2,4 | red | bold | @e | a₂ = (2, 4); v 1,2 | blue | bold | @w | a₁ = (1, 2)"></i><i data-x="-1..3" data-y="-1..5" data-t="h = 2: columns cover the plane" data-items="g 1,2 1,0 | blue | thin; v 1,2 | blue | bold | @w | a₁ = (1, 2); v 1,0 | red | bold | @s | a₂ = (1, 0)"></i><figcaption>Left \(A=\begin{pmatrix}1&2\\2&4\end{pmatrix}\): all \(Ax\) lie on a line, \(h(A)=1\), and \(Ax=b\) is solvable only for \(b\) on that line. Right \(A=\begin{pmatrix}1&1\\2&0\end{pmatrix}\): \(h(A)=2\), \(Ax=b\) is solvable for every \(b\).</figcaption></figure>
+
+<h4>Solution of a system = one solution + all “harmless” changes</h4>
+<p>If \(Ax_p=b\) and \(Ax_h=o\), then \(A(x_p+x_h)=b+o=b\). Solutions of the homogeneous system are changes of the input that do not change the output. On the equation \(x+2y=4\) (\(n=2\), \(h=1\), one parameter):</p>
+<figure class="vec" data-x="-4..5" data-y="-2..3" data-items="l -4,2>4,-2 | gray | dash | Ax = o; l 0,2>4,0 | blue | bold | Ax = b; v 2,1 | green | bold | @m+se | xₚ = (2, 1); v -2,1 | red | @m+sw | u = (−2, 1); v 2,1>0,2 | red | thin | dash"><figcaption>Solutions of \(x+2y=0\) form a line through the origin (a subspace of dimension \(2-1=1\)). Solutions of \(x+2y=4\) are the same line shifted by \(x_p\): \(x=(2,1)+t(-2,1)\). The dashed step \(x_p+u=(0,2)\) is another solution.</figcaption></figure>
+
+<h4>In space: each equation removes a dimension</h4>
+<figure class="vec" data-size="240"><i data-dim="3" data-r="0..2" data-t="h = 1: plane, dim 3 − 1 = 2" data-items="f 1.5,1.5,1.5 -1.5,1.5,-1.5 -1.5,-1.5,-1.5 1.5,-1.5,1.5 | blue; v 1,0,1 | blue | bold | @w | (1, 0, 1); v 0,1,0 | blue | bold | @s | (0, 1, 0)"></i><i data-dim="3" data-r="0..2" data-t="h = 2: line, dim 3 − 2 = 1" data-items="s -1.5,0,-1.5>1.5,0,1.5 | blue | thin; v 1,0,1 | blue | bold | @e | (1, 0, 1)"></i><figcaption>Left, solutions of \(x-z=0\): one equation, a plane with basis \((1,0,1),(0,1,0)\). Right, we add \(y=0\): the plane shrinks to the line \(\langle(1,0,1)\rangle\). Had the second equation been a multiple of the first (e.g. \(2x-2z=0\)), the rank would have stayed 1 and so would the plane.</figcaption></figure>
+
 <h3>Theory</h3>
-<div class="df"><b>Dimension:</b> \(\dim\mathbb R^n=n\), \(\dim P_n=n\), \(\dim\mathbb R^{m\times n}=mn\), \(\dim\{o\}=0\).</div>
-<div class="df"><b>Why dimension is a single number.</b> Dimension is the maximal number of independent vectors in the space. By a theorem from the lecture: if \(V\) has a basis of \(n\) vectors and \(f_1,\dots,f_m\) are independent in it, then \(m\le n\). So all bases have the same number of vectors. The space of all functions has no finite basis; its dimension is infinite.</div>
-<div class="df"><b>Row space and column space.</b> \(R(A)\) is the span of the rows, \(S(A)\) the span of the columns. Row operations do not change \(R(A)\), so its basis is formed by the <b>non-zero rows of the echelon form</b>. A basis of \(S(A)\) is formed by the <b>original columns</b> of \(A\) in the pivot positions. Both have dimension \(h(A)\).</div>
-<div class="df"><b>Rank</b> \(h(A)\) = max. number of LI rows = max. number of LI columns = number of pivots.</div>
+<div class="df"><b>Dimension:</b> \(\dim\mathbb R^n=n\), \(\dim P_n=n\), \(\dim\mathbb R^{m\times n}=mn\), \(\dim\{o\}=0\). Just count the vectors of the standard basis: for \(\mathbb R^{2\times2}\) these are the four matrices with a single one.</div>
+<div class="df"><b>Why dimension is a single number.</b> The dimension is the maximum number of independent vectors in the space. By a theorem from the lecture: if \(V\) has a basis of \(n\) vectors and \(f_1,\dots,f_m\) are independent in it, then \(m\le n\). Hence all bases have the same number of vectors. The space of all functions has no finite basis; its dimension is infinite.</div>
+<div class="df"><b>Row and column space.</b> \(R(A)\) is the span of the rows, \(S(A)\) the span of the columns. Row operations do not change \(R(A)\), so its basis is formed by the <b>nonzero rows of the echelon form</b>. A basis of \(S(A)\) is formed by the <b>original columns</b> of \(A\) at the pivot positions. Both have dimension \(h(A)\).<br><b>Why the original columns:</b> row operations change the columns (\(S(A)\) changes), but not the relations between them. If in the echelon form the 3rd column is the sum of the first two, the same holds in the original matrix. The pivot positions tell you <b>which</b> columns are independent, and you take those from the original \(A\).</div>
+<div class="df"><b>Rank</b> \(h(A)\) = max. number of LI rows = max. number of LI columns = number of pivots. <b>Procedure:</b> eliminate to echelon form and count the nonzero rows. With a parameter, watch when the expression in a pivot position becomes zero: there the rank may drop.</div>
 <div class="thm"><h4>Theorems to remember</h4><ul>
 <li>\(h(A)=h(A^T)\); elementary operations do not change the rank; \(h(A)\le\min(m,n)\).</li>
 <li>For \(Ax=o\) with \(n\) unknowns: \(\dim\{\text{solutions}\}=n-h(A)\).</li>
 <li>All solutions of \(Ax=b\): \(x=x_p+t_1u_1+\dots+t_ku_k\), where \(u_i\) is a basis of the solutions of \(Ax=o\), \(k=n-h(A)\).</li>
-<li>In an \(n\)-dimensional space, \(n\) LI vectors are automatically a basis.</li>
-<li>Frobenius theorem in other words: \(Ax=b\) has a solution exactly when \(b\in S(A)\), when \(b\) adds no new direction to the columns.</li>
+<li>In an \(n\)-dimensional space: \(n\) LI vectors are automatically a basis.</li>
+<li>The Frobenius theorem in other words: \(Ax=b\) is solvable exactly when \(b\in S(A)\), i.e. when \(b\) adds no new direction to the columns.</li>
 <li>\(h(AB)\le\min(h(A),h(B))\). A square \(A\) is regular \(\iff h(A)=n\).</li>
-<li>If the entries are measured values, the rank often makes no sense: a tiny change of an entry changes it (example 5).</li>
+<li>A subspace \(U\subseteq V\) has \(\dim U\le\dim V\); with equality, \(U=V\).</li>
+<li>If the entries are measured values, the rank often makes no sense: a small change of an entry changes it (example 5).</li>
 </ul></div>
 
-<h3>Worked example</h3>
-<div class="ex"><h4>(from class) All solutions: \(x_1+2x_2-x_3-x_4=2,\;2x_1-5x_2+x_3+3x_4=1,\;4x_1-x_2-x_3+2x_4=5\)</h4>
+<h3>Worked example 1: rank with a parameter</h3>
+<div class="ex"><h4>Find the rank of \(A=\begin{pmatrix}1&1&1\\1&a&1\\1&1&a\end{pmatrix}\) depending on \(a\)</h4>
+<ol>
+<li>\(R_2-R_1\): \((0,\;a-1,\;0)\); \(R_3-R_1\): \((0,\;0,\;a-1)\). The matrix is already in echelon form: \(\begin{pmatrix}1&1&1\\0&a-1&0\\0&0&a-1\end{pmatrix}\).</li>
+<li>The diagonal pivots are \(1,\;a-1,\;a-1\). If \(a\neq1\), all are nonzero and \(h(A)=3\).</li>
+<li>If \(a=1\), both lower rows are zero and \(h(A)=1\): all three rows are \((1,1,1)\).</li>
+<li><b>Determinant check:</b> \(\det A=(a-1)^2\), zero exactly for \(a=1\) ✓.</li>
+<li class="res">\(h(A)=3\) for \(a\neq1\), \(h(A)=1\) for \(a=1\). Rank 2 occurs for no \(a\).</li>
+</ol>
+<p><b>Beware:</b> before dividing a row by \(a-1\), always handle the case \(a-1=0\) separately first.</p></div>
+
+<h3>Worked example 2: all solutions of a system</h3>
+<div class="ex"><h4>(from the seminar) All solutions: \(x_1+2x_2-x_3-x_4=2,\;2x_1-5x_2+x_3+3x_4=1,\;4x_1-x_2-x_3+2x_4=5\)</h4>
 <ol><li>\(R_2-2R_1\): \((0,-9,3,5\,|\,-3)\); \(R_3-4R_1\): \((0,-9,3,6\,|\,-3)\); then \(R_3-R_2\): \((0,0,0,1\,|\,0)\), so \(x_4=0\).</li>
-<li>\(h(A)=h(A|b)=3\), \(n=4\) → one parameter: \(x_2=p\).</li>
+<li>\(h(A)=h(A|b)=3\) (Frobenius: a solution exists), \(n=4\) → \(4-3=1\) parameter. Pivots are in columns 1, 2, 4; free is \(x_3\) or \(x_2\); we choose \(x_2=p\) to get integers.</li>
 <li>From \(-9p+3x_3=-3\): \(x_3=-1+3p\); from the first equation \(x_1=2-2p+x_3+x_4=1+p\).</li>
 <li class="res">\(x=(1+p,\;p,\;-1+3p,\;0)=(1,0,-1,0)+p(1,1,3,0)\)</li>
-<li>\(x_p=(1,0,-1,0)\) is a particular solution, \((1,1,3,0)\) is a basis of the solutions of \(Ax=o\) (dimension \(4-3=1\)). The solution with \(x_2=1\) is \((2,1,2,0)\).</li></ol></div>
+<li>\(x_p=(1,0,-1,0)\) is a particular solution (\(p=0\)), \((1,1,3,0)\) is a basis of the solutions of \(Ax=o\) (dimension \(4-3=1\)). Geometrically it is a line in \(\mathbb R^4\) that misses the origin.</li>
+<li><b>Check</b> for \(p=1\), \(x=(2,1,2,0)\): \(2+2-2-0=2\) ✓, \(4-5+2+0=1\) ✓, \(8-1-2+0=5\) ✓.</li></ol></div>
+
+<h3>Worked example 3: dimension of a span</h3>
+<div class="ex"><h4>Find the dimension and a basis of \(U=\langle(1,2,0,1),\;(2,4,1,3),\;(0,0,1,1)\rangle\)</h4>
+<ol>
+<li>Put the vectors into <b>rows</b>: \(\begin{pmatrix}1&2&0&1\\2&4&1&3\\0&0&1&1\end{pmatrix}\).</li>
+<li>\(R_2-2R_1=(0,0,1,1)\); then \(R_3-R_2=(0,0,0,0)\).</li>
+<li>Two nonzero rows remain, \(h=2\). The third vector was redundant: \((0,0,1,1)=(2,4,1,3)-2(1,2,0,1)\).</li>
+<li class="res">\(\dim U=2\), a basis e.g. \((1,2,0,1),(0,0,1,1)\). \(U\) is a “plane” in \(\mathbb R^4\).</li>
+</ol></div>
+
+<h3>Worked example 4: dimension of a subspace of polynomials</h3>
+<div class="ex"><h4>Find the dimension and a basis of \(W=\{p\in P_3:\;p(1)=0\}\)</h4>
+<ol>
+<li>Translate into numbers: \(p=a+bx+cx^2\leftrightarrow(a,b,c)\). The condition \(p(1)=0\) is \(a+b+c=0\).</li>
+<li>One equation, 3 unknowns, \(h=1\) → \(\dim W=3-1=2\).</li>
+<li>Free \(b=s\), \(c=t\), \(a=-s-t\): \(p=-s-t+sx+tx^2=s(x-1)+t(x^2-1)\).</li>
+<li class="res">\(\dim W=2\), basis \((x-1,\;x^2-1)\). Check: both vanish at \(x=1\) and they are not multiples.</li>
+</ol></div>
+
+<h3>How to estimate the rank quickly</h3>
+<table>
+<tr><th>what you see</th><th>what follows</th></tr>
+<tr><td>a row is a multiple of another</td><td>one of them drops out</td></tr>
+<tr><td>a row is the sum of two others</td><td>it drops out, even if it is a multiple of none</td></tr>
+<tr><td>an \(m\times n\) matrix</td><td>\(h\le\min(m,n)\)</td></tr>
+<tr><td>square, \(\det\neq0\)</td><td>\(h=n\), full rank</td></tr>
+<tr><td>a nonzero matrix</td><td>\(h\ge1\)</td></tr>
+<tr><td>all rows multiples of one</td><td>\(h=1\)</td></tr>
+</table>
+
+<h3>How to write it in a test</h3>
+<div class="ex"><h4>Model answer (all solutions)</h4>
+<p>\((A|b)\sim\begin{pmatrix}1&2&-1&-1&2\\0&-9&3&5&-3\\0&0&0&1&0\end{pmatrix}\), \(h(A)=h(A|b)=3\) → a solution exists, \(4-3=1\) parameter.<br>\(x_2=p\): \(x_4=0\), \(x_3=-1+3p\), \(x_1=1+p\).<br>\(x=(1,0,-1,0)+p(1,1,3,0)\), \(p\in\mathbb R\).</p>
+</div>
+<p><b>The routine in your head:</b></p>
+<ol>
+<li>Eliminate the augmented matrix to echelon form.</li>
+<li>Compare \(h(A)\) and \(h(A|b)\): if they differ, there is no solution.</li>
+<li>Number of parameters \(=n-h(A)\). The unknowns without a pivot are free.</li>
+<li>Back-substitute, write \(x=x_p+\sum t_iu_i\) and check one solution by substitution.</li>
+</ol>
+
+<p><b>What comes next:</b> linear maps. The matrix \(A\) becomes the map \(x\mapsto Ax\); the solutions of \(Ax=o\) become its kernel \(N(A)\) and the column space its image \(H(A)\). The relation \(\dim N+\dim H=n\) is exactly “parameters + rank = number of unknowns”.</p>
 
 <h3>Mini-test</h3>
 <div class="quiz">

@@ -1,20 +1,35 @@
-<div class="chips"><span>Předmět: LA</span><span>Předpoklad: T2, T5</span></div>
+<div class="chips"><span>Předmět: LA</span><span>Předpoklad: T2, T5</span><span>Na zkoušce: hodnost s parametrem, všechna řešení soustavy</span></div>
 
 <h3>Přehled</h3>
-<p>Dimenze je počet vektorů v (libovolné) bázi. Hodnost matice je počet LN řádků (= LN sloupců). Společně dávají úplný obraz o tom, jak vypadá množina řešení soustavy.</p>
+<p>Dimenze je počet vektorů v (libovolné) bázi, tedy počet nezávislých směrů prostoru. Hodnost matice je počet LN řádků (= LN sloupců). Společně dávají úplný obraz o tom, jak vypadá množina řešení soustavy: kolik má parametrů a zda vůbec existuje.</p>
 
 <h3>Intuice</h3>
+<h4>Obecný pohled: stupně volnosti</h4>
 <div class="idea">
-<p><b>Programátorsky:</b> dimenze = <b>stupně volnosti</b>, kolik nezávislých parametrů potřebuješ k popisu prvku. Hodnost = kolik „skutečné informace“ je v matici po odstranění duplicitních řádků.</p>
-<p><b>Řešení soustavy = offset + všechny no-op změny:</b> \(x=x_p+x_h\), kde \(x_p\) je jedno řešení a \(x_h\) běží přes řešení homogenní soustavy (změny vstupu, které výstup nezmění).</p>
-<p class="warn"><b>Kde analogie selhává:</b> „počet řádků“ není hodnost. Hodnost je až po eliminaci, když vypadnou závislé řádky.</p>
+<p><b>Dimenze</b> = kolik čísel potřebuješ, abys jednoznačně určil prvek prostoru. Bod na přímce určíš jedním číslem, bod v rovině dvěma, polynom \(a+bx+cx^2\) třemi. Proto \(\dim P_3=3\).</p>
+<p><b>Hodnost</b> = kolik „skutečné informace“ je v matici. Rovnice \(x+y=1\) a \(2x+2y=2\) jsou dvě, ale říkají totéž, hodnost je 1. Každá nezávislá rovnice vezme jeden stupeň volnosti, proto <b>počet parametrů = počet neznámých − hodnost</b>.</p>
+<p class="warn"><b>Kde analogie selhává:</b> „počet řádků“ není hodnost. Hodnost je až po eliminaci, když vypadnou závislé řádky. A závislost nemusí být vidět na první pohled: třetí řádek může být součtem prvních dvou.</p>
 </div>
 
+<h4>Geometrický pohled: dimenze jako „rozměr“</h4>
+<figure class="vec" data-size="200"><i data-dim="3" data-r="0..2" data-t="dim 0: jen o" data-items="p 0,0,0 | red | o"></i><i data-dim="3" data-r="0..2" data-t="dim 1: přímka ⟨u⟩" data-items="s -0.8,-1.6,-0.8>1.2,2.4,1.2 | gray | dash; v 1,2,1 | blue | bold | u"></i><i data-dim="3" data-r="0..2" data-t="dim 2: rovina ⟨u, v⟩" data-items="f -0.9,-0.9,-0.3 0.6,2.1,1.2 3.6,3.6,1.2 2.1,0.6,-0.3 | blue; v 1,2,1 | blue | bold | u; v 2,1,0 | blue | bold | @e | v"></i><figcaption>Podprostory \(\mathbb R^3\) podle dimenze: bod \(\{o\}\), přímka počátkem, rovina počátkem a celé \(\mathbb R^3\) (dimenze 3). Jiné podprostory v \(\mathbb R^3\) nejsou.</figcaption></figure>
+
+<h4>Hodnost v obrázku: kam se dostane \(Ax\)</h4>
+<p>Součin \(Ax\) je kombinace sloupců: \(Ax=x_1a_1+x_2a_2\). Hodnost říká, kolik rozměrů tyto kombinace pokryjí.</p>
+<figure class="vec"><i data-x="-1..3" data-y="-1..5" data-t="h = 1: sloupce na přímce" data-items="l 0,0>1,2 | gray | dash; v 2,4 | red | bold | @e | a₂ = (2, 4); v 1,2 | blue | bold | @w | a₁ = (1, 2)"></i><i data-x="-1..3" data-y="-1..5" data-t="h = 2: sloupce pokryjí rovinu" data-items="g 1,2 1,0 | blue | thin; v 1,2 | blue | bold | @w | a₁ = (1, 2); v 1,0 | red | bold | @s | a₂ = (1, 0)"></i><figcaption>Vlevo \(A=\begin{pmatrix}1&2\\2&4\end{pmatrix}\): všechna \(Ax\) leží na přímce, \(h(A)=1\) a soustava \(Ax=b\) má řešení jen pro \(b\) na této přímce. Vpravo \(A=\begin{pmatrix}1&1\\2&0\end{pmatrix}\): \(h(A)=2\), \(Ax=b\) má řešení pro každé \(b\).</figcaption></figure>
+
+<h4>Řešení soustavy = jedno řešení + všechny „neškodné“ změny</h4>
+<p>Je-li \(Ax_p=b\) a \(Ax_h=o\), pak \(A(x_p+x_h)=b+o=b\). Řešení homogenní soustavy jsou změny vstupu, které výstup nezmění. Na rovnici \(x+2y=4\) (\(n=2\), \(h=1\), jeden parametr):</p>
+<figure class="vec" data-x="-4..5" data-y="-2..3" data-items="l -4,2>4,-2 | gray | dash | Ax = o; l 0,2>4,0 | blue | bold | Ax = b; v 2,1 | green | bold | @m+se | xₚ = (2, 1); v -2,1 | red | @m+sw | u = (−2, 1); v 2,1>0,2 | red | thin | dash"><figcaption>Řešení \(x+2y=0\) tvoří přímku počátkem (podprostor, dimenze \(2-1=1\)). Řešení \(x+2y=4\) jsou tatáž přímka posunutá o \(x_p\): \(x=(2,1)+t(-2,1)\). Čárkovaný krok \(x_p+u=(0,2)\) je další řešení.</figcaption></figure>
+
+<h4>V prostoru: každá rovnice ubere rozměr</h4>
+<figure class="vec" data-size="240"><i data-dim="3" data-r="0..2" data-t="h = 1: rovina, dim 3 − 1 = 2" data-items="f 1.5,1.5,1.5 -1.5,1.5,-1.5 -1.5,-1.5,-1.5 1.5,-1.5,1.5 | blue; v 1,0,1 | blue | bold | @w | (1, 0, 1); v 0,1,0 | blue | bold | @s | (0, 1, 0)"></i><i data-dim="3" data-r="0..2" data-t="h = 2: přímka, dim 3 − 2 = 1" data-items="s -1.5,0,-1.5>1.5,0,1.5 | blue | thin; v 1,0,1 | blue | bold | @e | (1, 0, 1)"></i><figcaption>Vlevo řešení \(x-z=0\): jedna rovnice, rovina s bází \((1,0,1),(0,1,0)\). Vpravo přidáme \(y=0\): z roviny zůstane přímka \(\langle(1,0,1)\rangle\). Kdyby byla druhá rovnice násobkem první (např. \(2x-2z=0\)), hodnost by zůstala 1 a rovina také.</figcaption></figure>
+
 <h3>Teorie</h3>
-<div class="df"><b>Dimenze:</b> \(\dim\mathbb R^n=n\), \(\dim P_n=n\), \(\dim\mathbb R^{m\times n}=mn\), \(\dim\{o\}=0\).</div>
+<div class="df"><b>Dimenze:</b> \(\dim\mathbb R^n=n\), \(\dim P_n=n\), \(\dim\mathbb R^{m\times n}=mn\), \(\dim\{o\}=0\). Stačí spočítat vektory standardní báze: u \(\mathbb R^{2\times2}\) jsou to čtyři matice s jednou jedničkou.</div>
 <div class="df"><b>Proč je dimenze jediné číslo.</b> Dimenze je maximální počet nezávislých vektorů prostoru. Podle věty z přednášky: má-li \(V\) bázi z \(n\) vektorů a \(f_1,\dots,f_m\) jsou v něm nezávislé, je \(m\le n\). Proto mají všechny báze stejný počet vektorů. Prostor všech funkcí konečnou bázi nemá, jeho dimenze je nekonečná.</div>
-<div class="df"><b>Řádkový a sloupcový prostor.</b> \(R(A)\) je obal řádků, \(S(A)\) obal sloupců. Řádkové úpravy \(R(A)\) nemění, proto jeho bází jsou <b>nenulové řádky schodového tvaru</b>. Bází \(S(A)\) jsou <b>původní sloupce</b> \(A\) na místech pivotů. Oba mají dimenzi \(h(A)\).</div>
-<div class="df"><b>Hodnost</b> \(h(A)\) = max. počet LN řádků = max. počet LN sloupců = počet pivotů.</div>
+<div class="df"><b>Řádkový a sloupcový prostor.</b> \(R(A)\) je obal řádků, \(S(A)\) obal sloupců. Řádkové úpravy \(R(A)\) nemění, proto jeho bází jsou <b>nenulové řádky schodovitého tvaru</b>. Bází \(S(A)\) jsou <b>původní sloupce</b> \(A\) na místech pivotů. Oba mají dimenzi \(h(A)\).<br><b>Proč původní sloupce:</b> řádkové úpravy mění sloupce (\(S(A)\) se změní), ale nemění vztahy mezi nimi. Je-li ve schodovitém tvaru 3. sloupec součtem prvních dvou, platí to i v původní matici. Pivotová místa tedy řeknou, <b>které</b> sloupce jsou nezávislé, a ty vezmeš z původní \(A\).</div>
+<div class="df"><b>Hodnost</b> \(h(A)\) = max. počet LN řádků = max. počet LN sloupců = počet pivotů. <b>Postup:</b> eliminuj do schodovitého tvaru a spočítej nenulové řádky. U parametru sleduj, kdy se výraz na místě pivotu stane nulou: tam se hodnost může snížit.</div>
 <div class="thm"><h4>Věty k zapamatování</h4><ul>
 <li>\(h(A)=h(A^T)\); elementární úpravy hodnost nemění; \(h(A)\le\min(m,n)\).</li>
 <li>Pro \(Ax=o\) s \(n\) neznámými: \(\dim\{\text{řešení}\}=n-h(A)\).</li>
@@ -22,16 +37,72 @@
 <li>V \(n\)-rozměrném prostoru: \(n\) LN vektorů je automaticky báze.</li>
 <li>Frobeniova věta jinak: \(Ax=b\) má řešení právě tehdy, když \(b\in S(A)\), tedy když \(b\) nepřidá sloupcům nový směr.</li>
 <li>\(h(AB)\le\min(h(A),h(B))\). Čtvercová \(A\) je regulární \(\iff h(A)=n\).</li>
+<li>Podprostor \(U\subseteq V\) má \(\dim U\le\dim V\); při rovnosti je \(U=V\).</li>
 <li>Jsou-li prvky matice výsledkem měření, hodnost často nemá smysl: malá změna prvku ji změní (příklad 5).</li>
 </ul></div>
 
-<h3>Řešený příklad</h3>
+<h3>Řešený příklad 1: hodnost s parametrem</h3>
+<div class="ex"><h4>Urči hodnost \(A=\begin{pmatrix}1&1&1\\1&a&1\\1&1&a\end{pmatrix}\) v závislosti na \(a\)</h4>
+<ol>
+<li>\(R_2-R_1\): \((0,\;a-1,\;0)\); \(R_3-R_1\): \((0,\;0,\;a-1)\). Matice je už schodovitá: \(\begin{pmatrix}1&1&1\\0&a-1&0\\0&0&a-1\end{pmatrix}\).</li>
+<li>Pivoty na diagonále jsou \(1,\;a-1,\;a-1\). Je-li \(a\neq1\), jsou všechny nenulové a \(h(A)=3\).</li>
+<li>Je-li \(a=1\), oba dolní řádky jsou nulové a \(h(A)=1\): všechny tři řádky jsou \((1,1,1)\).</li>
+<li><b>Kontrola determinantem:</b> \(\det A=(a-1)^2\), nula právě pro \(a=1\) ✓.</li>
+<li class="res">\(h(A)=3\) pro \(a\neq1\), \(h(A)=1\) pro \(a=1\). Hodnost 2 nenastane pro žádné \(a\).</li>
+</ol>
+<p><b>Pozor:</b> před dělením řádku výrazem \(a-1\) vždy nejdřív zvlášť vyřeš případ \(a-1=0\).</p></div>
+
+<h3>Řešený příklad 2: všechna řešení soustavy</h3>
 <div class="ex"><h4>(ze cvičení) Všechna řešení: \(x_1+2x_2-x_3-x_4=2,\;2x_1-5x_2+x_3+3x_4=1,\;4x_1-x_2-x_3+2x_4=5\)</h4>
 <ol><li>\(R_2-2R_1\): \((0,-9,3,5\,|\,-3)\); \(R_3-4R_1\): \((0,-9,3,6\,|\,-3)\); potom \(R_3-R_2\): \((0,0,0,1\,|\,0)\), tedy \(x_4=0\).</li>
-<li>\(h(A)=h(A|b)=3\), \(n=4\) → jeden parametr: \(x_2=p\).</li>
+<li>\(h(A)=h(A|b)=3\) (Frobenius: řešení existuje), \(n=4\) → \(4-3=1\) parametr. Pivoty jsou ve sloupcích 1, 2, 4, volná je \(x_3\) nebo \(x_2\); zvolíme \(x_2=p\), aby vyšla celá čísla.</li>
 <li>Z \(-9p+3x_3=-3\): \(x_3=-1+3p\); z první rovnice \(x_1=2-2p+x_3+x_4=1+p\).</li>
 <li class="res">\(x=(1+p,\;p,\;-1+3p,\;0)=(1,0,-1,0)+p(1,1,3,0)\)</li>
-<li>\(x_p=(1,0,-1,0)\) je partikulární řešení, \((1,1,3,0)\) je báze řešení \(Ax=o\) (dimenze \(4-3=1\)). Řešení s \(x_2=1\) je \((2,1,2,0)\).</li></ol></div>
+<li>\(x_p=(1,0,-1,0)\) je partikulární řešení (\(p=0\)), \((1,1,3,0)\) je báze řešení \(Ax=o\) (dimenze \(4-3=1\)). Geometricky je to přímka v \(\mathbb R^4\), která neprochází počátkem.</li>
+<li><b>Kontrola</b> pro \(p=1\), \(x=(2,1,2,0)\): \(2+2-2-0=2\) ✓, \(4-5+2+0=1\) ✓, \(8-1-2+0=5\) ✓.</li></ol></div>
+
+<h3>Řešený příklad 3: dimenze obalu</h3>
+<div class="ex"><h4>Urči dimenzi a bázi \(U=\langle(1,2,0,1),\;(2,4,1,3),\;(0,0,1,1)\rangle\)</h4>
+<ol>
+<li>Vektory dej do <b>řádků</b>: \(\begin{pmatrix}1&2&0&1\\2&4&1&3\\0&0&1&1\end{pmatrix}\).</li>
+<li>\(R_2-2R_1=(0,0,1,1)\); potom \(R_3-R_2=(0,0,0,0)\).</li>
+<li>Zůstaly dva nenulové řádky, \(h=2\). Třetí vektor byl nadbytečný: \((0,0,1,1)=(2,4,1,3)-2(1,2,0,1)\).</li>
+<li class="res">\(\dim U=2\), báze např. \((1,2,0,1),(0,0,1,1)\). \(U\) je „rovina“ v \(\mathbb R^4\).</li>
+</ol></div>
+
+<h3>Řešený příklad 4: dimenze podprostoru polynomů</h3>
+<div class="ex"><h4>Urči dimenzi a bázi \(W=\{p\in P_3:\;p(1)=0\}\)</h4>
+<ol>
+<li>Přelož na čísla: \(p=a+bx+cx^2\leftrightarrow(a,b,c)\). Podmínka \(p(1)=0\) je \(a+b+c=0\).</li>
+<li>Jedna rovnice, 3 neznámé, \(h=1\) → \(\dim W=3-1=2\).</li>
+<li>Volné \(b=s\), \(c=t\), \(a=-s-t\): \(p=-s-t+sx+tx^2=s(x-1)+t(x^2-1)\).</li>
+<li class="res">\(\dim W=2\), báze \((x-1,\;x^2-1)\). Kontrola: obě mají v \(x=1\) hodnotu 0 a nejsou násobky.</li>
+</ol></div>
+
+<h3>Jak rychle odhadnout hodnost</h3>
+<table>
+<tr><th>co vidíš</th><th>co z toho plyne</th></tr>
+<tr><td>řádek je násobkem jiného</td><td>jeden z nich vypadne</td></tr>
+<tr><td>řádek je součtem jiných dvou</td><td>vypadne, i když není násobkem žádného</td></tr>
+<tr><td>matice typu \(m\times n\)</td><td>\(h\le\min(m,n)\)</td></tr>
+<tr><td>čtvercová, \(\det\neq0\)</td><td>\(h=n\), plná hodnost</td></tr>
+<tr><td>nenulová matice</td><td>\(h\ge1\)</td></tr>
+<tr><td>všechny řádky násobkem jednoho</td><td>\(h=1\)</td></tr>
+</table>
+
+<h3>Jak to napsat na písemce</h3>
+<div class="ex"><h4>Vzorový zápis (všechna řešení)</h4>
+<p>\((A|b)\sim\begin{pmatrix}1&2&-1&-1&2\\0&-9&3&5&-3\\0&0&0&1&0\end{pmatrix}\), \(h(A)=h(A|b)=3\) → řešení existuje, \(4-3=1\) parametr.<br>\(x_2=p\): \(x_4=0\), \(x_3=-1+3p\), \(x_1=1+p\).<br>\(x=(1,0,-1,0)+p(1,1,3,0)\), \(p\in\mathbb R\).</p>
+</div>
+<p><b>Postup v hlavě:</b></p>
+<ol>
+<li>Eliminuj rozšířenou matici do schodovitého tvaru.</li>
+<li>Porovnej \(h(A)\) a \(h(A|b)\): liší-li se, řešení není.</li>
+<li>Počet parametrů \(=n-h(A)\). Volné jsou neznámé bez pivotu.</li>
+<li>Zpětně dosaď, zapiš \(x=x_p+\sum t_iu_i\) a ověř jedno řešení dosazením.</li>
+</ol>
+
+<p><b>Co následuje:</b> lineární zobrazení. Matice \(A\) se tam stane zobrazením \(x\mapsto Ax\); řešení \(Ax=o\) budou jeho jádro \(N(A)\) a sloupcový prostor jeho obraz \(H(A)\). Vztah \(\dim N+\dim H=n\) je přesně „parametry + hodnost = počet neznámých“.</p>
 
 <h3>Mini-test</h3>
 <div class="quiz">

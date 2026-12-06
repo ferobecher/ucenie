@@ -72,7 +72,7 @@ export const sources: Record<string, SubjectSources | undefined> = {
       "inverzna-matica-lu": o(60, "prednasky", "cvicenia", "vzory", "zapocet"),
       "vektorove-priestory": o(55, "prednasky", "cvicenia", "zapocet"),
       "nezavislost-baza": o(55, "prednasky", "cvicenia", "vzory"),
-      "dimenzia-hodnost": o(85, "prednasky", "cvicenia", "vzory"),
+      "dimenzia-hodnost": o(55, "prednasky", "cvicenia", "vzory"),
       "linearne-zobrazenia": o(85, "prednasky", "cvicenia", "vzory", "vzor"),
       "bilinearne-formy": o(85, "prednasky", "cvicenia", "vzory"),
       "klasifikacia-foriem": o(85, "prednasky", "cvicenia", "zbierka", "vzory"),
