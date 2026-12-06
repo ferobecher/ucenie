@@ -20,6 +20,7 @@ const content: SubjectContent = {
   ],
   extras: [
     { slug: "zapocet-2", title: "Príprava na 2. zápočet", about: "Tri varianty písomky s riešeniami" },
+    { slug: "domaci-ukol-6", title: "Domáci úkol, verzia 6", about: "Šesť príkladov s riešením, teóriou a skratkami" },
     { slug: "vzorove-skusky", title: "Vzorové skúšky", about: "Päť písomiek v školskom formáte s riešeniami" },
     { slug: "velky-test", title: "Veľký test z celej látky", about: "20 otázok, vyhodnotia sa naraz" },
     { slug: "simulacia-skusky", title: "Simulácia skúšky", about: "70 bodov, 105 minút, časovač" },

@@ -76,6 +76,7 @@ export const cs: Outlines = {
     },
     extras: {
       "zapocet-2": ["Příprava na 2. zápočet", "Tři varianty písemky s řešeními"],
+      "domaci-ukol-6": ["Domácí úkol, verze 6", "Šest příkladů s řešením, teorií a zkratkami"],
       "vzorove-skusky": ["Vzorové zkoušky", "Pět písemek ve školním formátu s řešeními"],
       "velky-test": ["Velký test z celé látky", "20 otázek, vyhodnotí se najednou"],
       "simulacia-skusky": ["Simulace zkoušky", "70 bodů, 105 minut, časovač"],

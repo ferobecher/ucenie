@@ -59,6 +59,11 @@ export const sources: Record<string, SubjectSources | undefined> = {
         title: x("Skúška nanečisto z prednášok VŠB", "Zkouška nanečisto z přednášek VŠB", "Mock exam from the VŠB lectures"),
         use: x("Prezentácia k poslednej prednáške: vzorové príklady v kapitolách a formát skúšky", "Prezentace k poslední přednášce: vzorové příklady v kapitolách a formát zkoušky", "Slides of the last lecture: sample problems in the chapters and the exam format"),
       },
+      ukol: {
+        short: x("domáci úkol 6", "domácí úkol 6", "homework 6"),
+        title: x("Zadanie domáceho úkolu z LA, verzia 6", "Zadání domácího úkolu z LA, verze 6", "Linear Algebra homework paper, version 6"),
+        use: x("Zadania príkladov v Domácom úkole 6", "Zadání příkladů v Domácím úkolu 6", "The problems in Homework 6"),
+      },
       edison,
     },
     pages: {
@@ -76,6 +81,7 @@ export const sources: Record<string, SubjectSources | undefined> = {
       "vlastne-cisla": o(85, "prednasky", "cvicenia", "zbierka", "vzory", "vzor"),
       aplikacie: o(90, "prednasky"),
       "zapocet-2": o(30, "zapocet"),
+      "domaci-ukol-6": o(25, "ukol", "prednasky"),
       "vzorove-skusky": o(95, "vzory", "prednasky"),
       "velky-test": o(25, "prednasky", "edison"),
       "simulacia-skusky": o(40, "skuska"),

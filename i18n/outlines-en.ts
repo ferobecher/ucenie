@@ -76,6 +76,7 @@ export const en: Outlines = {
     },
     extras: {
       "zapocet-2": ["Preparation for credit test 2", "Three variants of the test with solutions"],
+      "domaci-ukol-6": ["Homework, version 6", "Six problems with solutions, theory and shortcuts"],
       "vzorove-skusky": ["Sample exams", "Five papers in the school format with solutions"],
       "velky-test": ["Big test of everything", "20 questions, marked all at once"],
       "simulacia-skusky": ["Exam simulation", "70 points, 105 minutes, a timer"],

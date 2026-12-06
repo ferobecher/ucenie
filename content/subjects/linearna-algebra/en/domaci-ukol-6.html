@@ -1,0 +1,133 @@
+<p class="lead">Linear Algebra homework, version 6: six problems as worded by the school. Each has three expandable parts: a step-by-step solution, the theory (why it works) and how to shorten or check the calculation. The results are verified by computation. Try it on paper first.</p>
+<div class="idea" style="margin-top:12px"><p><b>General rule:</b> before you start calculating, look at the problem for 30 seconds. Almost every problem in this set has a shortcut: subtracting two equations, factoring a matrix out of a bracket, a column full of zeros. A shortcut saves time and mistakes.</p></div>
+
+<div class="sheet"><h3>Linear Algebra homework, version 6</h3><ol>
+
+<li>Find all solutions of the system of linear equations: \(x_1+2x_2+x_3=5,\;2x_1+x_2+2x_3+x_4=7,\;x_1+2x_2+x_3+2x_4=11,\;x_2+2x_3+x_4=5\).
+<details><summary>Solution</summary><div>
+<p><b>Shortcut:</b> equation 3 minus equation 1: \(2x_4=6\), so \(x_4=3\).</p>
+<p>Substitute into equations 2 and 4: \(2x_1+x_2+2x_3=4\), \(x_2+2x_3=2\). In equations 1 and 2, \(x_1\) and \(x_3\) only appear as \(x_1+x_3=s\): \(s+2x_2=5\), \(2s+x_2=4\), hence \(x_2=2\), \(s=1\).</p>
+<p>From equation 4, \(2+2x_3=2\Rightarrow x_3=0\), then \(x_1=s-x_3=1\).</p>
+<p class="res">The unique solution \(x=(1,2,0,3)\)</p>
+<p>Check in equation 2: \(2+2+0+3=7\) ✓, in equation 4: \(2+0+3=5\) ✓.</p>
+</div></details>
+<details><summary>Theory</summary><div>
+<p>Gaussian elimination applies row operations to the augmented matrix \((A\,|\,b)\): swapping rows, multiplying by a nonzero number, adding a multiple of another row. None of them changes the solution set, because each can be undone.</p>
+<p><b>Frobenius theorem:</b> the system is solvable if and only if \(h(A)=h(A|b)\). If this rank equals the number of unknowns \(n\), the solution is unique; if it is smaller, there are \(n-h\) free parameters. Here \(h=4=n\), so the solution is unique.</p>
+<p>The shortcut “subtract equation 1 from equation 3” is exactly one row operation \(R_3-R_1\); you just notice it before eliminating mechanically.</p>
+</div></details>
+<details><summary>How to help yourself</summary><div><ul>
+<li>Look for pairs of equations that differ in one term (here 1 and 3).</li>
+<li>When unknowns always appear in the same combination (\(x_1+x_3\)), replace it with one letter.</li>
+<li>When eliminating mechanically, put an equation with coefficient 1 at \(x_1\) in the first row to avoid fractions.</li>
+<li>Always substitute the result into the equation you used least.</li>
+</ul></div></details></li>
+
+<li>Compute the value of \(A^{-1}\left(AB+AB^{-1}\right)Bu\), where \(A=\begin{pmatrix}1&2&2\\2&3&2\\3&4&3\end{pmatrix},\;B=\begin{pmatrix}1&2&1\\2&3&2\\3&4&4\end{pmatrix},\;u=\begin{pmatrix}1\\0\\2\end{pmatrix}\).
+<details><summary>Solution</summary><div>
+<p><b>Simplify the expression first, compute afterwards.</b> You do not need the inverse matrices at all.</p>
+<ol>
+<li>Inside the bracket \(A\) stands on the left in both terms, so factor it out to the left: \(AB+AB^{-1}=A\,(B+B^{-1})\).</li>
+<li>\(A^{-1}A\,(B+B^{-1})\,Bu=(B+B^{-1})\,Bu\), because \(A^{-1}A=I\).</li>
+<li>Multiply out from the right: \((B+B^{-1})B=B\,B+B^{-1}B=B^2+I\).</li>
+<li>The expression \(=(B^2+I)\,u=B(Bu)+u\).</li>
+</ol>
+<p>Compute from the right, always matrix times vector (not \(B^2\)):</p>
+<p>\(Bu=\begin{pmatrix}1+0+2\\2+0+4\\3+0+8\end{pmatrix}=\begin{pmatrix}3\\6\\11\end{pmatrix}\), \(\;B(Bu)=\begin{pmatrix}3+12+11\\6+18+22\\9+24+44\end{pmatrix}=\begin{pmatrix}26\\46\\77\end{pmatrix}\).</p>
+<p class="res">\(A^{-1}(AB+AB^{-1})Bu=B^2u+u=(27,\,46,\,79)^T\)</p>
+<p>A direct computation with \(A^{-1}=\begin{pmatrix}-1&-2&2\\0&3&-2\\1&-2&1\end{pmatrix}\) and \(B^{-1}=\begin{pmatrix}-4&4&-1\\2&-1&0\\1&-2&1\end{pmatrix}\) gives the same.</p>
+</div></details>
+<details><summary>Theory</summary><div>
+<ul>
+<li><b>Distributivity:</b> \(A(X+Y)=AX+AY\) and \((X+Y)A=XA+YA\). You can factor a matrix out only on the side where it actually stands: from \(AB+AB^{-1}\) you factor \(A\) out to the left, but not from \(AB+B^{-1}A\).</li>
+<li><b>Associativity:</b> \((XY)Z=X(YZ)\); you may move brackets in a product, not the order of the matrices.</li>
+<li><b>Multiplication is not commutative:</b> \(AB\neq BA\) in general. So \(A^{-1}\) “cancels” with \(A\) only when they stand right next to each other.</li>
+<li>\(A^{-1}A=AA^{-1}=I\) and \(IX=XI=X\). The inverse exists if and only if \(\det A\neq0\) (here \(\det A=\det B=-1\)).</li>
+<li>\((XY)^{-1}=Y^{-1}X^{-1}\), \((X^T)^{-1}=(X^{-1})^T\): typical rules when an expression can be simplified.</li>
+</ul>
+</div></details>
+<details><summary>How to help yourself</summary><div><ul>
+<li>When an expression contains an inverse matrix, it can almost always be simplified. Compute a 3×3 inverse only when you cannot get rid of it.</li>
+<li>Write down under each step which rule you used (left distributivity, \(A^{-1}A=I\)…). If you cannot name it, the step is probably wrong.</li>
+<li>A vector at the end means: compute from the right. \(B(Bu)\) is two matrix × vector products (18 multiplications), \(B^2\) alone is 27.</li>
+<li>Check: \(u\) has 0 in the middle, so \(Bu\) is column 1 of \(B\) + 2× column 3.</li>
+</ul></div></details></li>
+
+<li>Decide whether the sets \(U\) and \(V\) are vector subspaces of the vector space \(\mathbb R^3\), where \(U=\{[x,y,z]\in\mathbb R^3:\;x=z\}\), \(V=\{[x,y,z]\in\mathbb R^3:\;x^2+y^2+z^2>-x^2-y^2-z^2\}\).
+<details><summary>Solution</summary><div>
+<p><b>U:</b> \(o=(0,0,0)\) satisfies \(0=0\). If \(x_1=z_1\) and \(x_2=z_2\), then \(x_1+x_2=z_1+z_2\) and \(\alpha x_1=\alpha z_1\). Closed under sums and multiples.</p>
+<p><b>V:</b> the condition is \(2(x^2+y^2+z^2)>0\), which holds for every nonzero vector. \(V=\mathbb R^3\setminus\{o\}\), the zero vector is missing.</p>
+<p class="res">\(U\) is a subspace, \(U=\langle(1,0,1),(0,1,0)\rangle\), \(\dim U=2\). \(V\) is not a subspace (\(o\notin V\); e.g. \(u=(1,0,0)\in V\), but \(0\cdot u\notin V\)).</p>
+</div></details>
+<details><summary>Theory</summary><div>
+<p>\(U\subseteq\mathbb R^n\) is a subspace when: (1) \(o\in U\), (2) \(u,v\in U\Rightarrow u+v\in U\), (3) \(u\in U,\alpha\in\mathbb R\Rightarrow\alpha u\in U\).</p>
+<p>The solution set of a <b>homogeneous</b> linear system \(Ax=o\) is always a subspace (the kernel \(N(A)\)). \(x=z\) is \(x-z=0\), so \(U\) is a subspace without further work.</p>
+<p>Inequalities, squares, absolute values or a right-hand side \(\neq0\) almost always mean it is not a subspace. You prove that with <b>one concrete counterexample</b>.</p>
+</div></details>
+<details><summary>How to help yourself</summary><div><ul>
+<li>First test: is the zero vector in it? If not, you are done, it is not a subspace.</li>
+<li>For \(V\), rearrange the condition first (move everything to one side) to see what it really says.</li>
+<li>For “yes” write out all three conditions, for “no” one numerical counterexample is enough.</li>
+</ul></div></details></li>
+
+<li>A linear map \(\mathcal A:\mathbb R^3\to\mathbb R^3\) is defined by the images of a basis: \(\mathcal A([1,2,2])=[1,0,0]\), \(\mathcal A([2,3,3])=[1,1,0]\), \(\mathcal A([2,3,4])=[1,1,1]\). Find the image of the vector \([7,11,12]\).
+<details><summary>Solution</summary><div>
+<p>Write \([7,11,12]=a[1,2,2]+b[2,3,3]+c[2,3,4]\): \(a+2b+2c=7,\;2a+3b+3c=11,\;2a+3b+4c=12\).</p>
+<p>Equation 3 minus equation 2: \(c=1\). Then \(a+2b=5,\;2a+3b=8\Rightarrow b=2,\;a=1\).</p>
+<p>By linearity \(\mathcal A(v)=1\cdot[1,0,0]+2\cdot[1,1,0]+1\cdot[1,1,1]\).</p>
+<p class="res">\(\mathcal A([7,11,12])=[4,3,1]\)</p>
+<p>Check of the coordinates: \(1+4+2=7,\;2+6+3=11,\;2+6+4=12\) ✓.</p>
+</div></details>
+<details><summary>Theory</summary><div>
+<p>A linear map satisfies \(\mathcal A(\alpha u+\beta v)=\alpha\mathcal A(u)+\beta\mathcal A(v)\). So it is fully determined by the images of a basis: if \(v=\sum c_ib_i\), then \(\mathcal A(v)=\sum c_i\mathcal A(b_i)\).</p>
+<p>The matrix of the map in the standard basis: if \(B\) has the basis vectors as columns and \(C\) their images, then \(AB=C\), so \(A=CB^{-1}\). Here \(A=\begin{pmatrix}-1&1&0\\2&-1&0\\0&-1&1\end{pmatrix}\). You only need it when they ask for the matrix or for images of several vectors.</p>
+</div></details>
+<details><summary>How to help yourself</summary><div><ul>
+<li>For the image of a single vector, do not compute the matrix; one 3×3 system for the coordinates is enough.</li>
+<li>Basis vectors often differ in one component (\([2,3,3]\) and \([2,3,4]\)); subtracting equations gives one coordinate at once.</li>
+<li>Check the coordinates by putting the vector back together before you use them for the images.</li>
+</ul></div></details></li>
+
+<li>Using the Gram-Schmidt orthonormalization process, build from the vectors \(f_1=[1,1,1],\;f_2=[2,1,1],\;f_3=[3,2,0]\) an orthonormal basis with respect to the inner product \((x,y)=4x_1y_1+4x_2y_2+x_3y_3\).
+<details><summary>Solution</summary><div>
+<p>Careful, the inner product is not the ordinary one: components 1 and 2 are multiplied by four.</p>
+<p>\(u_1=f_1=(1,1,1)\), \((u_1,u_1)=4+4+1=9\).</p>
+<p>\((f_2,u_1)=8+4+1=13\); \(u_2=f_2-\tfrac{13}{9}u_1=(\tfrac59,-\tfrac49,-\tfrac49)\). Multiply by 9: \(v_2=(5,-4,-4)\), \((v_2,v_2)=100+64+16=180\).</p>
+<p>\((f_3,u_1)=12+8+0=20\), \((f_3,v_2)=60-32+0=28\); \(u_3=f_3-\tfrac{20}{9}u_1-\tfrac{28}{180}v_2=(0,\tfrac25,-\tfrac85)\). Multiply by \(\tfrac52\): \(v_3=(0,1,-4)\), \((v_3,v_3)=4+16=20\).</p>
+<p>Orthogonality check: \((u_1,v_2)=20-16-4=0\) ✓, \((u_1,v_3)=0+4-4=0\) ✓, \((v_2,v_3)=0-16+16=0\) ✓.</p>
+<p class="res">\(e_1=\tfrac13(1,1,1),\;e_2=\tfrac1{6\sqrt5}(5,-4,-4),\;e_3=\tfrac1{2\sqrt5}(0,1,-4)\)</p>
+</div></details>
+<details><summary>Theory</summary><div>
+<p><b>Gram-Schmidt:</b> \(u_1=f_1\), \(u_k=f_k-\sum_{i<k}\dfrac{(f_k,u_i)}{(u_i,u_i)}\,u_i\), and finally \(e_k=u_k/\|u_k\|\), where \(\|u\|=\sqrt{(u,u)}\).</p>
+<p>Why it works: \(\dfrac{(f_k,u_i)}{(u_i,u_i)}u_i\) is the projection of \(f_k\) onto the direction \(u_i\). Subtracting it leaves only the part orthogonal to all previous vectors.</p>
+<p>Orthogonality and norm are measured with the <b>given</b> inner product. That is why \(e_1=\tfrac13(1,1,1)\), although with the ordinary product it would be \(\tfrac1{\sqrt3}\).</p>
+</div></details>
+<details><summary>How to help yourself</summary><div><ul>
+<li>Multiplying a vector by a number does not change orthogonality. Clear fractions right away (\(u_2\to 9u_2\)) and keep working with integers.</li>
+<li>Normalize only at the end; square roots just get in the way during the computation.</li>
+<li>After each step check \((u_k,u_i)=0\) with the given product. Otherwise a mistake in \(u_2\) spoils \(u_3\) too.</li>
+<li>Write the product as \(x^T G y\) with \(G=\mathrm{diag}(4,4,1)\): multiply each component of the first vector by its weight first.</li>
+</ul></div></details></li>
+
+<li>Find all solutions of the system of linear equations using Cramer's rule: \(x_1+x_3+2x_4=2,\;3x_1+x_4=4,\;x_1+x_2+2x_3+3x_4=4,\;x_2+2x_3=0\).
+<details><summary>Solution</summary><div>
+<p>\(A=\begin{pmatrix}1&0&1&2\\3&0&0&1\\1&1&2&3\\0&1&2&0\end{pmatrix}\), \(b=(2,4,4,0)^T\). Column 2 has two zeros, expand along it:</p>
+<p>\(D=-1\cdot\begin{vmatrix}1&1&2\\3&0&1\\0&2&0\end{vmatrix}+1\cdot\begin{vmatrix}1&1&2\\3&0&1\\1&2&3\end{vmatrix}=-10+2=-8\neq0\), the solution is unique.</p>
+<p>\(D_1\) (column 1 replaced by \(b\)), again along column 2: \(-12+4=-8\).</p>
+<p>\(D_2\): row 4 keeps only the \(2\) at position (4,3): \(D_2=-2\cdot\begin{vmatrix}1&2&2\\3&4&1\\1&4&3\end{vmatrix}=-2\cdot8=-16\).</p>
+<p>\(D_3\): row 4 keeps only the \(1\) at position (4,2): \(D_3=+1\cdot8=8\).</p>
+<p>\(D_4\), along column 2: \(-4+(-4)=-8\).</p>
+<p class="res">\(x_1=\tfrac{-8}{-8}=1,\;x_2=\tfrac{-16}{-8}=2,\;x_3=\tfrac{8}{-8}=-1,\;x_4=\tfrac{-8}{-8}=1\)</p>
+<p>Check: \(1-1+2=2\) ✓, \(3+1=4\) ✓, \(1+2-2+3=4\) ✓, \(2-2=0\) ✓.</p>
+</div></details>
+<details><summary>Theory</summary><div>
+<p><b>Cramer's rule:</b> if \(D=\det A\neq0\), the system \(Ax=b\) has the unique solution \(x_i=D_i/D\), where \(D_i\) is the determinant of \(A\) with column \(i\) replaced by \(b\). If \(D=0\), Cramer cannot be used (there are 0 or infinitely many solutions) and you use Gauss.</p>
+<p><b>Laplace expansion</b> along column \(j\): \(\det A=\sum_i(-1)^{i+j}a_{ij}M_{ij}\). The signs form a checkerboard \(\begin{smallmatrix}+&-&+&-\\-&+&-&+\\+&-&+&-\\-&+&-&+\end{smallmatrix}\). Row operations of the type “add a multiple” do not change the determinant, swapping rows changes its sign.</p>
+</div></details>
+<details><summary>How to help yourself</summary><div><ul>
+<li>Always expand along the row or column with the most zeros. For \(D_2\) and \(D_3\), row 4 has only one nonzero entry after the replacement.</li>
+<li>\(D_2\) and \(D_3\) share the same minor (8), compute it once.</li>
+<li>Compute \(D\) first. If it is 0, stop using Cramer.</li>
+<li>Quick check: from equation 2, \(x_4=4-3x_1\); from equation 1, \(x_3=2-x_1-2x_4\); from equation 4, \(x_2=-2x_3\). Once you know \(x_1\), you can check the rest in a minute.</li>
+</ul></div></details></li>
+</ol></div>
