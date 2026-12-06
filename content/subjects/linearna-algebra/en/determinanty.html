@@ -1,41 +1,113 @@
-<div class="chips"><span>Course: LA</span><span>Prerequisite: T2, T3</span></div>
+<div class="chips"><span>Subject: LA</span><span>Prerequisite: T2, T3</span><span>In the exam: 4×4 determinant, determinant with a parameter</span></div>
 
 <h3>Overview</h3>
-<p>The determinant of a square matrix is a number that tells you how the mapping changes volume (and whether it flips orientation). \(\det A=0\) exactly when \(A\) “flattens” space and therefore has no inverse.</p>
+<p>The determinant of a square matrix is a number that tells how the map changes volume (and whether it flips orientation). \(\det A=0\) exactly when \(A\) “flattens” space, and therefore has no inverse.</p>
 
 <h3>Intuition</h3>
+<h4>General view: the scaling factor</h4>
 <div class="idea">
-<p><b>Geometrically:</b> the unit cube maps to a parallelepiped with volume \(|\det A|\). A minus sign = mirroring.</p>
-<p><b>In programming terms:</b> expansion along a row is recursion: a determinant of order \(n\) calls \(n\) determinants of order \(n-1\). Gaussian elimination is of order \(n^3\). In the exam, for \(4\times4\), first create zeros with row operations, then expand.</p>
-<p class="warn"><b>Where the analogy fails:</b> with measured numbers the decision “\(\det=0\) or not” may make no sense: \(\begin{pmatrix}1&1\\10^{-98}&10^{-99}\end{pmatrix}\) has a nonzero determinant although it hardly differs from the singular \(\begin{pmatrix}1&1\\10^{-99}&10^{-99}\end{pmatrix}\) (example from the lecture on rank).</p>
+<p>A linear map turns every little square of the grid into the same parallelogram. The determinant says <b>how many times the area grew</b> (in space, the volume). Since all squares change the same way, every shape grows by this factor: a circle, a triangle, anything.</p>
+<p><b>The sign</b> is about orientation: a positive determinant means the order \(e_1\to e_2\) (counterclockwise) is kept, a negative one that the picture is mirrored. <b>Zero</b> means space has collapsed into a lower dimension: the plane becomes a line, the area is 0, and there is no way back (no inverse).</p>
+<p><b>Computation:</b> expansion along a row is recursion; a determinant of order \(n\) calls \(n\) determinants of order \(n-1\). Gaussian elimination costs on the order of \(n^3\). In the exam, for \(4\times4\), first create zeros by row operations, then expand.</p>
+<p class="warn"><b>Where the analogy fails:</b> with measured numbers, deciding “\(\det=0\) or not” may be meaningless: \(\begin{pmatrix}1&1\\10^{-98}&10^{-99}\end{pmatrix}\) has a nonzero determinant although it hardly differs from the singular \(\begin{pmatrix}1&1\\10^{-99}&10^{-99}\end{pmatrix}\) (example from the lecture on rank). And a small determinant does not mean “almost singular”: \(0.1\,I\) of order 10 has \(\det=10^{-10}\) and is perfectly regular.</p>
 </div>
 
+<h4>Geometric view: what happens to the square</h4>
+<figure class="vec" data-size="200" data-x="-1..4" data-y="-1..4"><i data-t="det = 5" data-items="f 0,0 1,0 1,1 0,1 | gray; f 0,0 2,1 3,4 1,3 | blue; v 2,1 | blue | bold | @se | Ae₁; v 1,3 | red | bold | @w | Ae₂; t 1.5,2 | blue | 5"></i><i data-t="det = −3: flipped" data-items="f 0,0 1,0 1,1 0,1 | gray; f 0,0 1,2 3,3 2,1 | red; v 1,2 | blue | bold | @w | Ae₁; v 2,1 | red | bold | @se | Ae₂; t 1.5,1.5 | red | −3"></i><i data-t="det = 0: collapsed" data-items="f 0,0 1,0 1,1 0,1 | gray; l 0,0>1,2 | gray | dash; v 2,4 | red | bold | @e | Ae₂; v 1,2 | blue | bold | @w | Ae₁"></i><figcaption>The grey unit square and its image. Left \(A=\begin{pmatrix}2&1\\1&3\end{pmatrix}\): area \(2\cdot3-1\cdot1=5\). Middle \(\begin{pmatrix}1&2\\2&1\end{pmatrix}\): area 3, but \(Ae_1\) is now “to the left” of \(Ae_2\), hence \(-3\). Right \(\begin{pmatrix}1&2\\2&4\end{pmatrix}\): the columns lie on one line, area 0.</figcaption></figure>
+
+<h4>Why adding a multiple of a row does not change the determinant</h4>
+<figure class="vec" data-x="-1..5" data-y="-1..3"><i data-items="f 0,0 2,0 3,2 1,2 | blue; f 0,0 2,0 5,2 3,2 | green; v 2,0 | blue | bold | @s | a; v 1,2 | blue | bold | @w | b; v 3,2 | green | bold | @n | b + a; s 1,2>5,2 | gray | thin | dash"></i><figcaption>The parallelogram with sides \(a,b\) and the one with sides \(a,\;b+a\) have the same base and height, hence the same area 4. Adding a multiple of one row (column) to another is such a shear, which is why the determinant does not change. Swapping two rows changes only the orientation (the sign); multiplying a row by \(k\) stretches the shape \(k\) times.</figcaption></figure>
+
 <h3>Theory</h3>
-<div class="df"><b>The definition from the lecture</b> goes step by step: the determinant of the matrix \([a]\) is \(a\) and for a larger matrix it is the expansion along the first row, \(|A|=a_{11}A_{11}+a_{12}A_{12}+\dots+a_{1n}A_{1n}\). <b>The minor</b> \(M_{ij}\) is the matrix without the \(i\)-th row and \(j\)-th column, <b>the cofactor</b> is \(A_{ij}=(-1)^{i+j}|M_{ij}|\).</div>
+<div class="df"><b>The definition from the lecture</b> is recursive: the determinant of \([a]\) is \(a\), and for a larger matrix it is the expansion along the first row, \(|A|=a_{11}A_{11}+a_{12}A_{12}+\dots+a_{1n}A_{1n}\). <b>The minor</b> \(M_{ij}\) is the matrix without row \(i\) and column \(j\); <b>the cofactor</b> is \(A_{ij}=(-1)^{i+j}|M_{ij}|\).</div>
 <div class="df"><b>2×2:</b> \(ad-bc\). <b>3×3:</b> expansion along a row into three \(2\times2\) determinants, or row operations to triangular form.</div>
-<div class="df"><b>Expansion along any row</b> \(i\) (or column, since \(\det A^T=\det A\)): \(\det A=\sum_j(-1)^{i+j}a_{ij}\det M_{ij}\) (\(M_{ij}\): leave out row \(i\) and column \(j\)). The checkerboard of signs \(+,-,+,\dots\)</div>
-<div class="df"><b>The adjugate matrix</b> \(\tilde A\) has the cofactor \(A_{ji}\) at position \((i,j)\) (mind the swapped indices). We have \(A\tilde A=|A|\,I\), so \(A^{-1}=\tfrac1{|A|}\tilde A\). It is handy for \(2\times2\) and \(3\times3\), for larger matrices elimination is cheaper.</div>
-<div class="df"><b>Cost:</b> according to the lecture, the expansion alone needs \(n!\) terms, \((n-1)\,n!\) products in total. For \(n=20\) that is more than \(10^{18}\), elimination makes do with \(n^3/3\approx2700\).</div>
+<div class="df"><b>Expansion along any row</b> \(i\) (or column, since \(\det A^T=\det A\)): \(\det A=\sum_j(-1)^{i+j}a_{ij}\det M_{ij}\) (\(M_{ij}\): delete row \(i\) and column \(j\)). Checkerboard of signs \(+,-,+,\dots\) Choose the row or column with <b>the most zeros</b>: each zero entry means one determinant less to compute.</div>
+<div class="df"><b>The adjugate</b> \(\tilde A\) has the cofactor \(A_{ji}\) at position \((i,j)\) (mind the swapped indices). \(A\tilde A=|A|\,I\), so \(A^{-1}=\tfrac1{|A|}\tilde A\). Useful for \(2\times2\) and \(3\times3\); for larger ones elimination is cheaper.</div>
+<div class="df"><b>Cost:</b> according to the lecture, the expansion itself needs \(n!\) terms, \((n-1)\,n!\) products in total. For \(n=20\) that is more than \(10^{18}\); elimination needs about \(n^3/3\approx2700\).</div>
 <div class="thm"><h4>Theorems to remember</h4><ul>
 <li>Swapping two rows: the sign changes. Multiplying a row by \(k\): \(\det\) times \(k\). Adding a multiple of another row: no change.</li>
 <li>\(\det(AB)=\det A\det B\), \(\det A^T=\det A\), \(\det A^{-1}=1/\det A\), \(\det(kA)=k^n\det A\).</li>
 <li>Triangular matrix: \(\det\) = product of the diagonal.</li>
 <li>A zero row or two equal/proportional rows → \(\det=0\).</li>
-<li>Cramer's rule: \(x_i=\det A_i/\det A\) (\(A_i\): replace the \(i\)-th column with \(b\)).</li>
+<li>\(\det A\neq0\iff A\) regular \(\iff h(A)=n\iff Ax=b\) has a unique solution \(\iff\) the columns are LI.</li>
+<li>Cramer's rule: \(x_i=\det A_i/\det A\) (\(A_i\): replace column \(i\) by \(b\)).</li>
 </ul></div>
+<p><b>Why \(\det(AB)=\det A\det B\):</b> \(B\) enlarges area \(\det B\) times, then \(A\) another \(\det A\) times. The composite map \(AB\) therefore enlarges it \(\det A\cdot\det B\) times. Hence also \(\det A^{-1}=1/\det A\), because \(AA^{-1}=I\) and \(\det I=1\).</p>
 
-<h3>Worked example</h3>
+<h3>Worked example 1: 3×3 in two ways</h3>
 <div class="ex"><h4>(from the lecture) \(\det\begin{pmatrix}1&2&3\\1&-1&2\\-1&2&1\end{pmatrix}\)</h4>
-<ol><li>Expansion along the 1st row: \(1\cdot\begin{vmatrix}-1&2\\2&1\end{vmatrix}-2\cdot\begin{vmatrix}1&2\\-1&1\end{vmatrix}+3\cdot\begin{vmatrix}1&-1\\-1&2\end{vmatrix}\).</li>
-<li>\(=1\cdot(-5)-2\cdot3+3\cdot1\).</li>
+<ol><li><b>Expansion along row 1</b> (signs \(+,-,+\)): \(1\cdot\begin{vmatrix}-1&2\\2&1\end{vmatrix}-2\cdot\begin{vmatrix}1&2\\-1&1\end{vmatrix}+3\cdot\begin{vmatrix}1&-1\\-1&2\end{vmatrix}\).</li>
+<li>\(=1\cdot(-1-4)-2\cdot(1+2)+3\cdot(2-1)=-5-6+3=-8\).</li>
+<li><b>By elimination:</b> \(R_2-R_1=(0,-3,-1)\), \(R_3+R_1=(0,4,4)\). Expansion along column 1: \(1\cdot\begin{vmatrix}-3&-1\\4&4\end{vmatrix}=-12+4=-8\) ✓.</li>
 <li class="res">\(\det=-8\)</li></ol>
-<h4>(VŠB sample exam) \(\det\begin{pmatrix}1&1&0&0\\1&0&0&0\\0&0&0&1\\0&0&1&1\end{pmatrix}\)</h4>
-<p>Block diagonal: \(\det=\det\begin{pmatrix}1&1\\1&0\end{pmatrix}\cdot\det\begin{pmatrix}0&1\\1&1\end{pmatrix}=(-1)(-1)=\) <span class="res">1</span>.</p></div>
+<p>Two different methods with the same result are the best check. For 3×3 they take a few seconds.</p></div>
+
+<h3>Worked example 2: 4×4 by row operations and expansion</h3>
+<div class="ex"><h4>\(\det\begin{pmatrix}1&2&0&1\\2&1&1&0\\0&1&2&1\\1&0&1&2\end{pmatrix}\)</h4>
+<ol>
+<li>Column 1 has the pivot 1; we clear below it (adding a multiple does not change \(\det\)): \(R_2-2R_1=(0,-3,1,-2)\), \(R_4-R_1=(0,-2,1,1)\).</li>
+<li>Expansion along column 1 (a single nonzero entry): \(\det=1\cdot\begin{vmatrix}-3&1&-2\\1&2&1\\-2&1&1\end{vmatrix}\).</li>
+<li>3×3 by expansion along row 1: \(-3\cdot(2-1)-1\cdot(1+2)+(-2)\cdot(1+4)=-3-3-10\).</li>
+<li class="res">\(\det=-16\)</li>
+</ol>
+<p><b>Beware:</b> if you replaced a row by \(2R_2-R_1\) (multiplying the row you are changing), the determinant doubles and you must divide by 2 at the end.</p></div>
+
+<h3>Worked example 3: a block matrix</h3>
+<div class="ex"><h4>(VŠB sample exam) \(\det\begin{pmatrix}1&1&0&0\\1&0&0&0\\0&0&0&1\\0&0&1&1\end{pmatrix}\)</h4>
+<ol>
+<li>An upper-left and a lower-right \(2\times2\) block with zeros elsewhere: the matrix is block diagonal.</li>
+<li class="res">\(\det=\det\begin{pmatrix}1&1\\1&0\end{pmatrix}\cdot\det\begin{pmatrix}0&1\\1&1\end{pmatrix}=(-1)(-1)=1\).</li>
+</ol>
+<p>Without the trick: expansion along row 2 (single nonzero entry \(a_{21}=1\), sign \(-\)) gives \(-\begin{vmatrix}1&0&0\\0&0&1\\0&1&1\end{vmatrix}=-1\cdot(0-1)=1\) ✓.</p></div>
+
+<h3>Worked example 4: a determinant with a parameter</h3>
+<div class="ex"><h4>For which \(a\) is \(A=\begin{pmatrix}a&1&1\\1&a&1\\1&1&a\end{pmatrix}\) singular?</h4>
+<ol>
+<li><b>Trick:</b> all rows sum to \(a+2\). Add rows 2 and 3 to row 1: \((a+2,\;a+2,\;a+2)\); \(\det\) does not change.</li>
+<li>Factor \(a+2\) out of row 1: \(\det A=(a+2)\begin{vmatrix}1&1&1\\1&a&1\\1&1&a\end{vmatrix}\).</li>
+<li>\(R_2-R_1=(0,a-1,0)\), \(R_3-R_1=(0,0,a-1)\): triangular, \(\det=(a-1)^2\).</li>
+<li class="res">\(\det A=(a+2)(a-1)^2\), singular for \(a=-2\) and \(a=1\).</li>
+<li><b>Check</b> for \(a=0\): \(\begin{vmatrix}0&1&1\\1&0&1\\1&1&0\end{vmatrix}=0-1\cdot(0-1)+1\cdot(1-0)=2\) and \((0+2)(0-1)^2=2\) ✓.</li>
+</ol></div>
+
+<h3>Worked example 5: Cramer's rule</h3>
+<div class="ex"><h4>Solve \(2x+y=5\), \(x+3y=10\)</h4>
+<ol>
+<li>\(\det A=\begin{vmatrix}2&1\\1&3\end{vmatrix}=5\neq0\); the solution is unique (it is the matrix from the first picture).</li>
+<li>\(x=\frac{1}{5}\begin{vmatrix}5&1\\10&3\end{vmatrix}=\frac{15-10}{5}=1\), \(y=\frac15\begin{vmatrix}2&5\\1&10\end{vmatrix}=\frac{20-5}{5}=3\).</li>
+<li class="res">\((x,y)=(1,3)\). Check: \(2+3=5\) ✓, \(1+9=10\) ✓.</li>
+</ol>
+<p>Cramer pays off for \(2\times2\) or when only one unknown is needed. For larger systems elimination is faster.</p></div>
+
+<h3>Which method when</h3>
+<table>
+<tr><th>matrix</th><th>method</th></tr>
+<tr><td>\(2\times2\)</td><td>\(ad-bc\)</td></tr>
+<tr><td>\(3\times3\)</td><td>expansion along a row/column with zeros, or Sarrus</td></tr>
+<tr><td>\(4\times4\) and larger</td><td>create zeros in one column by row operations, then expand</td></tr>
+<tr><td>triangular, block</td><td>product of the diagonal / of the blocks</td></tr>
+<tr><td>with a parameter</td><td>look for equal row sums and factor out; do not divide by an expression with the parameter</td></tr>
+<tr><td>two proportional rows</td><td>\(\det=0\) right away</td></tr>
+</table>
 
 <h3>Try it: determinant by elimination</h3>
-<figure class="task" data-n="det"><figcaption>Problems 1 to 3 come from the sample exams, 4 from the problem book. Only row swaps (they change the sign) and adding a multiple of another row (changes nothing) are allowed.</figcaption></figure>
-<p>What the determinant means can be seen in the plane: it is the area of the green parallelogram, with a minus sign when the picture is flipped.</p>
+<figure class="task" data-n="det"><figcaption>Problems 1 to 3 are from sample exams, 4 from the problem book. Only row swaps (change the sign) and adding a multiple of another row (change nothing) are allowed.</figcaption></figure>
+<p>What the determinant means can be seen in the plane: it is the area of the green parallelogram, with a minus sign when the picture flips.</p>
 <figure class="task" data-n="plane"><figcaption>Set a matrix with zero determinant and watch what happens to the square.</figcaption></figure>
+
+<h3>How to write it in a test</h3>
+<div class="ex"><h4>Model answer (4×4)</h4>
+<p>\(\begin{vmatrix}1&2&0&1\\2&1&1&0\\0&1&2&1\\1&0&1&2\end{vmatrix}\overset{R_2-2R_1,\;R_4-R_1}{=}\begin{vmatrix}1&2&0&1\\0&-3&1&-2\\0&1&2&1\\0&-2&1&1\end{vmatrix}=1\cdot\begin{vmatrix}-3&1&-2\\1&2&1\\-2&1&1\end{vmatrix}=-3-3-10=-16\)</p>
+</div>
+<p><b>The routine in your head:</b></p>
+<ol>
+<li>Look for shortcuts: a zero or proportional rows, triangular form, blocks, equal row sums.</li>
+<li>Pick a column with a one, clear the rest of the column by adding multiples (do not multiply the row you are changing).</li>
+<li>Expand along the column with a single nonzero entry; mind the sign \((-1)^{i+j}\).</li>
+<li>Count sign changes from row swaps.</li>
+</ol>
+
+<p><b>What comes next:</b> eigenvalues. They are found as roots of \(\det(A-\lambda I)=0\): exactly at an eigenvalue, the matrix \(A-\lambda I\) collapses space and has a nonzero kernel.</p>
 
 <h3>Mini-test</h3>
 <div class="quiz">

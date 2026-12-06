@@ -1,19 +1,27 @@
-<div class="chips"><span>Předmět: LA</span><span>Předpoklad: T2, T3</span></div>
+<div class="chips"><span>Předmět: LA</span><span>Předpoklad: T2, T3</span><span>Na zkoušce: determinant 4×4, determinant s parametrem</span></div>
 
 <h3>Přehled</h3>
-<p>Determinant čtvercové matice je číslo, které říká, jak zobrazení mění objem (a zda převrací orientaci). \(\det A=0\) právě tehdy, když \(A\) „zploští“ prostor, a tedy nemá inverzi.</p>
+<p>Determinant čtvercové matice je číslo, které řekne, jak zobrazení mění objem (a zda převrací orientaci). \(\det A=0\) přesně tehdy, když \(A\) „zploští“ prostor, a tedy nemá inverzi.</p>
 
 <h3>Intuice</h3>
+<h4>Obecný pohled: koeficient zvětšení</h4>
 <div class="idea">
-<p><b>Geometricky:</b> jednotková krychle se zobrazí na rovnoběžnostěn s objemem \(|\det A|\). Znaménko minus = zrcadlení.</p>
-<p><b>Programátorsky:</b> rozvoj podle řádku je rekurze: determinant řádu \(n\) volá \(n\) determinantů řádu \(n-1\). Gaussova eliminace je řádově \(n^3\). U zkoušky při \(4\times4\) nejdřív vyrob nuly úpravami, potom rozvíjej.</p>
-<p class="warn"><b>Kde analogie selhává:</b> u měřených čísel rozhodnutí „\(\det=0\) nebo ne“ nemusí mít smysl: \(\begin{pmatrix}1&1\\10^{-98}&10^{-99}\end{pmatrix}\) má nenulový determinant, ačkoli se téměř neliší od singulární \(\begin{pmatrix}1&1\\10^{-99}&10^{-99}\end{pmatrix}\) (příklad z přednášky o hodnosti).</p>
+<p>Lineární zobrazení změní každý čtvereček mřížky na stejný rovnoběžník. Determinant říká, <b>kolikrát se zvětšil obsah</b> (v prostoru objem). Protože se všechny čtverečky změní stejně, zvětší se takto každý útvar: kruh, trojúhelník, cokoli.</p>
+<p><b>Znaménko</b> říká něco o orientaci: kladný determinant znamená, že pořadí \(e_1\to e_2\) (proti směru hodinových ručiček) zůstane, záporný, že se obrázek zrcadlově převrátí. <b>Nula</b> znamená, že se prostor splácl do nižší dimenze: z roviny je přímka, obsah je 0 a cestu zpět (inverzi) nelze najít.</p>
+<p><b>Výpočet:</b> rozvoj podle řádku je rekurze, determinant řádu \(n\) volá \(n\) determinantů řádu \(n-1\). Gaussova eliminace je řádově \(n^3\). Na zkoušce u \(4\times4\) nejdřív vyrob nuly úpravami, potom rozvíjej.</p>
+<p class="warn"><b>Kde analogie selhává:</b> u měřených čísel rozhodnutí „\(\det=0\) nebo ne“ nemusí mít smysl: \(\begin{pmatrix}1&1\\10^{-98}&10^{-99}\end{pmatrix}\) má nenulový determinant, ačkoli se téměř neliší od singulární \(\begin{pmatrix}1&1\\10^{-99}&10^{-99}\end{pmatrix}\) (příklad z přednášky o hodnosti). A malý determinant neznamená „téměř singulární“: \(0{,}1\,I\) řádu 10 má \(\det=10^{-10}\), a je dokonale regulární.</p>
 </div>
+
+<h4>Geometrický pohled: co se stane se čtvercem</h4>
+<figure class="vec" data-size="200" data-x="-1..4" data-y="-1..4"><i data-t="det = 5" data-items="f 0,0 1,0 1,1 0,1 | gray; f 0,0 2,1 3,4 1,3 | blue; v 2,1 | blue | bold | @se | Ae₁; v 1,3 | red | bold | @w | Ae₂; t 1.5,2 | blue | 5"></i><i data-t="det = −3: převrácené" data-items="f 0,0 1,0 1,1 0,1 | gray; f 0,0 1,2 3,3 2,1 | red; v 1,2 | blue | bold | @w | Ae₁; v 2,1 | red | bold | @se | Ae₂; t 1.5,1.5 | red | −3"></i><i data-t="det = 0: splácnuté" data-items="f 0,0 1,0 1,1 0,1 | gray; l 0,0>1,2 | gray | dash; v 2,4 | red | bold | @e | Ae₂; v 1,2 | blue | bold | @w | Ae₁"></i><figcaption>Šedý jednotkový čtverec a jeho obraz. Vlevo \(A=\begin{pmatrix}2&1\\1&3\end{pmatrix}\): obsah \(2\cdot3-1\cdot1=5\). Uprostřed \(\begin{pmatrix}1&2\\2&1\end{pmatrix}\): obsah 3, ale \(Ae_1\) je teď „nalevo“ od \(Ae_2\), proto \(-3\). Vpravo \(\begin{pmatrix}1&2\\2&4\end{pmatrix}\): sloupce na jedné přímce, obsah 0.</figcaption></figure>
+
+<h4>Proč přičtení násobku řádku determinant nemění</h4>
+<figure class="vec" data-x="-1..5" data-y="-1..3"><i data-items="f 0,0 2,0 3,2 1,2 | blue; f 0,0 2,0 5,2 3,2 | green; v 2,0 | blue | bold | @s | a; v 1,2 | blue | bold | @w | b; v 3,2 | green | bold | @n | b + a; s 1,2>5,2 | gray | thin | dash"></i><figcaption>Rovnoběžník se stranami \(a,b\) a rovnoběžník se stranami \(a,\;b+a\) mají stejnou základnu i výšku, tedy stejný obsah 4. Přičíst k jednomu řádku (sloupci) násobek jiného je takové zkosení, proto se determinant nemění. Výměna dvou řádků změní jen orientaci (znaménko), vynásobení řádku číslem \(k\) natáhne útvar \(k\)-krát.</figcaption></figure>
 
 <h3>Teorie</h3>
 <div class="df"><b>Definice z přednášky</b> jde postupně: determinant matice \([a]\) je \(a\) a pro větší matici je to rozvoj podle prvního řádku, \(|A|=a_{11}A_{11}+a_{12}A_{12}+\dots+a_{1n}A_{1n}\). <b>Minor</b> \(M_{ij}\) je matice bez \(i\)-tého řádku a \(j\)-tého sloupce, <b>algebraický doplněk</b> je \(A_{ij}=(-1)^{i+j}|M_{ij}|\).</div>
 <div class="df"><b>2×2:</b> \(ad-bc\). <b>3×3:</b> rozvoj podle řádku na tři determinanty \(2\times2\), nebo úpravy na trojúhelníkový tvar.</div>
-<div class="df"><b>Rozvoj podle libovolného řádku</b> \(i\) (nebo sloupce, protože \(\det A^T=\det A\)): \(\det A=\sum_j(-1)^{i+j}a_{ij}\det M_{ij}\) (\(M_{ij}\): vynech řádek \(i\) a sloupec \(j\)). Šachovnice znamének \(+,-,+,\dots\)</div>
+<div class="df"><b>Rozvoj podle libovolného řádku</b> \(i\) (nebo sloupce, protože \(\det A^T=\det A\)): \(\det A=\sum_j(-1)^{i+j}a_{ij}\det M_{ij}\) (\(M_{ij}\): vynech řádek \(i\) a sloupec \(j\)). Šachovnice znamének \(+,-,+,\dots\) Vyber řádek nebo sloupec s <b>nejvíce nulami</b>: nulový prvek znamená o jeden determinant méně k počítání.</div>
 <div class="df"><b>Adjungovaná matice</b> \(\tilde A\) má na místě \((i,j)\) doplněk \(A_{ji}\) (pozor na prohozené indexy). Platí \(A\tilde A=|A|\,I\), tedy \(A^{-1}=\tfrac1{|A|}\tilde A\). Hodí se pro \(2\times2\) a \(3\times3\), u větších je levnější eliminace.</div>
 <div class="df"><b>Cena:</b> podle přednášky vyžaduje samotný rozvoj \(n!\) sčítanců, celkem \((n-1)\,n!\) součinů. Pro \(n=20\) je to víc než \(10^{18}\), eliminace si vystačí s \(n^3/3\approx2700\).</div>
 <div class="thm"><h4>Věty k zapamatování</h4><ul>
@@ -21,21 +29,85 @@
 <li>\(\det(AB)=\det A\det B\), \(\det A^T=\det A\), \(\det A^{-1}=1/\det A\), \(\det(kA)=k^n\det A\).</li>
 <li>Trojúhelníková matice: \(\det\) = součin diagonály.</li>
 <li>Nulový řádek nebo dva stejné/úměrné řádky → \(\det=0\).</li>
+<li>\(\det A\neq0\iff A\) regulární \(\iff h(A)=n\iff Ax=b\) má jediné řešení \(\iff\) sloupce jsou LN.</li>
 <li>Cramerovo pravidlo: \(x_i=\det A_i/\det A\) (\(A_i\): \(i\)-tý sloupec nahradíš \(b\)).</li>
 </ul></div>
+<p><b>Proč \(\det(AB)=\det A\det B\):</b> \(B\) zvětší obsah \(\det B\)-krát, potom \(A\) ještě \(\det A\)-krát. Složené zobrazení \(AB\) tedy zvětší \(\det A\cdot\det B\)-krát. Odtud i \(\det A^{-1}=1/\det A\), protože \(AA^{-1}=I\) a \(\det I=1\).</p>
 
-<h3>Řešený příklad</h3>
+<h3>Řešený příklad 1: 3×3 dvěma způsoby</h3>
 <div class="ex"><h4>(z přednášky) \(\det\begin{pmatrix}1&2&3\\1&-1&2\\-1&2&1\end{pmatrix}\)</h4>
-<ol><li>Rozvoj podle 1. řádku: \(1\cdot\begin{vmatrix}-1&2\\2&1\end{vmatrix}-2\cdot\begin{vmatrix}1&2\\-1&1\end{vmatrix}+3\cdot\begin{vmatrix}1&-1\\-1&2\end{vmatrix}\).</li>
-<li>\(=1\cdot(-5)-2\cdot3+3\cdot1\).</li>
+<ol><li><b>Rozvoj podle 1. řádku</b> (znaménka \(+,-,+\)): \(1\cdot\begin{vmatrix}-1&2\\2&1\end{vmatrix}-2\cdot\begin{vmatrix}1&2\\-1&1\end{vmatrix}+3\cdot\begin{vmatrix}1&-1\\-1&2\end{vmatrix}\).</li>
+<li>\(=1\cdot(-1-4)-2\cdot(1+2)+3\cdot(2-1)=-5-6+3=-8\).</li>
+<li><b>Eliminací:</b> \(R_2-R_1=(0,-3,-1)\), \(R_3+R_1=(0,4,4)\). Rozvoj podle 1. sloupce: \(1\cdot\begin{vmatrix}-3&-1\\4&4\end{vmatrix}=-12+4=-8\) ✓.</li>
 <li class="res">\(\det=-8\)</li></ol>
-<h4>(vzorová zkouška VŠB) \(\det\begin{pmatrix}1&1&0&0\\1&0&0&0\\0&0&0&1\\0&0&1&1\end{pmatrix}\)</h4>
-<p>Blokově diagonální: \(\det=\det\begin{pmatrix}1&1\\1&0\end{pmatrix}\cdot\det\begin{pmatrix}0&1\\1&1\end{pmatrix}=(-1)(-1)=\) <span class="res">1</span>.</p></div>
+<p>Dva různé postupy se stejným výsledkem jsou nejlepší kontrola. U 3×3 stojí pár sekund.</p></div>
+
+<h3>Řešený příklad 2: 4×4 úpravami a rozvojem</h3>
+<div class="ex"><h4>\(\det\begin{pmatrix}1&2&0&1\\2&1&1&0\\0&1&2&1\\1&0&1&2\end{pmatrix}\)</h4>
+<ol>
+<li>V 1. sloupci je pivot 1, vynulujeme pod ním (přičtení násobku nemění \(\det\)): \(R_2-2R_1=(0,-3,1,-2)\), \(R_4-R_1=(0,-2,1,1)\).</li>
+<li>Rozvoj podle 1. sloupce (jediný nenulový prvek): \(\det=1\cdot\begin{vmatrix}-3&1&-2\\1&2&1\\-2&1&1\end{vmatrix}\).</li>
+<li>3×3 rozvojem podle 1. řádku: \(-3\cdot(2-1)-1\cdot(1+2)+(-2)\cdot(1+4)=-3-3-10\).</li>
+<li class="res">\(\det=-16\)</li>
+</ol>
+<p><b>Pozor:</b> kdybys řádek nahradil \(2R_2-R_1\) (násobil jsi řádek, který měníš), determinant se zdvojnásobí a na konci je třeba dělit 2.</p></div>
+
+<h3>Řešený příklad 3: bloková matice</h3>
+<div class="ex"><h4>(vzorová zkouška VŠB) \(\det\begin{pmatrix}1&1&0&0\\1&0&0&0\\0&0&0&1\\0&0&1&1\end{pmatrix}\)</h4>
+<ol>
+<li>Levý horní a pravý dolní blok \(2\times2\), mimo ně nuly: matice je bloková diagonální.</li>
+<li class="res">\(\det=\det\begin{pmatrix}1&1\\1&0\end{pmatrix}\cdot\det\begin{pmatrix}0&1\\1&1\end{pmatrix}=(-1)(-1)=1\).</li>
+</ol>
+<p>Bez triku: rozvoj podle 2. řádku (jediný nenulový prvek \(a_{21}=1\), znaménko \(-\)) dá \(-\begin{vmatrix}1&0&0\\0&0&1\\0&1&1\end{vmatrix}=-1\cdot(0-1)=1\) ✓.</p></div>
+
+<h3>Řešený příklad 4: determinant s parametrem</h3>
+<div class="ex"><h4>Pro která \(a\) je \(A=\begin{pmatrix}a&1&1\\1&a&1\\1&1&a\end{pmatrix}\) singulární?</h4>
+<ol>
+<li><b>Trik:</b> všechny řádky mají součet \(a+2\). Přičti 2. a 3. řádek k prvnímu: \((a+2,\;a+2,\;a+2)\), \(\det\) se nezmění.</li>
+<li>Vytkni \(a+2\) z prvního řádku: \(\det A=(a+2)\begin{vmatrix}1&1&1\\1&a&1\\1&1&a\end{vmatrix}\).</li>
+<li>\(R_2-R_1=(0,a-1,0)\), \(R_3-R_1=(0,0,a-1)\): trojúhelníková, \(\det=(a-1)^2\).</li>
+<li class="res">\(\det A=(a+2)(a-1)^2\), singulární pro \(a=-2\) a \(a=1\).</li>
+<li><b>Kontrola</b> pro \(a=0\): \(\begin{vmatrix}0&1&1\\1&0&1\\1&1&0\end{vmatrix}=0-1\cdot(0-1)+1\cdot(1-0)=2\) a \((0+2)(0-1)^2=2\) ✓.</li>
+</ol></div>
+
+<h3>Řešený příklad 5: Cramerovo pravidlo</h3>
+<div class="ex"><h4>Vyřeš \(2x+y=5\), \(x+3y=10\)</h4>
+<ol>
+<li>\(\det A=\begin{vmatrix}2&1\\1&3\end{vmatrix}=5\neq0\), řešení je jediné (je to matice z prvního obrázku).</li>
+<li>\(x=\frac{1}{5}\begin{vmatrix}5&1\\10&3\end{vmatrix}=\frac{15-10}{5}=1\), \(y=\frac15\begin{vmatrix}2&5\\1&10\end{vmatrix}=\frac{20-5}{5}=3\).</li>
+<li class="res">\((x,y)=(1,3)\). Kontrola: \(2+3=5\) ✓, \(1+9=10\) ✓.</li>
+</ol>
+<p>Cramer se vyplatí u \(2\times2\) nebo když je třeba jen jedna neznámá. U větších soustav je eliminace rychlejší.</p></div>
+
+<h3>Který postup kdy</h3>
+<table>
+<tr><th>matice</th><th>postup</th></tr>
+<tr><td>\(2\times2\)</td><td>\(ad-bc\)</td></tr>
+<tr><td>\(3\times3\)</td><td>rozvoj podle řádku/sloupce s nulami, nebo Sarrus</td></tr>
+<tr><td>\(4\times4\) a víc</td><td>úpravami vyrob nuly v jednom sloupci, potom rozvoj</td></tr>
+<tr><td>trojúhelníková, bloková</td><td>součin diagonály / součin bloků</td></tr>
+<tr><td>s parametrem</td><td>hledej stejné součty řádků a vytkni společný faktor; nedělej výrazem s parametrem</td></tr>
+<tr><td>dva úměrné řádky</td><td>hned \(\det=0\)</td></tr>
+</table>
 
 <h3>Zkus si to: determinant eliminací</h3>
-<figure class="task" data-n="det"><figcaption>Zadání 1 až 3 jsou ze vzorových zkoušek, 4 ze sbírky. Povoleny jsou jen výměny řádků (mění znaménko) a přičtení násobku jiného řádku (nemění nic).</figcaption></figure>
+<figure class="task" data-n="det"><figcaption>Zadání 1 až 3 jsou ze vzorových zkoušek, 4 ze sbírky. Povolené jsou jen výměny řádků (mění znaménko) a přičtení násobku jiného řádku (nemění nic).</figcaption></figure>
 <p>Co determinant znamená, je vidět v rovině: je to obsah zeleného rovnoběžníku, se znaménkem minus, když se obrázek převrátí.</p>
 <figure class="task" data-n="plane"><figcaption>Nastav matici s nulovým determinantem a sleduj, co se stane se čtvercem.</figcaption></figure>
+
+<h3>Jak to napsat na písemce</h3>
+<div class="ex"><h4>Vzorový zápis (4×4)</h4>
+<p>\(\begin{vmatrix}1&2&0&1\\2&1&1&0\\0&1&2&1\\1&0&1&2\end{vmatrix}\overset{R_2-2R_1,\;R_4-R_1}{=}\begin{vmatrix}1&2&0&1\\0&-3&1&-2\\0&1&2&1\\0&-2&1&1\end{vmatrix}=1\cdot\begin{vmatrix}-3&1&-2\\1&2&1\\-2&1&1\end{vmatrix}=-3-3-10=-16\)</p>
+</div>
+<p><b>Postup v hlavě:</b></p>
+<ol>
+<li>Hledej zkratky: nulový nebo úměrné řádky, trojúhelník, bloky, stejné součty řádků.</li>
+<li>Vyber sloupec s jedničkou, vynuluj zbytek sloupce přičítáním násobků (řádek, který měníš, nenásob).</li>
+<li>Rozvíjej podle sloupce s jediným nenulovým prvkem, pozor na znaménko \((-1)^{i+j}\).</li>
+<li>Při výměnách řádků počítej změny znaménka.</li>
+</ol>
+
+<p><b>Co následuje:</b> vlastní čísla. Hledají se jako kořeny \(\det(A-\lambda I)=0\): právě u vlastního čísla matice \(A-\lambda I\) splácne prostor a má nenulové jádro.</p>
 
 <h3>Mini-test</h3>
 <div class="quiz">

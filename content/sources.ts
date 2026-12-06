@@ -77,7 +77,7 @@ export const sources: Record<string, SubjectSources | undefined> = {
       "bilinearne-formy": o(55, "prednasky", "cvicenia", "vzory"),
       "klasifikacia-foriem": o(55, "prednasky", "cvicenia", "zbierka", "vzory"),
       ortogonalita: o(55, "prednasky", "cvicenia", "zbierka", "vzor"),
-      determinanty: o(85, "prednasky", "cvicenia", "zbierka", "vzory", "vzor"),
+      determinanty: o(55, "prednasky", "cvicenia", "zbierka", "vzory", "vzor"),
       "vlastne-cisla": o(85, "prednasky", "cvicenia", "zbierka", "vzory", "vzor"),
       aplikacie: o(90, "prednasky"),
       "zapocet-2": o(30, "zapocet"),
