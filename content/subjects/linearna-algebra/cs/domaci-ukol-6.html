@@ -34,6 +34,7 @@
 </ol>
 <p>Počítáme zprava, vždy matice krát vektor (ne \(B^2\)):</p>
 <p>\(Bu=\begin{pmatrix}1+0+2\\2+0+4\\3+0+8\end{pmatrix}=\begin{pmatrix}3\\6\\11\end{pmatrix}\), \(\;B(Bu)=\begin{pmatrix}3+12+11\\6+18+22\\9+24+44\end{pmatrix}=\begin{pmatrix}26\\46\\77\end{pmatrix}\).</p>
+<p>Nakonec přičteme \(u\): \(B(Bu)+u=\begin{pmatrix}26\\46\\77\end{pmatrix}+\begin{pmatrix}1\\0\\2\end{pmatrix}=\begin{pmatrix}27\\46\\79\end{pmatrix}\). Na tento krok se snadno zapomene, \(u\) pochází ze členu \(I\cdot u\).</p>
 <p class="res">\(A^{-1}(AB+AB^{-1})Bu=B^2u+u=(27,\,46,\,79)^T\)</p>
 <p>Kontrola přímým výpočtem s \(A^{-1}=\begin{pmatrix}-1&-2&2\\0&3&-2\\1&-2&1\end{pmatrix}\) a \(B^{-1}=\begin{pmatrix}-4&4&-1\\2&-1&0\\1&-2&1\end{pmatrix}\) dá totéž.</p>
 </div></details>
