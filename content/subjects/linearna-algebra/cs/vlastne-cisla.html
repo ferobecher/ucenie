@@ -1,44 +1,104 @@
-<div class="chips"><span>Předmět: LA</span><span>Předpoklad: T11, M8 komplexní čísla (kořeny mohou být komplexní)</span></div>
+<div class="chips"><span>Předmět: LA</span><span>Předpoklad: T11, M8 komplexní čísla (kořeny mohou být komplexní)</span><span>Na zkoušce: vlastní čísla a vektory, Geršgorinovy kruhy</span></div>
 
 <h3>Přehled</h3>
 <p>Vlastní vektor je směr, který matice neotočí, jen natáhne: \(Av=\lambda v\), \(v\neq o\). Číslo \(\lambda\) je vlastní číslo. Hledají se z charakteristické rovnice \(\det(A-\lambda I)=0\).</p>
 
 <h3>Intuice</h3>
+<h4>Obecný pohled: směry, které se neotočí</h4>
 <div class="idea">
-<p><b>Programátorsky:</b> pokud \(v\) je vlastní vektor, opakované volání <code>A(A(A(v)))</code> je jen \(\lambda^3v\). Matice směr \(v\) nemění, jen ho natáhne nebo zkrátí.</p>
+<p>Většina vektorů se při násobení maticí otočí i natáhne. Některé směry jsou však výjimečné: matice je jen natáhne, zkrátí nebo obrátí (\(\lambda<0\)), ale nevychýlí z jejich přímky. Tyto směry jsou „přirozené osy“ zobrazení. V bázi z vlastních vektorů je matice diagonální: každá osa se jen násobí svým \(\lambda\).</p>
+<p>Odtud i síla této kapitoly: je-li \(v\) vlastní vektor, opakované násobení \(A(A(A(v)))\) je jen \(\lambda^3v\). Mocniny matice, dynamika, kmity i stabilita se tak mění na mocniny čísel.</p>
 <p><b>Materiálově:</b> tenzor napětí je symetrická \(3\times3\) matice. Jeho vlastní čísla jsou <b>hlavní napětí</b> a vlastní vektory směry, ve kterých nepůsobí smykové napětí.</p>
-<p class="warn"><b>Kde analogie selhává:</b> ne každá matice má dost vlastních vektorů (např. \(\begin{pmatrix}1&1\\0&1\end{pmatrix}\)) a reálná matice může mít komplexní vlastní čísla (otočení).</p>
+<p class="warn"><b>Kde analogie selhává:</b> ne každá matice má dost vlastních vektorů (např. zkosení \(\begin{pmatrix}1&1\\0&1\end{pmatrix}\) má jen jeden směr) a reálná matice může mít komplexní vlastní čísla: otočení o 90° neponechá na místě žádný reálný směr.</p>
 </div>
 
+<h4>Geometrický pohled: kružnice se změní na elipsu</h4>
+<figure class="vec" data-size="230" data-x="-3.2..3.2" data-y="-3.2..3.2"><i data-t="před: jednotková kružnice" data-items="s 1.0,0.0>0.991,0.131 | gray; s 0.991,0.131>0.966,0.259 | gray; s 0.966,0.259>0.924,0.383 | gray; s 0.924,0.383>0.866,0.5 | gray; s 0.866,0.5>0.793,0.609 | gray; s 0.793,0.609>0.707,0.707 | gray; s 0.707,0.707>0.609,0.793 | gray; s 0.609,0.793>0.5,0.866 | gray; s 0.5,0.866>0.383,0.924 | gray; s 0.383,0.924>0.259,0.966 | gray; s 0.259,0.966>0.131,0.991 | gray; s 0.131,0.991>0.0,1.0 | gray; s 0.0,1.0>-0.131,0.991 | gray; s -0.131,0.991>-0.259,0.966 | gray; s -0.259,0.966>-0.383,0.924 | gray; s -0.383,0.924>-0.5,0.866 | gray; s -0.5,0.866>-0.609,0.793 | gray; s -0.609,0.793>-0.707,0.707 | gray; s -0.707,0.707>-0.793,0.609 | gray; s -0.793,0.609>-0.866,0.5 | gray; s -0.866,0.5>-0.924,0.383 | gray; s -0.924,0.383>-0.966,0.259 | gray; s -0.966,0.259>-0.991,0.131 | gray; s -0.991,0.131>-1.0,0.0 | gray; s -1.0,0.0>-0.991,-0.131 | gray; s -0.991,-0.131>-0.966,-0.259 | gray; s -0.966,-0.259>-0.924,-0.383 | gray; s -0.924,-0.383>-0.866,-0.5 | gray; s -0.866,-0.5>-0.793,-0.609 | gray; s -0.793,-0.609>-0.707,-0.707 | gray; s -0.707,-0.707>-0.609,-0.793 | gray; s -0.609,-0.793>-0.5,-0.866 | gray; s -0.5,-0.866>-0.383,-0.924 | gray; s -0.383,-0.924>-0.259,-0.966 | gray; s -0.259,-0.966>-0.131,-0.991 | gray; s -0.131,-0.991>-0.0,-1.0 | gray; s -0.0,-1.0>0.131,-0.991 | gray; s 0.131,-0.991>0.259,-0.966 | gray; s 0.259,-0.966>0.383,-0.924 | gray; s 0.383,-0.924>0.5,-0.866 | gray; s 0.5,-0.866>0.609,-0.793 | gray; s 0.609,-0.793>0.707,-0.707 | gray; s 0.707,-0.707>0.793,-0.609 | gray; s 0.793,-0.609>0.866,-0.5 | gray; s 0.866,-0.5>0.924,-0.383 | gray; s 0.924,-0.383>0.966,-0.259 | gray; s 0.966,-0.259>0.991,-0.131 | gray; s 0.991,-0.131>1.0,-0.0 | gray; l -1,-1>1,1 | green | thin | dash; l 1,-1>-1,1 | red | thin | dash; v 0.707,0.707 | green | bold | @se | v₁; v -0.707,0.707 | red | bold | @w | v₂; v 1,0 | blue | bold | @s | w"></i><i data-t="po: obraz A" data-items="s 2.0,1.0>2.113,1.252 | gray; s 2.113,1.252>2.191,1.484 | gray; s 2.191,1.484>2.23,1.689 | gray; s 2.23,1.689>2.232,1.866 | gray; s 2.232,1.866>2.195,2.011 | gray; s 2.195,2.011>2.121,2.121 | gray; s 2.121,2.121>2.011,2.195 | gray; s 2.011,2.195>1.866,2.232 | gray; s 1.866,2.232>1.689,2.23 | gray; s 1.689,2.23>1.484,2.191 | gray; s 1.484,2.191>1.252,2.113 | gray; s 1.252,2.113>1.0,2.0 | gray; s 1.0,2.0>0.73,1.852 | gray; s 0.73,1.852>0.448,1.673 | gray; s 0.448,1.673>0.159,1.465 | gray; s 0.159,1.465>-0.134,1.232 | gray; s -0.134,1.232>-0.424,0.978 | gray; s -0.424,0.978>-0.707,0.707 | gray; s -0.707,0.707>-0.978,0.424 | gray; s -0.978,0.424>-1.232,0.134 | gray; s -1.232,0.134>-1.465,-0.159 | gray; s -1.465,-0.159>-1.673,-0.448 | gray; s -1.673,-0.448>-1.852,-0.73 | gray; s -1.852,-0.73>-2.0,-1.0 | gray; s -2.0,-1.0>-2.113,-1.252 | gray; s -2.113,-1.252>-2.191,-1.484 | gray; s -2.191,-1.484>-2.23,-1.689 | gray; s -2.23,-1.689>-2.232,-1.866 | gray; s -2.232,-1.866>-2.195,-2.011 | gray; s -2.195,-2.011>-2.121,-2.121 | gray; s -2.121,-2.121>-2.011,-2.195 | gray; s -2.011,-2.195>-1.866,-2.232 | gray; s -1.866,-2.232>-1.689,-2.23 | gray; s -1.689,-2.23>-1.484,-2.191 | gray; s -1.484,-2.191>-1.252,-2.113 | gray; s -1.252,-2.113>-1.0,-2.0 | gray; s -1.0,-2.0>-0.73,-1.852 | gray; s -0.73,-1.852>-0.448,-1.673 | gray; s -0.448,-1.673>-0.159,-1.465 | gray; s -0.159,-1.465>0.134,-1.232 | gray; s 0.134,-1.232>0.424,-0.978 | gray; s 0.424,-0.978>0.707,-0.707 | gray; s 0.707,-0.707>0.978,-0.424 | gray; s 0.978,-0.424>1.232,-0.134 | gray; s 1.232,-0.134>1.465,0.159 | gray; s 1.465,0.159>1.673,0.448 | gray; s 1.673,0.448>1.852,0.73 | gray; s 1.852,0.73>2.0,1.0 | gray; l -1,-1>1,1 | green | thin | dash; l 1,-1>-1,1 | red | thin | dash; v 2.121,2.121 | green | bold | @nw | Av₁ = 3v₁; v -0.707,0.707 | red | bold | @w | Av₂ = v₂; v 2,1 | blue | bold | @s | Aw"></i><figcaption>\(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\). Zelený \(v_1\) zůstane na své přímce a prodlouží se třikrát, červený \(v_2\) se nezmění (\(\lambda=1\)). Modrý \(w=(1,0)\) se otočí na \((2,1)\), proto vlastní není. Kružnice přejde na elipsu s osami ve směrech vlastních vektorů a poloosami 3 a 1.</figcaption></figure>
+
+<figure class="task" data-n="eigen"><figcaption>Otáčej modrým vektorem, dokud jeho obraz nepadne na tutéž přímku. U symetrické matice jsou to osy elipsy.</figcaption></figure>
+
 <h3>Teorie</h3>
-<div class="df"><b>Postup:</b> (1) \(\det(A-\lambda I)=0\) → \(\lambda\); (2) pro každé \(\lambda\) řeš \((A-\lambda I)v=o\); vlastní vektory = nenulová řešení.</div>
-<div class="df"><b>Diagonalizace:</b> pokud má \(A\) \(n\) LN vlastních vektorů (sloupce \(P\)), pak \(A=PDP^{-1}\), \(D\) = diagonála vlastních čísel.</div>
+<div class="df"><b>Postup:</b> (1) \(\det(A-\lambda I)=0\) → \(\lambda\); (2) pro každé \(\lambda\) řeš \((A-\lambda I)v=o\); vlastní vektory = nenulová řešení.<br><b>Proč determinant:</b> \(Av=\lambda v\) je \((A-\lambda I)v=o\). Tato homogenní soustava má nenulové řešení právě tehdy, když je \(A-\lambda I\) singulární, tedy \(\det(A-\lambda I)=0\). Vlastní čísla jsou přesně ta \(\lambda\), při kterých \(A-\lambda I\) splácne prostor.</div>
+<div class="df"><b>Diagonalizace:</b> má-li \(A\) \(n\) LN vlastních vektorů (sloupce \(P\)), pak \(A=PDP^{-1}\), \(D\) = diagonála vlastních čísel. Potom \(A^k=PD^kP^{-1}\).</div>
 <div class="df"><b>Spektrum</b> \(\sigma(A)\) je množina všech vlastních čísel, i komplexních. Podobné matice mají stejné spektrum.</div>
-<div class="df"><b>Geršgorinova věta</b> odhadne vlastní čísla bez počítání (bývá na zkoušce). Ke každému řádku nakresli kruh se středem \(a_{ii}\) a poloměrem \(r_i=\sum_{j\neq i}|a_{ij}|\). Všechna vlastní čísla leží ve sjednocení kruhů. Pro reálnou symetrickou matici stačí intervaly \(\langle a_{ii}-r_i,\,a_{ii}+r_i\rangle\). Když 0 neleží v žádném kruhu, matice je regulární.</div>
+<div class="df"><b>Geršgorinova věta</b> odhadne vlastní čísla bez počítání (bývá na zkoušce). Ke každému řádku nakresli kruh se středem \(a_{ii}\) a poloměrem \(r_i=\sum_{j\neq i}|a_{ij}|\). Všechna vlastní čísla leží ve sjednocení kruhů. Pro reálnou symetrickou matici stačí intervaly \(\langle a_{ii}-r_i,\,a_{ii}+r_i\rangle\). Když 0 neleží v žádném kruhu, matice je regulární.<br><b>Proč:</b> vezmi vlastní vektor a jeho největší složku \(|v_i|\). Z \(i\)-tého řádku \(Av=\lambda v\): \((\lambda-a_{ii})v_i=\sum_{j\neq i}a_{ij}v_j\), a protože \(|v_j|\le|v_i|\), je \(|\lambda-a_{ii}|\le r_i\).</div>
 <div class="df"><b>Spektrální rozklad</b> symetrické matice: \(A=UDU^T\), ve sloupcích \(U\) jsou ortonormální vlastní vektory. Potom \(A^k=UD^kU^T\) a pro pozitivně definitní i \(\sqrt A=U\sqrt D\,U^T\). Znaménka vlastních čísel klasifikují kvadratickou formu.</div>
 <div class="thm"><h4>Věty k zapamatování</h4><ul>
 <li>\(\sum\lambda_i=\operatorname{tr}A\) (součet diagonály), \(\prod\lambda_i=\det A\). Skvělá kontrola!</li>
 <li>\(0\) je vlastní číslo \(\iff A\) je singulární.</li>
 <li>Trojúhelníková matice: vlastní čísla jsou na diagonále.</li>
 <li>Vlastní vektory k různým \(\lambda\) jsou LN; \(n\) různých \(\lambda\) → diagonalizovatelná.</li>
-<li>Reálná symetrická matice: všechna \(\lambda\) reálná, vlastní vektory lze zvolit ortonormálně (\(A=QDQ^T\)).</li>
+<li>Reálná symetrická matice: všechna \(\lambda\) reálná, vlastní vektory lze zvolit ortonormální (\(A=QDQ^T\)).</li>
 <li>Vlastní vektor je určen až na nenulový násobek: piš \(t\,v,\;t\neq0\).</li>
 <li>Stejné vlastní vektory má i \(A^{-1}\) (čísla \(1/\lambda\)), \(A^k\) (čísla \(\lambda^k\)) a \(A-cI\) (čísla \(\lambda-c\)).</li>
 <li>Při násobení symetrickou maticí se jednotková kružnice změní na elipsu s poloosami \(|\lambda_1|,|\lambda_2|\) a obsahy se násobí \(|\det A|\).</li>
 </ul></div>
 
-<figure class="task" data-n="eigen"><figcaption>Otáčej modrý vektor, dokud jeho obraz nepadne na tutéž přímku. U symetrické matice jsou to osy elipsy.</figcaption></figure>
-
-<h3>Řešený příklad</h3>
-<div class="ex"><h4>(z přednášky) \(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\)</h4>
+<h3>Řešený příklad 1: 2×2 a mocnina matice</h3>
+<div class="ex"><h4>(z přednášky) \(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\): vlastní čísla, vektory a \(A^n\)</h4>
 <ol><li>\(\det\begin{pmatrix}2-\lambda&1\\1&2-\lambda\end{pmatrix}=(2-\lambda)^2-1=\lambda^2-4\lambda+3=(\lambda-1)(\lambda-3)\).</li>
 <li>Kontrola: \(1+3=4=\operatorname{tr}A\), \(1\cdot3=3=\det A\) ✓.</li>
-<li>\(\lambda=1\): \(\begin{pmatrix}1&1\\1&1\end{pmatrix}v=o\Rightarrow v=t(-1,1)\). \(\lambda=3\): \(\begin{pmatrix}-1&1\\1&-1\end{pmatrix}v=o\Rightarrow v=t(1,1)\).</li>
-<li class="res">\(\lambda_1=1,\;v_1=t(-1,1)\); \(\lambda_2=3,\;v_2=t(1,1)\), \(t\neq0\). Jsou kolmé (symetrická matice).</li></ol></div>
+<li>\(\lambda=1\): \(\begin{pmatrix}1&1\\1&1\end{pmatrix}v=o\Rightarrow v=t(-1,1)\). \(\lambda=3\): \(\begin{pmatrix}-1&1\\1&-1\end{pmatrix}v=o\Rightarrow v=t(1,1)\). Kontrola: \(A(1,1)=(3,3)=3(1,1)\) ✓.</li>
+<li class="res">\(\lambda_1=1,\;v_1=t(-1,1)\); \(\lambda_2=3,\;v_2=t(1,1)\), \(t\neq0\). Jsou kolmé (symetrická matice).</li>
+<li><b>Mocnina:</b> \(P=\begin{pmatrix}-1&1\\1&1\end{pmatrix}\), \(D=\operatorname{diag}(1,3)\), \(A^n=PD^nP^{-1}=\tfrac12\begin{pmatrix}3^n+1&3^n-1\\3^n-1&3^n+1\end{pmatrix}\). Pro \(n=1\) vyjde \(A\) ✓.</li></ol>
+<p>U singulární \(A-\lambda I\) jsou řádky vždy závislé, takže stačí jeden řádek. Vyjde-li jen nulové řešení, \(\lambda\) je špatně spočítané.</p></div>
+
+<h3>Řešený příklad 2: 3×3 s dvojnásobným vlastním číslem</h3>
+<div class="ex"><h4>\(A=\begin{pmatrix}1&2&0\\2&1&0\\0&0&3\end{pmatrix}\)</h4>
+<ol>
+<li>Matice je bloková: \(\det(A-\lambda I)=\big((1-\lambda)^2-4\big)(3-\lambda)=(\lambda-3)(\lambda+1)(3-\lambda)\).</li>
+<li>\(\lambda_1=-1\), \(\lambda_{2,3}=3\) (dvojnásobné). Kontrola: \(-1+3+3=5=\operatorname{tr}A\), \((-1)\cdot3\cdot3=-9=\det A=(1-4)\cdot3\) ✓.</li>
+<li>\(\lambda=-1\): \(A+I=\begin{pmatrix}2&2&0\\2&2&0\\0&0&4\end{pmatrix}\): \(x_3=0\), \(x_1=-x_2\), \(v=t(1,-1,0)\).</li>
+<li>\(\lambda=3\): \(A-3I=\begin{pmatrix}-2&2&0\\2&-2&0\\0&0&0\end{pmatrix}\): jediná rovnice \(x_1=x_2\), dva parametry: \(v=s(1,1,0)+t(0,0,1)\).</li>
+<li class="res">\(\lambda=-1\): \(\langle(1,-1,0)\rangle\); \(\lambda=3\): rovina \(\langle(1,1,0),(0,0,1)\rangle\). Celkem 3 LN vektory, \(A\) je diagonalizovatelná.</li>
+</ol></div>
+
+<h3>Řešený příklad 3: když vlastní vektory chybí</h3>
+<div class="ex"><h4>a) \(A=\begin{pmatrix}1&1\\0&1\end{pmatrix}\). b) \(R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\).</h4>
+<ol>
+<li>a) Trojúhelníková, \(\lambda_{1,2}=1\). \(A-I=\begin{pmatrix}0&1\\0&0\end{pmatrix}\): \(x_2=0\), \(v=t(1,0)\). Jediný směr, dvojnásobné číslo: matice <b>není</b> diagonalizovatelná. Geometricky je to zkosení, které posouvá vše kromě osy \(x\).</li>
+<li>b) \(\det(R-\lambda I)=\lambda^2+1=0\Rightarrow\lambda=\pm i\). Otočení o 90° nenechá na místě žádný reálný směr, proto reálné vlastní vektory nemá.</li>
+<li class="res">a) \(\lambda=1\), \(v=t(1,0)\), nediagonalizovatelná; b) \(\lambda=\pm i\). Kontrola b): \(i+(-i)=0=\operatorname{tr}R\), \(i\cdot(-i)=1=\det R\) ✓.</li>
+</ol></div>
+
+<h3>Řešený příklad 4: Geršgorinovy kruhy</h3>
+<div class="ex"><h4>Odhadni vlastní čísla \(A=\begin{pmatrix}4&1&1\\1&-3&0\\0&1&9\end{pmatrix}\). Je \(A\) regulární?</h4>
+<ol>
+<li>Řádek 1: střed 4, poloměr \(|1|+|1|=2\). Řádek 2: střed \(-3\), poloměr 1. Řádek 3: střed 9, poloměr 1.</li>
+<li>Kruhy se nepřekrývají (\([2,6]\), \([-4,-2]\), \([8,10]\) na reálné ose), proto v každém leží právě jedno vlastní číslo.</li>
+<li>0 neleží v žádném kruhu, takže 0 není vlastní číslo a \(A\) je regulární.</li>
+<li class="res">\(\lambda_1\in K(4,2)\), \(\lambda_2\in K(-3,1)\), \(\lambda_3\in K(9,1)\), \(A\) regulární. Numericky \(\lambda\approx4{,}11;\;-3{,}13;\;9{,}02\), součet \(10=\operatorname{tr}A\) ✓.</li>
+</ol>
+<p>Kruhy lze dělat i ze sloupců (protože \(A^T\) má stejná vlastní čísla). Zde sloupce dají poloměry \(1,\;2,\;1\); obě sady platí zároveň, takže vlastní čísla jsou i v jejich průnicích.</p></div>
+<figure class="vec" data-x="-5..11" data-y="-3..3" data-size="420" data-ax="Re,Im" data-items="f 6.0,0.0 5.983,0.261 5.932,0.518 5.848,0.765 5.732,1.0 5.587,1.218 5.414,1.414 5.218,1.587 5.0,1.732 4.765,1.848 4.518,1.932 4.261,1.983 4.0,2.0 3.739,1.983 3.482,1.932 3.235,1.848 3.0,1.732 2.782,1.587 2.586,1.414 2.413,1.218 2.268,1.0 2.152,0.765 2.068,0.518 2.017,0.261 2.0,0.0 2.017,-0.261 2.068,-0.518 2.152,-0.765 2.268,-1.0 2.413,-1.218 2.586,-1.414 2.782,-1.587 3.0,-1.732 3.235,-1.848 3.482,-1.932 3.739,-1.983 4.0,-2.0 4.261,-1.983 4.518,-1.932 4.765,-1.848 5.0,-1.732 5.218,-1.587 5.414,-1.414 5.587,-1.218 5.732,-1.0 5.848,-0.765 5.932,-0.518 5.983,-0.261 | blue; f -2.0,0.0 -2.009,0.131 -2.034,0.259 -2.076,0.383 -2.134,0.5 -2.207,0.609 -2.293,0.707 -2.391,0.793 -2.5,0.866 -2.617,0.924 -2.741,0.966 -2.869,0.991 -3.0,1.0 -3.131,0.991 -3.259,0.966 -3.383,0.924 -3.5,0.866 -3.609,0.793 -3.707,0.707 -3.793,0.609 -3.866,0.5 -3.924,0.383 -3.966,0.259 -3.991,0.131 -4.0,0.0 -3.991,-0.131 -3.966,-0.259 -3.924,-0.383 -3.866,-0.5 -3.793,-0.609 -3.707,-0.707 -3.609,-0.793 -3.5,-0.866 -3.383,-0.924 -3.259,-0.966 -3.131,-0.991 -3.0,-1.0 -2.869,-0.991 -2.741,-0.966 -2.617,-0.924 -2.5,-0.866 -2.391,-0.793 -2.293,-0.707 -2.207,-0.609 -2.134,-0.5 -2.076,-0.383 -2.034,-0.259 -2.009,-0.131 | blue; f 10.0,0.0 9.991,0.131 9.966,0.259 9.924,0.383 9.866,0.5 9.793,0.609 9.707,0.707 9.609,0.793 9.5,0.866 9.383,0.924 9.259,0.966 9.131,0.991 9.0,1.0 8.869,0.991 8.741,0.966 8.617,0.924 8.5,0.866 8.391,0.793 8.293,0.707 8.207,0.609 8.134,0.5 8.076,0.383 8.034,0.259 8.009,0.131 8.0,0.0 8.009,-0.131 8.034,-0.259 8.076,-0.383 8.134,-0.5 8.207,-0.609 8.293,-0.707 8.391,-0.793 8.5,-0.866 8.617,-0.924 8.741,-0.966 8.869,-0.991 9.0,-1.0 9.131,-0.991 9.259,-0.966 9.383,-0.924 9.5,-0.866 9.609,-0.793 9.707,-0.707 9.793,-0.609 9.866,-0.5 9.924,-0.383 9.966,-0.259 9.991,-0.131 | blue; s 6.0,0.0>5.983,0.261 | blue; s 5.983,0.261>5.932,0.518 | blue; s 5.932,0.518>5.848,0.765 | blue; s 5.848,0.765>5.732,1.0 | blue; s 5.732,1.0>5.587,1.218 | blue; s 5.587,1.218>5.414,1.414 | blue; s 5.414,1.414>5.218,1.587 | blue; s 5.218,1.587>5.0,1.732 | blue; s 5.0,1.732>4.765,1.848 | blue; s 4.765,1.848>4.518,1.932 | blue; s 4.518,1.932>4.261,1.983 | blue; s 4.261,1.983>4.0,2.0 | blue; s 4.0,2.0>3.739,1.983 | blue; s 3.739,1.983>3.482,1.932 | blue; s 3.482,1.932>3.235,1.848 | blue; s 3.235,1.848>3.0,1.732 | blue; s 3.0,1.732>2.782,1.587 | blue; s 2.782,1.587>2.586,1.414 | blue; s 2.586,1.414>2.413,1.218 | blue; s 2.413,1.218>2.268,1.0 | blue; s 2.268,1.0>2.152,0.765 | blue; s 2.152,0.765>2.068,0.518 | blue; s 2.068,0.518>2.017,0.261 | blue; s 2.017,0.261>2.0,0.0 | blue; s 2.0,0.0>2.017,-0.261 | blue; s 2.017,-0.261>2.068,-0.518 | blue; s 2.068,-0.518>2.152,-0.765 | blue; s 2.152,-0.765>2.268,-1.0 | blue; s 2.268,-1.0>2.413,-1.218 | blue; s 2.413,-1.218>2.586,-1.414 | blue; s 2.586,-1.414>2.782,-1.587 | blue; s 2.782,-1.587>3.0,-1.732 | blue; s 3.0,-1.732>3.235,-1.848 | blue; s 3.235,-1.848>3.482,-1.932 | blue; s 3.482,-1.932>3.739,-1.983 | blue; s 3.739,-1.983>4.0,-2.0 | blue; s 4.0,-2.0>4.261,-1.983 | blue; s 4.261,-1.983>4.518,-1.932 | blue; s 4.518,-1.932>4.765,-1.848 | blue; s 4.765,-1.848>5.0,-1.732 | blue; s 5.0,-1.732>5.218,-1.587 | blue; s 5.218,-1.587>5.414,-1.414 | blue; s 5.414,-1.414>5.587,-1.218 | blue; s 5.587,-1.218>5.732,-1.0 | blue; s 5.732,-1.0>5.848,-0.765 | blue; s 5.848,-0.765>5.932,-0.518 | blue; s 5.932,-0.518>5.983,-0.261 | blue; s 5.983,-0.261>6.0,-0.0 | blue; s -2.0,0.0>-2.009,0.131 | blue; s -2.009,0.131>-2.034,0.259 | blue; s -2.034,0.259>-2.076,0.383 | blue; s -2.076,0.383>-2.134,0.5 | blue; s -2.134,0.5>-2.207,0.609 | blue; s -2.207,0.609>-2.293,0.707 | blue; s -2.293,0.707>-2.391,0.793 | blue; s -2.391,0.793>-2.5,0.866 | blue; s -2.5,0.866>-2.617,0.924 | blue; s -2.617,0.924>-2.741,0.966 | blue; s -2.741,0.966>-2.869,0.991 | blue; s -2.869,0.991>-3.0,1.0 | blue; s -3.0,1.0>-3.131,0.991 | blue; s -3.131,0.991>-3.259,0.966 | blue; s -3.259,0.966>-3.383,0.924 | blue; s -3.383,0.924>-3.5,0.866 | blue; s -3.5,0.866>-3.609,0.793 | blue; s -3.609,0.793>-3.707,0.707 | blue; s -3.707,0.707>-3.793,0.609 | blue; s -3.793,0.609>-3.866,0.5 | blue; s -3.866,0.5>-3.924,0.383 | blue; s -3.924,0.383>-3.966,0.259 | blue; s -3.966,0.259>-3.991,0.131 | blue; s -3.991,0.131>-4.0,0.0 | blue; s -4.0,0.0>-3.991,-0.131 | blue; s -3.991,-0.131>-3.966,-0.259 | blue; s -3.966,-0.259>-3.924,-0.383 | blue; s -3.924,-0.383>-3.866,-0.5 | blue; s -3.866,-0.5>-3.793,-0.609 | blue; s -3.793,-0.609>-3.707,-0.707 | blue; s -3.707,-0.707>-3.609,-0.793 | blue; s -3.609,-0.793>-3.5,-0.866 | blue; s -3.5,-0.866>-3.383,-0.924 | blue; s -3.383,-0.924>-3.259,-0.966 | blue; s -3.259,-0.966>-3.131,-0.991 | blue; s -3.131,-0.991>-3.0,-1.0 | blue; s -3.0,-1.0>-2.869,-0.991 | blue; s -2.869,-0.991>-2.741,-0.966 | blue; s -2.741,-0.966>-2.617,-0.924 | blue; s -2.617,-0.924>-2.5,-0.866 | blue; s -2.5,-0.866>-2.391,-0.793 | blue; s -2.391,-0.793>-2.293,-0.707 | blue; s -2.293,-0.707>-2.207,-0.609 | blue; s -2.207,-0.609>-2.134,-0.5 | blue; s -2.134,-0.5>-2.076,-0.383 | blue; s -2.076,-0.383>-2.034,-0.259 | blue; s -2.034,-0.259>-2.009,-0.131 | blue; s -2.009,-0.131>-2.0,-0.0 | blue; s 10.0,0.0>9.991,0.131 | blue; s 9.991,0.131>9.966,0.259 | blue; s 9.966,0.259>9.924,0.383 | blue; s 9.924,0.383>9.866,0.5 | blue; s 9.866,0.5>9.793,0.609 | blue; s 9.793,0.609>9.707,0.707 | blue; s 9.707,0.707>9.609,0.793 | blue; s 9.609,0.793>9.5,0.866 | blue; s 9.5,0.866>9.383,0.924 | blue; s 9.383,0.924>9.259,0.966 | blue; s 9.259,0.966>9.131,0.991 | blue; s 9.131,0.991>9.0,1.0 | blue; s 9.0,1.0>8.869,0.991 | blue; s 8.869,0.991>8.741,0.966 | blue; s 8.741,0.966>8.617,0.924 | blue; s 8.617,0.924>8.5,0.866 | blue; s 8.5,0.866>8.391,0.793 | blue; s 8.391,0.793>8.293,0.707 | blue; s 8.293,0.707>8.207,0.609 | blue; s 8.207,0.609>8.134,0.5 | blue; s 8.134,0.5>8.076,0.383 | blue; s 8.076,0.383>8.034,0.259 | blue; s 8.034,0.259>8.009,0.131 | blue; s 8.009,0.131>8.0,0.0 | blue; s 8.0,0.0>8.009,-0.131 | blue; s 8.009,-0.131>8.034,-0.259 | blue; s 8.034,-0.259>8.076,-0.383 | blue; s 8.076,-0.383>8.134,-0.5 | blue; s 8.134,-0.5>8.207,-0.609 | blue; s 8.207,-0.609>8.293,-0.707 | blue; s 8.293,-0.707>8.391,-0.793 | blue; s 8.391,-0.793>8.5,-0.866 | blue; s 8.5,-0.866>8.617,-0.924 | blue; s 8.617,-0.924>8.741,-0.966 | blue; s 8.741,-0.966>8.869,-0.991 | blue; s 8.869,-0.991>9.0,-1.0 | blue; s 9.0,-1.0>9.131,-0.991 | blue; s 9.131,-0.991>9.259,-0.966 | blue; s 9.259,-0.966>9.383,-0.924 | blue; s 9.383,-0.924>9.5,-0.866 | blue; s 9.5,-0.866>9.609,-0.793 | blue; s 9.609,-0.793>9.707,-0.707 | blue; s 9.707,-0.707>9.793,-0.609 | blue; s 9.793,-0.609>9.866,-0.5 | blue; s 9.866,-0.5>9.924,-0.383 | blue; s 9.924,-0.383>9.966,-0.259 | blue; s 9.966,-0.259>9.991,-0.131 | blue; s 9.991,-0.131>10.0,-0.0 | blue; p 4.112,0 | red | @n | λ₁; p -3.129,0 | red | @n | λ₂; p 9.017,0 | red | @n | λ₃; p 0,0 | ink | @sw | 0"><figcaption>Geršgorinovy kruhy v komplexní rovině (vodorovně reálná, svisle imaginární část). Červené body jsou skutečná vlastní čísla. Nula je mimo všechny kruhy.</figcaption></figure>
 
 <h3>Zkus si to: Geršgorinovy kruhy</h3>
 <p>Nakresli kruhy na papír, potom porovnej. Zadání 1 je ze vzorové zkoušky, 2 z přednášky, ostatní ze sbírky.</p>
 <figure class="task" data-n="gershgorin"><figcaption>Do poloměru se počítají absolutní hodnoty prvků řádku kromě diagonály, u komplexního čísla jeho vzdálenost od nuly.</figcaption></figure>
+
+<h3>Rychlé kontroly</h3>
+<table>
+<tr><th>po čem</th><th>co ověřit</th></tr>
+<tr><td>vlastní čísla</td><td>součet = stopa, součin = determinant</td></tr>
+<tr><td>vlastní vektor</td><td>vynásob \(Av\) a porovnej s \(\lambda v\)</td></tr>
+<tr><td>\((A-\lambda I)v=o\) má jen \(v=o\)</td><td>\(\lambda\) je špatně, přepočítej charakteristický polynom</td></tr>
+<tr><td>symetrická matice</td><td>\(\lambda\) reálná, vektory k různým \(\lambda\) kolmé</td></tr>
+<tr><td>Geršgorin</td><td>každé spočítané \(\lambda\) musí ležet v některém kruhu</td></tr>
+</table>
+
+<h3>Jak to napsat na písemce</h3>
+<div class="ex"><h4>Vzorový zápis</h4>
+<p>\(\det(A-\lambda I)=\lambda^2-4\lambda+3=(\lambda-1)(\lambda-3)\Rightarrow\lambda_1=1,\;\lambda_2=3\) (kontrola: \(\operatorname{tr}A=4\), \(\det A=3\)).<br>\(\lambda_1=1\): \((A-I)v=o\Rightarrow v_1+v_2=0\Rightarrow v=t(-1,1),\;t\neq0\).<br>\(\lambda_2=3\): \((A-3I)v=o\Rightarrow -v_1+v_2=0\Rightarrow v=t(1,1),\;t\neq0\).</p>
+</div>
+<p><b>Postup v hlavě:</b></p>
+<ol>
+<li>Charakteristický polynom; u trojúhelníkové nebo blokové matice ho není třeba rozvíjet celý.</li>
+<li>Kořeny a kontrola stopou a determinantem.</li>
+<li>Pro každé \(\lambda\) eliminuj \(A-\lambda I\); aspoň jeden řádek musí vypadnout.</li>
+<li>Zapiš vlastní vektory s parametrem \(t\neq0\) a jeden ověř násobením.</li>
+</ol>
+
+<p><b>Co následuje:</b> aplikace z úvodní přednášky. Matice otočení a stejnolehlosti tam kreslí fraktál (kapradí) a soustava rovnic počítá tvar a délku lana.</p>
 
 <h3>Mini-test</h3>
 <div class="quiz">

@@ -78,7 +78,7 @@ export const sources: Record<string, SubjectSources | undefined> = {
       "klasifikacia-foriem": o(55, "prednasky", "cvicenia", "zbierka", "vzory"),
       ortogonalita: o(55, "prednasky", "cvicenia", "zbierka", "vzor"),
       determinanty: o(55, "prednasky", "cvicenia", "zbierka", "vzory", "vzor"),
-      "vlastne-cisla": o(85, "prednasky", "cvicenia", "zbierka", "vzory", "vzor"),
+      "vlastne-cisla": o(55, "prednasky", "cvicenia", "zbierka", "vzory", "vzor"),
       aplikacie: o(90, "prednasky"),
       "zapocet-2": o(30, "zapocet"),
       "domaci-ukol-6": o(25, "ukol", "prednasky"),

@@ -1,44 +1,104 @@
-<div class="chips"><span>Course: LA</span><span>Prerequisite: T11, M8 complex numbers (the roots can be complex)</span></div>
+<div class="chips"><span>Subject: LA</span><span>Prerequisite: T11, M8 complex numbers (roots may be complex)</span><span>In the exam: eigenvalues and eigenvectors, Gershgorin discs</span></div>
 
 <h3>Overview</h3>
-<p>An eigenvector is a direction that the matrix does not rotate, only stretches: \(Av=\lambda v\), \(v\neq o\). The number \(\lambda\) is the eigenvalue. They are found from the characteristic equation \(\det(A-\lambda I)=0\).</p>
+<p>An eigenvector is a direction the matrix does not rotate, only stretches: \(Av=\lambda v\), \(v\neq o\). The number \(\lambda\) is an eigenvalue. They are found from the characteristic equation \(\det(A-\lambda I)=0\).</p>
 
 <h3>Intuition</h3>
+<h4>General view: directions that do not turn</h4>
 <div class="idea">
-<p><b>In programming terms:</b> if \(v\) is an eigenvector, calling <code>A(A(A(v)))</code> repeatedly is just \(\lambda^3v\). The matrix does not change the direction of \(v\), it only stretches or shrinks it.</p>
-<p><b>In materials:</b> the stress tensor is a symmetric \(3\times3\) matrix. Its eigenvalues are the <b>principal stresses</b> and its eigenvectors are the directions in which no shear stress acts.</p>
-<p class="warn"><b>Where the analogy fails:</b> not every matrix has enough eigenvectors (e.g. \(\begin{pmatrix}1&1\\0&1\end{pmatrix}\)), and a real matrix can have complex eigenvalues (a rotation).</p>
+<p>Most vectors are both rotated and stretched when multiplied by a matrix. Some directions are special, though: the matrix only stretches, shrinks or reverses them (\(\lambda<0\)), but does not push them off their line. These directions are the “natural axes” of the map. In a basis of eigenvectors the matrix is diagonal: each axis is just multiplied by its \(\lambda\).</p>
+<p>That is where the power of this chapter comes from: if \(v\) is an eigenvector, repeated multiplication \(A(A(A(v)))\) is just \(\lambda^3v\). Matrix powers, dynamics, vibrations and stability turn into powers of numbers.</p>
+<p><b>In materials:</b> the stress tensor is a symmetric \(3\times3\) matrix. Its eigenvalues are the <b>principal stresses</b> and its eigenvectors the directions with no shear stress.</p>
+<p class="warn"><b>Where the analogy fails:</b> not every matrix has enough eigenvectors (e.g. the shear \(\begin{pmatrix}1&1\\0&1\end{pmatrix}\) has only one direction), and a real matrix can have complex eigenvalues: a rotation by 90° leaves no real direction in place.</p>
 </div>
 
+<h4>Geometric view: a circle becomes an ellipse</h4>
+<figure class="vec" data-size="230" data-x="-3.2..3.2" data-y="-3.2..3.2"><i data-t="before: unit circle" data-items="s 1.0,0.0>0.991,0.131 | gray; s 0.991,0.131>0.966,0.259 | gray; s 0.966,0.259>0.924,0.383 | gray; s 0.924,0.383>0.866,0.5 | gray; s 0.866,0.5>0.793,0.609 | gray; s 0.793,0.609>0.707,0.707 | gray; s 0.707,0.707>0.609,0.793 | gray; s 0.609,0.793>0.5,0.866 | gray; s 0.5,0.866>0.383,0.924 | gray; s 0.383,0.924>0.259,0.966 | gray; s 0.259,0.966>0.131,0.991 | gray; s 0.131,0.991>0.0,1.0 | gray; s 0.0,1.0>-0.131,0.991 | gray; s -0.131,0.991>-0.259,0.966 | gray; s -0.259,0.966>-0.383,0.924 | gray; s -0.383,0.924>-0.5,0.866 | gray; s -0.5,0.866>-0.609,0.793 | gray; s -0.609,0.793>-0.707,0.707 | gray; s -0.707,0.707>-0.793,0.609 | gray; s -0.793,0.609>-0.866,0.5 | gray; s -0.866,0.5>-0.924,0.383 | gray; s -0.924,0.383>-0.966,0.259 | gray; s -0.966,0.259>-0.991,0.131 | gray; s -0.991,0.131>-1.0,0.0 | gray; s -1.0,0.0>-0.991,-0.131 | gray; s -0.991,-0.131>-0.966,-0.259 | gray; s -0.966,-0.259>-0.924,-0.383 | gray; s -0.924,-0.383>-0.866,-0.5 | gray; s -0.866,-0.5>-0.793,-0.609 | gray; s -0.793,-0.609>-0.707,-0.707 | gray; s -0.707,-0.707>-0.609,-0.793 | gray; s -0.609,-0.793>-0.5,-0.866 | gray; s -0.5,-0.866>-0.383,-0.924 | gray; s -0.383,-0.924>-0.259,-0.966 | gray; s -0.259,-0.966>-0.131,-0.991 | gray; s -0.131,-0.991>-0.0,-1.0 | gray; s -0.0,-1.0>0.131,-0.991 | gray; s 0.131,-0.991>0.259,-0.966 | gray; s 0.259,-0.966>0.383,-0.924 | gray; s 0.383,-0.924>0.5,-0.866 | gray; s 0.5,-0.866>0.609,-0.793 | gray; s 0.609,-0.793>0.707,-0.707 | gray; s 0.707,-0.707>0.793,-0.609 | gray; s 0.793,-0.609>0.866,-0.5 | gray; s 0.866,-0.5>0.924,-0.383 | gray; s 0.924,-0.383>0.966,-0.259 | gray; s 0.966,-0.259>0.991,-0.131 | gray; s 0.991,-0.131>1.0,-0.0 | gray; l -1,-1>1,1 | green | thin | dash; l 1,-1>-1,1 | red | thin | dash; v 0.707,0.707 | green | bold | @se | v₁; v -0.707,0.707 | red | bold | @w | v₂; v 1,0 | blue | bold | @s | w"></i><i data-t="after: image under A" data-items="s 2.0,1.0>2.113,1.252 | gray; s 2.113,1.252>2.191,1.484 | gray; s 2.191,1.484>2.23,1.689 | gray; s 2.23,1.689>2.232,1.866 | gray; s 2.232,1.866>2.195,2.011 | gray; s 2.195,2.011>2.121,2.121 | gray; s 2.121,2.121>2.011,2.195 | gray; s 2.011,2.195>1.866,2.232 | gray; s 1.866,2.232>1.689,2.23 | gray; s 1.689,2.23>1.484,2.191 | gray; s 1.484,2.191>1.252,2.113 | gray; s 1.252,2.113>1.0,2.0 | gray; s 1.0,2.0>0.73,1.852 | gray; s 0.73,1.852>0.448,1.673 | gray; s 0.448,1.673>0.159,1.465 | gray; s 0.159,1.465>-0.134,1.232 | gray; s -0.134,1.232>-0.424,0.978 | gray; s -0.424,0.978>-0.707,0.707 | gray; s -0.707,0.707>-0.978,0.424 | gray; s -0.978,0.424>-1.232,0.134 | gray; s -1.232,0.134>-1.465,-0.159 | gray; s -1.465,-0.159>-1.673,-0.448 | gray; s -1.673,-0.448>-1.852,-0.73 | gray; s -1.852,-0.73>-2.0,-1.0 | gray; s -2.0,-1.0>-2.113,-1.252 | gray; s -2.113,-1.252>-2.191,-1.484 | gray; s -2.191,-1.484>-2.23,-1.689 | gray; s -2.23,-1.689>-2.232,-1.866 | gray; s -2.232,-1.866>-2.195,-2.011 | gray; s -2.195,-2.011>-2.121,-2.121 | gray; s -2.121,-2.121>-2.011,-2.195 | gray; s -2.011,-2.195>-1.866,-2.232 | gray; s -1.866,-2.232>-1.689,-2.23 | gray; s -1.689,-2.23>-1.484,-2.191 | gray; s -1.484,-2.191>-1.252,-2.113 | gray; s -1.252,-2.113>-1.0,-2.0 | gray; s -1.0,-2.0>-0.73,-1.852 | gray; s -0.73,-1.852>-0.448,-1.673 | gray; s -0.448,-1.673>-0.159,-1.465 | gray; s -0.159,-1.465>0.134,-1.232 | gray; s 0.134,-1.232>0.424,-0.978 | gray; s 0.424,-0.978>0.707,-0.707 | gray; s 0.707,-0.707>0.978,-0.424 | gray; s 0.978,-0.424>1.232,-0.134 | gray; s 1.232,-0.134>1.465,0.159 | gray; s 1.465,0.159>1.673,0.448 | gray; s 1.673,0.448>1.852,0.73 | gray; s 1.852,0.73>2.0,1.0 | gray; l -1,-1>1,1 | green | thin | dash; l 1,-1>-1,1 | red | thin | dash; v 2.121,2.121 | green | bold | @nw | Av₁ = 3v₁; v -0.707,0.707 | red | bold | @w | Av₂ = v₂; v 2,1 | blue | bold | @s | Aw"></i><figcaption>\(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\). The green \(v_1\) stays on its line and becomes three times longer; the red \(v_2\) does not change (\(\lambda=1\)). The blue \(w=(1,0)\) turns into \((2,1)\), so it is not an eigenvector. The circle becomes an ellipse with axes along the eigenvectors and semi-axes 3 and 1.</figcaption></figure>
+
+<figure class="task" data-n="eigen"><figcaption>Rotate the blue vector until its image falls on the same line. For a symmetric matrix these are the axes of the ellipse.</figcaption></figure>
+
 <h3>Theory</h3>
-<div class="df"><b>Procedure:</b> (1) \(\det(A-\lambda I)=0\) → \(\lambda\); (2) for each \(\lambda\) solve \((A-\lambda I)v=o\); eigenvectors = the nonzero solutions.</div>
-<div class="df"><b>Diagonalisation:</b> if \(A\) has \(n\) LI eigenvectors (the columns of \(P\)), then \(A=PDP^{-1}\), \(D\) = the diagonal of eigenvalues.</div>
-<div class="df"><b>The spectrum</b> \(\sigma(A)\) is the set of all eigenvalues, including complex ones. Similar matrices have the same spectrum.</div>
-<div class="df"><b>Gershgorin's theorem</b> estimates eigenvalues without computing them (it appears in exams). For every row draw a disc with centre \(a_{ii}\) and radius \(r_i=\sum_{j\neq i}|a_{ij}|\). All eigenvalues lie in the union of the discs. For a real symmetric matrix the intervals \(\langle a_{ii}-r_i,\,a_{ii}+r_i\rangle\) are enough. If 0 lies in no disc, the matrix is regular.</div>
-<div class="df"><b>The spectral decomposition</b> of a symmetric matrix: \(A=UDU^T\), the columns of \(U\) are orthonormal eigenvectors. Then \(A^k=UD^kU^T\) and for a positive definite one also \(\sqrt A=U\sqrt D\,U^T\). The signs of the eigenvalues classify the quadratic form.</div>
+<div class="df"><b>Procedure:</b> (1) \(\det(A-\lambda I)=0\) → \(\lambda\); (2) for each \(\lambda\) solve \((A-\lambda I)v=o\); eigenvectors = nonzero solutions.<br><b>Why the determinant:</b> \(Av=\lambda v\) is \((A-\lambda I)v=o\). This homogeneous system has a nonzero solution exactly when \(A-\lambda I\) is singular, i.e. \(\det(A-\lambda I)=0\). Eigenvalues are exactly the \(\lambda\) for which \(A-\lambda I\) collapses space.</div>
+<div class="df"><b>Diagonalisation:</b> if \(A\) has \(n\) LI eigenvectors (columns of \(P\)), then \(A=PDP^{-1}\), \(D\) = diagonal of eigenvalues. Then \(A^k=PD^kP^{-1}\).</div>
+<div class="df"><b>The spectrum</b> \(\sigma(A)\) is the set of all eigenvalues, complex ones included. Similar matrices have the same spectrum.</div>
+<div class="df"><b>Gershgorin's theorem</b> estimates eigenvalues without computing them (it appears in the exam). For each row draw a disc centred at \(a_{ii}\) with radius \(r_i=\sum_{j\neq i}|a_{ij}|\). All eigenvalues lie in the union of the discs. For a real symmetric matrix the intervals \(\langle a_{ii}-r_i,\,a_{ii}+r_i\rangle\) suffice. If 0 lies in no disc, the matrix is regular.<br><b>Why:</b> take an eigenvector and its largest component \(|v_i|\). Row \(i\) of \(Av=\lambda v\) gives \((\lambda-a_{ii})v_i=\sum_{j\neq i}a_{ij}v_j\), and since \(|v_j|\le|v_i|\), we get \(|\lambda-a_{ii}|\le r_i\).</div>
+<div class="df"><b>Spectral decomposition</b> of a symmetric matrix: \(A=UDU^T\), the columns of \(U\) are orthonormal eigenvectors. Then \(A^k=UD^kU^T\), and for a positive definite one also \(\sqrt A=U\sqrt D\,U^T\). The signs of the eigenvalues classify the quadratic form.</div>
 <div class="thm"><h4>Theorems to remember</h4><ul>
-<li>\(\sum\lambda_i=\operatorname{tr}A\) (the sum of the diagonal), \(\prod\lambda_i=\det A\). A great check!</li>
+<li>\(\sum\lambda_i=\operatorname{tr}A\) (sum of the diagonal), \(\prod\lambda_i=\det A\). A great check!</li>
 <li>\(0\) is an eigenvalue \(\iff A\) is singular.</li>
 <li>Triangular matrix: the eigenvalues are on the diagonal.</li>
-<li>Eigenvectors for different \(\lambda\) are LI; \(n\) different \(\lambda\) → diagonalisable.</li>
-<li>A real symmetric matrix: all \(\lambda\) are real and the eigenvectors can be chosen orthonormal (\(A=QDQ^T\)).</li>
+<li>Eigenvectors for different \(\lambda\) are LI; \(n\) distinct \(\lambda\) → diagonalisable.</li>
+<li>Real symmetric matrix: all \(\lambda\) real, eigenvectors can be chosen orthonormal (\(A=QDQ^T\)).</li>
 <li>An eigenvector is determined up to a nonzero multiple: write \(t\,v,\;t\neq0\).</li>
 <li>\(A^{-1}\) (values \(1/\lambda\)), \(A^k\) (values \(\lambda^k\)) and \(A-cI\) (values \(\lambda-c\)) have the same eigenvectors.</li>
-<li>A symmetric matrix turns the unit circle into an ellipse with semi-axes \(|\lambda_1|,|\lambda_2|\) and multiplies areas by \(|\det A|\).</li>
+<li>Multiplying by a symmetric matrix turns the unit circle into an ellipse with semi-axes \(|\lambda_1|,|\lambda_2|\), and areas are multiplied by \(|\det A|\).</li>
 </ul></div>
 
-<figure class="task" data-n="eigen"><figcaption>Turn the blue vector until its image falls on the same line. For a symmetric matrix these are the axes of the ellipse.</figcaption></figure>
-
-<h3>Worked example</h3>
-<div class="ex"><h4>(from the lecture) \(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\)</h4>
+<h3>Worked example 1: 2×2 and a matrix power</h3>
+<div class="ex"><h4>(from the lecture) \(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\): eigenvalues, eigenvectors and \(A^n\)</h4>
 <ol><li>\(\det\begin{pmatrix}2-\lambda&1\\1&2-\lambda\end{pmatrix}=(2-\lambda)^2-1=\lambda^2-4\lambda+3=(\lambda-1)(\lambda-3)\).</li>
 <li>Check: \(1+3=4=\operatorname{tr}A\), \(1\cdot3=3=\det A\) ✓.</li>
-<li>\(\lambda=1\): \(\begin{pmatrix}1&1\\1&1\end{pmatrix}v=o\Rightarrow v=t(-1,1)\). \(\lambda=3\): \(\begin{pmatrix}-1&1\\1&-1\end{pmatrix}v=o\Rightarrow v=t(1,1)\).</li>
-<li class="res">\(\lambda_1=1,\;v_1=t(-1,1)\); \(\lambda_2=3,\;v_2=t(1,1)\), \(t\neq0\). They are perpendicular (symmetric matrix).</li></ol></div>
+<li>\(\lambda=1\): \(\begin{pmatrix}1&1\\1&1\end{pmatrix}v=o\Rightarrow v=t(-1,1)\). \(\lambda=3\): \(\begin{pmatrix}-1&1\\1&-1\end{pmatrix}v=o\Rightarrow v=t(1,1)\). Check: \(A(1,1)=(3,3)=3(1,1)\) ✓.</li>
+<li class="res">\(\lambda_1=1,\;v_1=t(-1,1)\); \(\lambda_2=3,\;v_2=t(1,1)\), \(t\neq0\). They are perpendicular (symmetric matrix).</li>
+<li><b>Power:</b> \(P=\begin{pmatrix}-1&1\\1&1\end{pmatrix}\), \(D=\operatorname{diag}(1,3)\), \(A^n=PD^nP^{-1}=\tfrac12\begin{pmatrix}3^n+1&3^n-1\\3^n-1&3^n+1\end{pmatrix}\). For \(n=1\) we get \(A\) ✓.</li></ol>
+<p>For a singular \(A-\lambda I\) the rows are always dependent, so one row is enough. If only the zero solution comes out, \(\lambda\) was computed wrongly.</p></div>
+
+<h3>Worked example 2: 3×3 with a double eigenvalue</h3>
+<div class="ex"><h4>\(A=\begin{pmatrix}1&2&0\\2&1&0\\0&0&3\end{pmatrix}\)</h4>
+<ol>
+<li>The matrix is block diagonal: \(\det(A-\lambda I)=\big((1-\lambda)^2-4\big)(3-\lambda)=(\lambda-3)(\lambda+1)(3-\lambda)\).</li>
+<li>\(\lambda_1=-1\), \(\lambda_{2,3}=3\) (double). Check: \(-1+3+3=5=\operatorname{tr}A\), \((-1)\cdot3\cdot3=-9=\det A=(1-4)\cdot3\) ✓.</li>
+<li>\(\lambda=-1\): \(A+I=\begin{pmatrix}2&2&0\\2&2&0\\0&0&4\end{pmatrix}\): \(x_3=0\), \(x_1=-x_2\), \(v=t(1,-1,0)\).</li>
+<li>\(\lambda=3\): \(A-3I=\begin{pmatrix}-2&2&0\\2&-2&0\\0&0&0\end{pmatrix}\): a single equation \(x_1=x_2\), two parameters: \(v=s(1,1,0)+t(0,0,1)\).</li>
+<li class="res">\(\lambda=-1\): \(\langle(1,-1,0)\rangle\); \(\lambda=3\): the plane \(\langle(1,1,0),(0,0,1)\rangle\). Three LI vectors in total; \(A\) is diagonalisable.</li>
+</ol></div>
+
+<h3>Worked example 3: when eigenvectors are missing</h3>
+<div class="ex"><h4>a) \(A=\begin{pmatrix}1&1\\0&1\end{pmatrix}\). b) \(R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\).</h4>
+<ol>
+<li>a) Triangular, \(\lambda_{1,2}=1\). \(A-I=\begin{pmatrix}0&1\\0&0\end{pmatrix}\): \(x_2=0\), \(v=t(1,0)\). A single direction for a double value: the matrix is <b>not</b> diagonalisable. Geometrically it is a shear that moves everything except the \(x\)-axis.</li>
+<li>b) \(\det(R-\lambda I)=\lambda^2+1=0\Rightarrow\lambda=\pm i\). A rotation by 90° leaves no real direction in place, so there are no real eigenvectors.</li>
+<li class="res">a) \(\lambda=1\), \(v=t(1,0)\), not diagonalisable; b) \(\lambda=\pm i\). Check b): \(i+(-i)=0=\operatorname{tr}R\), \(i\cdot(-i)=1=\det R\) ✓.</li>
+</ol></div>
+
+<h3>Worked example 4: Gershgorin discs</h3>
+<div class="ex"><h4>Estimate the eigenvalues of \(A=\begin{pmatrix}4&1&1\\1&-3&0\\0&1&9\end{pmatrix}\). Is \(A\) regular?</h4>
+<ol>
+<li>Row 1: centre 4, radius \(|1|+|1|=2\). Row 2: centre \(-3\), radius 1. Row 3: centre 9, radius 1.</li>
+<li>The discs do not overlap (\([2,6]\), \([-4,-2]\), \([8,10]\) on the real axis), so each contains exactly one eigenvalue.</li>
+<li>0 lies in no disc, so 0 is not an eigenvalue and \(A\) is regular.</li>
+<li class="res">\(\lambda_1\in K(4,2)\), \(\lambda_2\in K(-3,1)\), \(\lambda_3\in K(9,1)\), \(A\) regular. Numerically \(\lambda\approx4.11,\;-3.13,\;9.02\), sum \(10=\operatorname{tr}A\) ✓.</li>
+</ol>
+<p>Discs can also be made from columns (since \(A^T\) has the same eigenvalues). Here the columns give radii \(1,\;2,\;1\); both sets hold at once, so the eigenvalues also lie in their intersections.</p></div>
+<figure class="vec" data-x="-5..11" data-y="-3..3" data-size="420" data-ax="Re,Im" data-items="f 6.0,0.0 5.983,0.261 5.932,0.518 5.848,0.765 5.732,1.0 5.587,1.218 5.414,1.414 5.218,1.587 5.0,1.732 4.765,1.848 4.518,1.932 4.261,1.983 4.0,2.0 3.739,1.983 3.482,1.932 3.235,1.848 3.0,1.732 2.782,1.587 2.586,1.414 2.413,1.218 2.268,1.0 2.152,0.765 2.068,0.518 2.017,0.261 2.0,0.0 2.017,-0.261 2.068,-0.518 2.152,-0.765 2.268,-1.0 2.413,-1.218 2.586,-1.414 2.782,-1.587 3.0,-1.732 3.235,-1.848 3.482,-1.932 3.739,-1.983 4.0,-2.0 4.261,-1.983 4.518,-1.932 4.765,-1.848 5.0,-1.732 5.218,-1.587 5.414,-1.414 5.587,-1.218 5.732,-1.0 5.848,-0.765 5.932,-0.518 5.983,-0.261 | blue; f -2.0,0.0 -2.009,0.131 -2.034,0.259 -2.076,0.383 -2.134,0.5 -2.207,0.609 -2.293,0.707 -2.391,0.793 -2.5,0.866 -2.617,0.924 -2.741,0.966 -2.869,0.991 -3.0,1.0 -3.131,0.991 -3.259,0.966 -3.383,0.924 -3.5,0.866 -3.609,0.793 -3.707,0.707 -3.793,0.609 -3.866,0.5 -3.924,0.383 -3.966,0.259 -3.991,0.131 -4.0,0.0 -3.991,-0.131 -3.966,-0.259 -3.924,-0.383 -3.866,-0.5 -3.793,-0.609 -3.707,-0.707 -3.609,-0.793 -3.5,-0.866 -3.383,-0.924 -3.259,-0.966 -3.131,-0.991 -3.0,-1.0 -2.869,-0.991 -2.741,-0.966 -2.617,-0.924 -2.5,-0.866 -2.391,-0.793 -2.293,-0.707 -2.207,-0.609 -2.134,-0.5 -2.076,-0.383 -2.034,-0.259 -2.009,-0.131 | blue; f 10.0,0.0 9.991,0.131 9.966,0.259 9.924,0.383 9.866,0.5 9.793,0.609 9.707,0.707 9.609,0.793 9.5,0.866 9.383,0.924 9.259,0.966 9.131,0.991 9.0,1.0 8.869,0.991 8.741,0.966 8.617,0.924 8.5,0.866 8.391,0.793 8.293,0.707 8.207,0.609 8.134,0.5 8.076,0.383 8.034,0.259 8.009,0.131 8.0,0.0 8.009,-0.131 8.034,-0.259 8.076,-0.383 8.134,-0.5 8.207,-0.609 8.293,-0.707 8.391,-0.793 8.5,-0.866 8.617,-0.924 8.741,-0.966 8.869,-0.991 9.0,-1.0 9.131,-0.991 9.259,-0.966 9.383,-0.924 9.5,-0.866 9.609,-0.793 9.707,-0.707 9.793,-0.609 9.866,-0.5 9.924,-0.383 9.966,-0.259 9.991,-0.131 | blue; s 6.0,0.0>5.983,0.261 | blue; s 5.983,0.261>5.932,0.518 | blue; s 5.932,0.518>5.848,0.765 | blue; s 5.848,0.765>5.732,1.0 | blue; s 5.732,1.0>5.587,1.218 | blue; s 5.587,1.218>5.414,1.414 | blue; s 5.414,1.414>5.218,1.587 | blue; s 5.218,1.587>5.0,1.732 | blue; s 5.0,1.732>4.765,1.848 | blue; s 4.765,1.848>4.518,1.932 | blue; s 4.518,1.932>4.261,1.983 | blue; s 4.261,1.983>4.0,2.0 | blue; s 4.0,2.0>3.739,1.983 | blue; s 3.739,1.983>3.482,1.932 | blue; s 3.482,1.932>3.235,1.848 | blue; s 3.235,1.848>3.0,1.732 | blue; s 3.0,1.732>2.782,1.587 | blue; s 2.782,1.587>2.586,1.414 | blue; s 2.586,1.414>2.413,1.218 | blue; s 2.413,1.218>2.268,1.0 | blue; s 2.268,1.0>2.152,0.765 | blue; s 2.152,0.765>2.068,0.518 | blue; s 2.068,0.518>2.017,0.261 | blue; s 2.017,0.261>2.0,0.0 | blue; s 2.0,0.0>2.017,-0.261 | blue; s 2.017,-0.261>2.068,-0.518 | blue; s 2.068,-0.518>2.152,-0.765 | blue; s 2.152,-0.765>2.268,-1.0 | blue; s 2.268,-1.0>2.413,-1.218 | blue; s 2.413,-1.218>2.586,-1.414 | blue; s 2.586,-1.414>2.782,-1.587 | blue; s 2.782,-1.587>3.0,-1.732 | blue; s 3.0,-1.732>3.235,-1.848 | blue; s 3.235,-1.848>3.482,-1.932 | blue; s 3.482,-1.932>3.739,-1.983 | blue; s 3.739,-1.983>4.0,-2.0 | blue; s 4.0,-2.0>4.261,-1.983 | blue; s 4.261,-1.983>4.518,-1.932 | blue; s 4.518,-1.932>4.765,-1.848 | blue; s 4.765,-1.848>5.0,-1.732 | blue; s 5.0,-1.732>5.218,-1.587 | blue; s 5.218,-1.587>5.414,-1.414 | blue; s 5.414,-1.414>5.587,-1.218 | blue; s 5.587,-1.218>5.732,-1.0 | blue; s 5.732,-1.0>5.848,-0.765 | blue; s 5.848,-0.765>5.932,-0.518 | blue; s 5.932,-0.518>5.983,-0.261 | blue; s 5.983,-0.261>6.0,-0.0 | blue; s -2.0,0.0>-2.009,0.131 | blue; s -2.009,0.131>-2.034,0.259 | blue; s -2.034,0.259>-2.076,0.383 | blue; s -2.076,0.383>-2.134,0.5 | blue; s -2.134,0.5>-2.207,0.609 | blue; s -2.207,0.609>-2.293,0.707 | blue; s -2.293,0.707>-2.391,0.793 | blue; s -2.391,0.793>-2.5,0.866 | blue; s -2.5,0.866>-2.617,0.924 | blue; s -2.617,0.924>-2.741,0.966 | blue; s -2.741,0.966>-2.869,0.991 | blue; s -2.869,0.991>-3.0,1.0 | blue; s -3.0,1.0>-3.131,0.991 | blue; s -3.131,0.991>-3.259,0.966 | blue; s -3.259,0.966>-3.383,0.924 | blue; s -3.383,0.924>-3.5,0.866 | blue; s -3.5,0.866>-3.609,0.793 | blue; s -3.609,0.793>-3.707,0.707 | blue; s -3.707,0.707>-3.793,0.609 | blue; s -3.793,0.609>-3.866,0.5 | blue; s -3.866,0.5>-3.924,0.383 | blue; s -3.924,0.383>-3.966,0.259 | blue; s -3.966,0.259>-3.991,0.131 | blue; s -3.991,0.131>-4.0,0.0 | blue; s -4.0,0.0>-3.991,-0.131 | blue; s -3.991,-0.131>-3.966,-0.259 | blue; s -3.966,-0.259>-3.924,-0.383 | blue; s -3.924,-0.383>-3.866,-0.5 | blue; s -3.866,-0.5>-3.793,-0.609 | blue; s -3.793,-0.609>-3.707,-0.707 | blue; s -3.707,-0.707>-3.609,-0.793 | blue; s -3.609,-0.793>-3.5,-0.866 | blue; s -3.5,-0.866>-3.383,-0.924 | blue; s -3.383,-0.924>-3.259,-0.966 | blue; s -3.259,-0.966>-3.131,-0.991 | blue; s -3.131,-0.991>-3.0,-1.0 | blue; s -3.0,-1.0>-2.869,-0.991 | blue; s -2.869,-0.991>-2.741,-0.966 | blue; s -2.741,-0.966>-2.617,-0.924 | blue; s -2.617,-0.924>-2.5,-0.866 | blue; s -2.5,-0.866>-2.391,-0.793 | blue; s -2.391,-0.793>-2.293,-0.707 | blue; s -2.293,-0.707>-2.207,-0.609 | blue; s -2.207,-0.609>-2.134,-0.5 | blue; s -2.134,-0.5>-2.076,-0.383 | blue; s -2.076,-0.383>-2.034,-0.259 | blue; s -2.034,-0.259>-2.009,-0.131 | blue; s -2.009,-0.131>-2.0,-0.0 | blue; s 10.0,0.0>9.991,0.131 | blue; s 9.991,0.131>9.966,0.259 | blue; s 9.966,0.259>9.924,0.383 | blue; s 9.924,0.383>9.866,0.5 | blue; s 9.866,0.5>9.793,0.609 | blue; s 9.793,0.609>9.707,0.707 | blue; s 9.707,0.707>9.609,0.793 | blue; s 9.609,0.793>9.5,0.866 | blue; s 9.5,0.866>9.383,0.924 | blue; s 9.383,0.924>9.259,0.966 | blue; s 9.259,0.966>9.131,0.991 | blue; s 9.131,0.991>9.0,1.0 | blue; s 9.0,1.0>8.869,0.991 | blue; s 8.869,0.991>8.741,0.966 | blue; s 8.741,0.966>8.617,0.924 | blue; s 8.617,0.924>8.5,0.866 | blue; s 8.5,0.866>8.391,0.793 | blue; s 8.391,0.793>8.293,0.707 | blue; s 8.293,0.707>8.207,0.609 | blue; s 8.207,0.609>8.134,0.5 | blue; s 8.134,0.5>8.076,0.383 | blue; s 8.076,0.383>8.034,0.259 | blue; s 8.034,0.259>8.009,0.131 | blue; s 8.009,0.131>8.0,0.0 | blue; s 8.0,0.0>8.009,-0.131 | blue; s 8.009,-0.131>8.034,-0.259 | blue; s 8.034,-0.259>8.076,-0.383 | blue; s 8.076,-0.383>8.134,-0.5 | blue; s 8.134,-0.5>8.207,-0.609 | blue; s 8.207,-0.609>8.293,-0.707 | blue; s 8.293,-0.707>8.391,-0.793 | blue; s 8.391,-0.793>8.5,-0.866 | blue; s 8.5,-0.866>8.617,-0.924 | blue; s 8.617,-0.924>8.741,-0.966 | blue; s 8.741,-0.966>8.869,-0.991 | blue; s 8.869,-0.991>9.0,-1.0 | blue; s 9.0,-1.0>9.131,-0.991 | blue; s 9.131,-0.991>9.259,-0.966 | blue; s 9.259,-0.966>9.383,-0.924 | blue; s 9.383,-0.924>9.5,-0.866 | blue; s 9.5,-0.866>9.609,-0.793 | blue; s 9.609,-0.793>9.707,-0.707 | blue; s 9.707,-0.707>9.793,-0.609 | blue; s 9.793,-0.609>9.866,-0.5 | blue; s 9.866,-0.5>9.924,-0.383 | blue; s 9.924,-0.383>9.966,-0.259 | blue; s 9.966,-0.259>9.991,-0.131 | blue; s 9.991,-0.131>10.0,-0.0 | blue; p 4.112,0 | red | @n | λ₁; p -3.129,0 | red | @n | λ₂; p 9.017,0 | red | @n | λ₃; p 0,0 | ink | @sw | 0"><figcaption>Gershgorin discs in the complex plane (horizontal: real part, vertical: imaginary part). The red points are the actual eigenvalues. Zero lies outside all discs.</figcaption></figure>
 
 <h3>Try it: Gershgorin discs</h3>
-<p>Draw the discs on paper, then compare. Problem 1 comes from a sample exam, 2 from the lecture, the others from the problem book.</p>
-<figure class="task" data-n="gershgorin"><figcaption>The radius adds the absolute values of the row entries except the diagonal one, for a complex number its distance from zero.</figcaption></figure>
+<p>Draw the discs on paper, then compare. Problem 1 is from a sample exam, 2 from the lecture, the others from the problem book.</p>
+<figure class="task" data-n="gershgorin"><figcaption>The radius adds up the absolute values of the row entries except the diagonal; for a complex number, its distance from zero.</figcaption></figure>
+
+<h3>Quick checks</h3>
+<table>
+<tr><th>after</th><th>what to check</th></tr>
+<tr><td>eigenvalues</td><td>sum = trace, product = determinant</td></tr>
+<tr><td>an eigenvector</td><td>multiply \(Av\) and compare with \(\lambda v\)</td></tr>
+<tr><td>\((A-\lambda I)v=o\) has only \(v=o\)</td><td>\(\lambda\) is wrong; recompute the characteristic polynomial</td></tr>
+<tr><td>symmetric matrix</td><td>\(\lambda\) real, vectors for different \(\lambda\) perpendicular</td></tr>
+<tr><td>Gershgorin</td><td>every computed \(\lambda\) must lie in some disc</td></tr>
+</table>
+
+<h3>How to write it in a test</h3>
+<div class="ex"><h4>Model answer</h4>
+<p>\(\det(A-\lambda I)=\lambda^2-4\lambda+3=(\lambda-1)(\lambda-3)\Rightarrow\lambda_1=1,\;\lambda_2=3\) (check: \(\operatorname{tr}A=4\), \(\det A=3\)).<br>\(\lambda_1=1\): \((A-I)v=o\Rightarrow v_1+v_2=0\Rightarrow v=t(-1,1),\;t\neq0\).<br>\(\lambda_2=3\): \((A-3I)v=o\Rightarrow -v_1+v_2=0\Rightarrow v=t(1,1),\;t\neq0\).</p>
+</div>
+<p><b>The routine in your head:</b></p>
+<ol>
+<li>Characteristic polynomial; for a triangular or block matrix you need not expand it all.</li>
+<li>Roots, and a check with trace and determinant.</li>
+<li>For each \(\lambda\) eliminate \(A-\lambda I\); at least one row must drop out.</li>
+<li>Write the eigenvectors with a parameter \(t\neq0\) and check one by multiplication.</li>
+</ol>
+
+<p><b>What comes next:</b> applications from the introductory lecture. Rotation and scaling matrices draw a fractal (a fern) there, and a system of equations computes the shape and length of a cable.</p>
 
 <h3>Mini-test</h3>
 <div class="quiz">
