@@ -1,39 +1,104 @@
-<div class="chips"><span>Course: LA (470-2205)</span><span>Prerequisite: M2 algebra skills, M7 vectors</span><span>Next: all of LA</span></div>
+<div class="chips"><span>Subject: LA (470-2205)</span><span>Prerequisite: M2 algebra skills, M7 vectors</span><span>Next: all of LA</span></div>
 
 <h3>Overview</h3>
-<p>A matrix of size \(m\times n\) is a table of numbers with \(m\) rows and \(n\) columns. We can add matrices, multiply them by a number, multiply them together and transpose them. Multiplication is the only operation that is not trivial: <b>row times column</b>.</p>
+<p>An \(m\times n\) matrix is a table of numbers with \(m\) rows and \(n\) columns. We can add matrices, multiply them by a number, multiply them with each other and transpose them. Only multiplication is non-trivial: <b>row times column</b>. In this chapter you will see why it is defined exactly this way, what it does geometrically and why the order matters.</p>
 
 <h3>Intuition</h3>
+<h4>General view: a table that converts something</h4>
 <div class="idea">
-<p><b>In programming terms:</b> a matrix is <code>number[m][n]</code> with the type \(m\times n\). The product \(AB\) exists only when the “inner” dimensions match: \((m\times k)\cdot(k\times n)=m\times n\). It is like type checking when composing functions <code>f(g(x))</code>: the output type of \(g\) must fit the input of \(f\).</p>
-<p><b>Why \(AB\neq BA\):</b> a matrix is an encoded function and the product is composition. “First rotate, then mirror” is not the same as “first mirror, then rotate”.</p>
-<p class="warn"><b>Where the analogy fails:</b> an array in JS has no algebra. A matrix does: associativity \((AB)C=A(BC)\) and distributivity hold, but commutativity does not, and \(AB=0\) implies neither \(A=0\) nor \(B=0\).</p>
+<p>Imagine two alloys made of three elements. A row is an alloy, a column is an element, the number is the share of the element in 1 kg of the alloy:</p>
+<p>\[A=\begin{pmatrix}0.74&0.18&0.08\\1&0&0\end{pmatrix},\qquad x=\begin{pmatrix}1\\10\\15\end{pmatrix}\]</p>
+<p>Row 1 is stainless steel 18/8, row 2 pure iron. The columns of the matrix and the components of \(x\) go in the order Fe, Cr, Ni.</p>
+<p>The vector \(x\) holds the prices of the elements per kilogram (illustrative numbers). The price of a kilogram of the first alloy is “row times column”: \(0.74\cdot1+0.18\cdot10+0.08\cdot15=3.74\). The second one costs \(1\). Together \(Ax=(3.74,\,1)\).</p>
+<p>That is exactly matrix times vector: <b>each row of the matrix is “paired” with the vector</b>, component by component, and the results are added. The sizes must match: a row has 3 numbers (elements), the vector has 3 numbers (prices of the elements).</p>
+<p class="warn"><b>Where the analogy fails:</b> a data table has no algebra of its own. A matrix does: two matrices can be multiplied and the result makes sense (e.g. “alloys × elements” times “elements × prices in three shops” gives “alloys × shops”). Moreover, the same matrix also describes a geometric motion of the plane, which you would not expect from a table.</p>
 </div>
 
+<h4>Geometric view: matrix times vector is a combination of columns</h4>
+<p>The same product can also be read column by column. Take \(A=\begin{pmatrix}2&-1\\1&1\end{pmatrix}\) with columns \(s_1=(2,1)\), \(s_2=(-1,1)\) and the vector \(x=(1,2)\):</p>
+<p>\[Ax=\begin{pmatrix}2\cdot1+(-1)\cdot2\\1\cdot1+1\cdot2\end{pmatrix}=\begin{pmatrix}0\\3\end{pmatrix}=1\cdot\begin{pmatrix}2\\1\end{pmatrix}+2\cdot\begin{pmatrix}-1\\1\end{pmatrix}.\]</p>
+<p>The components of \(x\) say <b>how much of each column to take</b>. In the picture you first go once along \(s_1\), then twice along \(s_2\), and you end at the point \(Ax\).</p>
+
+<figure class="vec" data-x="-2..3" data-y="-1..4" data-items="v -1,1 | red | thin | @w | s₂; v 0,0>2,1 | blue | 1·s₁; v 2,1>0,3 | red | @m | 2·s₂; v 0,3 | green | bold | @w | Ax = (0,3); p 0,3 | green"><figcaption>\(Ax=1\cdot s_1+2\cdot s_2\): the components of \(x=(1,2)\) are the numbers of steps along the columns of the matrix.</figcaption></figure>
+
+<p>This gives the most important fact of all of LA: <b>\(Ae_1\) is the first column, \(Ae_2\) the second column</b>. So the matrix sends the unit vectors to its columns and builds the whole square grid out of them. Squares turn into parallelograms, but lines stay straight and parallel.</p>
+
+<figure class="vec"><i data-x="-2..3" data-y="-1..4" data-t="before: square grid" data-items="g 1,0 0,1 2 | gray | thin; f 0,0 1,0 1,1 0,1 | blue; v 1,0 | blue | e₁; v 0,1 | red | e₂"></i><i data-x="-2..3" data-y="-1..4" data-t="after: grid from the columns of A" data-items="g 2,1 -1,1 3 | gray | thin; f 0,0 2,1 1,2 -1,1 | blue; v 2,1 | blue | Ae₁ = s₁; v -1,1 | red | @w | Ae₂ = s₂"></i><figcaption>The matrix \(A=\begin{pmatrix}2&-1\\1&1\end{pmatrix}\) as a motion of the plane: the unit square becomes the parallelogram spanned by the columns. Its area is \(2\cdot1-(-1)\cdot1=3\) (that is the determinant, coming in the chapter Determinants).</figcaption></figure>
+
+<h4>Why \(AB\neq BA\)</h4>
+<p>If a matrix is a motion, the product \(AB\) is <b>two motions in a row: first \(B\), then \(A\)</b> (because \(ABx=A(Bx)\), the matrix closest to \(x\) acts first). Take the rotation by 90° \(R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\), the reflection in the \(x\) axis \(Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\) and the vector \(u=(2,1)\):</p>
+<ul>
+<li>\(ZR\,u\): rotate \(u\to(-1,2)\), then reflect \(\to(-1,-2)\).</li>
+<li>\(RZ\,u\): reflect \(u\to(2,-1)\), then rotate \(\to(1,2)\).</li>
+</ul>
+<figure class="vec"><i data-x="-3..3" data-y="-3..3" data-t="ZR: rotate first, then reflect" data-items="v 2,1 | blue | u; v -1,2 | gray | dash | Ru; v -1,-2 | green | bold | ZRu"></i><i data-x="-3..3" data-y="-3..3" data-t="RZ: reflect first, then rotate" data-items="v 2,1 | blue | u; v 2,-1 | gray | dash | Zu; v 1,2 | red | bold | RZu"></i><figcaption>The same two motions in the opposite order end up elsewhere, so \(ZR\neq RZ\). By computation: \(ZR=\begin{pmatrix}0&-1\\-1&0\end{pmatrix}\), \(RZ=\begin{pmatrix}0&1\\1&0\end{pmatrix}\).</figcaption></figure>
+<div class="idea"><p class="warn"><b>Where pictures fail:</b> we can only draw \(2\times2\) and \(3\times3\) matrices. A \(3\times2\) matrix takes a vector from the plane and returns a vector in space, a \(100\times100\) matrix is a motion in 100 dimensions. The rules (columns are the images of \(e_j\), the product is composition) still hold, which is why it pays to understand them on small matrices.</p></div>
+
 <h3>Theory</h3>
-<div class="df"><b>An arithmetic vector</b> is an ordered \(n\)-tuple of numbers, the set of all of them is \(\mathbb R^n\). Vectors are added entry by entry and multiplied by a number entry by entry: \(2(1,-1,0)+(0,3,1)=(2,1,1)\). They are equal only if they have the same number of entries and all entries agree.</div>
-<div class="df"><b>A matrix</b> \(A=[a_{ij}]\) of type \(m\times n\): \(i\) is the row, \(j\) the column. Addition and multiplication by a number also go entry by entry and the matrices must have the same type. The entries \(a_{ii}\) form the diagonal.</div>
-<div class="df"><b>Matrix times vector</b> is a combination of columns: \(Ax=x_1s_1+x_2s_2+\dots+x_ns_n\). That is why \(Ae_j\) is the \(j\)-th column of the matrix. The left-hand side of every system of equations is exactly this.</div>
-<div class="df"><b>Matrix product.</b> For \(A\) of type \(m\times k\) and \(B\) of type \(k\times n\), \(C=AB\) has type \(m\times n\), where \(c_{ij}=\sum_{l=1}^{k}a_{il}b_{lj}\), the \(i\)-th row of \(A\) times the \(j\)-th column of \(B\). The columns of the product are \(A\) times the columns of \(B\).</div>
-<div class="df"><b>Transpose.</b> \((A^T)_{ij}=a_{ji}\), rows become columns. A matrix is <b>symmetric</b> if \(A^T=A\), <b>antisymmetric</b> if \(A^T=-A\).</div>
-<div class="df"><b>The identity matrix</b> \(I\) has 1 on the diagonal and 0 elsewhere; \(AI=IA=A\). It is the neutral element, like <code>x =&gt; x</code>.</div>
-<div class="df"><b>Block matrices.</b> A matrix can be cut into blocks and multiplied as if they were numbers, provided the block types fit: \(\begin{pmatrix}A&B\\C&D\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}Ax+By\\Cx+Dy\end{pmatrix}\). The order of the products must not change.</div>
-<div class="df"><b>What it costs.</b> The product of two \(n\times n\) matrices needs \(n^3\) multiplications and \(n^3-n^2\) additions, \(2n^3-n^2\) operations in total. Doubling the size costs about eight times more. So compute \(ABx\) as \(A(Bx)\): two products with a vector instead of a product of matrices.</div>
+<div class="df"><b>An arithmetic vector</b> is an ordered \(n\)-tuple of numbers; the set of all of them is \(\mathbb R^n\). Vectors are added component by component and multiplied by a number component by component: \(2(1,-1,0)+(0,3,1)=(2,1,1)\). They are equal only if they have the same number of components and all are equal.</div>
+<div class="df"><b>A matrix</b> \(A=[a_{ij}]\) of type \(m\times n\): \(i\) is the row, \(j\) the column (remember the order “row, column” as “first down, then right”). Addition and multiplication by a number go entry by entry and the matrices must be of the same type. The entries \(a_{ii}\) form the diagonal.</div>
+<div class="df"><b>Matrix times vector</b> is a combination of columns: \(Ax=x_1s_1+x_2s_2+\dots+x_ns_n\). Hence \(Ae_j\) is the \(j\)-th column of the matrix. The left-hand side of every system of equations is exactly this, so the question “does \(Ax=b\) have a solution?” means “can \(b\) be built from the columns of \(A\)?”.</div>
+<div class="df"><b>Matrix product.</b> For \(A\) of type \(m\times k\) and \(B\) of type \(k\times n\), \(C=AB\) is of type \(m\times n\), where \(c_{ij}=\sum_{l=1}^{k}a_{il}b_{lj}\), i.e. the \(i\)-th row of \(A\) times the \(j\)-th column of \(B\).<br><b>Why exactly this way:</b> we want \((AB)x=A(Bx)\) for every \(x\), i.e. the product should be composition. Substituting \(e_j\) for \(x\) shows that the \(j\)-th column of \(AB\) is \(A\) times the \(j\)-th column of \(B\). The formula for \(c_{ij}\) follows by itself.</div>
+<div class="df"><b>Transpose.</b> \((A^T)_{ij}=a_{ji}\), rows become columns. A matrix is <b>symmetric</b> if \(A^T=A\) (mirror image across the diagonal), <b>antisymmetric</b> if \(A^T=-A\) (zeros on the diagonal).</div>
+<div class="df"><b>The identity matrix</b> \(I\) has 1 on the diagonal and 0 elsewhere; \(AI=IA=A\). Geometrically “do nothing”: \(Ie_j=e_j\).</div>
+<div class="df"><b>Block matrices.</b> A matrix can be cut into blocks and multiplied as if they were numbers, provided the block types match: \(\begin{pmatrix}A&B\\C&D\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}Ax+By\\Cx+Dy\end{pmatrix}\). The order of the products must not change.</div>
+<div class="df"><b>What it costs.</b> The product of two \(n\times n\) matrices needs \(n^3\) multiplications and \(n^3-n^2\) additions, \(2n^3-n^2\) operations in total. A matrix twice as large is about eight times more expensive. So compute \(ABx\) as \(A(Bx)\): two matrix-vector products (\(2n^2\) multiplications) instead of a matrix product.</div>
 
 <div class="thm"><h4>Theorems to remember</h4><ul>
 <li>\((AB)C=A(BC)\), \(A(B+C)=AB+AC\), but in general \(AB\neq BA\).</li>
-<li>\((AB)^T=B^TA^T\) (the order is reversed, just like for the inverse).</li>
+<li>\((AB)^T=B^TA^T\) (the order reverses, just like for the inverse).</li>
 <li>\((A+B)^2=A^2+AB+BA+B^2\), not \(A^2+2AB+B^2\).</li>
-<li>\(\alpha(AB)=(\alpha A)B=A(\alpha B)\): a number can be taken out, a matrix cannot.</li>
-<li>\(AC=BC\) does not imply \(A=B\). Only a regular matrix may be cancelled.</li>
-<li>The product row·column is a number, column·row is a matrix.</li>
+<li>\(\alpha(AB)=(\alpha A)B=A(\alpha B)\): a number can be factored out, a matrix cannot.</li>
+<li>\(AC=BC\) does not imply \(A=B\). You may cancel only a regular matrix.</li>
+<li>Row·column is a number, column·row is a matrix.</li>
 </ul></div>
 
 <h3>Worked example</h3>
 <div class="ex"><h4>(from the lecture) Can the matrices be multiplied in both orders? \(A=\begin{pmatrix}2&1\\0&-1\\-2&3\end{pmatrix}\), \(B=\begin{pmatrix}1&2\\0&1\end{pmatrix}\)</h4>
-<ol><li>\(A\) is \(3\times2\), \(B\) is \(2\times2\), the inner sizes match, \(AB\) is \(3\times2\).</li>
-<li>\(AB=\begin{pmatrix}2\cdot1+1\cdot0&2\cdot2+1\cdot1\\0\cdot1-1\cdot0&0\cdot2-1\cdot1\\-2\cdot1+3\cdot0&-2\cdot2+3\cdot1\end{pmatrix}=\begin{pmatrix}2&5\\0&-1\\-2&-1\end{pmatrix}\)</li>
-<li class="res">\(BA\) is not defined: \(B\) has 2 columns, \(A\) has 3 rows. In matrix multiplication the order matters.</li></ol></div>
+<ol><li><b>Sizes first, numbers later.</b> \(A\) is \(3\times2\), \(B\) is \(2\times2\). For \(AB\): \((3\times\underline{2})(\underline{2}\times2)\), the underlined sizes agree, the result is \(3\times2\).</li>
+<li><b>Entry \(c_{11}\):</b> row 1 of \(A\) times column 1 of \(B\): \(\begin{pmatrix}\color{royalblue}2&\color{royalblue}1\end{pmatrix}\cdot\begin{pmatrix}\color{crimson}1\\\color{crimson}0\end{pmatrix}=2\cdot1+1\cdot0=2\).</li>
+<li><b>Entry \(c_{12}\):</b> row 1 of \(A\) times column 2 of \(B\): \(2\cdot2+1\cdot1=5\).</li>
+<li><b>The other rows</b> the same way: \((0,-1)\) gives \(0\cdot1-1\cdot0=0\) and \(0\cdot2-1\cdot1=-1\); \((-2,3)\) gives \(-2\) and \(-4+3=-1\).</li>
+<li>\(AB=\begin{pmatrix}2&5\\0&-1\\-2&-1\end{pmatrix}\)</li>
+<li><b>Column check:</b> column 2 of \(AB\) should be \(A\cdot(2,1)^T=2\cdot(2,0,-2)+1\cdot(1,-1,3)=(5,-1,-1)\) ✓.</li>
+<li class="res">\(BA\) is not defined: \((2\times\underline{2})(\underline{3}\times2)\), \(B\) has 2 columns, \(A\) has 3 rows. In matrix multiplication the order matters, sometimes even for whether the product exists at all.</li></ol></div>
+
+<h3>Three ways to compute a product</h3>
+<p>All give the same result. It pays to know all three, because each suits a different situation and one checks the other.</p>
+<table>
+<tr><th>view</th><th>what you compute</th><th>when it helps</th></tr>
+<tr><td>entry by entry</td><td>\(c_{ij}\) = row \(i\) of \(A\) · column \(j\) of \(B\)</td><td>ordinary computation on paper</td></tr>
+<tr><td>by columns</td><td>column \(j\) of \(AB\) = \(A\) · column \(j\) of \(B\)</td><td>when \(B\) has many zeros or ones; checking</td></tr>
+<tr><td>by rows</td><td>row \(i\) of \(AB\) = row \(i\) of \(A\) · \(B\)</td><td>when \(A\) is a permutation or has ones, e.g. swapping rows</td></tr>
+</table>
+<p>An example of the column view: \(\begin{pmatrix}1&2\\3&4\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}\). The columns of the second matrix are \(e_2\) and \(e_1\), so the result has the columns “column 2, column 1” of the first matrix: \(\begin{pmatrix}2&1\\4&3\end{pmatrix}\). Without a single multiplication.</p>
+
+<h3>Typical traps</h3>
+<table>
+<tr><th>claim</th><th>true?</th><th>counterexample or reason</th></tr>
+<tr><td>\(AB=BA\)</td><td>not in general</td><td>\(R\) and \(Z\) from the picture above</td></tr>
+<tr><td>\(AB=0\Rightarrow A=0\) or \(B=0\)</td><td>no</td><td>\(\begin{pmatrix}1&0\\0&0\end{pmatrix}\begin{pmatrix}0&0\\0&1\end{pmatrix}=0\): the first “forgets” \(y\), the second “forgets” \(x\)</td></tr>
+<tr><td>\(A^2=0\Rightarrow A=0\)</td><td>no</td><td>\(\begin{pmatrix}0&1\\0&0\end{pmatrix}^2=0\)</td></tr>
+<tr><td>\(AC=BC\Rightarrow A=B\)</td><td>only if \(C\) is regular</td><td>for \(C=0\), \(AC=BC\) holds for all \(A,B\)</td></tr>
+<tr><td>\((AB)^T=A^TB^T\)</td><td>no</td><td>correct is \(B^TA^T\); for non-square matrices \(A^TB^T\) might not even exist</td></tr>
+<tr><td>\(A+B\) for different types</td><td>undefined</td><td>only matrices of the same type can be added</td></tr>
+</table>
+
+<h3>How to write it in a test</h3>
+<div class="ex"><h4>Model answer</h4>
+<p>\(A\in\mathbb R^{3\times2},\;B\in\mathbb R^{2\times2}\Rightarrow AB\in\mathbb R^{3\times2}\), \(BA\) does not exist (\(2\neq3\)).</p>
+<p>\(AB=\begin{pmatrix}2\cdot1+1\cdot0&2\cdot2+1\cdot1\\0\cdot1-1\cdot0&0\cdot2-1\cdot1\\-2\cdot1+3\cdot0&-2\cdot2+3\cdot1\end{pmatrix}=\begin{pmatrix}2&5\\0&-1\\-2&-1\end{pmatrix}\)</p>
+<p>It pays to keep the intermediate products in the matrix: if you make a mistake, the marker sees where and gives partial points.</p>
+</div>
+<p><b>The routine in your head:</b></p>
+<ol>
+<li>Write down the types and check the inner sizes. The result type is the outer sizes.</li>
+<li>For each entry, follow the row with a finger of your left hand and the column with your right.</li>
+<li>Check one column of the result with the column view (a combination of the columns of \(A\)).</li>
+<li>For an expression ending with a vector, compute from the right: \(A(Bx)\), not \((AB)x\).</li>
+</ol>
+
+<p><b>What comes next:</b> systems of linear equations. A system is exactly the equation \(Ax=b\): you look for the recipe \(x\) that builds \(b\) from the columns of \(A\).</p>
 
 <h3>Mini-test</h3>
 <div class="quiz">

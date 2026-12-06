@@ -1,43 +1,114 @@
-<div class="chips"><span>Course: LA</span><span>Prerequisite: T1, M2 (fractions!)</span><span>In the exam: a system of 4–5 equations</span></div>
+<div class="chips"><span>Subject: LA</span><span>Prerequisite: T1, M2 (fractions!)</span><span>In the exam: a system of 4–5 equations</span></div>
 
 <h3>Overview</h3>
-<p>We write the system \(Ax=b\) as an augmented matrix \((A\,|\,b)\) and use elementary row operations to bring it to <b>echelon form</b>. Then back substitution goes from the bottom up.</p>
+<p>We write the system \(Ax=b\) as the augmented matrix \((A\,|\,b)\) and use elementary row operations to bring it to <b>row echelon form</b>. Then back substitution goes from the bottom up. At the end you can say whether the system has one solution, none or infinitely many, and write all of them down.</p>
 
 <h3>Intuition</h3>
+<h4>General view: simplify, but lose nothing</h4>
 <div class="idea">
-<p><b>In programming terms:</b> Gaussian elimination is an algorithm with three nested loops, \(O(n^3)\). Every elementary operation preserves an <b>invariant</b>: the solution set. It is refactoring that does not change the behaviour of the program.</p>
-<p><b>Free variables</b> are like optional parameters: you can choose them freely and the rest is computed.</p>
-<p class="warn"><b>Where the analogy fails:</b> according to the lecture, Gaussian elimination is efficient for solving small systems by hand and for hundreds to thousands of equations on a computer. Larger systems have more efficient methods, and it does not suit parallel computation.</p>
+<p>A system is several conditions that must hold at once. Solving it means rewriting the conditions into simpler ones so that the <b>solution set does not change</b>. Gaussian elimination does exactly this: it removes one unknown from each further equation until the last equation has a single unknown. You compute it and substitute back upwards.</p>
+<p>The key word is <b>reversibility</b>. Every operation can be undone (a swap of rows by another swap, multiplying by \(c\neq0\) by dividing by \(c\), adding \(k\cdot R_1\) by subtracting \(k\cdot R_1\)). If it can be undone, nothing was lost and nothing was added, so the solutions stayed the same.</p>
+<p class="warn"><b>Where it fails:</b> multiplying by zero cannot be undone (you cannot reconstruct the original equation from \(0=0\)), so it is forbidden. The same goes for “simultaneous operations” that use a row which changes in the same step: \(R_1+R_2\) together with \(R_2+R_1\) gives two equal rows and one equation disappears.</p>
 </div>
+
+<h4>Geometric view in the plane: lines and their intersection</h4>
+<p>An equation in two unknowns, e.g. \(x+y=2\), is a line. A solution of a system of two equations is a point lying on both lines. Only three cases can occur:</p>
+<figure class="vec"><i data-x="-1..3" data-y="-1..3" data-t="one solution" data-items="l 0,2>2,0 | blue | x+y=2; l 0,0>1,1 | red | x−y=0; p 1,1 | green | @e | (1,1)"></i><i data-x="-1..3" data-y="-1..3" data-t="no solution" data-items="l 0,2>2,0 | blue | x+y=2; l 0,3>3,0 | red | x+y=3"></i><i data-x="-1..3" data-y="-1..3" data-t="infinitely many" data-items="l 0,2>2,0 | green | bold | x+y=2, 2x+2y=4"></i><figcaption>Two lines meet in one point, are parallel, or coincide. There is no other possibility, so a system cannot have, say, exactly two solutions.</figcaption></figure>
+<p>Two equations are two lines. Move \(a\) in the equation \(y=ax+1\) and find the value for which the system has no solution.</p>
+<figure class="plot" data-x="-4..6" data-y="-3..5" data-param="a: -2..2 = 1" data-f="2-x | blue | \(x+y=2\); a*x+1 | red | \(y=ax+1\)"><figcaption>The intersection is the only solution. For \(a=-1\) the lines are parallel and no solution exists. If the second equation were \(y=-x+2\), the lines would coincide and there would be infinitely many solutions.</figcaption></figure>
+
+<h4>What a row operation does to the picture</h4>
+<p>Take the system \(x+y=2,\;x-y=0\) and do \(R_2-R_1\): the second equation becomes \(-2y=-2\), i.e. \(y=1\). The second line has turned horizontal, but <b>it still passes through the same intersection</b>. The operation changes the lines, not the solution. Elimination is really turning lines (planes, in space) into positions from which the solution can be read off.</p>
+<figure class="vec"><i data-x="-1..3" data-y="-1..3" data-t="before the operation" data-items="l 0,2>2,0 | blue | x+y=2; l 0,0>1,1 | red | x−y=0; p 1,1 | green | @e | (1,1)"></i><i data-x="-1..3" data-y="-1..3" data-t="after R₂ − R₁" data-items="l 0,2>2,0 | blue | x+y=2; l 0,0>1,1 | red | thin | dash; l 0,1>1,1 | red | y=1; p 1,1 | green | @se | (1,1)"></i><figcaption>After \(R_2-R_1\) the second equation is \(y=1\) (dashed: the original line). The intersection has not moved. From \(y=1\) and \(x+y=2\) the solution is visible: \(x=1\).</figcaption></figure>
+
+<h4>Column view: build the right-hand side from the columns</h4>
+<p>The same system can be read by columns, as in the chapter Matrices: \(x\cdot(1,1)+y\cdot(1,-1)=(2,0)\). You look for how much of each column to take to reach the point \(b=(2,0)\). The solution \(x=1,y=1\) says: one step along the first column and one along the second.</p>
+<figure class="vec" data-x="-1..3" data-y="-2..2" data-items="v 1,-1 | red | thin | @sw | s₂; v 0,0>1,1 | blue | @nw | 1·s₁; v 1,1>2,0 | red | @ne | 1·s₂; v 2,0 | green | bold | @se | b = (2,0)"><figcaption>Column view: \(1\cdot s_1+1\cdot s_2=b\). The system has no solution exactly when \(b\) cannot be built from the columns.</figcaption></figure>
+
+<h4>Three unknowns: planes in space</h4>
+<p>An equation in three unknowns is a plane. The worked example below has three planes that meet in one line, so it has infinitely many solutions with one parameter. The third plane “says nothing new”: it contains the line determined by the first two. In elimination this shows up as a zero row.</p>
+<figure class="vec" data-dim="3" data-view="175,40" data-r="0..3" data-size="300" data-items="f 5.6,0.7,-0.5 0.6,-1.8,2 -2.6,-0.2,2 2.4,2.3,-0.5 | blue; f 4.8,3.1,-0.5 -0.2,0.6,2 -1.8,-2.6,2 3.2,-0.1,-0.5 | red; f 5.5,2,-0.5 0.5,-0.5,2 -2.5,-1.5,2 2.5,1,-0.5 | green; s 4,1.5,-0.5>-1,-1,2 | ink | bold; p 3,1,0 | ink | @sw | p = 0; p 1,0,1 | ink | @ne | p = 1"><figcaption>The planes \(x_1+2x_2+4x_3=5\) (blue), \(2x_1-x_2+3x_3=5\) (red) and \(-x_1+3x_2+x_3=0\) (green) share the line \(x=(3,1,0)+p(-2,-1,1)\). The points for \(p=0\) and \(p=1\) are two of infinitely many solutions.</figcaption></figure>
+<div class="idea"><p class="warn"><b>Where pictures fail:</b> the exam has a 4×4 system, i.e. four “planes” in four-dimensional space. You cannot draw that. Only algebra remains: echelon form and the Frobenius theorem. The pictures in the plane and in space should convince you that the three cases (one, none, infinitely many) always hold.</p></div>
 
 <h3>Theory</h3>
 <div class="df"><b>Elementary row operations:</b> (1) swapping two rows, (2) multiplying a row by a <b>nonzero</b> number, (3) adding a multiple of another row.</div>
-<div class="df"><b>Why they keep the solutions.</b> Every operation can be undone by another elementary operation. Be careful with several at once: you may change more rows in one step, but only with the help of a row that does not change in that step. Doing \(r_1+r_2\) and \(r_2+r_1\) at the same time would give two equal rows and one equation would be lost.</div>
-<div class="df"><b>Echelon form:</b> each row starts with more zeros than the previous one; the first nonzero entry of a row is the <b>pivot</b>. Columns without a pivot belong to free variables.</div>
-<div class="df"><b>The school procedure:</b> (1) forward reduction to echelon form, (2) give parameters to the free unknowns, (3) back substitution from the bottom. If you go on until there are zeros above the pivots as well and the pivots are 1, it is the <b>Gauss-Jordan method</b> and you just read the solution.</div>
-<div class="df"><b>Cost:</b> the forward reduction of an \(n\times n\) system takes about \(\tfrac{n^3}{3}\) multiplications, back substitution only \(\tfrac{n^2}{2}\).</div>
-<p>Two equations are two lines. Move \(a\) in the equation \(y=ax+1\) and find the value for which the system has no solution.</p>
-<div class="df"><b>Rank</b> \(h(A)\) = the number of nonzero rows in echelon form (details in T6).</div>
-
-<figure class="plot" data-x="-4..6" data-y="-3..5" data-param="a: -2..2 = 1" data-f="2-x | blue | \(x+y=2\); a*x+1 | red | \(y=ax+1\)"><figcaption>The intersection is the only solution. For \(a=-1\) the lines are parallel and there is no solution. If the second equation were \(y=-x+2\), the lines would coincide and there would be infinitely many.</figcaption></figure>
+<div class="df"><b>Why they do not change the solutions.</b> Each operation can be undone by another elementary operation. Beware of simultaneous operations: in one step you may change several rows, but only using a row that does not change in that step. Doing \(r_1+r_2\) and \(r_2+r_1\) at the same time would give two equal rows and one equation would be lost.</div>
+<div class="df"><b>Row echelon form:</b> each row starts with more zeros than the previous one; the first nonzero entry of a row is the <b>pivot</b>. Columns without a pivot belong to free variables.<br>\(\left(\begin{array}{cccc|c}\color{crimson}1&2&0&3&5\\0&0&\color{crimson}2&1&4\\0&0&0&\color{crimson}5&5\end{array}\right)\): pivots in columns 1, 3, 4, column 2 has no pivot, \(x_2\) is free.</div>
+<div class="df"><b>The school procedure:</b> (1) forward reduction to echelon form, (2) give the free unknowns parameters, (3) back substitution from the bottom. If you continue until there are zeros above the pivots too and the pivots are 1, it is the <b>Gauss-Jordan method</b> and you just read off the solution.</div>
+<div class="df"><b>Rank</b> \(h(A)\) = the number of nonzero rows in echelon form (details in T6). It is the number of “really different” equations that remain after you throw away those that can be built from the others.</div>
+<div class="df"><b>Cost:</b> forward reduction of an \(n\times n\) system takes about \(\tfrac{n^3}{3}\) multiplications, back substitution only \(\tfrac{n^2}{2}\).</div>
 <div class="thm"><h4>Frobenius theorem (solvability)</h4><ul>
 <li>The system \(Ax=b\) has a solution \(\iff h(A)=h(A|b)\).</li>
-<li>If \(h(A)=h(A|b)=n\) (the number of unknowns), there is <b>exactly one</b> solution.</li>
+<li>If \(h(A)=h(A|b)=n\) (the number of unknowns), the solution is <b>unique</b>.</li>
 <li>If \(h(A)=h(A|b)\lt n\), there are <b>infinitely many</b> solutions with \(n-h\) parameters.</li>
-<li>A row \((0\;0\;\dots\;0\,|\,c)\) with \(c\neq0\) means a contradiction: there is no solution.</li>
-<li>The homogeneous system \(Ax=o\) always has at least the trivial solution \(x=o\).</li>
+<li>A row \((0\;0\;\dots\;0\,|\,c)\) with \(c\neq0\) means a contradiction: no solution exists.</li>
+<li>A homogeneous system \(Ax=o\) always has at least the trivial solution \(x=o\).</li>
 </ul></div>
+<p><b>Why the Frobenius theorem holds (without formulas):</b> if \(h(A|b)>h(A)\), the right-hand side added a pivot in the last column, i.e. a row \(0=c\) appeared, which is a contradiction. If the ranks are equal, back substitution always goes through. Each column without a pivot is an unknown that nothing determines, and it becomes a parameter.</p>
 
-<h3>Worked example</h3>
-<div class="ex"><h4>(from class) \(x_1+2x_2+4x_3=5,\;2x_1-x_2+3x_3=5,\;-x_1+3x_2+x_3=0\)</h4>
-<ol><li>\(\left(\begin{array}{ccc|c}1&2&4&5\\2&-1&3&5\\-1&3&1&0\end{array}\right)\); \(R_2-2R_1\), \(R_3+R_1\): \(\left(\begin{array}{ccc|c}1&2&4&5\\0&-5&-5&-5\\0&5&5&5\end{array}\right)\)</li>
-<li>\(R_3+R_2\): the third row \((0\;0\;0\,|\,0)\) drops out. \(h(A)=h(A|b)=2\lt3\), one parameter \(x_3=p\).</li>
-<li>Back substitution: \(-5x_2-5p=-5\Rightarrow x_2=1-p\); \(x_1=5-2(1-p)-4p=3-2p\).</li>
-<li class="res">\(x=(3-2p,\;1-p,\;p)\), \(p\in\mathbb R\). The next class problem has the same left side and right-hand sides \(3,3,2\): the last row comes out as \((0\;0\;0\,|\,2)\) and the system has no solution.</li></ol></div>
+<h3>Worked example 1: infinitely many solutions</h3>
+<div class="ex"><h4>(from the exercises) \(x_1+2x_2+4x_3=5,\;2x_1-x_2+3x_3=5,\;-x_1+3x_2+x_3=0\)</h4>
+<ol><li><b>Augmented matrix.</b> \(\left(\begin{array}{ccc|c}1&2&4&5\\2&-1&3&5\\-1&3&1&0\end{array}\right)\). The pivot in column 1 is 1, which is ideal: no fractions.</li>
+<li><b>Zeros below the first pivot:</b> \(R_2-2R_1\), \(R_3+R_1\) (both rows are changed using \(R_1\), which does not change, so they can go together): \(\left(\begin{array}{ccc|c}1&2&4&5\\0&-5&-5&-5\\0&5&5&5\end{array}\right)\)</li>
+<li><b>Zero below the second pivot:</b> \(R_3+R_2\): the third row is \((0\;0\;0\,|\,0)\), i.e. \(0=0\). The third equation was a combination of the first two (\(R_3=R_1-R_2\)) and said nothing new.</li>
+<li><b>Frobenius:</b> \(h(A)=h(A|b)=2\lt3=n\). There are infinitely many solutions with \(3-2=1\) parameter. The pivots are in columns 1 and 2, column 3 has no pivot, so \(x_3=p\).</li>
+<li><b>Back substitution:</b> row 2 (you may first divide it by \(-5\)): \(x_2+p=1\Rightarrow x_2=1-p\). Row 1: \(x_1=5-2(1-p)-4p=3-2p\).</li>
+<li><b>General check</b> (substitute into the original 3rd equation, which you did not use in back substitution): \(-(3-2p)+3(1-p)+p=-3+2p+3-3p+p=0\) ✓. It holds for every \(p\), so the parameter is right.</li>
+<li class="res">\(x=(3-2p,\;1-p,\;p)=(3,1,0)+p\,(-2,-1,1)\), \(p\in\mathbb R\). Geometrically it is the line from the picture above: the point \((3,1,0)\) and the direction \((-2,-1,1)\).</li></ol>
+<p>Another exercise has the same left-hand side and right-hand sides \(3,3,2\): the last row comes out as \((0\;0\;0\,|\,2)\), i.e. \(0=2\), and the system has no solution. Geometrically the third plane has shifted and no longer contains the line of the first two.</p></div>
+
+<h3>Worked example 2: a 4×4 system as in the exam</h3>
+<div class="ex"><h4>(homework) \(x_1+2x_2+x_3=5,\;2x_1+x_2+2x_3+x_4=7,\;x_1+2x_2+x_3+2x_4=11,\;x_2+2x_3+x_4=5\)</h4>
+<ol>
+<li>\(\left(\begin{array}{cccc|c}1&2&1&0&5\\2&1&2&1&7\\1&2&1&2&11\\0&1&2&1&5\end{array}\right)\xrightarrow[R_3-R_1]{R_2-2R_1}\left(\begin{array}{cccc|c}1&2&1&0&5\\0&-3&0&1&-3\\0&0&0&2&6\\0&1&2&1&5\end{array}\right)\)</li>
+<li><b>Swap rows</b> \(R_2\leftrightarrow R_4\): in column 2 we want the pivot 1, not \(-3\) (to avoid fractions): \(\left(\begin{array}{cccc|c}1&2&1&0&5\\0&1&2&1&5\\0&0&0&2&6\\0&-3&0&1&-3\end{array}\right)\)</li>
+<li>\(R_4+3R_2\): \((0\;0\;6\;4\,|\,12)\). Then \(R_3\leftrightarrow R_4\) to get echelon form: \(\left(\begin{array}{cccc|c}1&2&1&0&5\\0&1&2&1&5\\0&0&6&4&12\\0&0&0&2&6\end{array}\right)\)</li>
+<li><b>Frobenius:</b> four pivots, \(h(A)=h(A|b)=4=n\), the solution is unique.</li>
+<li><b>Back substitution:</b> \(2x_4=6\Rightarrow x_4=3\); \(6x_3+12=12\Rightarrow x_3=0\); \(x_2+0+3=5\Rightarrow x_2=2\); \(x_1+4+0=5\Rightarrow x_1=1\).</li>
+<li><b>Check</b> in the original 2nd equation: \(2+2+0+3=7\) ✓.</li>
+<li class="res">\(x=(1,2,0,3)\)</li>
+</ol>
+<p><b>Shortcut:</b> had you looked at the problem first, equation 3 minus equation 1 gives \(2x_4=6\) immediately. That is the same operation \(R_3-R_1\), you just notice it earlier.</p></div>
+
+<h3>How to avoid fractions and mistakes</h3>
+<ul>
+<li><b>Pivot 1 on top.</b> If some row has 1 or \(-1\) in the first column, put it first.</li>
+<li><b>Cross-multiply instead of dividing.</b> With pivots 2 and 3, do \(2R_2-3R_1\), not \(R_2-\tfrac32R_1\). It is the operation “multiply \(R_2\) by two (a nonzero number) and add \(-3R_1\)”, so it is allowed.</li>
+<li><b>Divide what you can.</b> Divide the row \((0\;-5\;-5\,|\,-5)\) by \(-5\) right away. Smaller numbers, fewer mistakes.</li>
+<li><b>Drop a zero row, stop at a contradictory row.</b> \(0=0\) means “an extra equation”, \(0=c\) means “no solution”.</li>
+<li><b>Substitute at the end</b> into an equation you did not use in back substitution. With parameters, substitute the general solution: it must give an identity for every \(p\).</li>
+</ul>
+
+<h3>How to recognise the result early</h3>
+<table>
+<tr><th>situation</th><th>what follows</th><th>beware</th></tr>
+<tr><td>fewer equations than unknowns</td><td>never exactly one solution</td><td>there may be none (contradictory equations)</td></tr>
+<tr><td>homogeneous system \(Ax=o\)</td><td>always solvable (\(x=o\))</td><td>a nontrivial solution exists exactly when \(h(A)\lt n\)</td></tr>
+<tr><td>square matrix with \(\det A\neq0\)</td><td>exactly one solution for every \(b\)</td><td>with \(\det A=0\) there may be none or infinitely many</td></tr>
+<tr><td>two rows of \(A|b\) are multiples</td><td>one drops out, \(h\) decreases</td><td>if they are multiples only in \(A\) but not in \(b\), it is a contradiction</td></tr>
+<tr><td>more equations than unknowns</td><td>often no solution</td><td>not always, the extra equations may be combinations of the others</td></tr>
+</table>
+
+<h3>How to write it in a test</h3>
+<div class="ex"><h4>Model answer</h4>
+<p>\(\left(\begin{array}{ccc|c}1&2&4&5\\2&-1&3&5\\-1&3&1&0\end{array}\right)\begin{matrix}\\R_2-2R_1\\R_3+R_1\end{matrix}\sim\left(\begin{array}{ccc|c}1&2&4&5\\0&-5&-5&-5\\0&5&5&5\end{array}\right)\begin{matrix}\\:(-5)\\R_3+R_2\end{matrix}\sim\left(\begin{array}{ccc|c}1&2&4&5\\0&1&1&1\end{array}\right)\)</p>
+<p>\(h(A)=h(A|b)=2\lt3\Rightarrow\) infinitely many solutions, 1 parameter. \(x_3=p\), \(x_2=1-p\), \(x_1=3-2p\).</p>
+<p>\(x=(3,1,0)+p(-2,-1,1),\;p\in\mathbb R\). Check in the 3rd equation: \(0=0\) ✓.</p>
+</div>
+<p><b>The routine in your head:</b></p>
+<ol>
+<li>Look at the problem: are two equations almost the same? Is there a 1 at \(x_1\) somewhere?</li>
+<li>Eliminate column by column to echelon form. Write the operation next to each row.</li>
+<li>Compare \(h(A)\) and \(h(A|b)\) and decide: contradiction, one solution, or parameters (columns without a pivot).</li>
+<li>Back substitution from the bottom, write the result as a point + parameters times directions.</li>
+<li>Check by substitution.</li>
+</ol>
 
 <h3>Try it: a system step by step</h3>
-<p>Five problems from the sample exams and the option to enter your own system. Try every step on paper first.</p>
-<figure class="task" data-n="system"><figcaption>To the right of the matrix is the operation that leads to the next step. Another route is fine, the solution must agree (the parameters may be chosen differently).</figcaption></figure>
+<p>Five problems from the sample exams and the option to enter your own system. Try each step on paper first.</p>
+<figure class="task" data-n="system"><figcaption>To the right of the matrix is the operation leading to the next step. A different procedure is fine, the solution must come out the same (parameters may be chosen differently).</figcaption></figure>
+
+<p><b>What comes next:</b> the inverse matrix and the LU decomposition. The inverse matrix is Gaussian elimination done “at once for all right-hand sides”, and the LU decomposition remembers the operations so they do not have to be done again.</p>
 
 <h3>Mini-test</h3>
 <div class="quiz">

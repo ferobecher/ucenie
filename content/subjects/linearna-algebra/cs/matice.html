@@ -1,39 +1,104 @@
 <div class="chips"><span>Předmět: LA (470-2205)</span><span>Předpoklad: M2 algebraická zdatnost, M7 vektory</span><span>Dále: celá LA</span></div>
 
 <h3>Přehled</h3>
-<p>Matice typu \(m\times n\) je tabulka čísel s \(m\) řádky a \(n\) sloupci. Umíme je sčítat, násobit číslem, násobit mezi sebou a transponovat. Násobení je jediná operace, která není triviální: <b>řádek krát sloupec</b>.</p>
+<p>Matice typu \(m\times n\) je tabulka čísel s \(m\) řádky a \(n\) sloupci. Umíme je sčítat, násobit číslem, násobit mezi sebou a transponovat. Netriviální je jen násobení: <b>řádek krát sloupec</b>. V této kapitole uvidíš, proč je definované právě takto, co dělá geometricky a proč u něj záleží na pořadí.</p>
 
 <h3>Intuice</h3>
+<h4>Obecný pohled: tabulka, která něco přepočítává</h4>
 <div class="idea">
-<p><b>Programátorsky:</b> matice je <code>number[m][n]</code> s typem \(m\times n\). Součin \(AB\) existuje jen tehdy, když se „vnitřní“ rozměry shodují: \((m\times k)\cdot(k\times n)=m\times n\). Je to jako typová kontrola při skládání funkcí <code>f(g(x))</code>: výstupní typ \(g\) musí sedět na vstup \(f\).</p>
-<p><b>Proč \(AB\neq BA\):</b> matice je zakódovaná funkce a součin je skládání. „Nejdřív otoč, potom zrcadli“ není totéž jako „nejdřív zrcadli, potom otoč“.</p>
-<p class="warn"><b>Kde analogie selhává:</b> pole v JS nemá algebru. Matice ano: platí asociativita \((AB)C=A(BC)\) a distributivita, ale ne komutativita a z \(AB=0\) nevyplývá \(A=0\) ani \(B=0\).</p>
+<p>Představ si dvě slitiny složené ze tří prvků. Řádek je slitina, sloupec je prvek, číslo je podíl prvku v 1 kg slitiny:</p>
+<p>\[A=\begin{pmatrix}0{,}74&0{,}18&0{,}08\\1&0&0\end{pmatrix},\qquad x=\begin{pmatrix}1\\10\\15\end{pmatrix}\]</p>
+<p>1. řádek je nerezová ocel 18/8, 2. řádek čisté železo. Sloupce matice i složky \(x\) jdou v pořadí Fe, Cr, Ni.</p>
+<p>Vektor \(x\) jsou ceny prvků za kilogram (ilustrační čísla). Cena kilogramu první slitiny je „řádek krát sloupec“: \(0{,}74\cdot1+0{,}18\cdot10+0{,}08\cdot15=3{,}74\). Cena druhé je \(1\). Celkem \(Ax=(3{,}74;\,1)\).</p>
+<p>Přesně to je násobení matice vektorem: <b>každý řádek matice se „spáruje“ s vektorem</b>, složku po složce, a výsledky se sečtou. Rozměry musí sedět: řádek má 3 čísla (prvky), vektor má 3 čísla (ceny prvků).</p>
+<p class="warn"><b>Kde analogie selhává:</b> tabulka s daty nemá vlastní algebru. Matice ano: dvě matice se dají vynásobit a výsledek má smysl (např. „slitiny × prvky“ krát „prvky × ceny ve třech obchodech“ dá „slitiny × obchody“). Navíc tatáž matice popisuje i geometrický pohyb roviny, což u tabulky nečekáš.</p>
 </div>
+
+<h4>Geometrický pohled: matice krát vektor je kombinace sloupců</h4>
+<p>Tentýž součin se dá číst i po sloupcích. Vezmi \(A=\begin{pmatrix}2&-1\\1&1\end{pmatrix}\) se sloupci \(s_1=(2,1)\), \(s_2=(-1,1)\) a vektor \(x=(1,2)\):</p>
+<p>\[Ax=\begin{pmatrix}2\cdot1+(-1)\cdot2\\1\cdot1+1\cdot2\end{pmatrix}=\begin{pmatrix}0\\3\end{pmatrix}=1\cdot\begin{pmatrix}2\\1\end{pmatrix}+2\cdot\begin{pmatrix}-1\\1\end{pmatrix}.\]</p>
+<p>Složky \(x\) říkají, <b>kolik kterého sloupce vzít</b>. Na obrázku jdeš nejdřív jednou po \(s_1\), potom dvakrát po \(s_2\) a skončíš v bodě \(Ax\).</p>
+
+<figure class="vec" data-x="-2..3" data-y="-1..4" data-items="v -1,1 | red | thin | @w | s₂; v 0,0>2,1 | blue | 1·s₁; v 2,1>0,3 | red | @m | 2·s₂; v 0,3 | green | bold | @w | Ax = (0,3); p 0,3 | green"><figcaption>\(Ax=1\cdot s_1+2\cdot s_2\): složky vektoru \(x=(1,2)\) jsou počty kroků po sloupcích matice.</figcaption></figure>
+
+<p>Z toho plyne nejdůležitější fakt celé LA: <b>\(Ae_1\) je první sloupec, \(Ae_2\) druhý sloupec</b>. Matice tedy pošle jednotkové vektory na své sloupce a celou čtvercovou síť poskládá z nich. Čtverce se změní na rovnoběžníky, ale čáry zůstanou rovné a rovnoběžné.</p>
+
+<figure class="vec"><i data-x="-2..3" data-y="-1..4" data-t="před: čtvercová síť" data-items="g 1,0 0,1 2 | gray | thin; f 0,0 1,0 1,1 0,1 | blue; v 1,0 | blue | e₁; v 0,1 | red | e₂"></i><i data-x="-2..3" data-y="-1..4" data-t="po: síť ze sloupců A" data-items="g 2,1 -1,1 3 | gray | thin; f 0,0 2,1 1,2 -1,1 | blue; v 2,1 | blue | Ae₁ = s₁; v -1,1 | red | @w | Ae₂ = s₂"></i><figcaption>Matice \(A=\begin{pmatrix}2&-1\\1&1\end{pmatrix}\) jako pohyb roviny: jednotkový čtverec se změní na rovnoběžník napnutý sloupci. Jeho obsah je \(2\cdot1-(-1)\cdot1=3\) (to je determinant, přijde v kapitole Determinanty).</figcaption></figure>
+
+<h4>Proč \(AB\neq BA\)</h4>
+<p>Je-li matice pohyb, součin \(AB\) jsou <b>dva pohyby po sobě: nejdřív \(B\), potom \(A\)</b> (protože \(ABx=A(Bx)\), na \(x\) působí nejbližší matice). Vezmi otočení o 90° \(R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\), zrcadlení podle osy \(x\) \(Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\) a vektor \(u=(2,1)\):</p>
+<ul>
+<li>\(ZR\,u\): otoč \(u\to(-1,2)\), potom zrcadli \(\to(-1,-2)\).</li>
+<li>\(RZ\,u\): zrcadli \(u\to(2,-1)\), potom otoč \(\to(1,2)\).</li>
+</ul>
+<figure class="vec"><i data-x="-3..3" data-y="-3..3" data-t="ZR: nejdřív otoč, potom zrcadli" data-items="v 2,1 | blue | u; v -1,2 | gray | dash | Ru; v -1,-2 | green | bold | ZRu"></i><i data-x="-3..3" data-y="-3..3" data-t="RZ: nejdřív zrcadli, potom otoč" data-items="v 2,1 | blue | u; v 2,-1 | gray | dash | Zu; v 1,2 | red | bold | RZu"></i><figcaption>Stejné dva pohyby v opačném pořadí skončí jinde, proto \(ZR\neq RZ\). Výpočtem: \(ZR=\begin{pmatrix}0&-1\\-1&0\end{pmatrix}\), \(RZ=\begin{pmatrix}0&1\\1&0\end{pmatrix}\).</figcaption></figure>
+<div class="idea"><p class="warn"><b>Kde obrázky selhávají:</b> kreslit umíme jen matice \(2\times2\) a \(3\times3\). Matice \(3\times2\) bere vektor z roviny a dává vektor z prostoru, matice \(100\times100\) je pohyb ve 100 rozměrech. Pravidla (sloupce jsou obrazy \(e_j\), součin je skládání) však platí stejně, proto se je vyplatí pochopit na malých maticích.</p></div>
 
 <h3>Teorie</h3>
 <div class="df"><b>Aritmetický vektor</b> je uspořádaná \(n\)-tice čísel, množina všech je \(\mathbb R^n\). Vektory se sčítají po složkách a po složkách se i násobí číslem: \(2(1,-1,0)+(0,3,1)=(2,1,1)\). Rovnají se, jen když mají stejný počet složek a všechny jsou stejné.</div>
-<div class="df"><b>Matice</b> \(A=[a_{ij}]\) typu \(m\times n\): \(i\) je řádek, \(j\) sloupec. Sčítání a násobení číslem jde také po prvcích a matice musí být stejného typu. Prvky \(a_{ii}\) tvoří diagonálu.</div>
-<div class="df"><b>Matice krát vektor</b> je kombinace sloupců: \(Ax=x_1s_1+x_2s_2+\dots+x_ns_n\). Proto \(Ae_j\) je \(j\)-tý sloupec matice. Levá strana každé soustavy rovnic je právě toto.</div>
-<div class="df"><b>Součin matic.</b> Pro \(A\) typu \(m\times k\) a \(B\) typu \(k\times n\) je \(C=AB\) typu \(m\times n\), kde \(c_{ij}=\sum_{l=1}^{k}a_{il}b_{lj}\), tedy \(i\)-tý řádek \(A\) krát \(j\)-tý sloupec \(B\). Sloupce součinu jsou \(A\) krát sloupce \(B\).</div>
-<div class="df"><b>Transpozice.</b> \((A^T)_{ij}=a_{ji}\), řádky se stanou sloupci. Matice je <b>symetrická</b>, pokud \(A^T=A\), <b>antisymetrická</b>, pokud \(A^T=-A\).</div>
-<div class="df"><b>Jednotková matice</b> \(I\) má na diagonále 1, jinde 0; \(AI=IA=A\). Je to neutrální prvek jako <code>x =&gt; x</code>.</div>
+<div class="df"><b>Matice</b> \(A=[a_{ij}]\) typu \(m\times n\): \(i\) je řádek, \(j\) sloupec (pořadí „řádek, sloupec“ si zapamatuj jako „nejdřív dolů, potom doprava“). Sčítání a násobení číslem jde po prvcích a matice musí být stejného typu. Prvky \(a_{ii}\) tvoří diagonálu.</div>
+<div class="df"><b>Matice krát vektor</b> je kombinace sloupců: \(Ax=x_1s_1+x_2s_2+\dots+x_ns_n\). Proto \(Ae_j\) je \(j\)-tý sloupec matice. Levá strana každé soustavy rovnic je právě toto, takže otázka „má soustava \(Ax=b\) řešení?“ znamená „dá se \(b\) poskládat ze sloupců \(A\)?“.</div>
+<div class="df"><b>Součin matic.</b> Pro \(A\) typu \(m\times k\) a \(B\) typu \(k\times n\) je \(C=AB\) typu \(m\times n\), kde \(c_{ij}=\sum_{l=1}^{k}a_{il}b_{lj}\), tedy \(i\)-tý řádek \(A\) krát \(j\)-tý sloupec \(B\).<br><b>Proč právě takto:</b> chceme, aby \((AB)x=A(Bx)\) pro každé \(x\), tedy aby součin byl skládání. Když za \(x\) dosadíš \(e_j\), vyjde, že \(j\)-tý sloupec \(AB\) je \(A\) krát \(j\)-tý sloupec \(B\). Vzorec pro \(c_{ij}\) z toho vypadne sám.</div>
+<div class="df"><b>Transpozice.</b> \((A^T)_{ij}=a_{ji}\), řádky se stanou sloupci. Matice je <b>symetrická</b>, když \(A^T=A\) (zrcadlí se podle diagonály), <b>antisymetrická</b>, když \(A^T=-A\) (na diagonále má nuly).</div>
+<div class="df"><b>Jednotková matice</b> \(I\) má na diagonále 1, jinde 0; \(AI=IA=A\). Geometricky „nedělej nic“: \(Ie_j=e_j\).</div>
 <div class="df"><b>Blokové matice.</b> Matici lze rozřezat na bloky a násobit, jako by to byla čísla, pokud typy bloků sedí: \(\begin{pmatrix}A&B\\C&D\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}Ax+By\\Cx+Dy\end{pmatrix}\). Pořadí součinů se nesmí měnit.</div>
-<div class="df"><b>Kolik to stojí.</b> Součin dvou matic \(n\times n\) potřebuje \(n^3\) násobení a \(n^3-n^2\) sčítání, celkem \(2n^3-n^2\) operací. Dvojnásobná matice je asi osmkrát dražší. Proto \(ABx\) počítej jako \(A(Bx)\): dvě násobení vektoru místo součinu matic.</div>
+<div class="df"><b>Kolik to stojí.</b> Součin dvou matic \(n\times n\) potřebuje \(n^3\) násobení a \(n^3-n^2\) sčítání, celkem \(2n^3-n^2\) operací. Dvojnásobná matice je asi osmkrát dražší. Proto \(ABx\) počítej jako \(A(Bx)\): dvě násobení vektoru (\(2n^2\) násobení) místo součinu matic.</div>
 
 <div class="thm"><h4>Věty k zapamatování</h4><ul>
 <li>\((AB)C=A(BC)\), \(A(B+C)=AB+AC\), ale obecně \(AB\neq BA\).</li>
 <li>\((AB)^T=B^TA^T\) (pořadí se otočí, stejně jako u inverze).</li>
 <li>\((A+B)^2=A^2+AB+BA+B^2\), ne \(A^2+2AB+B^2\).</li>
-<li>\(\alpha(AB)=(\alpha A)B=A(\alpha B)\): číslo lze vytknout, matici ne.</li>
+<li>\(\alpha(AB)=(\alpha A)B=A(\alpha B)\): číslo se dá vytknout, matice ne.</li>
 <li>Z \(AC=BC\) neplyne \(A=B\). Krátit se smí jen regulární maticí.</li>
 <li>Součin řádek·sloupec je číslo, sloupec·řádek je matice.</li>
 </ul></div>
 
 <h3>Řešený příklad</h3>
 <div class="ex"><h4>(z přednášky) Dají se matice vynásobit v obou pořadích? \(A=\begin{pmatrix}2&1\\0&-1\\-2&3\end{pmatrix}\), \(B=\begin{pmatrix}1&2\\0&1\end{pmatrix}\)</h4>
-<ol><li>\(A\) je typu \(3\times2\), \(B\) typu \(2\times2\), vnitřní rozměry sedí, \(AB\) je typu \(3\times2\).</li>
-<li>\(AB=\begin{pmatrix}2\cdot1+1\cdot0&2\cdot2+1\cdot1\\0\cdot1-1\cdot0&0\cdot2-1\cdot1\\-2\cdot1+3\cdot0&-2\cdot2+3\cdot1\end{pmatrix}=\begin{pmatrix}2&5\\0&-1\\-2&-1\end{pmatrix}\)</li>
-<li class="res">\(BA\) není definovaný: \(B\) má 2 sloupce, \(A\) má 3 řádky. Při násobení matic záleží na pořadí.</li></ol></div>
+<ol><li><b>Nejdřív rozměry, až potom čísla.</b> \(A\) je typu \(3\times2\), \(B\) typu \(2\times2\). Pro \(AB\): \((3\times\underline{2})(\underline{2}\times2)\), podtržené se shodují, výsledek je \(3\times2\).</li>
+<li><b>Prvek \(c_{11}\):</b> 1. řádek \(A\) krát 1. sloupec \(B\): \(\begin{pmatrix}\color{royalblue}2&\color{royalblue}1\end{pmatrix}\cdot\begin{pmatrix}\color{crimson}1\\\color{crimson}0\end{pmatrix}=2\cdot1+1\cdot0=2\).</li>
+<li><b>Prvek \(c_{12}\):</b> 1. řádek \(A\) krát 2. sloupec \(B\): \(2\cdot2+1\cdot1=5\).</li>
+<li><b>Další řádky</b> stejně: \((0,-1)\) dá \(0\cdot1-1\cdot0=0\) a \(0\cdot2-1\cdot1=-1\); \((-2,3)\) dá \(-2\) a \(-4+3=-1\).</li>
+<li>\(AB=\begin{pmatrix}2&5\\0&-1\\-2&-1\end{pmatrix}\)</li>
+<li><b>Kontrola po sloupcích:</b> 2. sloupec \(AB\) má být \(A\cdot(2,1)^T=2\cdot(2,0,-2)+1\cdot(1,-1,3)=(5,-1,-1)\) ✓.</li>
+<li class="res">\(BA\) není definován: \((2\times\underline{2})(\underline{3}\times2)\), \(B\) má 2 sloupce, \(A\) má 3 řádky. U násobení matic záleží na pořadí, někdy dokonce na tom, zda součin vůbec existuje.</li></ol></div>
+
+<h3>Tři způsoby, jak počítat součin</h3>
+<p>Všechny dávají totéž. Vyplatí se znát všechny tři, protože každý se hodí jinde a jeden kontroluje druhý.</p>
+<table>
+<tr><th>pohled</th><th>co počítáš</th><th>kdy se hodí</th></tr>
+<tr><td>prvek po prvku</td><td>\(c_{ij}\) = \(i\)-tý řádek \(A\) · \(j\)-tý sloupec \(B\)</td><td>běžný výpočet na papíře</td></tr>
+<tr><td>po sloupcích</td><td>\(j\)-tý sloupec \(AB\) = \(A\) · \(j\)-tý sloupec \(B\)</td><td>když má \(B\) hodně nul nebo jedniček; kontrola</td></tr>
+<tr><td>po řádcích</td><td>\(i\)-tý řádek \(AB\) = \(i\)-tý řádek \(A\) · \(B\)</td><td>když je \(A\) permutační nebo má jedničky, např. výměna řádků</td></tr>
+</table>
+<p>Příklad sloupcového pohledu: \(\begin{pmatrix}1&2\\3&4\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}\). Sloupce druhé matice jsou \(e_2\) a \(e_1\), takže výsledek má sloupce „2. sloupec, 1. sloupec“ první matice: \(\begin{pmatrix}2&1\\4&3\end{pmatrix}\). Bez jediného násobení.</p>
+
+<h3>Typické pasti</h3>
+<table>
+<tr><th>tvrzení</th><th>platí?</th><th>protipříklad nebo důvod</th></tr>
+<tr><td>\(AB=BA\)</td><td>obecně ne</td><td>\(R\) a \(Z\) z obrázku výše</td></tr>
+<tr><td>\(AB=0\Rightarrow A=0\) nebo \(B=0\)</td><td>ne</td><td>\(\begin{pmatrix}1&0\\0&0\end{pmatrix}\begin{pmatrix}0&0\\0&1\end{pmatrix}=0\): první „zapomene“ \(y\), druhá „zapomene“ \(x\)</td></tr>
+<tr><td>\(A^2=0\Rightarrow A=0\)</td><td>ne</td><td>\(\begin{pmatrix}0&1\\0&0\end{pmatrix}^2=0\)</td></tr>
+<tr><td>\(AC=BC\Rightarrow A=B\)</td><td>jen je-li \(C\) regulární</td><td>pro \(C=0\) platí \(AC=BC\) pro všechna \(A,B\)</td></tr>
+<tr><td>\((AB)^T=A^TB^T\)</td><td>ne</td><td>správně \(B^TA^T\); u nečtvercových matic by \(A^TB^T\) ani nemuselo existovat</td></tr>
+<tr><td>\(A+B\) pro různé typy</td><td>nedefinováno</td><td>sčítat se dají jen matice stejného typu</td></tr>
+</table>
+
+<h3>Jak to napsat na písemce</h3>
+<div class="ex"><h4>Vzorový zápis</h4>
+<p>\(A\in\mathbb R^{3\times2},\;B\in\mathbb R^{2\times2}\Rightarrow AB\in\mathbb R^{3\times2}\), \(BA\) neexistuje (\(2\neq3\)).</p>
+<p>\(AB=\begin{pmatrix}2\cdot1+1\cdot0&2\cdot2+1\cdot1\\0\cdot1-1\cdot0&0\cdot2-1\cdot1\\-2\cdot1+3\cdot0&-2\cdot2+3\cdot1\end{pmatrix}=\begin{pmatrix}2&5\\0&-1\\-2&-1\end{pmatrix}\)</p>
+<p>Mezivýpočty v matici se vyplatí nechat: když se spleteš, opravující vidí kde a dá částečné body.</p>
+</div>
+<p><b>Postup v hlavě:</b></p>
+<ol>
+<li>Napiš si typy a ověř vnitřní rozměry. Výsledný typ jsou vnější rozměry.</li>
+<li>U každého prvku si prstem levé ruky veď řádek, pravou sloupec.</li>
+<li>Jeden sloupec výsledku zkontroluj sloupcovým pohledem (kombinace sloupců \(A\)).</li>
+<li>U výrazu s vektorem na konci počítej zprava: \(A(Bx)\), ne \((AB)x\).</li>
+</ol>
+
+<p><b>Co následuje:</b> soustavy lineárních rovnic. Soustava je přesně rovnice \(Ax=b\): hledáš recept \(x\), jak poskládat \(b\) ze sloupců \(A\).</p>
 
 <h3>Mini-test</h3>
 <div class="quiz">

@@ -53,3 +53,15 @@ Okrem grafov sú v kapitolách ešte štyri druhy obrázkov. Aj tie musia byť n
 | `task` | úloha z cvičenia s výberom zadania a riešením, komponent v `components/tasks/`, zadania v `lib/tasks.ts`, `lib/program3.ts` a `lib/la.ts` | `data-n`: `tensile` (Program 1), `miller` (Program 2), `program3`, `ira`, `pearlite`; Lineárna algebra krok za krokom: `system`, `inverse`, `lu`, `det`, `congruence`; v rovine: `plane`, `eigen`, `coords`, `gram`; `surface`, `gershgorin`, `fern`, `wire` |
 
 Nový diagram pridaj do `diagrams` v `lib/phase.ts`: hranice fáz sú body `[teplota, zloženie]`, podiely aj krivku chladnutia z nich dopočíta kód. Pri vymyslených hodnotách nastav, že ide o model, stránka to potom pod diagramom napíše.
+
+## Vektorové obrázky (LA)
+
+Nehybný obrázok s vektormi, priamkami a rovinami z presných čísel príkladu. Kreslí ho `lib/vec.ts` pri builde, do prehliadača ide len SVG. Popisky píš priamo do atribútov, v preklade ich prelož.
+
+```html
+<figure class="vec" data-x="-1..4" data-y="-1..4" data-items="v 2,1 | blue | u; l 0,0>1,1 | gray | dash; p 1,1 | green | @e | (1,1)"><figcaption>Popis</figcaption></figure>
+<figure class="vec"><i data-t="pred" data-items="…"></i><i data-t="po" data-items="…"></i><figcaption>Dva panely vedľa seba</figcaption></figure>
+<figure class="vec" data-dim="3" data-view="35,22" data-items="v 1,0,1 | blue | b₁; f 0,0,0 2,0,2 2,2,2 0,2,0 | blue"><figcaption>3D</figcaption></figure>
+```
+
+Položky oddeľuje `;`, nastavenia `|`: `v A>B` vektor (bez `A>` z počiatku), `s A>B` úsečka, `l A>B` priamka cez dva body, `p` bod, `o` prázdny bod, `f A B C …` plocha, `t` text, `g a b` mriežka s bázou a, b. Farby ako pri grafoch a `ink`, ďalej `dash`, `thin`, `bold`, smer popisu `@n @s @e @w @ne @nw @se @sw` (pri šípke `@m` = do stredu). V popisoch nepíš `;` ani `|`. Panel: `data-x`, `data-y`, `data-t` nadpis, `data-ax="x₁,x₂"`, `data-axes="off"`; 3D: `data-dim="3"`, `data-view="azimut,výška"`, `data-r="0..3"` dĺžka osí, `data-size`.

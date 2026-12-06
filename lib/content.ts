@@ -9,6 +9,7 @@ import type { Lang } from "@/i18n";
 import { outline } from "@/i18n/outlines";
 import type { CellSpec } from "@/components/Cell";
 import { drawing } from "./drawings";
+import { vecSvg } from "./vec";
 import { parsePhase, type PhaseSpec } from "./phase";
 import { parsePlot, type PlotSpec } from "./plot";
 import { type TaskName, taskNames } from "./tasks";
@@ -142,6 +143,10 @@ export function chapterBlocks(lang: Lang, subject: string, chapter: string): Blo
       const svg = drawing(el.getAttribute("data-n") ?? "", lang), text = el.querySelector("figcaption")?.toString() ?? "";
       if (!svg) throw new Error(`${where}: neznámy obrázok ${el.getAttribute("data-n")}`);
       buffer += `<figure class="drawing">${svg}${text}</figure>`;
+    } else if (el?.classList.contains("vec")) {
+      const kids = el.childNodes.filter((n): n is HTMLElement => n.nodeType === NodeType.ELEMENT_NODE && (n as HTMLElement).hasAttribute("data-items"));
+      const text = el.querySelector("figcaption")?.toString() ?? "";
+      buffer += `<figure class="drawing vec">${vecSvg(el, kids, where)}${text}</figure>`;
     } else if (el?.classList.contains("variants")) {
       flush();
       blocks.push({ type: "variants", variants: el.querySelectorAll(".sheet").map((s) => ({ name: s.getAttribute("data-name") ?? "", html: fill(s.innerHTML) })) });

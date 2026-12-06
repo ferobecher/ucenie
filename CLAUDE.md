@@ -16,7 +16,7 @@ Stránka je v troch jazykoch: `/sk`, `/cs`, `/en`. Originál je slovenský, osta
 - `content/subjects/<predmet>/cs/` a `en/`: preklady kapitol s rovnakým názvom súboru. Keď preklad chýba, zobrazí sa slovenská kapitola s poznámkou.
 - `content/subjects/priprava-*`: príprava z matematiky, fyziky a chémie. Na úvode je pred 1. semestrom hore, počas neho dole, potom už len v Predmetoch a Progrese.
 - `content/GRAFY.md`: ako napísať graf do kapitoly. Kreslí ich `components/PlotView.tsx` (Mafs), sťahuje sa až pri grafe.
-- `lib/phase.ts` a `components/Phase.tsx`: fázové diagramy s pákovým pravidlom. `components/Cell.tsx`: roviny a smery v kubickej bunke. `lib/drawings.ts`: nehybné kresby (SVG), ich texty sú v `i18n/drawings.ts`. Použitie je v `content/GRAFY.md`.
+- `lib/phase.ts` a `components/Phase.tsx`: fázové diagramy s pákovým pravidlom. `components/Cell.tsx`: roviny a smery v kubickej bunke. `lib/drawings.ts`: nehybné kresby (SVG), ich texty sú v `i18n/drawings.ts`. `lib/vec.ts`: vektorové obrázky v 2D a 3D zapísané priamo v kapitole (`figure.vec`). Použitie je v `content/GRAFY.md`.
 - `components/tasks/`: interaktívne úlohy z cvičení (Programy 1 až 3, IRA diagram, podiel perlitu). Zadania sú v `lib/tasks.ts` a `lib/program3.ts`, riešenia sa počítajú.
 - `lib/la.ts`: presné počítanie so zlomkami a školské postupy Lineárnej algebry po krokoch (sústava, inverzia, AP = LU, determinant, kongruencie). Kreslí ich `components/tasks/Elimination.tsx`, obrázky v rovine stoja na `components/tasks/Board.tsx`. V predmete platí školské značenie: `P_n` je stupeň menší než n, `N(A)` a `H(A)` sú jadro a obraz.
 - `content/videos.ts`: videá ku kapitolám, prvé je hlavné.

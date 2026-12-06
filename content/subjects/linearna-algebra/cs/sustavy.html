@@ -1,43 +1,114 @@
-<div class="chips"><span>Předmět: LA</span><span>Předpoklad: T1, M2 (zlomky!)</span><span>U zkoušky: soustava 4–5 rovnic</span></div>
+<div class="chips"><span>Předmět: LA</span><span>Předpoklad: T1, M2 (zlomky!)</span><span>Na zkoušce: soustava 4–5 rovnic</span></div>
 
 <h3>Přehled</h3>
-<p>Soustavu \(Ax=b\) zapíšeme jako rozšířenou matici \((A\,|\,b)\) a elementárními řádkovými úpravami ji převedeme na <b>stupňovitý tvar</b>. Potom jde zpětný chod odspodu nahoru.</p>
+<p>Soustavu \(Ax=b\) zapíšeme jako rozšířenou matici \((A\,|\,b)\) a elementárními řádkovými úpravami ji převedeme na <b>stupňovitý tvar</b>. Potom jde zpětný chod zdola nahoru. Na konci umíš říct, zda má soustava jedno řešení, žádné, nebo nekonečně mnoho, a všechna je zapsat.</p>
 
 <h3>Intuice</h3>
+<h4>Obecný pohled: zjednodušuj, ale nic neztrať</h4>
 <div class="idea">
-<p><b>Programátorsky:</b> Gaussova eliminace je algoritmus se třemi vnořenými cykly, \(O(n^3)\). Každá elementární úprava zachovává <b>invariant</b>: množinu řešení. Je to refaktoring, který nemění chování programu.</p>
-<p><b>Volné proměnné</b> jsou jako nepovinné parametry: můžeš si je zvolit libovolně a ostatní se dopočítají.</p>
-<p class="warn"><b>Kde analogie selhává:</b> podle přednášky je Gaussova eliminace efektivní pro ruční řešení malých soustav a na počítači pro stovky až tisíce rovnic. Pro rozsáhlejší soustavy jsou efektivnější metody a pro paralelní výpočet se nehodí.</p>
+<p>Soustava je několik podmínek, které musí platit najednou. Řešit ji znamená přepisovat podmínky na jednodušší tak, aby se <b>nezměnila množina řešení</b>. Gaussova eliminace dělá přesně toto: z každé další rovnice odstraní jednu neznámou, až poslední rovnice má jen jednu neznámou. Tu vypočítáš a dosazuješ zpět nahoru.</p>
+<p>Klíčové slovo je <b>vratnost</b>. Každá úprava se dá vrátit (výměnu řádků vrátíš výměnou, násobení číslem \(c\neq0\) dělením \(c\), přičtení \(k\cdot R_1\) odečtením \(k\cdot R_1\)). Když se dá vrátit, nic se neztratilo a nic nepřibylo, takže řešení zůstala stejná.</p>
+<p class="warn"><b>Kde to selhává:</b> násobení nulou se vrátit nedá (z \(0=0\) původní rovnici nezrekonstruuješ), proto je zakázané. Stejně tak „úpravy najednou“, které použijí řádek, který se v tomtéž kroku mění: \(R_1+R_2\) a současně \(R_2+R_1\) dá dva stejné řádky a jedna rovnice zmizí.</p>
 </div>
+
+<h4>Geometrický pohled v rovině: přímky a jejich průsečík</h4>
+<p>Rovnice se dvěma neznámými, např. \(x+y=2\), je přímka. Řešení soustavy dvou rovnic je bod, který leží na obou přímkách. Mohou nastat jen tři případy:</p>
+<figure class="vec"><i data-x="-1..3" data-y="-1..3" data-t="jedno řešení" data-items="l 0,2>2,0 | blue | x+y=2; l 0,0>1,1 | red | x−y=0; p 1,1 | green | @e | (1,1)"></i><i data-x="-1..3" data-y="-1..3" data-t="žádné řešení" data-items="l 0,2>2,0 | blue | x+y=2; l 0,3>3,0 | red | x+y=3"></i><i data-x="-1..3" data-y="-1..3" data-t="nekonečně mnoho" data-items="l 0,2>2,0 | green | bold | x+y=2, 2x+2y=4"></i><figcaption>Dvě přímky se protnou v jednom bodě, jsou rovnoběžné, nebo splynou. Jiná možnost neexistuje, proto ani soustava nemůže mít například právě dvě řešení.</figcaption></figure>
+<p>Dvě rovnice jsou dvě přímky. Posouvej \(a\) v rovnici \(y=ax+1\) a najdi hodnotu, při které soustava řešení nemá.</p>
+<figure class="plot" data-x="-4..6" data-y="-3..5" data-param="a: -2..2 = 1" data-f="2-x | blue | \(x+y=2\); a*x+1 | red | \(y=ax+1\)"><figcaption>Průsečík je jediné řešení. Při \(a=-1\) jsou přímky rovnoběžné a řešení neexistuje. Kdyby druhá rovnice byla \(y=-x+2\), přímky by splynuly a řešení by bylo nekonečně mnoho.</figcaption></figure>
+
+<h4>Co dělá řádková úprava s obrázkem</h4>
+<p>Vezmi soustavu \(x+y=2,\;x-y=0\) a proveď \(R_2-R_1\): druhá rovnice se změní na \(-2y=-2\), tedy \(y=1\). Druhá přímka se otočila do vodorovné polohy, ale <b>stále prochází týmž průsečíkem</b>. Úprava mění přímky, ne řešení. Eliminace je vlastně otáčení přímek (v prostoru rovin) do poloh, ze kterých se řešení dá přečíst.</p>
+<figure class="vec"><i data-x="-1..3" data-y="-1..3" data-t="před úpravou" data-items="l 0,2>2,0 | blue | x+y=2; l 0,0>1,1 | red | x−y=0; p 1,1 | green | @e | (1,1)"></i><i data-x="-1..3" data-y="-1..3" data-t="po R₂ − R₁" data-items="l 0,2>2,0 | blue | x+y=2; l 0,0>1,1 | red | thin | dash; l 0,1>1,1 | red | y=1; p 1,1 | green | @se | (1,1)"></i><figcaption>Po úpravě \(R_2-R_1\) je druhá rovnice \(y=1\) (čárkovaně původní přímka). Průsečík se nepohnul. Z \(y=1\) a \(x+y=2\) už řešení vidíš: \(x=1\).</figcaption></figure>
+
+<h4>Sloupcový pohled: poskládej pravou stranu ze sloupců</h4>
+<p>Tutéž soustavu lze číst po sloupcích, jako v kapitole Matice: \(x\cdot(1,1)+y\cdot(1,-1)=(2,0)\). Hledáš, kolik vzít z každého sloupce, aby ses dostal do bodu \(b=(2,0)\). Řešení \(x=1,y=1\) říká: jeden krok po prvním sloupci a jeden po druhém.</p>
+<figure class="vec" data-x="-1..3" data-y="-2..2" data-items="v 1,-1 | red | thin | @sw | s₂; v 0,0>1,1 | blue | @nw | 1·s₁; v 1,1>2,0 | red | @ne | 1·s₂; v 2,0 | green | bold | @se | b = (2,0)"><figcaption>Sloupcový pohled: \(1\cdot s_1+1\cdot s_2=b\). Soustava nemá řešení právě tehdy, když \(b\) ze sloupců poskládat nejde.</figcaption></figure>
+
+<h4>Tři neznámé: roviny v prostoru</h4>
+<p>Rovnice se třemi neznámými je rovina. Řešený příklad níže má tři roviny, které se protínají v jedné přímce, proto má nekonečně mnoho řešení s jedním parametrem. Třetí rovina „nic nového neřekne“: obsahuje přímku, kterou určily první dvě. Při eliminaci se to projeví jako nulový řádek.</p>
+<figure class="vec" data-dim="3" data-view="175,40" data-r="0..3" data-size="300" data-items="f 5.6,0.7,-0.5 0.6,-1.8,2 -2.6,-0.2,2 2.4,2.3,-0.5 | blue; f 4.8,3.1,-0.5 -0.2,0.6,2 -1.8,-2.6,2 3.2,-0.1,-0.5 | red; f 5.5,2,-0.5 0.5,-0.5,2 -2.5,-1.5,2 2.5,1,-0.5 | green; s 4,1.5,-0.5>-1,-1,2 | ink | bold; p 3,1,0 | ink | @sw | p = 0; p 1,0,1 | ink | @ne | p = 1"><figcaption>Roviny \(x_1+2x_2+4x_3=5\) (modrá), \(2x_1-x_2+3x_3=5\) (červená) a \(-x_1+3x_2+x_3=0\) (zelená) mají společnou přímku \(x=(3,1,0)+p(-2,-1,1)\). Body pro \(p=0\) a \(p=1\) jsou dvě z nekonečně mnoha řešení.</figcaption></figure>
+<div class="idea"><p class="warn"><b>Kde obrázky selhávají:</b> na zkoušce je soustava 4×4, tedy čtyři „roviny“ ve čtyřrozměrném prostoru. To si nenakreslíš. Zbývá jen algebra: stupňovitý tvar a Frobeniova věta. Obrázky v rovině a prostoru ti mají dát jistotu, že tři případy (jedno, žádné, nekonečně mnoho) platí vždy.</p></div>
 
 <h3>Teorie</h3>
 <div class="df"><b>Elementární řádkové úpravy:</b> (1) výměna dvou řádků, (2) vynásobení řádku <b>nenulovým</b> číslem, (3) přičtení násobku jiného řádku.</div>
-<div class="df"><b>Proč nemění řešení.</b> Každou úpravu lze vrátit jinou elementární úpravou. Pozor na úpravy najednou: v jednom kroku můžeš změnit více řádků, ale všechny jen pomocí řádku, který se v tom kroku nemění. Současné \(r_1+r_2\) a \(r_2+r_1\) by daly dva stejné řádky a jedna rovnice by se ztratila.</div>
-<div class="df"><b>Stupňovitý tvar:</b> každý další řádek začíná více nulami než předchozí; první nenulový prvek řádku je <b>pivot</b>. Sloupce bez pivotu patří volným proměnným.</div>
-<div class="df"><b>Postup ze školy:</b> (1) dopředná redukce na schodový tvar, (2) volným neznámým dej parametry, (3) zpětná substituce odspodu. Když pokračuješ, dokud nejsou nuly i nad pivoty a pivoty jsou 1, je to <b>Gaussova-Jordanova metoda</b> a řešení už jen přečteš.</div>
+<div class="df"><b>Proč nemění řešení.</b> Každá úprava se dá vrátit jinou elementární úpravou. Pozor na úpravy najednou: v jednom kroku můžeš změnit více řádků, ale všechny jen pomocí řádku, který se v tom kroku nemění. Současné \(r_1+r_2\) a \(r_2+r_1\) by daly dva stejné řádky a jedna rovnice by se ztratila.</div>
+<div class="df"><b>Stupňovitý tvar:</b> každý další řádek začíná více nulami než předchozí; první nenulový prvek řádku je <b>pivot</b>. Sloupce bez pivotu patří volným proměnným.<br>\(\left(\begin{array}{cccc|c}\color{crimson}1&2&0&3&5\\0&0&\color{crimson}2&1&4\\0&0&0&\color{crimson}5&5\end{array}\right)\): pivoty ve sloupcích 1, 3, 4, sloupec 2 je bez pivotu, \(x_2\) je volná.</div>
+<div class="df"><b>Postup ze školy:</b> (1) dopředná redukce na schodovitý tvar, (2) volným neznámým dej parametry, (3) zpětná substituce zdola. Když pokračuješ, dokud nejsou nuly i nad pivoty a pivoty jsou 1, je to <b>Gaussova-Jordanova metoda</b> a řešení už jen přečteš.</div>
+<div class="df"><b>Hodnost</b> \(h(A)\) = počet nenulových řádků ve stupňovitém tvaru (podrobně v T6). Je to počet „opravdu různých“ rovnic, které zůstanou, když vyhodíš ty, které se dají poskládat z ostatních.</div>
 <div class="df"><b>Cena:</b> dopředná redukce soustavy \(n\times n\) stojí přibližně \(\tfrac{n^3}{3}\) násobení, zpětná substituce jen \(\tfrac{n^2}{2}\).</div>
-<p>Dvě rovnice jsou dvě přímky. Posouvej \(a\) v rovnici \(y=ax+1\) a najdi hodnotu, při které soustava řešení nemá.</p>
-<div class="df"><b>Hodnost</b> \(h(A)\) = počet nenulových řádků ve stupňovitém tvaru (podrobně v T6).</div>
-
-<figure class="plot" data-x="-4..6" data-y="-3..5" data-param="a: -2..2 = 1" data-f="2-x | blue | \(x+y=2\); a*x+1 | red | \(y=ax+1\)"><figcaption>Průsečík je jediné řešení. Při \(a=-1\) jsou přímky rovnoběžné a řešení neexistuje. Kdyby druhá rovnice byla \(y=-x+2\), přímky by splynuly a řešení by bylo nekonečně mnoho.</figcaption></figure>
 <div class="thm"><h4>Frobeniova věta (řešitelnost)</h4><ul>
 <li>Soustava \(Ax=b\) má řešení \(\iff h(A)=h(A|b)\).</li>
-<li>Pokud \(h(A)=h(A|b)=n\) (počet neznámých), řešení je <b>právě jedno</b>.</li>
-<li>Pokud \(h(A)=h(A|b)\lt n\), řešení je <b>nekonečně mnoho</b> s \(n-h\) parametry.</li>
+<li>Je-li \(h(A)=h(A|b)=n\) (počet neznámých), řešení je <b>právě jedno</b>.</li>
+<li>Je-li \(h(A)=h(A|b)\lt n\), řešení je <b>nekonečně mnoho</b> s \(n-h\) parametry.</li>
 <li>Řádek \((0\;0\;\dots\;0\,|\,c)\) s \(c\neq0\) znamená spor: řešení neexistuje.</li>
 <li>Homogenní soustava \(Ax=o\) má vždy aspoň triviální řešení \(x=o\).</li>
 </ul></div>
+<p><b>Proč Frobeniova věta platí (bez vzorců):</b> když \(h(A|b)>h(A)\), pravá strana přidala pivot do posledního sloupce, tedy vznikl řádek \(0=c\), což je spor. Když jsou hodnosti stejné, zpětný chod vždy projde. Každý sloupec bez pivotu je neznámá, kterou nic neurčuje, a ta se stane parametrem.</p>
 
-<h3>Řešený příklad</h3>
+<h3>Řešený příklad 1: nekonečně mnoho řešení</h3>
 <div class="ex"><h4>(ze cvičení) \(x_1+2x_2+4x_3=5,\;2x_1-x_2+3x_3=5,\;-x_1+3x_2+x_3=0\)</h4>
-<ol><li>\(\left(\begin{array}{ccc|c}1&2&4&5\\2&-1&3&5\\-1&3&1&0\end{array}\right)\); \(R_2-2R_1\), \(R_3+R_1\): \(\left(\begin{array}{ccc|c}1&2&4&5\\0&-5&-5&-5\\0&5&5&5\end{array}\right)\)</li>
-<li>\(R_3+R_2\): třetí řádek \((0\;0\;0\,|\,0)\) vypadne. \(h(A)=h(A|b)=2\lt3\), jeden parametr \(x_3=p\).</li>
-<li>Zpětný chod: \(-5x_2-5p=-5\Rightarrow x_2=1-p\); \(x_1=5-2(1-p)-4p=3-2p\).</li>
-<li class="res">\(x=(3-2p,\;1-p,\;p)\), \(p\in\mathbb R\). Další úloha ze cvičení má stejnou levou stranu a pravé strany \(3,3,2\): poslední řádek vyjde \((0\;0\;0\,|\,2)\) a soustava nemá řešení.</li></ol></div>
+<ol><li><b>Rozšířená matice.</b> \(\left(\begin{array}{ccc|c}1&2&4&5\\2&-1&3&5\\-1&3&1&0\end{array}\right)\). Pivot v 1. sloupci je 1, to je ideální, nebudou zlomky.</li>
+<li><b>Nuly pod prvním pivotem:</b> \(R_2-2R_1\), \(R_3+R_1\) (oba řádky upravujeme pomocí \(R_1\), který se nemění, takže mohou jít najednou): \(\left(\begin{array}{ccc|c}1&2&4&5\\0&-5&-5&-5\\0&5&5&5\end{array}\right)\)</li>
+<li><b>Nula pod druhým pivotem:</b> \(R_3+R_2\): třetí řádek \((0\;0\;0\,|\,0)\), tedy \(0=0\). Třetí rovnice byla kombinací prvních dvou (\(R_3=R_1-R_2\)), nic nového neřekla.</li>
+<li><b>Frobenius:</b> \(h(A)=h(A|b)=2\lt3=n\). Řešení je nekonečně mnoho s \(3-2=1\) parametrem. Pivoty jsou ve sloupcích 1 a 2, sloupec 3 je bez pivotu, proto \(x_3=p\).</li>
+<li><b>Zpětný chod:</b> 2. řádek (můžeš ho nejdřív vydělit \(-5\)): \(x_2+p=1\Rightarrow x_2=1-p\). 1. řádek: \(x_1=5-2(1-p)-4p=3-2p\).</li>
+<li><b>Obecná kontrola</b> (dosaď do původní 3. rovnice, kterou jsi ve zpětném chodu nepoužil): \(-(3-2p)+3(1-p)+p=-3+2p+3-3p+p=0\) ✓. Platí pro každé \(p\), takže parametr je správně.</li>
+<li class="res">\(x=(3-2p,\;1-p,\;p)=(3,1,0)+p\,(-2,-1,1)\), \(p\in\mathbb R\). Geometricky je to přímka z obrázku výše: bod \((3,1,0)\) a směr \((-2,-1,1)\).</li></ol>
+<p>Další úloha ze cvičení má stejnou levou stranu a pravé strany \(3,3,2\): poslední řádek vyjde \((0\;0\;0\,|\,2)\), tedy \(0=2\), a soustava nemá řešení. Geometricky se třetí rovina posunula a přímku prvních dvou už neobsahuje.</p></div>
+
+<h3>Řešený příklad 2: soustava 4×4 jako na zkoušce</h3>
+<div class="ex"><h4>(domácí úkol) \(x_1+2x_2+x_3=5,\;2x_1+x_2+2x_3+x_4=7,\;x_1+2x_2+x_3+2x_4=11,\;x_2+2x_3+x_4=5\)</h4>
+<ol>
+<li>\(\left(\begin{array}{cccc|c}1&2&1&0&5\\2&1&2&1&7\\1&2&1&2&11\\0&1&2&1&5\end{array}\right)\xrightarrow[R_3-R_1]{R_2-2R_1}\left(\begin{array}{cccc|c}1&2&1&0&5\\0&-3&0&1&-3\\0&0&0&2&6\\0&1&2&1&5\end{array}\right)\)</li>
+<li><b>Výměna řádků</b> \(R_2\leftrightarrow R_4\): ve 2. sloupci chceme pivot 1, ne \(-3\) (vyhneme se zlomkům): \(\left(\begin{array}{cccc|c}1&2&1&0&5\\0&1&2&1&5\\0&0&0&2&6\\0&-3&0&1&-3\end{array}\right)\)</li>
+<li>\(R_4+3R_2\): \((0\;0\;6\;4\,|\,12)\). Potom \(R_3\leftrightarrow R_4\), aby byl tvar stupňovitý: \(\left(\begin{array}{cccc|c}1&2&1&0&5\\0&1&2&1&5\\0&0&6&4&12\\0&0&0&2&6\end{array}\right)\)</li>
+<li><b>Frobenius:</b> čtyři pivoty, \(h(A)=h(A|b)=4=n\), řešení je jediné.</li>
+<li><b>Zpětný chod:</b> \(2x_4=6\Rightarrow x_4=3\); \(6x_3+12=12\Rightarrow x_3=0\); \(x_2+0+3=5\Rightarrow x_2=2\); \(x_1+4+0=5\Rightarrow x_1=1\).</li>
+<li><b>Kontrola</b> ve 2. původní rovnici: \(2+2+0+3=7\) ✓.</li>
+<li class="res">\(x=(1,2,0,3)\)</li>
+</ol>
+<p><b>Zkratka:</b> kdyby ses nejdřív podíval na zadání, 3. rovnice minus 1. dává hned \(2x_4=6\). To je tatáž úprava \(R_3-R_1\), jen si jí všimneš dřív.</p></div>
+
+<h3>Jak se vyhnout zlomkům a chybám</h3>
+<ul>
+<li><b>Pivot 1 nahoru.</b> Má-li některý řádek v prvním sloupci 1 nebo \(-1\), dej ho na první místo.</li>
+<li><b>Násob křížem místo dělení.</b> U pivotů 2 a 3 proveď \(2R_2-3R_1\), ne \(R_2-\tfrac32R_1\). Je to úprava „vynásob \(R_2\) dvěma (nenulové číslo) a přičti \(-3R_1\)“, tedy povolená.</li>
+<li><b>Vyděl, co se dá.</b> Řádek \((0\;-5\;-5\,|\,-5)\) hned vyděl \(-5\). Menší čísla, méně chyb.</li>
+<li><b>Nulový řádek vyhoď, sporný řádek ukonči výpočet.</b> \(0=0\) je informace „rovnice navíc“, \(0=c\) je „žádné řešení“.</li>
+<li><b>Na konci dosaď</b> do rovnice, kterou jsi ve zpětném chodu nepoužil. U parametrů dosaď obecné řešení: musí vyjít identita pro každé \(p\).</li>
+</ul>
+
+<h3>Podle čeho poznáš výsledek dřív</h3>
+<table>
+<tr><th>situace</th><th>co z toho plyne</th><th>pozor</th></tr>
+<tr><td>méně rovnic než neznámých</td><td>nikdy ne právě jedno řešení</td><td>může být i žádné (sporné rovnice)</td></tr>
+<tr><td>homogenní soustava \(Ax=o\)</td><td>vždy řešitelná (\(x=o\))</td><td>netriviální řešení existuje právě když \(h(A)\lt n\)</td></tr>
+<tr><td>čtvercová matice s \(\det A\neq0\)</td><td>právě jedno řešení pro každé \(b\)</td><td>při \(\det A=0\) může být žádné i nekonečně mnoho</td></tr>
+<tr><td>dva řádky \(A|b\) jsou násobky</td><td>jeden vypadne, \(h\) klesne</td><td>jsou-li násobky jen v \(A\), ale ne v \(b\), je to spor</td></tr>
+<tr><td>více rovnic než neznámých</td><td>často žádné řešení</td><td>ne vždy, nadbytečné rovnice mohou být kombinací ostatních</td></tr>
+</table>
+
+<h3>Jak to napsat na písemce</h3>
+<div class="ex"><h4>Vzorový zápis</h4>
+<p>\(\left(\begin{array}{ccc|c}1&2&4&5\\2&-1&3&5\\-1&3&1&0\end{array}\right)\begin{matrix}\\R_2-2R_1\\R_3+R_1\end{matrix}\sim\left(\begin{array}{ccc|c}1&2&4&5\\0&-5&-5&-5\\0&5&5&5\end{array}\right)\begin{matrix}\\:(-5)\\R_3+R_2\end{matrix}\sim\left(\begin{array}{ccc|c}1&2&4&5\\0&1&1&1\end{array}\right)\)</p>
+<p>\(h(A)=h(A|b)=2\lt3\Rightarrow\) nekonečně mnoho řešení, 1 parametr. \(x_3=p\), \(x_2=1-p\), \(x_1=3-2p\).</p>
+<p>\(x=(3,1,0)+p(-2,-1,1),\;p\in\mathbb R\). Zkouška ve 3. rovnici: \(0=0\) ✓.</p>
+</div>
+<p><b>Postup v hlavě:</b></p>
+<ol>
+<li>Podívej se na zadání: nejsou dvě rovnice skoro stejné? Není někde jednička u \(x_1\)?</li>
+<li>Eliminací po sloupcích získej stupňovitý tvar. U každého kroku si k řádku napiš úpravu.</li>
+<li>Porovnej \(h(A)\) a \(h(A|b)\) a rozhodni: spor, jedno řešení, nebo parametry (sloupce bez pivotu).</li>
+<li>Zpětný chod zdola, výsledek zapiš jako bod + parametry krát směry.</li>
+<li>Zkouška dosazením.</li>
+</ol>
 
 <h3>Zkus si to: soustava krok za krokem</h3>
-<p>Pět zadání ze vzorových zkoušek a možnost zapsat vlastní soustavu. Každý krok si nejprve zkus na papíře.</p>
-<figure class="task" data-n="system"><figcaption>Vpravo od matice je úprava, která vede k dalšímu kroku. Jiný postup je v pořádku, řešení musí vyjít stejné (parametry mohou být zvoleny jinak).</figcaption></figure>
+<p>Pět zadání ze vzorových zkoušek a možnost zapsat vlastní soustavu. Každý krok si nejdřív zkus na papíře.</p>
+<figure class="task" data-n="system"><figcaption>Vpravo od matice je úprava, která vede k dalšímu kroku. Jiný postup je v pořádku, řešení musí vyjít stejné (parametry mohou být zvolené jinak).</figcaption></figure>
+
+<p><b>Co následuje:</b> inverzní matice a LU rozklad. Inverzní matice je Gaussova eliminace provedená „najednou pro všechny pravé strany“, LU rozklad si úpravy zapamatuje, aby se nemusely dělat znovu.</p>
 
 <h3>Mini-test</h3>
 <div class="quiz">

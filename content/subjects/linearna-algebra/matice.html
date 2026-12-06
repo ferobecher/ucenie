@@ -1,24 +1,48 @@
 <div class="chips"><span>Predmet: LA (470-2205)</span><span>Predpoklad: M2 algebraická zdatnosť, M7 vektory</span><span>Ďalej: celá LA</span></div>
 
 <h3>Prehľad</h3>
-<p>Matica typu \(m\times n\) je tabuľka čísel s \(m\) riadkami a \(n\) stĺpcami. Vieme ich sčítať, násobiť číslom, násobiť medzi sebou a transponovať. Násobenie je jediná operácia, ktorá je netriviálna: <b>riadok krát stĺpec</b>.</p>
+<p>Matica typu \(m\times n\) je tabuľka čísel s \(m\) riadkami a \(n\) stĺpcami. Vieme ich sčítať, násobiť číslom, násobiť medzi sebou a transponovať. Netriviálne je len násobenie: <b>riadok krát stĺpec</b>. V tejto kapitole uvidíš, prečo je definované práve takto, čo robí geometricky a prečo pri ňom záleží na poradí.</p>
 
 <h3>Intuícia</h3>
+<h4>Všeobecný pohľad: tabuľka, ktorá niečo prepočítava</h4>
 <div class="idea">
-<p><b>Programátorsky:</b> matica je <code>number[m][n]</code> s typom \(m\times n\). Súčin \(AB\) existuje iba vtedy, keď sa „vnútorné“ rozmery zhodujú: \((m\times k)\cdot(k\times n)=m\times n\). Je to ako typová kontrola pri skladaní funkcií <code>f(g(x))</code>: výstupný typ \(g\) musí sedieť na vstup \(f\).</p>
-<p><b>Prečo \(AB\neq BA\):</b> matica je zakódovaná funkcia a súčin je skladanie. „Najprv otoč, potom zrkadli“ nie je to isté ako „najprv zrkadli, potom otoč“.</p>
-<p class="warn"><b>Kde analógia zlyháva:</b> pole v JS nemá algebru. Matica áno: platí asociativita \((AB)C=A(BC)\) a distributivita, ale nie komutativita a z \(AB=0\) nevyplýva \(A=0\) ani \(B=0\).</p>
+<p>Predstav si dve zliatiny zložené z troch prvkov. Riadok je zliatina, stĺpec je prvok, číslo je podiel prvku v 1 kg zliatiny:</p>
+<p>\[A=\begin{pmatrix}0{,}74&0{,}18&0{,}08\\1&0&0\end{pmatrix},\qquad x=\begin{pmatrix}1\\10\\15\end{pmatrix}\]</p>
+<p>1. riadok je nerezová oceľ 18/8, 2. riadok čisté železo. Stĺpce matice aj zložky \(x\) idú v poradí Fe, Cr, Ni.</p>
+<p>Vektor \(x\) sú ceny prvkov za kilogram (ilustračné čísla). Cena kilogramu prvej zliatiny je „riadok krát stĺpec“: \(0{,}74\cdot1+0{,}18\cdot10+0{,}08\cdot15=3{,}74\). Cena druhej je \(1\). Spolu \(Ax=(3{,}74;\,1)\).</p>
+<p>Presne to je násobenie matice vektorom: <b>každý riadok matice sa „spáruje“ s vektorom</b>, zložku po zložke, a výsledky sa sčítajú. Rozmery musia sedieť: riadok má 3 čísla (prvky), vektor má 3 čísla (ceny prvkov).</p>
+<p class="warn"><b>Kde analógia zlyháva:</b> tabuľka s dátami nemá vlastnú algebru. Matica áno: dve matice sa dajú vynásobiť a výsledok má zmysel (napr. „zliatiny × prvky“ krát „prvky × ceny v troch obchodoch“ dá „zliatiny × obchody“). Navyše tá istá matica popisuje aj geometrický pohyb roviny, čo pri tabuľke nečakáš.</p>
 </div>
+
+<h4>Geometrický pohľad: matica krát vektor je kombinácia stĺpcov</h4>
+<p>Ten istý súčin sa dá čítať aj po stĺpcoch. Vezmi \(A=\begin{pmatrix}2&-1\\1&1\end{pmatrix}\) so stĺpcami \(s_1=(2,1)\), \(s_2=(-1,1)\) a vektor \(x=(1,2)\):</p>
+<p>\[Ax=\begin{pmatrix}2\cdot1+(-1)\cdot2\\1\cdot1+1\cdot2\end{pmatrix}=\begin{pmatrix}0\\3\end{pmatrix}=1\cdot\begin{pmatrix}2\\1\end{pmatrix}+2\cdot\begin{pmatrix}-1\\1\end{pmatrix}.\]</p>
+<p>Zložky \(x\) hovoria, <b>koľko ktorého stĺpca zobrať</b>. Na obrázku ideš najprv raz po \(s_1\), potom dvakrát po \(s_2\) a skončíš v bode \(Ax\).</p>
+
+<figure class="vec" data-x="-2..3" data-y="-1..4" data-items="v -1,1 | red | thin | @w | s₂; v 0,0>2,1 | blue | 1·s₁; v 2,1>0,3 | red | @m | 2·s₂; v 0,3 | green | bold | @w | Ax = (0,3); p 0,3 | green"><figcaption>\(Ax=1\cdot s_1+2\cdot s_2\): zložky vektora \(x=(1,2)\) sú počty krokov po stĺpcoch matice.</figcaption></figure>
+
+<p>Z toho plynie najdôležitejší fakt celej LA: <b>\(Ae_1\) je prvý stĺpec, \(Ae_2\) druhý stĺpec</b>. Matica teda pošle jednotkové vektory na svoje stĺpce a celú štvorcovú sieť poskladá z nich. Štvorce sa zmenia na rovnobežníky, ale čiary ostanú rovné a rovnobežné.</p>
+
+<figure class="vec"><i data-x="-2..3" data-y="-1..4" data-t="pred: štvorcová sieť" data-items="g 1,0 0,1 2 | gray | thin; f 0,0 1,0 1,1 0,1 | blue; v 1,0 | blue | e₁; v 0,1 | red | e₂"></i><i data-x="-2..3" data-y="-1..4" data-t="po: sieť zo stĺpcov A" data-items="g 2,1 -1,1 3 | gray | thin; f 0,0 2,1 1,2 -1,1 | blue; v 2,1 | blue | Ae₁ = s₁; v -1,1 | red | @w | Ae₂ = s₂"></i><figcaption>Matica \(A=\begin{pmatrix}2&-1\\1&1\end{pmatrix}\) ako pohyb roviny: jednotkový štvorec sa zmení na rovnobežník napnutý stĺpcami. Jeho obsah je \(2\cdot1-(-1)\cdot1=3\) (to je determinant, príde v kapitole Determinanty).</figcaption></figure>
+
+<h4>Prečo \(AB\neq BA\)</h4>
+<p>Ak je matica pohyb, súčin \(AB\) je <b>dva pohyby po sebe: najprv \(B\), potom \(A\)</b> (lebo \(ABx=A(Bx)\), na \(x\) pôsobí najbližšia matica). Vezmi otočenie o 90° \(R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\) a zrkadlenie podľa osi \(x\) \(Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\) a vektor \(u=(2,1)\):</p>
+<ul>
+<li>\(ZR\,u\): otoč \(u\to(-1,2)\), potom zrkadli \(\to(-1,-2)\).</li>
+<li>\(RZ\,u\): zrkadli \(u\to(2,-1)\), potom otoč \(\to(1,2)\).</li>
+</ul>
+<figure class="vec"><i data-x="-3..3" data-y="-3..3" data-t="ZR: najprv otoč, potom zrkadli" data-items="v 2,1 | blue | u; v -1,2 | gray | dash | Ru; v -1,-2 | green | bold | ZRu"></i><i data-x="-3..3" data-y="-3..3" data-t="RZ: najprv zrkadli, potom otoč" data-items="v 2,1 | blue | u; v 2,-1 | gray | dash | Zu; v 1,2 | red | bold | RZu"></i><figcaption>Rovnaké dva pohyby v opačnom poradí skončia inde, preto \(ZR\neq RZ\). Výpočtom: \(ZR=\begin{pmatrix}0&-1\\-1&0\end{pmatrix}\), \(RZ=\begin{pmatrix}0&1\\1&0\end{pmatrix}\).</figcaption></figure>
+<div class="idea"><p class="warn"><b>Kde obrázky zlyhávajú:</b> kresliť vieme len matice \(2\times2\) a \(3\times3\). Matica \(3\times2\) berie vektor z roviny a dáva vektor z priestoru, matica \(100\times100\) je pohyb v 100 rozmeroch. Pravidlá (stĺpce sú obrazy \(e_j\), súčin je skladanie) však platia rovnako, preto sa ich oplatí pochopiť na malých maticiach.</p></div>
 
 <h3>Teória</h3>
 <div class="df"><b>Aritmetický vektor</b> je usporiadaná \(n\)-tica čísel, množina všetkých je \(\mathbb R^n\). Vektory sa sčítajú po zložkách a po zložkách sa aj násobia číslom: \(2(1,-1,0)+(0,3,1)=(2,1,1)\). Rovnajú sa, len keď majú rovnaký počet zložiek a všetky sú rovnaké.</div>
-<div class="df"><b>Matica</b> \(A=[a_{ij}]\) typu \(m\times n\): \(i\) je riadok, \(j\) stĺpec. Sčítanie a násobenie číslom ide tiež po prvkoch a matice musia byť rovnakého typu. Prvky \(a_{ii}\) tvoria diagonálu.</div>
-<div class="df"><b>Matica krát vektor</b> je kombinácia stĺpcov: \(Ax=x_1s_1+x_2s_2+\dots+x_ns_n\). Preto \(Ae_j\) je \(j\)-tý stĺpec matice. Ľavá strana každej sústavy rovníc je práve toto.</div>
-<div class="df"><b>Súčin matíc.</b> Pre \(A\) typu \(m\times k\) a \(B\) typu \(k\times n\) je \(C=AB\) typu \(m\times n\), kde \(c_{ij}=\sum_{l=1}^{k}a_{il}b_{lj}\), teda \(i\)-tý riadok \(A\) krát \(j\)-tý stĺpec \(B\). Stĺpce súčinu sú \(A\) krát stĺpce \(B\).</div>
-<div class="df"><b>Transpozícia.</b> \((A^T)_{ij}=a_{ji}\), riadky sa stanú stĺpcami. Matica je <b>symetrická</b>, ak \(A^T=A\), <b>antisymetrická</b>, ak \(A^T=-A\).</div>
-<div class="df"><b>Jednotková matica</b> \(I\) má na diagonále 1, inde 0; \(AI=IA=A\). Je to neutrálny prvok ako <code>x =&gt; x</code>.</div>
+<div class="df"><b>Matica</b> \(A=[a_{ij}]\) typu \(m\times n\): \(i\) je riadok, \(j\) stĺpec (poradie „riadok, stĺpec“ si zapamätaj ako „najprv dole, potom doprava“). Sčítanie a násobenie číslom ide po prvkoch a matice musia byť rovnakého typu. Prvky \(a_{ii}\) tvoria diagonálu.</div>
+<div class="df"><b>Matica krát vektor</b> je kombinácia stĺpcov: \(Ax=x_1s_1+x_2s_2+\dots+x_ns_n\). Preto \(Ae_j\) je \(j\)-tý stĺpec matice. Ľavá strana každej sústavy rovníc je práve toto, takže otázka „má sústava \(Ax=b\) riešenie?“ znamená „dá sa \(b\) poskladať zo stĺpcov \(A\)?“.</div>
+<div class="df"><b>Súčin matíc.</b> Pre \(A\) typu \(m\times k\) a \(B\) typu \(k\times n\) je \(C=AB\) typu \(m\times n\), kde \(c_{ij}=\sum_{l=1}^{k}a_{il}b_{lj}\), teda \(i\)-tý riadok \(A\) krát \(j\)-tý stĺpec \(B\).<br><b>Prečo práve takto:</b> chceme, aby \((AB)x=A(Bx)\) pre každé \(x\), teda aby súčin bol skladanie. Keď za \(x\) dosadíš \(e_j\), vyjde, že \(j\)-tý stĺpec \(AB\) je \(A\) krát \(j\)-tý stĺpec \(B\). Vzorec \(c_{ij}\) z toho vypadne sám.</div>
+<div class="df"><b>Transpozícia.</b> \((A^T)_{ij}=a_{ji}\), riadky sa stanú stĺpcami. Matica je <b>symetrická</b>, ak \(A^T=A\) (zrkadlí sa podľa diagonály), <b>antisymetrická</b>, ak \(A^T=-A\) (na diagonále má nuly).</div>
+<div class="df"><b>Jednotková matica</b> \(I\) má na diagonále 1, inde 0; \(AI=IA=A\). Geometricky „nerob nič“: \(Ie_j=e_j\).</div>
 <div class="df"><b>Blokové matice.</b> Maticu možno rozrezať na bloky a násobiť, akoby to boli čísla, ak typy blokov sedia: \(\begin{pmatrix}A&B\\C&D\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}Ax+By\\Cx+Dy\end{pmatrix}\). Poradie súčinov sa nesmie meniť.</div>
-<div class="df"><b>Koľko to stojí.</b> Súčin dvoch matíc \(n\times n\) potrebuje \(n^3\) násobení a \(n^3-n^2\) sčítaní, spolu \(2n^3-n^2\) operácií. Dvojnásobná matica je asi osemkrát drahšia. Preto \(ABx\) počítaj ako \(A(Bx)\): dve násobenia vektora namiesto súčinu matíc.</div>
+<div class="df"><b>Koľko to stojí.</b> Súčin dvoch matíc \(n\times n\) potrebuje \(n^3\) násobení a \(n^3-n^2\) sčítaní, spolu \(2n^3-n^2\) operácií. Dvojnásobná matica je asi osemkrát drahšia. Preto \(ABx\) počítaj ako \(A(Bx)\): dve násobenia vektora (\(2n^2\) násobení) namiesto súčinu matíc.</div>
 
 <div class="thm"><h4>Vety na zapamätanie</h4><ul>
 <li>\((AB)C=A(BC)\), \(A(B+C)=AB+AC\), ale vo všeobecnosti \(AB\neq BA\).</li>
@@ -31,9 +55,50 @@
 
 <h3>Riešený príklad</h3>
 <div class="ex"><h4>(z prednášky) Dajú sa matice vynásobiť v oboch poradiach? \(A=\begin{pmatrix}2&1\\0&-1\\-2&3\end{pmatrix}\), \(B=\begin{pmatrix}1&2\\0&1\end{pmatrix}\)</h4>
-<ol><li>\(A\) je typu \(3\times2\), \(B\) typu \(2\times2\), vnútorné rozmery sedia, \(AB\) je typu \(3\times2\).</li>
-<li>\(AB=\begin{pmatrix}2\cdot1+1\cdot0&2\cdot2+1\cdot1\\0\cdot1-1\cdot0&0\cdot2-1\cdot1\\-2\cdot1+3\cdot0&-2\cdot2+3\cdot1\end{pmatrix}=\begin{pmatrix}2&5\\0&-1\\-2&-1\end{pmatrix}\)</li>
-<li class="res">\(BA\) nie je definovaný: \(B\) má 2 stĺpce, \(A\) má 3 riadky. Pri násobení matíc záleží na poradí.</li></ol></div>
+<ol><li><b>Najprv rozmery, až potom čísla.</b> \(A\) je typu \(3\times2\), \(B\) typu \(2\times2\). Pre \(AB\): \((3\times\underline{2})(\underline{2}\times2)\), podčiarknuté sa zhodujú, výsledok je \(3\times2\).</li>
+<li><b>Prvok \(c_{11}\):</b> 1. riadok \(A\) krát 1. stĺpec \(B\): \(\begin{pmatrix}\color{royalblue}2&\color{royalblue}1\end{pmatrix}\cdot\begin{pmatrix}\color{crimson}1\\\color{crimson}0\end{pmatrix}=2\cdot1+1\cdot0=2\).</li>
+<li><b>Prvok \(c_{12}\):</b> 1. riadok \(A\) krát 2. stĺpec \(B\): \(2\cdot2+1\cdot1=5\).</li>
+<li><b>Ďalšie riadky</b> rovnako: \((0,-1)\) dá \(0\cdot1-1\cdot0=0\) a \(0\cdot2-1\cdot1=-1\); \((-2,3)\) dá \(-2\) a \(-4+3=-1\).</li>
+<li>\(AB=\begin{pmatrix}2&5\\0&-1\\-2&-1\end{pmatrix}\)</li>
+<li><b>Kontrola po stĺpcoch:</b> 2. stĺpec \(AB\) má byť \(A\cdot(2,1)^T=2\cdot(2,0,-2)+1\cdot(1,-1,3)=(5,-1,-1)\) ✓.</li>
+<li class="res">\(BA\) nie je definovaný: \((2\times\underline{2})(\underline{3}\times2)\), \(B\) má 2 stĺpce, \(A\) má 3 riadky. Pri násobení matíc záleží na poradí, niekedy dokonca na tom, či súčin vôbec existuje.</li></ol></div>
+
+<h3>Tri spôsoby, ako počítať súčin</h3>
+<p>Všetky dávajú to isté. Oplatí sa vedieť všetky tri, lebo každý sa hodí inde a jeden kontroluje druhý.</p>
+<table>
+<tr><th>pohľad</th><th>čo počítaš</th><th>kedy sa hodí</th></tr>
+<tr><td>prvok po prvku</td><td>\(c_{ij}\) = \(i\)-tý riadok \(A\) · \(j\)-tý stĺpec \(B\)</td><td>bežný výpočet na papieri</td></tr>
+<tr><td>po stĺpcoch</td><td>\(j\)-tý stĺpec \(AB\) = \(A\) · \(j\)-tý stĺpec \(B\)</td><td>keď má \(B\) veľa núl alebo jednotiek; kontrola</td></tr>
+<tr><td>po riadkoch</td><td>\(i\)-tý riadok \(AB\) = \(i\)-tý riadok \(A\) · \(B\)</td><td>keď je \(A\) permutačná alebo má jednotky, napr. výmena riadkov</td></tr>
+</table>
+<p>Príklad stĺpcového pohľadu: \(\begin{pmatrix}1&2\\3&4\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}\). Stĺpce druhej matice sú \(e_2\) a \(e_1\), teda výsledok má stĺpce „2. stĺpec, 1. stĺpec“ prvej matice: \(\begin{pmatrix}2&1\\4&3\end{pmatrix}\). Bez jediného násobenia.</p>
+
+<h3>Typické pasce</h3>
+<table>
+<tr><th>tvrdenie</th><th>platí?</th><th>protipríklad alebo dôvod</th></tr>
+<tr><td>\(AB=BA\)</td><td>nie vo všeobecnosti</td><td>\(R\) a \(Z\) z obrázka vyššie</td></tr>
+<tr><td>\(AB=0\Rightarrow A=0\) alebo \(B=0\)</td><td>nie</td><td>\(\begin{pmatrix}1&0\\0&0\end{pmatrix}\begin{pmatrix}0&0\\0&1\end{pmatrix}=0\): prvá „zabudne“ \(y\), druhá „zabudne“ \(x\)</td></tr>
+<tr><td>\(A^2=0\Rightarrow A=0\)</td><td>nie</td><td>\(\begin{pmatrix}0&1\\0&0\end{pmatrix}^2=0\)</td></tr>
+<tr><td>\(AC=BC\Rightarrow A=B\)</td><td>len ak \(C\) je regulárna</td><td>pre \(C=0\) platí \(AC=BC\) pre všetky \(A,B\)</td></tr>
+<tr><td>\((AB)^T=A^TB^T\)</td><td>nie</td><td>správne \(B^TA^T\); pri nečtvorcových maticiach by \(A^TB^T\) ani nemuselo existovať</td></tr>
+<tr><td>\(A+B\) pre rôzne typy</td><td>nedefinované</td><td>sčítať sa dajú len matice rovnakého typu</td></tr>
+</table>
+
+<h3>Ako to napísať na písomke</h3>
+<div class="ex"><h4>Vzorový zápis</h4>
+<p>\(A\in\mathbb R^{3\times2},\;B\in\mathbb R^{2\times2}\Rightarrow AB\in\mathbb R^{3\times2}\), \(BA\) neexistuje (\(2\neq3\)).</p>
+<p>\(AB=\begin{pmatrix}2\cdot1+1\cdot0&2\cdot2+1\cdot1\\0\cdot1-1\cdot0&0\cdot2-1\cdot1\\-2\cdot1+3\cdot0&-2\cdot2+3\cdot1\end{pmatrix}=\begin{pmatrix}2&5\\0&-1\\-2&-1\end{pmatrix}\)</p>
+<p>Medzivýpočty v matici sa oplatí nechať: keď sa pomýliš, opravujúci vidí, kde, a dá čiastočné body.</p>
+</div>
+<p><b>Postup v hlave:</b></p>
+<ol>
+<li>Napíš si typy a over vnútorné rozmery. Výsledný typ sú vonkajšie rozmery.</li>
+<li>Pri každom prvku si prstom ľavej ruky veď riadok, pravou stĺpec.</li>
+<li>Jeden stĺpec výsledku skontroluj stĺpcovým pohľadom (kombinácia stĺpcov \(A\)).</li>
+<li>Pri výraze s vektorom na konci počítaj sprava: \(A(Bx)\), nie \((AB)x\).</li>
+</ol>
+
+<p><b>Čo nasleduje:</b> sústavy lineárnych rovníc. Sústava je presne rovnica \(Ax=b\): hľadáš recept \(x\), ako poskladať \(b\) zo stĺpcov \(A\).</p>
 
 <h3>Mini-test</h3>
 <div class="quiz">
