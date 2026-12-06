@@ -1,39 +1,112 @@
-<div class="chips"><span>Course: LA</span><span>Prerequisite: M7 dot product, T5</span></div>
+<div class="chips"><span>Subject: LA</span><span>Prerequisite: M7 dot product, T5</span><span>In the exam: Gram–Schmidt process, projection</span></div>
 
 <h3>Overview</h3>
-<p>The inner product gives a space its geometry: length, angle, perpendicularity. Perpendicular (orthogonal) bases are the most convenient, because coordinates in them are computed without solving a system. The Gram-Schmidt process makes an orthogonal basis from any basis, and a projection finds the nearest point of a subspace.</p>
+<p>An inner product gives a space its geometry: length, angle, perpendicularity. Perpendicular (orthogonal) bases are the most convenient, because coordinates in them are computed without solving a system. The Gram–Schmidt process makes an orthogonal basis out of any basis, and projection finds the nearest point of a subspace.</p>
 
 <h3>Intuition</h3>
+<h4>General view: shadow and remainder</h4>
 <div class="idea">
-<p><b>In programming terms:</b> <code>dot(a,b) = a.reduce((s,x,i)=&gt;s+x*b[i],0)</code>. Orthogonal vectors are independent “channels”: a change in one does not show up in the other at all.</p>
-<p><b>Gram-Schmidt = deduplication:</b> from each next vector you subtract the part already contained in the previous ones (the projection). Only “new information” remains.</p>
-<p class="warn"><b>Where the analogy fails:</b> perpendicularity depends on the scalar product. \((1,0,0)\) and \((0,1,0)\) are perpendicular in the usual product, but in the product \((x,y)_A=x^TAy\) with \(A=\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}\) from the lecture you get \(-1\).</p>
+<p>The projection of \(u\) onto the direction \(v\) is the “shadow” of \(u\) when light shines perpendicular to the line \(\langle v\rangle\). The vector splits into two parts: the shadow (the part in the direction of \(v\)) and the remainder, which is perpendicular to \(v\). This split is unique, and the whole chapter is its repeated use.</p>
+<p><b>An orthogonal basis</b> is like coordinate axes: if the basis vectors are mutually perpendicular, the coordinate in the direction \(e_i\) is just the shadow of \(x\) on \(e_i\). Nothing interferes, so no system needs to be solved.</p>
+<p><b>Gram–Schmidt</b> subtracts from each next vector its shadows on the previous ones. What remains is only the part that is “new”, i.e. perpendicular to everything so far.</p>
+<p class="warn"><b>Where the analogy fails:</b> perpendicularity depends on the inner product. \((1,0,0)\) and \((0,1,0)\) are perpendicular in the usual product, but in the product \((x,y)_A=x^TAy\) with \(A=\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}\) from the lecture you get \(-1\). The formulas still hold; you just cannot see the “shadow” any more.</p>
 </div>
 
+<h4>Geometric view: projection onto a line</h4>
+<figure class="vec" data-x="-1..4" data-y="-1..4"><i data-items="l -1,-0.33>4,1.33 | gray | dash; v 3,1 | blue | bold | @se | v = (3, 1); v 1,3 | green | bold | @w | u = (1, 3); v 1.8,0.6 | red | bold | @s | p; v 1.8,0.6>1,3 | amber | dash | @mne | u − p"></i><figcaption>\(p=\frac{u\cdot v}{v\cdot v}v=\frac{6}{10}(3,1)\) is the shadow of \(u\) on the line \(\langle v\rangle\). The remainder \(u-p=(-0.8,\;2.4)\) is perpendicular to \(v\): \(-2.4+2.4=0\). Of all points of the line, \(p\) is the closest to the tip of \(u\).</figcaption></figure>
+
+<h4>Coordinates in an orthogonal basis = shadows</h4>
+<figure class="vec" data-x="-2..4" data-y="-2..3"><i data-items="g 1,1 -1,1 | gray | thin; v 1,1 | blue | bold | @nw | e₁; v -1,1 | red | bold | @ne | e₂; v 3,1 | green | bold | @e | x = (3, 1); v 2,2 | blue | thin | @n | 2e₁; v 1,-1 | red | thin | @s | −e₂; s 3,1>2,2 | blue | dash; s 3,1>1,-1 | red | dash"></i><figcaption>\(e_1=(1,1)\) and \(e_2=(-1,1)\) are perpendicular. Coordinates of \(x=(3,1)\): \(\frac{x\cdot e_1}{e_1\cdot e_1}=\frac42=2\), \(\frac{x\cdot e_2}{e_2\cdot e_2}=\frac{-2}2=-1\). The dashed perpendiculars show the shadows \(2e_1\) and \(-e_2\); their sum is \(x\).</figcaption></figure>
+
 <h3>Theory</h3>
-<div class="df"><b>An inner product in general</b> is a symmetric bilinear form \((u,v)\) whose quadratic form \((u,u)\) is positive definite. In \(\mathbb R^n\) every symmetric positive definite matrix gives one: \((x,y)_A=x^TAy\). For \(A=I\) it is the usual (Euclidean) product. This whole chapter holds for every inner product, just use the given one everywhere.</div>
-<div class="df"><b>The dot product in \(\mathbb R^n\):</b> \(u\cdot v=\sum u_iv_i\). <b>Norm</b> \(\|u\|=\sqrt{u\cdot u}\). \(u\perp v\iff u\cdot v=0\).</div>
-<div class="df"><b>Projection</b> of \(u\) onto \(v\): \(\dfrac{u\cdot v}{v\cdot v}\,v\).</div>
-<div class="df"><b>Angle and other norms:</b> \(\cos\varphi=\dfrac{(u,v)}{\|u\|\|v\|}\). Length can be measured in other ways too: \(\|x\|_1=|x_1|+\dots+|x_n|\), \(\|x\|_\infty=\max|x_i|\).</div>
-<div class="df"><b>Coordinates in an orthogonal basis</b> need no system: \(x=\sum x_ie_i\), where \(x_i=\dfrac{(x,e_i)}{(e_i,e_i)}\). In an orthonormal basis it is just \((x,e_i)\).</div>
-<div class="df"><b>The orthogonal complement</b> \(U^\perp\) consists of all vectors perpendicular to the whole of \(U\). We have \(\mathbb R^n=U\oplus U^\perp\), so every vector splits in exactly one way into its projection and a perpendicular rest.</div>
-<div class="df"><b>Gram-Schmidt:</b> \(u_1=v_1\); \(u_k=v_k-\sum_{j\lt k}\dfrac{v_k\cdot u_j}{u_j\cdot u_j}u_j\). Normalisation: \(e_k=u_k/\|u_k\|\).</div>
-<div class="df"><b>Orthogonal projection</b> of \(b\) onto \(W=\langle w_1,\dots,w_k\rangle\): \(p=W c\), where \(W^TWc=W^Tb\) (normal equations). The difference \(b-p\perp W\).</div>
+<div class="df"><b>An inner product in general</b> is a symmetric bilinear form \((u,v)\) whose quadratic form \((u,u)\) is positive definite. In \(\mathbb R^n\) every symmetric positive definite matrix defines one: \((x,y)_A=x^TAy\). For \(A=I\) it is the usual (Euclidean) product. This whole chapter holds for any inner product; just use the given one everywhere.</div>
+<div class="df"><b>Dot product in \(\mathbb R^n\):</b> \(u\cdot v=\sum u_iv_i\). <b>Norm</b> \(\|u\|=\sqrt{u\cdot u}\). \(u\perp v\iff u\cdot v=0\).</div>
+<div class="df"><b>Projection</b> of \(u\) onto \(v\): \(\dfrac{u\cdot v}{v\cdot v}\,v\).<br><b>Why exactly this coefficient:</b> we look for \(p=cv\) such that \(u-cv\perp v\): \((u-cv)\cdot v=0\Rightarrow c=\frac{u\cdot v}{v\cdot v}\). Dividing by \(v\cdot v\) makes the length of \(v\) irrelevant.</div>
+<div class="df"><b>Angle and other norms:</b> \(\cos\varphi=\dfrac{(u,v)}{\|u\|\|v\|}\). Length can also be measured differently: \(\|x\|_1=|x_1|+\dots+|x_n|\), \(\|x\|_\infty=\max|x_i|\).</div>
+<div class="df"><b>Coordinates in an orthogonal basis</b> need no system: \(x=\sum x_ie_i\) with \(x_i=\dfrac{(x,e_i)}{(e_i,e_i)}\). In an orthonormal basis it is just \((x,e_i)\).<br><b>Why:</b> take the inner product of \(x=x_1e_1+\dots+x_ne_n\) with \(e_i\). All terms except the \(i\)-th vanish because \((e_j,e_i)=0\), leaving \((x,e_i)=x_i(e_i,e_i)\).</div>
+<div class="df"><b>The orthogonal complement</b> \(U^\perp\) consists of all vectors perpendicular to the whole of \(U\). We have \(\mathbb R^n=U\oplus U^\perp\), so every vector splits uniquely into a projection and a perpendicular remainder.</div>
+<div class="df"><b>Gram–Schmidt:</b> \(u_1=v_1\); \(u_k=v_k-\sum_{j\lt k}\dfrac{v_k\cdot u_j}{u_j\cdot u_j}u_j\). Normalisation: \(e_k=u_k/\|u_k\|\).</div>
+<div class="df"><b>Orthogonal projection</b> of \(b\) onto \(W=\langle w_1,\dots,w_k\rangle\): \(p=W c\), where \(W^TWc=W^Tb\) (normal equations). The difference \(b-p\perp W\). The normal equations are nothing but the condition “\(b-Wc\) is perpendicular to every \(w_i\)”, written at once: \(W^T(b-Wc)=o\).</div>
 <div class="thm"><h4>Theorems to remember</h4><ul>
 <li>Nonzero mutually perpendicular vectors are LI.</li>
-<li>Schwarz inequality: \(|(u,v)|\le\|u\|\|v\|\).</li>
-<li>Orthogonal matrix: \(U^TU=I\), so it has orthonormal columns and \(U^{-1}=U^T\). Equivalently it preserves the scalar product: \((Ux)^T(Uy)=x^Ty\), and so lengths too.</li>
+<li>Cauchy–Schwarz inequality: \(|(u,v)|\le\|u\|\|v\|\). That is why \(\cos\varphi\) always lies between \(-1\) and \(1\).</li>
+<li>Pythagoras: if \(u\perp v\), then \(\|u+v\|^2=\|u\|^2+\|v\|^2\).</li>
+<li>Orthogonal matrix: \(U^TU=I\), i.e. it has orthonormal columns and \(U^{-1}=U^T\). Equivalently, it preserves the inner product: \((Ux)^T(Uy)=x^Ty\), and hence lengths.</li>
 <li>Vectors perpendicular to \(a,b,\dots\) = solutions of the homogeneous system with rows \(a,b,\dots\)</li>
 </ul></div>
 
-<figure class="task" data-n="gram"><figcaption>One step of the Schmidt process. Drag the vectors: the red projection is the part of \(f_2\) already in the direction of \(e_1\), the green rest is perpendicular to it.</figcaption></figure>
+<figure class="task" data-n="gram"><figcaption>One step of the Gram–Schmidt process. Drag the vectors: the red projection is the part of \(f_2\) that already lies in the direction of \(e_1\); the green remainder is perpendicular to it.</figcaption></figure>
 
-<h3>Worked example</h3>
-<div class="ex"><h4>(from class) Orthonormal basis of \(\langle u_1,u_2,u_3\rangle\): \(u_1=(1,1,1,1)\), \(u_2=(0,1,-1,0)\), \(u_3=(1,3,-1,3)\)</h4>
+<h3>Worked example 1: projection and angle</h3>
+<div class="ex"><h4>Projection of \(u=(1,3)\) onto \(v=(3,1)\) and the angle between them</h4>
+<ol>
+<li>\(u\cdot v=3+3=6\), \(v\cdot v=10\), \(u\cdot u=10\).</li>
+<li>\(p=\frac{6}{10}(3,1)=(1.8,\;0.6)\), remainder \(u-p=(-0.8,\;2.4)\).</li>
+<li><b>Perpendicularity check:</b> \((u-p)\cdot v=-2.4+2.4=0\) ✓.</li>
+<li class="res">\(p=(1.8,\;0.6)\), \(\cos\varphi=\frac{6}{\sqrt{10}\sqrt{10}}=0.6\), \(\varphi\approx53.1^\circ\). See the first picture.</li>
+</ol></div>
+
+<h3>Worked example 2: coordinates without a system</h3>
+<div class="ex"><h4>Coordinates of \(x=(3,1,2)\) in the orthogonal basis \(e_1=(1,1,0)\), \(e_2=(1,-1,0)\), \(e_3=(0,0,1)\)</h4>
+<ol>
+<li><b>Check perpendicularity:</b> \(e_1\cdot e_2=1-1=0\), \(e_1\cdot e_3=0\), \(e_2\cdot e_3=0\) ✓.</li>
+<li>\(x_1=\frac{x\cdot e_1}{e_1\cdot e_1}=\frac{4}{2}=2\), \(x_2=\frac{x\cdot e_2}{e_2\cdot e_2}=\frac{2}{2}=1\), \(x_3=\frac{x\cdot e_3}{e_3\cdot e_3}=\frac21=2\).</li>
+<li class="res">\([x]=(2,1,2)\). Check: \(2(1,1,0)+(1,-1,0)+2(0,0,1)=(3,1,2)\) ✓.</li>
+</ol>
+<p>In a non-orthogonal basis you would solve a 3×3 system. Here it is three dot products.</p></div>
+
+<h3>Worked example 3: Gram–Schmidt in \(\mathbb R^4\)</h3>
+<div class="ex"><h4>(from the seminar) An orthonormal basis of \(\langle u_1,u_2,u_3\rangle\): \(u_1=(1,1,1,1)\), \(u_2=(0,1,-1,0)\), \(u_3=(1,3,-1,3)\)</h4>
 <ol><li>\(w_1=u_1\), \(w_1\cdot w_1=4\).</li>
-<li>\(u_2\cdot w_1=0\), so \(w_2=u_2\), \(w_2\cdot w_2=2\).</li>
-<li>\(u_3\cdot w_1=6\), \(u_3\cdot w_2=4\). \(w_3=u_3-\tfrac64w_1-\tfrac42w_2=(-\tfrac12,-\tfrac12,-\tfrac12,\tfrac32)\), \(\|w_3\|=\sqrt3\).</li>
-<li class="res">\(e_1=\tfrac12(1,1,1,1)\), \(e_2=\tfrac1{\sqrt2}(0,1,-1,0)\), \(e_3=\tfrac1{2\sqrt3}(-1,-1,-1,3)\). Check: \(e_1\cdot e_3=0\) ✓ (the class answer key has a wrong sign in the last component).</li></ol></div>
+<li>\(u_2\cdot w_1=0\), so \(w_2=u_2\) (already perpendicular, nothing to subtract), \(w_2\cdot w_2=2\).</li>
+<li>\(u_3\cdot w_1=1+3-1+3=6\), \(u_3\cdot w_2=3+1=4\). \(w_3=u_3-\tfrac64w_1-\tfrac42w_2=(1,3,-1,3)-(1.5,1.5,1.5,1.5)-(0,2,-2,0)=(-\tfrac12,-\tfrac12,-\tfrac12,\tfrac32)\).</li>
+<li><b>Check before normalising:</b> \(w_3\cdot w_1=-\tfrac32+\tfrac32=0\) ✓, \(w_3\cdot w_2=-\tfrac12+\tfrac12=0\) ✓. \(\|w_3\|=\sqrt{\tfrac14\cdot3+\tfrac94}=\sqrt3\).</li>
+<li class="res">\(e_1=\tfrac12(1,1,1,1)\), \(e_2=\tfrac1{\sqrt2}(0,1,-1,0)\), \(e_3=\tfrac1{2\sqrt3}(-1,-1,-1,3)\). Check: \(e_1\cdot e_3=0\) ✓ (the seminar answer key has a wrong sign in the last component).</li></ol>
+<p><b>Trick:</b> before using \(w_3\) further you may multiply it by any nonzero number, e.g. \(2w_3=(-1,-1,-1,3)\). Perpendicularity does not change and the fractions disappear.</p></div>
+
+<h3>Worked example 4: projection onto a plane</h3>
+<div class="ex"><h4>Projection of \(b=(2,1,0)\) onto \(W=\langle(1,0,1),(0,1,0)\rangle\)</h4>
+<ol>
+<li>\(W=\begin{pmatrix}1&0\\0&1\\1&0\end{pmatrix}\), \(W^TW=\begin{pmatrix}2&0\\0&1\end{pmatrix}\), \(W^Tb=(2,1)\).</li>
+<li>Normal equations \(2c_1=2\), \(c_2=1\Rightarrow c=(1,1)\). (The columns of \(W\) are perpendicular, so \(W^TW\) is diagonal and division suffices.)</li>
+<li>\(p=1\cdot(1,0,1)+1\cdot(0,1,0)=(1,1,1)\), remainder \(b-p=(1,0,-1)\).</li>
+<li><b>Check:</b> \((1,0,-1)\cdot(1,0,1)=0\), \((1,0,-1)\cdot(0,1,0)=0\) ✓.</li>
+<li class="res">\(p=(1,1,1)\); the distance of \(b\) from the plane is \(\|b-p\|=\sqrt2\).</li>
+</ol></div>
+<figure class="vec" data-dim="3" data-r="0..2" data-size="280" data-view="60,15" data-items="f 1.5,1.5,1.5 -0.5,1.5,-0.5 -0.5,-0.5,-0.5 1.5,-0.5,1.5 | blue; v 2,1,0 | green | bold | @s | b = (2, 1, 0); v 1,1,1 | red | bold | @ne | p = (1, 1, 1); s 2,1,0>1,1,1 | amber | dash"><figcaption>The plane \(W\) (the plane \(x=z\)), the vector \(b\) and its projection \(p\). The dashed remainder \(b-p=(1,0,-1)\) is perpendicular to the plane. The same idea is behind least squares: when \(Wc=b\) has no solution, you look for the \(Wc\) closest to \(b\).</figcaption></figure>
+
+<h3>Worked example 5: orthogonal complement and another inner product</h3>
+<div class="ex"><h4>a) \(U^\perp\) for \(U=\langle(1,1,1)\rangle\). b) Orthogonalise \(e_1,e_2\) in the product \((x,y)_A\) with \(A=\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}\).</h4>
+<ol>
+<li>a) \(x\perp(1,1,1)\iff x_1+x_2+x_3=0\). Free \(x_2=s\), \(x_3=t\): \(U^\perp=\langle(-1,1,0),(-1,0,1)\rangle\), dimension \(3-1=2\).</li>
+<li>b) \((e_1,e_1)_A=a_{11}=2\), \((e_2,e_1)_A=a_{21}=-1\). In this product \(e_1,e_2\) are <b>not</b> perpendicular.</li>
+<li>\(u_2=e_2-\frac{(e_2,e_1)_A}{(e_1,e_1)_A}e_1=e_2+\tfrac12e_1=(\tfrac12,1,0)\).</li>
+<li class="res">Check: \((u_2,e_1)_A=(\tfrac12,1,0)\cdot(2,-1,0)=1-1=0\) ✓. To the naked eye \((\tfrac12,1,0)\) and \((1,0,0)\) are not perpendicular; in the product \((\cdot,\cdot)_A\) they are.</li>
+</ol></div>
+
+<h3>Quick checks</h3>
+<table>
+<tr><th>after</th><th>what to check</th></tr>
+<tr><td>a projection</td><td>the remainder \(u-p\) is perpendicular to \(v\) (or to all \(w_i\))</td></tr>
+<tr><td>each G–S step</td><td>the new \(w_k\) is perpendicular to all previous ones</td></tr>
+<tr><td>normalising</td><td>\(\|e_k\|=1\); under the root is the sum of squares of the components</td></tr>
+<tr><td>coordinates</td><td>rebuild the vector</td></tr>
+<tr><td>\(\cos\varphi\)</td><td>must lie in \([-1,1]\), otherwise a norm is wrong</td></tr>
+</table>
+
+<h3>How to write it in a test</h3>
+<div class="ex"><h4>Model answer (Gram–Schmidt)</h4>
+<p>\(w_1=u_1=(1,1,1,1)\).<br>\(w_2=u_2-\frac{(u_2,w_1)}{(w_1,w_1)}w_1=u_2-0=(0,1,-1,0)\).<br>\(w_3=u_3-\frac{6}{4}w_1-\frac42w_2=(-\tfrac12,-\tfrac12,-\tfrac12,\tfrac32)\sim(-1,-1,-1,3)\).<br>Check \((w_3,w_1)=(w_3,w_2)=0\) ✓. Normalising: \(\|w_1\|=2\), \(\|w_2\|=\sqrt2\), \(\|(-1,-1,-1,3)\|=\sqrt{12}=2\sqrt3\).</p>
+</div>
+<p><b>The routine in your head:</b></p>
+<ol>
+<li>Which inner product? The usual one or \((x,y)_A\); use the same one everywhere.</li>
+<li>G–S: subtract from each vector its projections onto all finished \(w_j\) (not onto the original \(u_j\)).</li>
+<li>After each step check perpendicularity; clear fractions by multiplying.</li>
+<li>Normalise only at the end.</li>
+</ol>
+
+<p><b>What comes next:</b> determinants. The determinant measures how many times a map enlarges volume; for an orthogonal matrix \(\det=\pm1\), because it preserves lengths and angles.</p>
 
 <h3>Mini-test</h3>
 <div class="quiz">
