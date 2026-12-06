@@ -1,14 +1,59 @@
 <div class="chips"><span>Predmet: LA</span><span>Predpoklad: všetko</span></div>
+
+<h3>Prehľad</h3>
 <div class="idea">
-<p>Úvodná prednáška ukazuje, na čo sa lineárna algebra hodí: geometrické zobrazenia sú násobenie maticou, fyzikálna úloha vedie na sústavu rovníc, doprava na sústavu s parametrami a vyhľadávanie na uhol vektorov.</p>
+<p>Úvodná prednáška ukazuje, na čo sa lineárna algebra hodí: geometrické zobrazenia sú násobenie maticou, fyzikálna úloha vedie na sústavu rovníc, doprava na sústavu s parametrami a vyhľadávanie na uhol vektorov. Pri každej aplikácii je tu malý prepočítaný príklad a odkaz na kapitolu, z ktorej nástroj pochádza.</p>
 </div>
+
 <h3>Príklady z úvodnej prednášky</h3>
-<p><b>Geometria.</b> Papraď vznikne tak, že sa jeden bod stále dokola zmenšuje, otáča a posúva. O tom, ktoré zo štyroch zobrazení sa použije, rozhoduje náhoda. Skús niektoré vypnúť.</p>
+<h4>Geometria: otočenie, zmenšenie, posunutie</h4>
+<p>Otočenie o uhol \(\varphi\) a rovnoľahlosť s koeficientom \(k\) sú násobenie maticami</p>
+<p>\[R_\varphi=\begin{pmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{pmatrix},\qquad H_k=\begin{pmatrix}k&0\\0&k\end{pmatrix}.\]</p>
+<p>Stĺpce sú obrazy \(e_1\) a \(e_2\) (kapitola Lineárne zobrazenia). Pre \(\varphi=90^\circ\) je \(R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\), takže \((2,1)\mapsto(-1,2)\). Zloženie „najprv otoč, potom zmenši na polovicu“ je súčin \(H_{1/2}R\), matice sa čítajú sprava doľava. Posunutie o vektor \(S\) maticou \(2\times2\) urobiť nejde, lebo každá matica nechá \((0,0)\) na mieste; preto \(P'=AP+S\).</p>
+<figure class="vec" data-x="-3..3" data-y="-1..3"><i data-items="f 0,0 2,0 2,1 | blue; f 0,0 0,2 -1,2 | red; f 0,0 0,1 -0.5,1 | green; v 2,1 | blue | bold | @e | (2, 1); v -1,2 | red | bold | @nw | (−1, 2); v -0.5,1 | green | bold | @w | (−½, 1)"></i><figcaption>Modrý trojuholník, jeho obraz po otočení o 90° (červený) a po otočení a zmenšení na polovicu (zelený). Tvar sa nezmení, determinanty sú \(\det R=1\) (obsah ostane) a \(\det H_{1/2}R=\tfrac14\) (obsah štvrtinový).</figcaption></figure>
+<p><b>Papraď</b> vznikne tak, že sa jeden bod stále dokola zmenšuje, otáča a posúva, \(P\mapsto AP+S\). O tom, ktoré zo štyroch zobrazení sa použije, rozhoduje náhoda. Skús niektoré vypnúť.</p>
 <figure class="task" data-n="fern"><figcaption>Tri zobrazenia sú matica rovnoľahlosti krát matica otočenia plus posunutie, stonku robí matica \(\begin{pmatrix}0&0\\0&0{,}15\end{pmatrix}\).</figcaption></figure>
-<p><b>Priehyb drôtu.</b> Drôt medzi stĺpmi vzdialenými 12 m rozdelíme na dieliky dĺžky \(h\). Rovnováha síl v každom bode dá jednu lineárnu rovnicu. Sústava má nenulové prvky len na troch diagonálach, rovnako ako v metóde konečných prvkov.</p>
+<p>Stonková matica má determinant 0: celú rovinu splasne na úsečku, preto je stonka čiara (kapitola Determinanty).</p>
+
+<h4>Priehyb drôtu: trojdiagonálna sústava</h4>
+<p>Drôt medzi stĺpmi vzdialenými 12 m rozdelíme na dieliky dĺžky \(h\). Rovnováha síl v každom bode dá jednu lineárnu rovnicu, ktorá spája len bod a jeho dvoch susedov. Sústava má preto nenulové prvky len na troch diagonálach, rovnako ako v metóde konečných prvkov.</p>
+<div class="ex"><h4>Zjednodušený model s tromi vnútornými bodmi</h4>
+<ol>
+<li>Konce sú upevnené, \(y_0=y_4=0\). V jednotkách, kde zaťaženie vyjde 1, je rovnica v bode \(i\): \(-y_{i-1}+2y_i-y_{i+1}=1\).</li>
+<li>Sústava \(\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}\begin{pmatrix}y_1\\y_2\\y_3\end{pmatrix}=\begin{pmatrix}1\\1\\1\end{pmatrix}\). Matica je tá istá, akú poznáš z kapitoly Klasifikácia foriem: symetrická a kladne definitná, preto má sústava jediné riešenie.</li>
+<li>Zo symetrie \(y_1=y_3\). Prvá rovnica \(2y_1-y_2=1\), druhá \(-2y_1+2y_2=1\). Sčítaním \(y_2=2\), potom \(y_1=1{,}5\).</li>
+<li class="res">\(y=(1{,}5;\;2;\;1{,}5)\). Kontrola: \(3-2=1\) ✓, \(-1{,}5+4-1{,}5=1\) ✓.</li>
+</ol></div>
+<figure class="vec" data-x="-0.5..4.5" data-y="-2.5..0.5" data-ticks="off" data-items="s 0,0>1,-1.5 | blue | bold; s 1,-1.5>2,-2 | blue | bold; s 2,-2>3,-1.5 | blue | bold; s 3,-1.5>4,0 | blue | bold; p 0,0 | ink | @n | y₀ = 0; p 1,-1.5 | blue | @sw | y₁; p 2,-2 | blue | @s | y₂; p 3,-1.5 | blue | @se | y₃; p 4,0 | ink | @n | y₄ = 0; s 0,0>4,0 | gray | thin | dash"><figcaption>Priehyb v bodoch \(1{,}5;\;2;\;1{,}5\) (nadol). Body ležia na parabole, presne ako pri rovnomerne zaťaženom lane. Čím viac dielikov, tým jemnejšia krivka, ale matica ostane trojdiagonálna a riešenie lacné.</figcaption></figure>
 <figure class="task" data-n="wire"><figcaption>Pre 6 dielikov a \(G/P=0{,}0278\) vyjde to isté ako na prednáške: dĺžka 12,054 m.</figcaption></figure>
-<p><b>Doprava.</b> Traja dodávatelia (100, 300 a 50 ton) zásobujú štyroch odberateľov (100, 170, 100 a 80 ton) po ôsmich cestách. Sedem rovníc má hodnosť 6, riešenie má teda dva parametre a možno si vybrať najlacnejšie.</p>
-<p><b>Vyhľadávanie.</b> Recept je vektor, zložky sú počty kľúčových slov. Otázka je tiež vektor a najlepší je recept, ktorý s ňou zviera najmenší uhol, teda má najväčší kosínus.</p>
+
+<h4>Doprava: sústava s parametrami</h4>
+<p>Traja dodávatelia (100, 300 a 50 ton) zásobujú štyroch odberateľov (100, 170, 100 a 80 ton) po ôsmich cestách. Neznáme sú množstvá na cestách, každý dodávateľ aj odberateľ dá jednu rovnicu: spolu 7 rovníc s 8 neznámymi.</p>
+<ul>
+<li><b>Prečo hodnosť 6, nie 7:</b> ponuka \(100+300+50=450\) sa rovná dopytu \(100+170+100+80=450\). Súčet rovníc dodávateľov sa preto rovná súčtu rovníc odberateľov a jedna rovnica je kombináciou ostatných (kapitola Dimenzia a hodnosť).</li>
+<li><b>Počet parametrov:</b> \(8-6=2\). Riešení je nekonečne veľa (všetky \(x=x_p+t_1u_1+t_2u_2\)) a z nich sa vyberie to, ktoré je najlacnejšie a nemá záporné množstvá.</li>
+</ul>
+
+<h4>Vyhľadávanie: uhol vektorov</h4>
+<p>Recept je vektor, zložky sú počty kľúčových slov. Otázka je tiež vektor a najlepší je recept, ktorý s ňou zviera najmenší uhol, teda má najväčší kosínus (kapitola Ortogonalita).</p>
+<div class="ex"><h4>Dve kľúčové slová (múka, cukor), otázka \(q=(1,1)\)</h4>
+<ol>
+<li>Recept \(A=(2,1)\): \(\cos=\frac{2+1}{\sqrt5\sqrt2}=\frac{3}{\sqrt{10}}\approx0{,}949\).</li>
+<li>Recept \(B=(1,3)\): \(\cos=\frac{1+3}{\sqrt{10}\sqrt2}=\frac{4}{\sqrt{20}}\approx0{,}894\).</li>
+<li class="res">Lepší je \(A\). Recept \(C=(4,2)\) (dvakrát dlhší \(A\)) má presne ten istý kosínus.</li>
+</ol>
+<p><b>Prečo kosínus a nie skalárny súčin:</b> \(q\cdot B=4>q\cdot A=3\), takže skalárny súčin by uprednostnil \(B\) len preto, že je dlhší. Kosínus delí dĺžkami a porovnáva iba smer.</p></div>
+<figure class="vec" data-x="-0.5..4.5" data-y="-0.5..3.5"><i data-items="v 1,1 | ink | bold | @se | q; v 2,1 | blue | bold | @se | A; v 4,2 | blue | thin | dash | @n | C = 2A; v 1,3 | red | bold | @w | B"></i><figcaption>\(A\) a \(C\) ležia na jednej priamke, s otázkou \(q\) zvierajú rovnaký uhol (asi 18°). \(B\) je od \(q\) odklonený viac (asi 27°), hoci má väčší skalárny súčin.</figcaption></figure>
+
+<h3>Čo z ktorej kapitoly</h3>
+<table>
+<tr><th>aplikácia</th><th>nástroj</th><th>kapitola</th></tr>
+<tr><td>papraď, otočenia</td><td>matica zobrazenia, skladanie = súčin</td><td>Matice, Lineárne zobrazenia</td></tr>
+<tr><td>stonka papradi</td><td>\(\det=0\) splasne rovinu</td><td>Determinanty</td></tr>
+<tr><td>priehyb drôtu</td><td>sústava, kladne definitná matica</td><td>Sústavy, Klasifikácia foriem</td></tr>
+<tr><td>doprava</td><td>hodnosť, parametre riešenia</td><td>Dimenzia a hodnosť</td></tr>
+<tr><td>vyhľadávanie</td><td>uhol, kosínus</td><td>Ortogonalita</td></tr>
+</table>
 
 <h3>Mini-test</h3>
 <div class="quiz">

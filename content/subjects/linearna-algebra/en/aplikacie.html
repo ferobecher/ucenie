@@ -1,14 +1,59 @@
-<div class="chips"><span>Course: LA</span><span>Prerequisite: everything</span></div>
+<div class="chips"><span>Subject: LA</span><span>Prerequisite: everything</span></div>
+
+<h3>Overview</h3>
 <div class="idea">
-<p>The introductory lecture shows what linear algebra is good for: geometric maps are multiplication by a matrix, a physics problem leads to a system of equations, transport to a system with parameters and search to the angle between vectors.</p>
+<p>The introductory lecture shows what linear algebra is good for: geometric transformations are matrix multiplication, a physics problem leads to a system of equations, transport to a system with parameters, and search to the angle between vectors. Each application here comes with a small worked example and a pointer to the chapter the tool comes from.</p>
 </div>
-<h3>Examples from the opening lecture</h3>
-<p><b>Geometry.</b> The fern appears when one point is shrunk, turned and shifted again and again. Chance decides which of the four maps is used. Try switching some off.</p>
-<figure class="task" data-n="fern"><figcaption>Three maps are a scaling matrix times a rotation matrix plus a shift, the stem is made by the matrix \(\begin{pmatrix}0&0\\0&0.15\end{pmatrix}\).</figcaption></figure>
-<p><b>Sag of a wire.</b> We split a wire between poles 12 m apart into parts of length \(h\). The balance of forces at every point gives one linear equation. The system has non-zero entries only on three diagonals, just like in the finite element method.</p>
-<figure class="task" data-n="wire"><figcaption>For 6 parts and \(G/P=0.0278\) you get the same as in the lecture: length 12.054 m.</figcaption></figure>
-<p><b>Transport.</b> Three suppliers (100, 300 and 50 tonnes) serve four customers (100, 170, 100 and 80 tonnes) along eight routes. Seven equations have rank 6, so the solution has two parameters and the cheapest one can be chosen.</p>
-<p><b>Search.</b> A recipe is a vector, its entries are the counts of keywords. The query is a vector too and the best recipe is the one at the smallest angle to it, with the largest cosine.</p>
+
+<h3>Examples from the introductory lecture</h3>
+<h4>Geometry: rotation, scaling, translation</h4>
+<p>Rotation by an angle \(\varphi\) and scaling by a factor \(k\) are multiplication by the matrices</p>
+<p>\[R_\varphi=\begin{pmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{pmatrix},\qquad H_k=\begin{pmatrix}k&0\\0&k\end{pmatrix}.\]</p>
+<p>The columns are the images of \(e_1\) and \(e_2\) (chapter Linear maps). For \(\varphi=90^\circ\), \(R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\), so \((2,1)\mapsto(-1,2)\). The composition “first rotate, then shrink to half” is the product \(H_{1/2}R\); matrices are read right to left. A translation by a vector \(S\) cannot be done with a \(2\times2\) matrix, because every matrix keeps \((0,0)\) in place; hence \(P'=AP+S\).</p>
+<figure class="vec" data-x="-3..3" data-y="-1..3"><i data-items="f 0,0 2,0 2,1 | blue; f 0,0 0,2 -1,2 | red; f 0,0 0,1 -0.5,1 | green; v 2,1 | blue | bold | @e | (2, 1); v -1,2 | red | bold | @nw | (−1, 2); v -0.5,1 | green | bold | @w | (−½, 1)"></i><figcaption>The blue triangle, its image after rotation by 90° (red) and after rotation and shrinking to half (green). The shape does not change; the determinants are \(\det R=1\) (area kept) and \(\det H_{1/2}R=\tfrac14\) (a quarter of the area).</figcaption></figure>
+<p><b>The fern</b> arises by repeatedly shrinking, rotating and shifting a single point, \(P\mapsto AP+S\). Chance decides which of the four maps is used. Try switching some off.</p>
+<figure class="task" data-n="fern"><figcaption>Three maps are a scaling matrix times a rotation matrix plus a translation; the stem is made by the matrix \(\begin{pmatrix}0&0\\0&0.15\end{pmatrix}\).</figcaption></figure>
+<p>The stem matrix has determinant 0: it collapses the whole plane onto a segment, which is why the stem is a line (chapter Determinants).</p>
+
+<h4>Sag of a wire: a tridiagonal system</h4>
+<p>We divide a wire between poles 12 m apart into pieces of length \(h\). Force balance at each point gives one linear equation that links only the point and its two neighbours. The system therefore has nonzero entries on three diagonals only, just as in the finite element method.</p>
+<div class="ex"><h4>A simplified model with three interior points</h4>
+<ol>
+<li>The ends are fixed, \(y_0=y_4=0\). In units where the load comes out as 1, the equation at point \(i\) is \(-y_{i-1}+2y_i-y_{i+1}=1\).</li>
+<li>The system \(\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}\begin{pmatrix}y_1\\y_2\\y_3\end{pmatrix}=\begin{pmatrix}1\\1\\1\end{pmatrix}\). The matrix is the same one you know from the chapter Classification of forms: symmetric and positive definite, so the system has a unique solution.</li>
+<li>By symmetry \(y_1=y_3\). The first equation is \(2y_1-y_2=1\), the second \(-2y_1+2y_2=1\). Adding them gives \(y_2=2\), then \(y_1=1.5\).</li>
+<li class="res">\(y=(1.5,\;2,\;1.5)\). Check: \(3-2=1\) ✓, \(-1.5+4-1.5=1\) ✓.</li>
+</ol></div>
+<figure class="vec" data-x="-0.5..4.5" data-y="-2.5..0.5" data-ticks="off" data-items="s 0,0>1,-1.5 | blue | bold; s 1,-1.5>2,-2 | blue | bold; s 2,-2>3,-1.5 | blue | bold; s 3,-1.5>4,0 | blue | bold; p 0,0 | ink | @n | y₀ = 0; p 1,-1.5 | blue | @sw | y₁; p 2,-2 | blue | @s | y₂; p 3,-1.5 | blue | @se | y₃; p 4,0 | ink | @n | y₄ = 0; s 0,0>4,0 | gray | thin | dash"><figcaption>Sag at the points \(1.5,\;2,\;1.5\) (downwards). The points lie on a parabola, exactly as for a uniformly loaded cable. More pieces give a finer curve, but the matrix stays tridiagonal and the solution cheap.</figcaption></figure>
+<figure class="task" data-n="wire"><figcaption>For 6 pieces and \(G/P=0.0278\) we get the same as in the lecture: length 12.054 m.</figcaption></figure>
+
+<h4>Transport: a system with parameters</h4>
+<p>Three suppliers (100, 300 and 50 tonnes) supply four customers (100, 170, 100 and 80 tonnes) along eight routes. The unknowns are the amounts on the routes; each supplier and each customer gives one equation: 7 equations in 8 unknowns.</p>
+<ul>
+<li><b>Why rank 6, not 7:</b> supply \(100+300+50=450\) equals demand \(100+170+100+80=450\). The sum of the supplier equations therefore equals the sum of the customer equations, and one equation is a combination of the others (chapter Dimension and rank).</li>
+<li><b>Number of parameters:</b> \(8-6=2\). There are infinitely many solutions (all \(x=x_p+t_1u_1+t_2u_2\)), and among them one picks the cheapest one with no negative amounts.</li>
+</ul>
+
+<h4>Search: the angle between vectors</h4>
+<p>A recipe is a vector whose components are keyword counts. The query is also a vector, and the best recipe is the one forming the smallest angle with it, i.e. having the largest cosine (chapter Orthogonality).</p>
+<div class="ex"><h4>Two keywords (flour, sugar), query \(q=(1,1)\)</h4>
+<ol>
+<li>Recipe \(A=(2,1)\): \(\cos=\frac{2+1}{\sqrt5\sqrt2}=\frac{3}{\sqrt{10}}\approx0.949\).</li>
+<li>Recipe \(B=(1,3)\): \(\cos=\frac{1+3}{\sqrt{10}\sqrt2}=\frac{4}{\sqrt{20}}\approx0.894\).</li>
+<li class="res">\(A\) is better. The recipe \(C=(4,2)\) (\(A\) twice as long) has exactly the same cosine.</li>
+</ol>
+<p><b>Why the cosine and not the dot product:</b> \(q\cdot B=4>q\cdot A=3\), so the dot product would prefer \(B\) just because it is longer. The cosine divides by the lengths and compares only the direction.</p></div>
+<figure class="vec" data-x="-0.5..4.5" data-y="-0.5..3.5"><i data-items="v 1,1 | ink | bold | @se | q; v 2,1 | blue | bold | @se | A; v 4,2 | blue | thin | dash | @n | C = 2A; v 1,3 | red | bold | @w | B"></i><figcaption>\(A\) and \(C\) lie on one line and form the same angle with the query \(q\) (about 18°). \(B\) deviates more from \(q\) (about 27°), even though its dot product is larger.</figcaption></figure>
+
+<h3>What comes from which chapter</h3>
+<table>
+<tr><th>application</th><th>tool</th><th>chapter</th></tr>
+<tr><td>fern, rotations</td><td>matrix of a map, composition = product</td><td>Matrices, Linear maps</td></tr>
+<tr><td>stem of the fern</td><td>\(\det=0\) collapses the plane</td><td>Determinants</td></tr>
+<tr><td>sag of a wire</td><td>a system, positive definite matrix</td><td>Systems, Classification of forms</td></tr>
+<tr><td>transport</td><td>rank, parameters of the solution</td><td>Dimension and rank</td></tr>
+<tr><td>search</td><td>angle, cosine</td><td>Orthogonality</td></tr>
+</table>
 
 <h3>Mini-test</h3>
 <div class="quiz">
