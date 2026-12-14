@@ -82,6 +82,7 @@ export const cs: Outlines = {
       "simulacia-skusky": ["Simulace zkoušky", "70 bodů, 105 minut, časovač"],
       "pisomky-vsb": ["Písemky z VŠB", "Vyřešená zkouška z roku 2024 a odkazy"],
       recap: ["Rychlý recap", "Vzorce a algoritmy na poslední chvíli, videa"],
+      "ustna-skuska": ["Ústní zkouška, nezbytné minimum", "23 definic, 9 vět a drobné důkazy, kartičky a mini-test"],
     },
   },
   "matematicka-analyza-1": {

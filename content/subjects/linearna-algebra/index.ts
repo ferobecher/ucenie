@@ -26,6 +26,7 @@ const content: SubjectContent = {
     { slug: "simulacia-skusky", title: "Simulácia skúšky", about: "70 bodov, 105 minút, časovač" },
     { slug: "pisomky-vsb", title: "Písomky z VŠB", about: "Vyriešená skúška z roku 2024 a odkazy" },
     { slug: "recap", title: "Rýchly recap", about: "Vzorce a algoritmy na poslednú chvíľu, videá" },
+    { slug: "ustna-skuska", title: "Ústna skúška, nezbytné minimum", about: "23 definícií, 9 viet a drobné dôkazy, kartičky a mini-test" },
   ],
   assessments: [
     { id: "p1", name: "Písomka 1", max: 12, part: "zápočet" },

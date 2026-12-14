@@ -82,6 +82,7 @@ export const en: Outlines = {
       "simulacia-skusky": ["Exam simulation", "70 points, 105 minutes, a timer"],
       "pisomky-vsb": ["VŠB exam papers", "A solved exam from 2024 and links"],
       recap: ["Quick recap", "Last-minute formulas and algorithms, videos"],
+      "ustna-skuska": ["Oral exam, essential minimum", "23 definitions, 9 theorems and short proofs, flashcards and a mini-test"],
     },
   },
   "matematicka-analyza-1": {

@@ -1,0 +1,314 @@
+<div class="chips"><span>Subject: LA</span><span>Oral part: 20 points, minimum 5</span><span>The exam is in Czech</span></div>
+<p class="lead">The essential minimum for the oral exam: 23 definitions, 9 theorems and short proofs. Each term has its Czech name as you will hear it in the exam, the wording from the lectures, intuition and a short example. Flashcards for revision and a mini-test are at the end.</p>
+
+<h3>Overview</h3>
+<p>The exam is worth 70 points: the written part 50 (five problems of 10 points) and the oral part 20, of which you need at least 5. The oral part asks for exact definitions and theorems, not procedures. You need to state them, show them on a small example and go through a few lines of the short proofs.</p>
+<p>How to use this page: first say the definition out loud, then compare it with the highlighted part. Worked examples and proofs are collapsed; open them only after you have tried them yourself. The flashcards below are the same definitions in short form.</p>
+<p>How the terms build on each other:</p>
+<ul>
+<li><a href="#vp">vector space</a> → <a href="#d1b">subspace</a>, <a href="#d1e">linear combination</a> → <a href="#d1c">span</a> and <a href="#d1d">independence</a> → <a href="#d1f">basis</a> → <a href="#d1g">coordinates</a> and <a href="#d1h">dimension</a> → <a href="#d1i">rank</a> → <a href="#v2b">Frobenius theorem</a></li>
+<li>matrices and multiplication → <a href="#d1a">inverse matrix</a>, <a href="#v2a">LU decomposition</a>, <a href="#d1v">determinant</a> → <a href="#d1w">eigenvalues</a> → <a href="#v2i">Gershgorin theorem</a></li>
+<li>linear combination → <a href="#d1j">linear map</a> → <a href="#d1k">its matrix</a> (using coordinates), <a href="#d1l">null space</a>, <a href="#d1m">range</a></li>
+<li><a href="#d1n">bilinear form</a> → <a href="#d1o">symmetric and antisymmetric</a>, <a href="#d1p">matrix of a BF</a> → <a href="#d1q">quadratic form</a> → <a href="#d1r">matrix of a QF</a> → <a href="#d1s">definiteness</a> → <a href="#d1t">inner product</a> → <a href="#d1u">norm</a></li>
+</ul>
+<p>Notation as in the lectures: \(o\) zero vector, \(I\) identity matrix, \(\mathcal A\) linear map, \(A\) matrix, \(h(A)\) rank, \(\langle v_1,\dots,v_n\rangle\) span, \([u]_E\) coordinates in the basis \(E\), \(N\) null space, \(H\) range, \(B\) bilinear and \(Q\) quadratic form.</p>
+
+<h3 id="vp">Prerequisite: vector space</h3>
+<div class="idea">
+<p>A vector space is any set of things you can add and multiply by a number so that the same rules hold as for arrows in the plane. Vectors can be n-tuples of numbers, matrices, polynomials or functions.</p>
+<p>For a programmer it is an interface with two methods <code>add(u, v)</code> and <code>scale(α, u)</code> plus laws every implementation must satisfy. \(\mathbb R^n\), matrices of a given size and polynomials \(P_n\) are different implementations of the same interface.</p>
+<p class="warn"><b>Where the analogy fails:</b> a compiler does not check laws like associativity. In mathematics they are part of the definition: if they fail, it is not a vector space.</p>
+</div>
+<div class="df"><b>Vector space (Vektorový prostor).</b> A set \(V\) with addition \(V\times V\to V\) and scalar multiplication \(\mathbb R\times V\to V\) such that for all \(u,v,w\in V\) and \(\alpha,\beta\in\mathbb R\): \(u+(v+w)=(u+v)+w\); there is \(o\) with \(u+o=u\); every \(u\) has \(-u\) with \(u+(-u)=o\); \(u+v=v+u\); \(\alpha(u+v)=\alpha u+\alpha v\); \((\alpha+\beta)u=\alpha u+\beta u\); \(\alpha(\beta u)=(\alpha\beta)u\); \(1\cdot u=u\).</div>
+
+<h3>Definitions</h3>
+
+<h4 id="d1a">1a. Inverse matrix (Inverzní matice)</h4>
+<div class="idea"><p>A matrix transforms a vector, the inverse matrix undoes it. Like <code>decode(encode(x)) == x</code> and also <code>encode(decode(y)) == y</code>. If <code>encode</code> loses information, there is no <code>decode</code>.</p><p class="warn"><b>Where the analogy fails:</b> the inverse is defined only for square matrices.</p></div>
+<div class="df"><b>Definition.</b> Let \(A\) be a square matrix. If there is a matrix \(B\) such that \[AB=BA=I,\] it is called the <b>inverse of \(A\)</b> and written \(A^{-1}\). A square matrix that has an inverse is <b>regular</b>, otherwise <b>singular</b>. A regular matrix has exactly one inverse.</div>
+<details><summary>Example</summary><div><p>\(A=\begin{pmatrix}2&1\\1&1\end{pmatrix}\), \(ad-bc=1\), so \(A^{-1}=\begin{pmatrix}1&-1\\-1&2\end{pmatrix}\).</p><p>Check: \(\begin{pmatrix}2&1\\1&1\end{pmatrix}\begin{pmatrix}1&-1\\-1&2\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix}\). In general by the Gauss-Jordan method \((A\,|\,I)\to(I\,|\,A^{-1})\).</p></div></details>
+<p><b>In the exam:</b> state both equalities, \(AB=I\) and \(BA=I\), and that \(A\) is square. More in the chapter <a href="/predmet/linearna-algebra/inverzna-matica-lu">Inverse matrix and LU decomposition</a>.</p>
+
+<h4 id="d1b">1b. Vector subspace (Vektorový podprostor)</h4>
+<div class="idea"><p>A subset you cannot leave by adding or multiplying by a number. In \(\mathbb R^3\) these are lines and planes through the origin, the origin \(\{o\}\) itself and all of \(\mathbb R^3\). For a programmer a subtype closed under the operations: even numbers are closed under addition, odd ones are not (\(1+1=2\)).</p></div>
+<div class="df"><b>Definition.</b> A nonempty set \(U\subseteq V\) is a <b>subspace</b> of \(V\) if it is a vector space itself with the addition and scalar multiplication of \(V\). By a theorem this happens exactly when for all \(u,v\in U\) and every scalar \(\alpha\) \[u+v\in U\quad\text{and}\quad \alpha u\in U.\]</div>
+<p>Quick test: if \(o\notin U\), it is not a subspace, because \(0\cdot u=o\) must lie in \(U\).</p>
+<details><summary>Example</summary><div><p>\(U_1=\{(x,y): y=2x\}\): \((x_1,2x_1)+(x_2,2x_2)=(x_1+x_2,\,2(x_1+x_2))\in U_1\) and \(\alpha(x,2x)=(\alpha x,2\alpha x)\in U_1\), so it is a subspace.</p><p>\(U_2=\{(x,y): y=2x+1\}\): \((0,0)\notin U_2\), so it is not.</p></div></details>
+<p>More in the chapter <a href="/predmet/linearna-algebra/vektorove-priestory">Vector spaces and subspaces</a>.</p>
+
+<h4 id="d1e">1e. Linear combination (Lineární kombinace)</h4>
+<p>Listed before 1c and 1d because both are built on it.</p>
+<div class="idea"><p>A recipe: take vectors, stretch each by some number and add them up. For a programmer a weighted sum <code>sum(a[i] * v[i])</code>. All of linear algebra studies what can be made this way.</p></div>
+<div class="df"><b>Definition.</b> A vector \(v\in V\) is a <b>linear combination</b> of \(v_1,\dots,v_k\in V\) if there are scalars \(\alpha_1,\dots,\alpha_k\) such that \[v=\alpha_1v_1+\dots+\alpha_kv_k.\]</div>
+<p>Example: \(2\,(1,0)+3\,(0,1)=(2,3)\). The combination with all coefficients zero is <b>trivial</b> and always gives \(o\).</p>
+
+<h4 id="d1c">1c. Span (Lineární obal)</h4>
+<div class="idea"><p>Everything you can reach by linear combinations of the given vectors. One nonzero vector gives a line, two non-parallel ones a plane. For a programmer the set of all values you can build from the given blocks.</p></div>
+<div class="df"><b>Definition.</b> The span of a set \(S=\{v_1,\dots,v_k\}\) is the set of all their linear combinations: \[\langle v_1,\dots,v_k\rangle=\{\alpha_1v_1+\dots+\alpha_kv_k:\ \alpha_i\in\mathbb R\}.\] It is always a subspace, the smallest one containing \(v_1,\dots,v_k\). If \(\langle v_1,\dots,v_k\rangle=V\), the vectors <b>generate</b> \(V\).</div>
+<p>Example: \(\langle(1,0,0),(0,1,0)\rangle=\{(a,b,0)\}\), the \(xy\) plane in \(\mathbb R^3\). More in the chapter <a href="/predmet/linearna-algebra/nezavislost-baza">Linear independence, basis, coordinates</a>.</p>
+
+<h4 id="d1d">1d. Linear independence (Lineární nezávislost)</h4>
+<div class="idea"><p>None of the vectors can be built from the others, none is redundant. Like a table without derived columns.</p><p class="warn"><b>Where the analogy fails:</b> dependence is only about linear relations. A column <code>total = price * qty</code> is a product, not a linear combination, so those columns can be independent.</p></div>
+<div class="df"><b>Definition.</b> A nonempty finite set \(\{v_1,\dots,v_k\}\) is <b>linearly independent</b> if the equation \[\alpha_1v_1+\dots+\alpha_kv_k=o\] has the only solution \(\alpha_1=\dots=\alpha_k=0\). Otherwise it is <b>linearly dependent</b>: some nontrivial combination gives \(o\), so at least one vector is a linear combination of the others.</div>
+<details><summary>Example</summary><div><p>\(v_1=(1,0,1),\ v_2=(0,1,1),\ v_3=(1,1,2)\). From \(\alpha_1v_1+\alpha_2v_2+\alpha_3v_3=o\): \(\alpha_1+\alpha_3=0\), \(\alpha_2+\alpha_3=0\), \(\alpha_1+\alpha_2+2\alpha_3=0\).</p><p>The first two give \(\alpha_1=\alpha_2=-\alpha_3\), and then the third holds for every \(\alpha_3\). For \(\alpha_3=1\): \(-v_1-v_2+v_3=o\).</p><p class="res">Dependent, indeed \(v_3=v_1+v_2\).</p></div></details>
+<p><b>In the exam:</b> mind the direction. Not "if the coefficients are zero, you get \(o\)" (that always holds), but "if you get \(o\), the coefficients must be zero".</p>
+
+<h4 id="d1f">1f. Basis of a vector space (Báze vektorového prostoru)</h4>
+<div class="idea"><p>The smallest set of building blocks from which the whole space can be built, every vector in exactly one way. For a programmer the schema of a data type: complete (every value can be written) and with no redundant fields.</p></div>
+<div class="df"><b>Definition.</b> A finite set \(E\) of vectors of \(V\) is a <b>basis</b> of \(V\) if (1) \(E\) is linearly independent and (2) every vector \(v\in V\) can be written as a linear combination of vectors of \(E\). Order matters for coordinates, so we work with an ordered basis \(E=(e_1,\dots,e_n)\).</div>
+<p>Example: the standard basis of \(\mathbb R^3\) is \(e_1=(1,0,0),\ e_2=(0,1,0),\ e_3=(0,0,1)\); another basis of \(\mathbb R^2\) is \(((1,1),(1,-1))\).</p>
+
+<h4 id="d1g">1g. Coordinates with respect to a basis (Souřadnice vektoru vzhledem k bázi)</h4>
+<div class="idea"><p>How many times you need each basis vector to build the given vector. For a programmer serialising an object by a schema: a different schema gives a different record, the object is the same.</p></div>
+<div class="df"><b>Definition.</b> Let \(E=(e_1,\dots,e_n)\) be an ordered basis of \(V\) and \(v\in V\). The numbers \(v_1,\dots,v_n\) for which \[v=v_1e_1+\dots+v_ne_n\] are the <b>coordinates</b> of \(v\) in the basis \(E\), written \([v]_E=(v_1,\dots,v_n)^T\). By a theorem they are unique.</div>
+<details><summary>Example and why unique</summary><div><p>\(E=((1,1),(1,-1))\), \(v=(3,1)\). From \(\alpha(1,1)+\beta(1,-1)=(3,1)\): \(\alpha+\beta=3\), \(\alpha-\beta=1\), so \(\alpha=2,\ \beta=1\).</p><p class="res">\([v]_E=(2,1)^T\). Check: \(2(1,1)+(1,-1)=(3,1)\).</p><p>Uniqueness: if \(v=\sum x_ie_i=\sum y_ie_i\), subtracting gives \(\sum(x_i-y_i)e_i=o\), and independence gives \(x_i=y_i\).</p></div></details>
+
+<h4 id="d1h">1h. Dimension of a vector space (Dimenze vektorového prostoru)</h4>
+<div class="idea"><p>The number of degrees of freedom, how many independent directions the space has. Like the number of fields in a schema: whichever basis you choose, the count is the same.</p></div>
+<div class="df"><b>Definition.</b> The maximal number of independent vectors of \(V\) is its <b>dimension</b> \(\dim V\). If \(V\) has a basis, the dimension equals the number of its vectors. \(\dim\{o\}=0\).</div>
+<p>Examples: \(\dim\mathbb R^n=n\); \(P_3\) (polynomials of degree less than 3) has the basis \((1,x,x^2)\), so \(\dim P_3=3\); \(2\times2\) matrices have dimension 4. More in the chapter <a href="/predmet/linearna-algebra/dimenzia-hodnost">Dimension, rank and solving systems</a>.</p>
+
+<h4 id="d1i">1i. Rank of a matrix (Hodnost matice)</h4>
+<div class="idea"><p>How many rows of the matrix carry really new information. Gaussian elimination is the algorithm that zeroes linear duplicates and keeps independent rows.</p></div>
+<div class="df"><b>Definition.</b> The <b>rank</b> \(h(A)\) is the dimension of the row space \(R(A)\), the span of the rows of \(A\) (the maximal number of independent rows). It equals the dimension of the column space \(S(A)\), so we just speak of the rank. It is the number of nonzero rows in row echelon form.</div>
+<details><summary>Example</summary><div><p>\[\begin{pmatrix}1&2&3\\2&4&6\\1&0&1\end{pmatrix}\ \xrightarrow{r_2-2r_1,\ r_3-r_1}\ \begin{pmatrix}1&2&3\\0&0&0\\0&-2&-2\end{pmatrix}\]</p><p class="res">Two nonzero rows, \(h(A)=2\).</p></div></details>
+<p>Careful: in this course \(R(A)\) means the row space, not the range.</p>
+
+<h4 id="d1j">1j. Linear map (Lineární zobrazení)</h4>
+<div class="idea"><p>A transformation for which it does not matter whether you add first and then map, or the other way round. Straight lines stay straight and the origin stays put: rotation, reflection, stretching, projection, but not a shift. For a programmer a function that commutes with the operations, so it can be computed in pieces and the results added.</p><p class="warn"><b>Where the analogy fails:</b> the school "linear function" \(f(x)=kx+q\) is not a linear map when \(q\neq0\), because \(f(0)\neq0\).</p></div>
+<div class="df"><b>Definition.</b> Let \(U,V\) be vector spaces. A map \(\mathcal A:U\to V\) is <b>linear</b> if for all \(u,v\in U\) and every scalar \(\alpha\) \[\mathcal A(u+v)=\mathcal A(u)+\mathcal A(v),\qquad \mathcal A(\alpha u)=\alpha\,\mathcal A(u).\]</div>
+<p>Examples: differentiation of polynomials \(p\mapsto p'\) is linear, \(x\mapsto x+1\) is not. More in the chapter <a href="/predmet/linearna-algebra/linearne-zobrazenia">Linear maps</a>.</p>
+
+<h4 id="d1k">1k. Matrix of a linear map (Matice lineárního zobrazení)</h4>
+<div class="idea"><p>A map is fully determined by where it sends the basis vectors. Write their images as columns and you have the matrix. For a programmer a lookup table for the basis only; the rest follows from linearity.</p></div>
+<div class="df"><b>Definition.</b> Let \(E=(e_1,\dots,e_m)\) be a basis of \(U\), \(F=(f_1,\dots,f_n)\) a basis of \(V\) and \(\mathcal A(e_j)=a_{1j}f_1+\dots+a_{nj}f_n\). The matrix \[[\mathcal A]_{E,F}=\big([\mathcal A(e_1)]_F\ \big|\ \cdots\ \big|\ [\mathcal A(e_m)]_F\big)=(a_{ij})\] is the <b>matrix of</b> \(\mathcal A\) with respect to \(E,F\): column \(j\) holds the coordinates of the image of the \(j\)-th basis vector. For standard bases the columns are just \(\mathcal A(e_j)\).</div>
+<details><summary>Example</summary><div><p>\(\mathcal A(x,y)=(x+2y,\ 3x,\ y)\), \(\mathbb R^2\to\mathbb R^3\). \(\mathcal A(1,0)=(1,3,0)\), \(\mathcal A(0,1)=(2,0,1)\).</p><p class="res">\(A=\begin{pmatrix}1&2\\3&0\\0&1\end{pmatrix}\)</p><p>Check: \(A(1,1)^T=(3,3,1)^T=\mathcal A(1,1)\).</p></div></details>
+
+<h4 id="d1l">1l. Null space (Nulový prostor)</h4>
+<div class="idea"><p>All inputs the map sends to zero, a measure of lost information. If the kernel is bigger than \(\{o\}\), the map is not injective: \(\mathcal A(u)=\mathcal A(u+n)\) for every \(n\) in the kernel, like hash collisions.</p></div>
+<div class="df"><b>Definition.</b> The null space (kernel) of \(\mathcal A:U\to V\) is the set of preimages of the zero vector: \[N(\mathcal A)=\{u\in U:\ \mathcal A(u)=o\}.\] For a matrix \(N(A)=\{x: Ax=o\}\), the solutions of the homogeneous system. It is a subspace of \(U\); its dimension is the <b>nullity</b> (defekt) \(d(\mathcal A)\).</div>
+<p>Example: \(A=\begin{pmatrix}1&2\\2&4\end{pmatrix}\), \(Ax=o\iff x_1+2x_2=0\), so \(N(A)=\langle(-2,1)\rangle\), \(d(A)=1\).</p>
+
+<h4 id="d1m">1m. Range (Obor hodnot)</h4>
+<div class="idea"><p>Everything the map can produce. For a programmer the set of values the function actually returns, not its declared return type.</p></div>
+<div class="df"><b>Definition.</b> The range of \(\mathcal A:U\to V\) is the set of all images: \[H(\mathcal A)=\{v\in V:\ \exists u\in U,\ \mathcal A(u)=v\}.\] It is a subspace of \(V\), for a matrix the span of its columns. Its dimension is the <b>rank</b> \(h(\mathcal A)\).</div>
+<p>Example (continuing 1l): the columns \((1,2)\) and \((2,4)\) are multiples, \(H(A)=\langle(1,2)\rangle\). The dimension theorem \(h(\mathcal A)+d(\mathcal A)=\dim U\): here \(1+1=2\). What is lost plus what survives is what came in.</p>
+
+<h4 id="d1n">1n. Bilinear form (Bilineární forma)</h4>
+<div class="idea"><p>A function of two vectors that returns a number and is linear in each argument separately when the other is held fixed. The model is the dot product. For a programmer both partial functions <code>v =&gt; B(u0, v)</code> and <code>u =&gt; B(u, v0)</code> are linear.</p><p class="warn"><b>Where the analogy fails:</b> bilinear does not mean linear on the pair: \(B(2u,2v)=4B(u,v)\), not \(2B(u,v)\).</p></div>
+<div class="df"><b>Definition.</b> Let \(V\) be a real vector space. A map \(B:V\times V\to\mathbb R\) is a <b>bilinear form</b> if for all \(u,v,w\in V\) and \(\alpha\in\mathbb R\): \[B(u+v,w)=B(u,w)+B(v,w),\quad B(\alpha u,v)=\alpha B(u,v),\] \[B(u,v+w)=B(u,v)+B(u,w),\quad B(u,\alpha v)=\alpha B(u,v).\]</div>
+<p>Example on \(\mathbb R^2\): \(B(u,v)=u_1v_1+2u_1v_2+4u_2v_1+3u_2v_2\). Every term has exactly one component of \(u\) and one of \(v\). More in the chapter <a href="/predmet/linearna-algebra/bilinearne-formy">Bilinear and quadratic forms</a>.</p>
+
+<h4 id="d1o">1o. Symmetric and antisymmetric bilinear form (Symetrická a antisymetrická bilineární forma)</h4>
+<div class="idea"><p>For a symmetric form the order of arguments does not matter; for an antisymmetric one swapping them flips the sign, like an oriented area.</p></div>
+<div class="df"><b>Definition.</b> A bilinear form \(B\) is <b>symmetric</b> if \(B(u,v)=B(v,u)\) for all \(u,v\), and <b>antisymmetric</b> if \(B(u,v)=-B(v,u)\) for all \(u,v\).</div>
+<p>An antisymmetric form is equivalently characterised by \(B(u,u)=0\) for all \(u\). In matrices: symmetric \(\iff [B]_E=[B]_E^T\), antisymmetric \(\iff [B]_E=-[B]_E^T\).</p>
+
+<h4 id="d1p">1p. Matrix of a bilinear form (Matice bilineární formy)</h4>
+<div class="df"><b>Definition.</b> Let \(E=(e_1,\dots,e_n)\) be a basis of \(V\). The matrix of a bilinear form \(B\) in the basis \(E\) is \[[B]_E=\big(B(e_i,e_j)\big),\] entry \((i,j)\) is the value of the form on the \(i\)-th and \(j\)-th basis vectors.</div>
+<p>Example: for \(B\) from 1n in the standard basis \(a_{ij}\) is the coefficient of \(u_iv_j\), so \([B]=\begin{pmatrix}1&2\\4&3\end{pmatrix}\), for instance \(B(e_2,e_1)=4\).</p>
+
+<h4 id="d1q">1q. Quadratic form (Kvadratická forma)</h4>
+<div class="idea"><p>Feed the same vector into a bilinear form twice. You get a polynomial in which every term has degree 2 (\(x^2\), \(xy\), \(y^2\)), a generalisation of \(y=ax^2\).</p></div>
+<div class="df"><b>Definition.</b> Let \(B\) be a bilinear form on \(V\). The map \[Q_B(x)=B(x,x)\] is the <b>quadratic form</b> belonging to \(B\). In short, a quadratic form is any \(Q\) for which there is a bilinear \(B\) with \(Q=Q_B\).</div>
+<p>Example: for \(B\) from 1n, \(Q(u)=u_1^2+2u_1u_2+4u_2u_1+3u_2^2=u_1^2+6u_1u_2+3u_2^2\).</p>
+
+<h4 id="d1r">1r. Matrix of a quadratic form (Matice kvadratické formy)</h4>
+<div class="idea"><p>Different bilinear forms can give the same quadratic form; only the sum \(a_{12}+a_{21}\) matters. To make the matrix unique we take the symmetric one.</p></div>
+<div class="df"><b>Definition.</b> The matrix of a quadratic form \(Q\) in the basis \(E\) is the matrix of the <b>symmetric</b> bilinear form \(B_S\) with \(Q(x)=B_S(x,x)\). If \(Q=Q_B\) and \(A=[B]_E\), it is \(\tfrac12(A+A^T)\).</div>
+<details><summary>Example</summary><div><p>\(Q=u_1^2+6u_1u_2+3u_2^2\): the coefficients of the squares go on the diagonal, half of the coefficient of \(u_1u_2\) off the diagonal.</p><p class="res">\([Q]=\begin{pmatrix}1&3\\3&3\end{pmatrix}=\tfrac12\left(\begin{pmatrix}1&2\\4&3\end{pmatrix}+\begin{pmatrix}1&4\\2&3\end{pmatrix}\right)\)</p></div></details>
+<p class="warn">Common mistake: putting 6 off the diagonal instead of 3.</p>
+
+<h4 id="d1s">1s. Positive definite, negative definite and indefinite quadratic form (Pozitivně definitní, negativně definitní a indefinitní kvadratická forma)</h4>
+<div class="idea"><p>The graph of \(Q\) over the plane: positive definite is a bowl with its minimum at the origin, negative definite a hill, indefinite a saddle. For a programmer the invariant <code>Q(x) &gt; 0</code> for <b>all</b> \(x\neq o\), not just the ones you tested.</p></div>
+<div class="df"><b>Definition.</b> A quadratic form \(Q\) on \(V\) is
+<ul>
+<li><b>positive definite</b> if \(Q(x)>0\) for every \(x\neq o\);</li>
+<li><b>negative definite</b> if \(Q(x)<0\) for every \(x\neq o\);</li>
+<li><b>indefinite</b> if there are \(x,y\) with \(Q(x)>0\) and \(Q(y)<0\).</li>
+</ul>
+With \(Q(x)\ge0\) for all \(x\) it is positive semidefinite, with \(\le0\) negative semidefinite.</div>
+<p>How to decide: the school method is elementary congruences, applying the same operation to the rows and right away to the columns until the matrix is diagonal, then reading the signs on the diagonal. A quick check for a symmetric matrix is Sylvester's criterion (all leading minors \(D_k>0\) means PD, alternating \(D_1<0,\ D_2>0,\dots\) ND) or the signs of the eigenvalues.</p>
+<details><summary>Examples</summary><div><p>\(Q=u_1^2+6u_1u_2+3u_2^2\), \([Q]=\begin{pmatrix}1&3\\3&3\end{pmatrix}\). The congruence \(r_2-3r_1\), \(s_2-3s_1\) gives the diagonal \((1,\,-6)\).</p><p class="res">Indefinite. Check: \(Q(1,0)=1>0\), \(Q(1,-1)=1-6+3=-2<0\).</p><p>\(Q=2u_1^2+2u_1u_2+2u_2^2\), \([Q]=\begin{pmatrix}2&1\\1&2\end{pmatrix}\): \(D_1=2>0\), \(D_2=4-1=3>0\).</p><p class="res">Positive definite.</p></div></details>
+<p>Where you will use it: in MA2 the definiteness of the Hessian decides whether a stationary point is a minimum, a maximum or a saddle. More in the chapter <a href="/predmet/linearna-algebra/klasifikacia-foriem">Classification of quadratic forms</a>.</p>
+
+<h4 id="d1t">1t. Inner product (Skalární součin)</h4>
+<div class="idea"><p>A generalisation of \(u\cdot v=|u||v|\cos\varphi\): from it you get length, angle and orthogonality in any space, even a space of functions. It ties the previous terms together nicely.</p></div>
+<div class="df"><b>Definition.</b> An inner product on a real vector space \(V\) is a <b>symmetric bilinear form whose quadratic form is positive definite</b>. So for \((u,v)\), for all \(u,v,w\) and \(\alpha\in\mathbb R\):
+<ul>
+<li>\((u+v,w)=(u,w)+(v,w)\)</li>
+<li>\((\alpha u,v)=\alpha(u,v)\)</li>
+<li>\((u,v)=(v,u)\)</li>
+<li>\((u,u)>0\) for \(u\neq o\)</li>
+</ul></div>
+<p>Examples: the standard \((u,v)=u_1v_1+\dots+u_nv_n\); in \(\mathbb R^2\) also \((u,v)=2u_1v_1+u_2v_2\), because \(2u_1^2+u_2^2>0\). On the other hand \(u_1v_1-u_2v_2\) is not an inner product: \((e_2,e_2)=-1\). Orthogonality: \(u\perp v\iff(u,v)=0\). More in the chapter <a href="/predmet/linearna-algebra/ortogonalita">Inner product and orthogonality</a>.</p>
+
+<h4 id="d1u">1u. Norm (Norma)</h4>
+<div class="df"><b>Definition.</b> A map assigning to every \(v\in V\) a nonnegative real number \(\|v\|\) is a <b>norm</b> if for all \(u,v\in V\) and every scalar \(\alpha\):
+<ul>
+<li>\(\|u+v\|\le\|u\|+\|v\|\) (triangle inequality)</li>
+<li>\(\|\alpha u\|=|\alpha|\,\|u\|\)</li>
+<li>\(\|u\|=0\) exactly when \(u=o\)</li>
+</ul></div>
+<p>The norm induced by an inner product: \(\|u\|=\sqrt{(u,u)}\). Example \(u=(3,4)\): Euclidean \(\|u\|_2=5\), sum norm \(\|u\|_1=7\), max norm \(\|u\|_\infty=4\). In code, results of numerical computations are compared with <code>norm(x - x_ok) &lt; eps</code>.</p>
+
+<h4 id="d1v">1v. Determinant (Determinant)</h4>
+<div class="idea"><p>How many times the matrix as a map scales volume, with a sign telling whether it flips orientation. \(\det A=0\) means the space collapses to a lower dimension, information is lost and there is no inverse.</p></div>
+<div class="df"><b>Definition.</b> Let \(A=(a_{ij})\) be a square matrix of order \(n\) and \(M_{ij}\) the matrix obtained by deleting row \(i\) and column \(j\). The determinant is defined inductively:
+<ul>
+<li>for \(n=1\): \(\det(a_{11})=a_{11}\);</li>
+<li>for \(n>1\): \(\det A=a_{11}\det M_{11}-a_{12}\det M_{12}+\dots+(-1)^{1+n}a_{1n}\det M_{1n}\).</li>
+</ul></div>
+<p>Equivalently it is a sum of \(n!\) products, one entry from each row and each from a different column, with the sign of the permutation. In practice it is computed by elimination; the determinant of a triangular matrix is the product of its diagonal. Properties: \(\det(AB)=\det A\det B\), \(\det A^T=\det A\), swapping two rows changes the sign, \(A\) is regular \(\iff\det A\neq0\).</p>
+<details><summary>Example</summary><div><p>\(A=\begin{pmatrix}1&2&0\\0&1&3\\2&0&1\end{pmatrix}\), expansion along row 1:</p><p>\(\det A=1\cdot(1\cdot1-3\cdot0)-2\cdot(0\cdot1-3\cdot2)+0=1+12\)</p><p class="res">\(\det A=13\), Sarrus' rule gives the same.</p></div></details>
+<p>More in the chapter <a href="/predmet/linearna-algebra/determinanty">Determinants</a>.</p>
+
+<h4 id="d1w">1w. Eigenvalue and eigenvector (Vlastní číslo a vlastní vektor)</h4>
+<div class="idea"><p>A matrix turns and stretches most vectors. Eigenvectors are the directions it does not turn, only stretches \(\lambda\) times. If you apply \(A\) over and over, the dominant eigenvector wins; the power method is built on this.</p><p class="warn"><b>Where the analogy fails:</b> eigenvalues of a real matrix can be complex. A rotation of the plane has no real direction that stays.</p></div>
+<div class="df"><b>Definition.</b> Let \(A\) be a square matrix. A number \(\lambda\in\mathbb C\) is an <b>eigenvalue</b> of \(A\) if there is a <b>nonzero</b> vector \(x\) such that \[Ax=\lambda x.\] Such a vector \(x\neq o\) is an <b>eigenvector</b> belonging to \(\lambda\). The set of eigenvalues is the spectrum \(\sigma(A)\).</div>
+<p>Computation: \(Ax=\lambda x\iff(A-\lambda I)x=o\) has a nonzero solution \(\iff\det(A-\lambda I)=0\).</p>
+<details><summary>Example</summary><div><p>\(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\): \((2-\lambda)^2-1=0\), so \(\lambda_1=1,\ \lambda_2=3\).</p><p>\(\lambda=3\): \(-x_1+x_2=0\), \(x=(1,1)\). \(\lambda=1\): \(x_1+x_2=0\), \(x=(1,-1)\).</p><p class="res">Check: \(A(1,1)^T=(3,3)^T=3(1,1)^T\). Both numbers are positive, so the form from 1s is PD, which fits.</p></div></details>
+<p><b>In the exam:</b> an eigenvector must be nonzero, otherwise \(Ao=\lambda o\) would hold for every \(\lambda\). More in the chapter <a href="/predmet/linearna-algebra/vlastne-cisla">Eigenvalues and eigenvectors</a>.</p>
+
+<h3>Theorems</h3>
+
+<h4 id="v2a">2a. Existence of the LU decomposition (Věta o existenci LU rozkladu)</h4>
+<div class="idea"><p>Gaussian elimination is really a factorisation into two triangular matrices: \(U\) is the result of elimination, \(L\) the record of the steps. For a programmer precomputation: factor once, then solve every new right-hand side cheaply.</p></div>
+<div class="thm"><h4>Statement</h4><p>Let \(A\) be a regular square matrix. Then there are a lower triangular matrix \(L\), an upper triangular matrix \(U\) and a permutation matrix \(P\) such that \[AP=LU.\] The matrices \(L\) and \(U\) are regular.</p></div>
+<p>\(P\) records swaps of <b>columns</b> when a zero appears in the pivot position. If elimination needs no swaps, \(P=I\) and \(A=LU\). The system \(Ax=b\) is then solved by \(Lz=b\), \(Uy=z\), \(x=Py\).</p>
+<details><summary>Example</summary><div><p>\(A=\begin{pmatrix}2&1\\4&5\end{pmatrix}\), step \(r_2-2r_1\), multiplier 2.</p><p class="res">\(U=\begin{pmatrix}2&1\\0&3\end{pmatrix}\), \(L=\begin{pmatrix}1&0\\2&1\end{pmatrix}\), \(P=I\). Check: \(LU=\begin{pmatrix}2&1\\4&5\end{pmatrix}\).</p><p>For \(A=\begin{pmatrix}0&1\\1&0\end{pmatrix}\) the pivot is zero. Swapping the columns gives \(AP=I\), so \(L=U=I\).</p></div></details>
+<p>More in the chapter <a href="/predmet/linearna-algebra/inverzna-matica-lu">Inverse matrix and LU decomposition</a>.</p>
+
+<h4 id="v2b">2b. Frobenius theorem (Frobeniova věta)</h4>
+<div class="idea"><p>A system has a solution exactly when the right-hand side adds no new information, that is \(b\) lies in the span of the columns of \(A\).</p></div>
+<div class="thm"><h4>Statement</h4><p>Let \(A\) be an \((m,n)\) matrix and \(b\) a column vector. The system \(Ax=b\) has a solution if and only if \[h(A)=h(A\,|\,b).\] If it has one, then for \(h(A)=n\) it is unique, and for \(h(A)<n\) there are infinitely many with \(n-h(A)\) parameters.</p></div>
+<details><summary>Examples</summary><div><p>\(x+y=1,\ 2x+2y=3\): \(\left(\begin{smallmatrix}1&1&|&1\\2&2&|&3\end{smallmatrix}\right)\to\left(\begin{smallmatrix}1&1&|&1\\0&0&|&1\end{smallmatrix}\right)\), \(h(A)=1\neq h(A|b)=2\).</p><p class="res">No solution, the last row says \(0=1\).</p><p>\(x+y=1,\ 2x+2y=2\): \(h(A)=h(A|b)=1<2\).</p><p class="res">Infinitely many solutions with one parameter: \(x=1-t,\ y=t\).</p></div></details>
+<p><b>In the exam:</b> do not forget the part about the number of solutions; it is asked often. More in the chapters <a href="/predmet/linearna-algebra/sustavy">Systems of linear equations</a> and <a href="/predmet/linearna-algebra/dimenzia-hodnost">Dimension and rank</a>.</p>
+
+<h4 id="v2c">2c. A linear map preserves linear combinations</h4>
+<div class="thm"><h4>Statement</h4><p>If \(\mathcal A\) is a linear map \(U\to V\), then for any scalars \(\alpha_1,\dots,\alpha_n\) and vectors \(v_1,\dots,v_n\in U\) \[\mathcal A(\alpha_1v_1+\dots+\alpha_nv_n)=\alpha_1\mathcal A(v_1)+\dots+\alpha_n\mathcal A(v_n).\]</p></div>
+<p>The image of a combination is the combination of the images, which is why the images of a basis are enough (<a href="#d1k">1k</a>).</p>
+<details><summary>Proof (induction on \(n\))</summary><div><p>For \(n=1\) it is the second condition of linearity: \(\mathcal A(\alpha_1v_1)=\alpha_1\mathcal A(v_1)\).</p><p>Step: assume it holds for \(n-1\) vectors. Then \[\mathcal A\big(\alpha_1v_1+(\alpha_2v_2+\dots+\alpha_nv_n)\big)=\mathcal A(\alpha_1v_1)+\mathcal A(\alpha_2v_2+\dots+\alpha_nv_n)=\alpha_1\mathcal A(v_1)+\alpha_2\mathcal A(v_2)+\dots+\alpha_n\mathcal A(v_n),\] first additivity, then homogeneity and the induction hypothesis. ∎</p></div></details>
+
+<h4 id="v2d">2d. Computing the image of a linear map with its matrix</h4>
+<div class="thm"><h4>Statement</h4><p>Let \(\mathcal A:U\to V\) be a linear map, \(E\) a basis of \(U\) and \(F\) a basis of \(V\). For every \(x\in U\) \[[\mathcal A(x)]_F=[\mathcal A]_{E,F}\,[x]_E.\] For standard bases in \(\mathbb R^n\) simply \(\mathcal A(x)=Ax\).</p></div>
+<details><summary>Proof</summary><div><p>Let \([x]_E=(x_1,\dots,x_m)^T\), so \(x=x_1e_1+\dots+x_me_m\). By 2c and because coordinates behave linearly:</p><p>\[[\mathcal A(x)]_F=[x_1\mathcal A(e_1)+\dots+x_m\mathcal A(e_m)]_F=x_1[\mathcal A(e_1)]_F+\dots+x_m[\mathcal A(e_m)]_F.\]</p><p>That is the linear combination of the columns of \([\mathcal A]_{E,F}\) with coefficients \(x_j\), that is \([\mathcal A]_{E,F}[x]_E\). ∎</p></div></details>
+<p>Example: in <a href="#d1k">1k</a>, \(A(1,1)^T=(3,3,1)^T\).</p>
+
+<h4 id="v2e">2e. Splitting a bilinear form into symmetric and antisymmetric parts</h4>
+<div class="idea"><p>Just as a function splits into an even and an odd part, every bilinear form splits into a symmetric and an antisymmetric one.</p></div>
+<div class="thm"><h4>Statement</h4><p>Every bilinear form \(B\) can be written as the sum of a symmetric and an antisymmetric form, \(B=B_S+B_A\), where \[B_S(u,v)=\tfrac12\big(B(u,v)+B(v,u)\big),\qquad B_A(u,v)=\tfrac12\big(B(u,v)-B(v,u)\big).\] In matrices \(A=\tfrac12(A+A^T)+\tfrac12(A-A^T)\).</p></div>
+<details><summary>Proof</summary><div><p>Sum: \(B_S+B_A=\tfrac12\big(B(u,v)+B(v,u)+B(u,v)-B(v,u)\big)=B(u,v)\).</p><p>Symmetry: \(B_S(v,u)=\tfrac12\big(B(v,u)+B(u,v)\big)=B_S(u,v)\). Antisymmetry: \(B_A(v,u)=\tfrac12\big(B(v,u)-B(u,v)\big)=-B_A(u,v)\). Bilinearity of \(B_S\) and \(B_A\) follows from that of \(B\). ∎</p></div></details>
+<p>Example: \(A=\begin{pmatrix}1&2\\4&3\end{pmatrix}\), \(A_S=\begin{pmatrix}1&3\\3&3\end{pmatrix}\), \(A_A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\), their sum is \(A\).</p>
+
+<h4 id="v2f">2f. Computing a bilinear form with its matrix</h4>
+<div class="thm"><h4>Statement</h4><p>Let \([B]_E\) be the matrix of a bilinear form \(B\) in the basis \(E\). For any \(x,y\in V\) \[B(x,y)=[x]_E^T\,[B]_E\,[y]_E.\]</p></div>
+<details><summary>Proof</summary><div><p>Let \([x]_E=(x_i)\), \([y]_E=(y_j)\). By bilinearity in both arguments \[B(x,y)=B\Big(\sum_i x_ie_i,\sum_j y_je_j\Big)=\sum_i\sum_j x_iy_j\,B(e_i,e_j)=\sum_{i,j}x_i\,a_{ij}\,y_j=[x]_E^T[B]_E[y]_E.\ ∎\]</p></div></details>
+<details><summary>Example</summary><div><p>\(B\) from <a href="#d1n">1n</a>, \(u=(1,2)\), \(v=(3,1)\): \[(1\ \ 2)\begin{pmatrix}1&2\\4&3\end{pmatrix}\begin{pmatrix}3\\1\end{pmatrix}=(1\ \ 2)\begin{pmatrix}5\\15\end{pmatrix}=35.\]</p><p class="res">Directly: \(3+2+24+6=35\).</p></div></details>
+
+<h4 id="v2g">2g. A bilinear form and its quadratic form</h4>
+<div class="thm"><h4>Statement</h4><ol><li>If \(Q(x)=B(x,x)\), then also \(Q(x)=B_S(x,x)\): only the symmetric part of \(B\) determines the quadratic form.</li><li>For every quadratic form \(Q\) there is exactly one symmetric bilinear form \(B_S\) with \(Q(x)=B_S(x,x)\), and \[B_S(u,v)=\tfrac12\big(Q(u+v)-Q(u)-Q(v)\big).\]</li></ol></div>
+<details><summary>Proof</summary><div><p>(1) \(B(x,x)=B_S(x,x)+B_A(x,x)\) and \(B_A(x,x)=-B_A(x,x)\), so \(B_A(x,x)=0\).</p><p>(2) \(Q(u+v)=B_S(u+v,u+v)=Q(u)+B_S(u,v)+B_S(v,u)+Q(v)=Q(u)+2B_S(u,v)+Q(v)\); solve for \(B_S(u,v)\). It is expressed through \(Q\) alone, so it is unique. ∎</p></div></details>
+<p>That is why the matrix of a quadratic form (<a href="#d1r">1r</a>) is taken symmetric: then it is unique.</p>
+
+<h4 id="v2h">2h. Computing a quadratic form with its matrix</h4>
+<div class="thm"><h4>Statement</h4><p>Let \(A\) be the symmetric matrix of a quadratic form \(Q\) in the basis \(E\). Then \[Q(x)=[x]_E^T\,A\,[x]_E=\sum_{i,j}a_{ij}x_ix_j.\]</p></div>
+<p>Proof: it is 2f with \(y=x\) for the symmetric form \(B_S\). ∎</p>
+<details><summary>Example</summary><div><p>\(A=\begin{pmatrix}1&3\\3&3\end{pmatrix}\), \(x=(1,-1)\): \[(1\ \ {-1})\begin{pmatrix}1&3\\3&3\end{pmatrix}\begin{pmatrix}1\\-1\end{pmatrix}=(1\ \ {-1})\begin{pmatrix}-2\\0\end{pmatrix}=-2.\]</p><p class="res">Matches \(Q(1,-1)=-2\) from <a href="#d1s">1s</a>.</p></div></details>
+
+<h4 id="v2i">2i. Gershgorin theorem (Geršgorinova věta)</h4>
+<div class="idea"><p>Without the characteristic polynomial you can say roughly where the eigenvalues are: near the diagonal entries, spread by the size of the rest of the row. A cheap bounds check before an expensive computation.</p></div>
+<div class="thm"><h4>Statement</h4><p>Let \(A=(a_{ij})\) be a square complex matrix of order \(n\), \(r_i=\sum_{j\neq i}|a_{ij}|\) (the sum of absolute values in row \(i\) without the diagonal) and \[S_i=\{x\in\mathbb C:\ |x-a_{ii}|\le r_i\}.\] Then \[\sigma(A)\subseteq S_1\cup\dots\cup S_n,\] every eigenvalue lies in some Gershgorin disc.</p></div>
+<details><summary>Example</summary><div><p>\(A=\begin{pmatrix}5&1&0\\1&-4&1\\0&1&3\end{pmatrix}\): \(S_1\) centre 5, radius 1; \(S_2\) centre \(-4\), radius 2; \(S_3\) centre 3, radius 1.</p><p class="res">Zero lies in no disc, so \(0\notin\sigma(A)\), \(\det A\neq0\) and \(A\) is regular. That is the typical use.</p></div></details>
+<details><summary>Proof</summary><div><p>Let \(Ax=\lambda x\), \(x\neq o\), and let \(|x_i|\) be the largest component, \(|x_i|>0\). Row \(i\) gives \((\lambda-a_{ii})x_i=\sum_{j\neq i}a_{ij}x_j\), so \[|\lambda-a_{ii}|\le\sum_{j\neq i}|a_{ij}|\frac{|x_j|}{|x_i|}\le\sum_{j\neq i}|a_{ij}|=r_i,\] since \(|x_j|/|x_i|\le1\). Hence \(\lambda\in S_i\). ∎</p></div></details>
+
+<h3>Short proofs</h3>
+<p>Strategy: for vectors in \(\mathbb R^n\) and for matrices, prove it componentwise; the rule carries over from real numbers. For linear maps use only the two conditions of linearity and the axioms of a vector space.</p>
+<p class="warn">In an abstract vector space 3a to 3c are axioms and are not proved. In the exam you prove them in \(\mathbb R^n\), where \(u=(u_1,\dots,u_n)\) and the operations are componentwise. If you are not sure which case the examiner wants, ask; it shows you understand the difference.</p>
+<details><summary>3a. \(u+o=u\)</summary><div><p>\(u+o=(u_1+0,\dots,u_n+0)=(u_1,\dots,u_n)=u.\) ∎</p></div></details>
+<details><summary>3b. \(\alpha(u+v)=\alpha u+\alpha v\)</summary><div><p>\[\alpha(u+v)=\big(\alpha(u_1+v_1),\dots,\alpha(u_n+v_n)\big)=(\alpha u_1+\alpha v_1,\dots,\alpha u_n+\alpha v_n)=\alpha u+\alpha v.\]</p><p>Uses distributivity in \(\mathbb R\). ∎</p></div></details>
+<details><summary>3c. \(\alpha(\beta u)=(\alpha\beta)u\)</summary><div><p>\(\alpha(\beta u)=\big(\alpha(\beta u_1),\dots,\alpha(\beta u_n)\big)=\big((\alpha\beta)u_1,\dots,(\alpha\beta)u_n\big)=(\alpha\beta)u\), associativity of multiplication in \(\mathbb R\). ∎</p></div></details>
+<details><summary>3d. \(\alpha(A+B)=\alpha A+\alpha B\)</summary><div><p>For the entry \((i,j)\): \([\alpha(A+B)]_{ij}=\alpha(a_{ij}+b_{ij})=\alpha a_{ij}+\alpha b_{ij}=[\alpha A+\alpha B]_{ij}\). The matrices are equal because all entries are. ∎</p></div></details>
+<details><summary>3e. \(A(B+C)=AB+AC\)</summary><div><p>\(A\) of size \(m\times p\), \(B,C\) of size \(p\times n\): \[[A(B+C)]_{ij}=\sum_{k=1}^{p}a_{ik}(b_{kj}+c_{kj})=\sum_k a_{ik}b_{kj}+\sum_k a_{ik}c_{kj}=[AB]_{ij}+[AC]_{ij}.\ ∎\]</p></div></details>
+<details><summary>3f. \((AB)^{-1}=B^{-1}A^{-1}\)</summary><div><p>\(A,B\) regular of the same order. It is enough to check that \(B^{-1}A^{-1}\) satisfies the definition of the inverse of \(AB\) (<a href="#d1a">1a</a>):</p><p>\[(AB)(B^{-1}A^{-1})=A(BB^{-1})A^{-1}=AA^{-1}=I,\qquad (B^{-1}A^{-1})(AB)=B^{-1}(A^{-1}A)B=B^{-1}B=I.\]</p><p>The inverse is unique, so \((AB)^{-1}=B^{-1}A^{-1}\). ∎ Memory aid: socks first, then shoes; you take them off in reverse order.</p></div></details>
+<details><summary>3g. \(\mathcal A(o)=o\)</summary><div><p>\(\mathcal A(o)=\mathcal A(0\cdot o)=0\cdot\mathcal A(o)=o\) (as in the lecture). ∎</p><p>Another way: \(\mathcal A(o)=\mathcal A(o+o)=\mathcal A(o)+\mathcal A(o)\), and adding \(-\mathcal A(o)\) gives \(o=\mathcal A(o)\).</p></div></details>
+<details><summary>3h. \(\mathcal A(-v)=-\mathcal A(v)\)</summary><div><p>\(\mathcal A(-v)=\mathcal A\big((-1)\cdot v\big)=(-1)\cdot\mathcal A(v)=-\mathcal A(v)\). ∎</p><p>Another way: \(\mathcal A(v)+\mathcal A(-v)=\mathcal A(v+(-v))=\mathcal A(o)=o\) by 3g, so \(\mathcal A(-v)\) is the opposite vector of \(\mathcal A(v)\).</p></div></details>
+<details><summary>3i. \(\mathcal A(\alpha_1v_1+\alpha_2v_2)=\alpha_1\mathcal A(v_1)+\alpha_2\mathcal A(v_2)\)</summary><div><p>\(\mathcal A(\alpha_1v_1+\alpha_2v_2)=\mathcal A(\alpha_1v_1)+\mathcal A(\alpha_2v_2)=\alpha_1\mathcal A(v_1)+\alpha_2\mathcal A(v_2)\), first additivity, then homogeneity. It is theorem <a href="#v2c">2c</a> for \(n=2\). ∎</p></div></details>
+
+<h3>Common mistakes</h3>
+<table>
+<tr><th>Mistake</th><th>Correct</th></tr>
+<tr><td>Inverse: only \(AA^{-1}=I\)</td><td>Both \(AA^{-1}=A^{-1}A=I\), \(A\) square</td></tr>
+<tr><td>Subspace without checking \(o\)</td><td>\(o\notin U\) means it is not a subspace</td></tr>
+<tr><td>Independence: "if \(\alpha_i=0\), the sum is \(o\)"</td><td>The other way: sum \(=o\) forces all \(\alpha_i=0\)</td></tr>
+<tr><td>A basis is vectors that generate</td><td>They generate <b>and</b> are independent</td></tr>
+<tr><td>An eigenvector can be \(o\)</td><td>It must be nonzero</td></tr>
+<tr><td>Matrix of a QF: the whole coefficient of \(xy\) off the diagonal</td><td>Half the coefficient, the matrix is symmetric</td></tr>
+<tr><td>\(x\mapsto kx+q\) is a linear map</td><td>Only for \(q=0\)</td></tr>
+<tr><td>Frobenius theorem without the number of solutions</td><td>\(h=n\) one, \(h<n\) infinitely many with \(n-h\) parameters</td></tr>
+<tr><td>Range written as \(R(A)\)</td><td>In this course \(H(A)\); \(R(A)\) is the row space</td></tr>
+<tr><td>LU decomposition always as \(A=LU\)</td><td>In general \(AP=LU\) with column swaps, \(A\) regular</td></tr>
+<tr><td>Gershgorin: radii from columns without saying so</td><td>By default row sums without the diagonal; the column version holds via \(A^T\)</td></tr>
+</table>
+
+<h3>Flashcards</h3>
+<p>Read the term (in Czech, as in the exam), say the definition out loud and only then open it. This doubles as a last-minute cheat sheet.</p>
+<h4>Definitions</h4>
+<details><summary>Inverzní matice</summary><div><p>Square \(A\); a matrix \(A^{-1}\) with \(AA^{-1}=A^{-1}A=I\). It exists exactly for regular \(A\), i.e. \(\det A\neq0\).</p></div></details>
+<details><summary>Vektorový podprostor</summary><div><p>A nonempty \(U\subseteq V\) that is a vector space itself with the same operations; equivalently \(u,v\in U\Rightarrow u+v\in U,\ \alpha u\in U\).</p></div></details>
+<details><summary>Lineární kombinace</summary><div><p>\(v=\alpha_1v_1+\dots+\alpha_kv_k\) for some scalars \(\alpha_i\).</p></div></details>
+<details><summary>Lineární obal</summary><div><p>\(\langle v_1,\dots,v_k\rangle\), the set of all linear combinations of \(v_1,\dots,v_k\).</p></div></details>
+<details><summary>Lineární nezávislost</summary><div><p>\(\alpha_1v_1+\dots+\alpha_kv_k=o\) has the only solution \(\alpha_1=\dots=\alpha_k=0\).</p></div></details>
+<details><summary>Báze vektorového prostoru</summary><div><p>A finite independent set \(E\) from which every vector of \(V\) can be written as a linear combination.</p></div></details>
+<details><summary>Souřadnice vektoru vzhledem k bázi</summary><div><p>\([v]_E=(v_1,\dots,v_n)^T\), where \(v=v_1e_1+\dots+v_ne_n\); they are unique.</p></div></details>
+<details><summary>Dimenze vektorového prostoru</summary><div><p>The maximal number of independent vectors, equal to the number of vectors in a basis; \(\dim\{o\}=0\).</p></div></details>
+<details><summary>Hodnost matice</summary><div><p>\(h(A)=\dim R(A)\), the maximal number of independent rows (and columns), the number of nonzero rows after elimination.</p></div></details>
+<details><summary>Lineární zobrazení</summary><div><p>\(\mathcal A(u+v)=\mathcal A(u)+\mathcal A(v)\) and \(\mathcal A(\alpha u)=\alpha\mathcal A(u)\).</p></div></details>
+<details><summary>Matice lineárního zobrazení</summary><div><p>\([\mathcal A]_{E,F}\): column \(j\) is \([\mathcal A(e_j)]_F\).</p></div></details>
+<details><summary>Nulový prostor</summary><div><p>\(N(\mathcal A)=\{u\in U:\ \mathcal A(u)=o\}\); for a matrix the solutions of \(Ax=o\).</p></div></details>
+<details><summary>Obor hodnot</summary><div><p>\(H(\mathcal A)=\{v\in V:\ \exists u,\ \mathcal A(u)=v\}\); for a matrix the span of the columns.</p></div></details>
+<details><summary>Bilineární forma</summary><div><p>\(B:V\times V\to\mathbb R\), linear in each argument separately.</p></div></details>
+<details><summary>Symetrická a antisymetrická bilineární forma</summary><div><p>Symmetric \(B(u,v)=B(v,u)\), antisymmetric \(B(u,v)=-B(v,u)\).</p></div></details>
+<details><summary>Matice bilineární formy</summary><div><p>\([B]_E=\big(B(e_i,e_j)\big)\).</p></div></details>
+<details><summary>Kvadratická forma</summary><div><p>\(Q_B(x)=B(x,x)\) for a bilinear form \(B\).</p></div></details>
+<details><summary>Matice kvadratické formy</summary><div><p>The matrix of the symmetric form \(B_S\) with \(Q(x)=B_S(x,x)\), i.e. \(\tfrac12(A+A^T)\).</p></div></details>
+<details><summary>Pozitivně definitní kvadratická forma</summary><div><p>\(Q(x)>0\) for every \(x\neq o\).</p></div></details>
+<details><summary>Negativně definitní kvadratická forma</summary><div><p>\(Q(x)<0\) for every \(x\neq o\).</p></div></details>
+<details><summary>Indefinitní kvadratická forma</summary><div><p>There are \(x,y\) with \(Q(x)>0\) and \(Q(y)<0\).</p></div></details>
+<details><summary>Skalární součin</summary><div><p>A symmetric bilinear form with a positive definite quadratic form: linear in the first argument, \((u,v)=(v,u)\), \((u,u)>0\) for \(u\neq o\).</p></div></details>
+<details><summary>Norma</summary><div><p>\(\|u+v\|\le\|u\|+\|v\|\), \(\|\alpha u\|=|\alpha|\|u\|\), \(\|u\|=0\iff u=o\). From an inner product \(\sqrt{(u,u)}\).</p></div></details>
+<details><summary>Determinant</summary><div><p>Inductively: \(\det(a_{11})=a_{11}\), \(\det A=\sum_{j}(-1)^{1+j}a_{1j}\det M_{1j}\).</p></div></details>
+<details><summary>Vlastní číslo a vlastní vektor</summary><div><p>\(Ax=\lambda x\) for \(x\neq o\); computed from \(\det(A-\lambda I)=0\).</p></div></details>
+<h4>Theorems</h4>
+<details><summary>Věta o existenci LU rozkladu</summary><div><p>\(A\) regular \(\Rightarrow\) there are \(L\) lower, \(U\) upper triangular and \(P\) a permutation with \(AP=LU\).</p></div></details>
+<details><summary>Frobeniova věta</summary><div><p>\(Ax=b\) has a solution \(\iff h(A)=h(A|b)\); \(h=n\) one, \(h<n\) infinitely many with \(n-h\) parameters.</p></div></details>
+<details><summary>Lineární zobrazení zachovává lineární kombinaci</summary><div><p>\(\mathcal A(\sum\alpha_iv_i)=\sum\alpha_i\mathcal A(v_i)\), by induction.</p></div></details>
+<details><summary>Obraz lineárního zobrazení pomocí matice</summary><div><p>\([\mathcal A(x)]_F=[\mathcal A]_{E,F}[x]_E\).</p></div></details>
+<details><summary>Rozklad bilineární formy</summary><div><p>\(B=B_S+B_A\), \(B_S=\tfrac12(B(u,v)+B(v,u))\), \(B_A=\tfrac12(B(u,v)-B(v,u))\).</p></div></details>
+<details><summary>Obraz bilineární formy pomocí matice</summary><div><p>\(B(x,y)=[x]_E^T[B]_E[y]_E\).</p></div></details>
+<details><summary>Bilineární a kvadratická forma</summary><div><p>\(Q(x)=B_S(x,x)\); \(B_S(u,v)=\tfrac12(Q(u+v)-Q(u)-Q(v))\) is unique.</p></div></details>
+<details><summary>Obraz kvadratické formy pomocí matice</summary><div><p>\(Q(x)=[x]_E^TA[x]_E\), \(A\) symmetric.</p></div></details>
+<details><summary>Geršgorinova věta</summary><div><p>\(\sigma(A)\subseteq\bigcup_i\{x\in\mathbb C:\ |x-a_{ii}|\le r_i\}\), \(r_i\) the sum of \(|a_{ij}|\) in the row without the diagonal.</p></div></details>
+<h4>Short proofs, the key trick</h4>
+<ul>
+<li>\(u+o=u\), \(\alpha(u+v)=\alpha u+\alpha v\), \(\alpha(\beta u)=(\alpha\beta)u\): componentwise in \(\mathbb R^n\).</li>
+<li>\(\alpha(A+B)\), \(A(B+C)\): entry by entry \((i,j)\), with the sum \(\sum_k\) for the product.</li>
+<li>\((AB)^{-1}=B^{-1}A^{-1}\): multiply on both sides, you get \(I\), the inverse is unique.</li>
+<li>\(\mathcal A(o)=o\): \(\mathcal A(0\cdot o)=0\cdot\mathcal A(o)\).</li>
+<li>\(\mathcal A(-v)=-\mathcal A(v)\): \(\mathcal A((-1)v)=(-1)\mathcal A(v)\).</li>
+<li>\(\mathcal A(\alpha_1v_1+\alpha_2v_2)\): additivity, then homogeneity.</li>
+</ul>
+
+<h3>Mini-test</h3>
+<div class="quiz" data-mode="batch">
+<div class="q" data-id="u1" data-a="b"><p class="qt">The inverse of a square matrix \(A\) is the matrix \(B\) for which</p><label><input type="radio" value="a">\(AB=I\)</label><label><input type="radio" value="b">\(AB=BA=I\)</label><label><input type="radio" value="c">\(\det B=1/\det A\)</label><p class="why">The definition requires both equalities. The third option is only a consequence.</p></div>
+<div class="q" data-id="u2" data-a="b"><p class="qt">Vectors \(v_1,\dots,v_k\) are linearly independent if</p><label><input type="radio" value="a">\(\alpha_1=\dots=\alpha_k=0\) implies \(\sum\alpha_iv_i=o\)</label><label><input type="radio" value="b">the equation \(\sum\alpha_iv_i=o\) has the only solution \(\alpha_1=\dots=\alpha_k=0\)</label><label><input type="radio" value="c">none of them is zero</label><p class="why">The first always holds, it is the opposite direction. The third is not enough: \((1,0)\) and \((2,0)\) are nonzero but dependent.</p></div>
+<div class="q" data-id="u3" data-a="a"><p class="qt">A basis of a space \(V\) is</p><label><input type="radio" value="a">an independent set from which every vector of \(V\) can be written as a linear combination</label><label><input type="radio" value="b">any set that generates \(V\)</label><label><input type="radio" value="c">a set of mutually orthogonal vectors</label><p class="why">Both conditions are needed: it generates and it is independent.</p></div>
+<div class="q" data-id="u4" data-a="b"><p class="qt">An eigenvector of \(A\) for \(\lambda\) is</p><label><input type="radio" value="a">any \(x\) with \(Ax=\lambda x\)</label><label><input type="radio" value="b">any \(x\neq o\) with \(Ax=\lambda x\)</label><label><input type="radio" value="c">a solution of \(\det(A-\lambda I)=0\)</label><p class="why">\(Ao=\lambda o\) holds for every \(\lambda\), so it must be nonzero. \(\det(A-\lambda I)=0\) gives \(\lambda\), not the vector.</p></div>
+<div class="q" data-id="u5" data-a="b"><p class="qt">The matrix of the quadratic form \(Q(x)=x_1^2+6x_1x_2+3x_2^2\) is</p><label><input type="radio" value="a">\(\begin{pmatrix}1&6\\6&3\end{pmatrix}\)</label><label><input type="radio" value="b">\(\begin{pmatrix}1&3\\3&3\end{pmatrix}\)</label><label><input type="radio" value="c">\(\begin{pmatrix}1&6\\0&3\end{pmatrix}\)</label><p class="why">The matrix of a QF is symmetric, with half the coefficient of \(x_1x_2\) off the diagonal. The third gives the same form but is not symmetric.</p></div>
+<div class="q" data-id="u6" data-a="b"><p class="qt">The map \(\mathcal A(x)=2x+1\) on \(\mathbb R\)</p><label><input type="radio" value="a">is linear, its graph is a line</label><label><input type="radio" value="b">is not linear, because \(\mathcal A(0)\neq0\)</label><label><input type="radio" value="c">is linear, because \(\mathcal A(u+v)=\mathcal A(u)+\mathcal A(v)\)</label><p class="why">A linear map satisfies \(\mathcal A(o)=o\). Here \(\mathcal A(0)=1\) and \(\mathcal A(1+1)=5\neq\mathcal A(1)+\mathcal A(1)=6\).</p></div>
+<div class="q" data-id="u7" data-a="c"><p class="qt">A system with 4 unknowns has \(h(A)=h(A|b)=2\). By the Frobenius theorem it has</p><label><input type="radio" value="a">a unique solution</label><label><input type="radio" value="b">no solution</label><label><input type="radio" value="c">infinitely many solutions with 2 parameters</label><p class="why">The ranks are equal, so a solution exists, and \(4-2=2\) parameters.</p></div>
+<div class="q" data-id="u8" data-a="b"><p class="qt">The range \(H(\mathcal A)\) of \(\mathcal A:U\to V\) is</p><label><input type="radio" value="a">\(\{u\in U:\ \mathcal A(u)=o\}\)</label><label><input type="radio" value="b">\(\{v\in V:\ \exists u\in U,\ \mathcal A(u)=v\}\)</label><label><input type="radio" value="c">always all of \(V\)</label><p class="why">The first set is the null space. It is all of \(V\) only for a map onto \(V\).</p></div>
+<div class="q" data-id="u9" data-a="b"><p class="qt">An inner product is</p><label><input type="radio" value="a">any bilinear form</label><label><input type="radio" value="b">a symmetric bilinear form with a positive definite quadratic form</label><label><input type="radio" value="c">a bilinear form with \((u,u)\ge0\)</label><p class="why">It needs symmetry and \((u,u)>0\) for \(u\neq o\). For example \(u_1v_1-u_2v_2\) is symmetric, but \((e_2,e_2)=-1\).</p></div>
+<div class="q" data-id="u10" data-a="c"><p class="qt">For \(A=\begin{pmatrix}5&1&0\\1&-4&1\\0&1&3\end{pmatrix}\) the Gershgorin theorem implies</p><label><input type="radio" value="a">all eigenvalues lie in \([4,6]\)</label><label><input type="radio" value="b">zero may be an eigenvalue</label><label><input type="radio" value="c">\(A\) is regular</label><p class="why">The discs with centres 5, \(-4\), 3 and radii 1, 2, 1 do not contain zero, so \(0\notin\sigma(A)\) and \(\det A\neq0\).</p></div>
+</div>

@@ -87,6 +87,7 @@ export const sources: Record<string, SubjectSources | undefined> = {
       "simulacia-skusky": o(40, "skuska"),
       "pisomky-vsb": o(60, "skuska", "vzor"),
       recap: o(70, "prednasky"),
+      "ustna-skuska": o(45, "prednasky"),
     },
   },
 

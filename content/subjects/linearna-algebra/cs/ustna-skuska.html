@@ -1,0 +1,314 @@
+<div class="chips"><span>Předmět: LA</span><span>Ústní část: 20 bodů, minimum 5</span><span>Zkouší se česky</span></div>
+<p class="lead">Nezbytné minimum k ústní zkoušce: 23 definic, 9 vět a drobné důkazy. U každého pojmu je znění podle přednášek, intuice a krátký příklad. Na konci jsou kartičky k opakování a mini-test.</p>
+
+<h3>Přehled</h3>
+<p>Zkouška má 70 bodů: písemná část 50 (pět příkladů po 10) a ústní 20, z níž je potřeba aspoň 5. Na ústní se ptají definice a věty přesně, ne postupy. Stačí umět říct znění, ukázat ho na malém příkladu a u drobných důkazů projít pár řádků.</p>
+<p>Jak s touto stránkou pracovat: definici si nejdřív řekni nahlas, potom ji porovnej se zvýrazněnou částí. Řešené příklady a důkazy jsou sbalené, rozbal je, až když si je zkusíš sám. Kartičky dole jsou tytéž definice ve zkratce.</p>
+<p>Jak na sebe pojmy navazují:</p>
+<ul>
+<li><a href="#vp">vektorový prostor</a> → <a href="#d1b">podprostor</a>, <a href="#d1e">lineární kombinace</a> → <a href="#d1c">lineární obal</a> a <a href="#d1d">nezávislost</a> → <a href="#d1f">báze</a> → <a href="#d1g">souřadnice</a> a <a href="#d1h">dimenze</a> → <a href="#d1i">hodnost</a> → <a href="#v2b">Frobeniova věta</a></li>
+<li>matice a násobení → <a href="#d1a">inverzní matice</a>, <a href="#v2a">LU rozklad</a>, <a href="#d1v">determinant</a> → <a href="#d1w">vlastní čísla</a> → <a href="#v2i">Geršgorinova věta</a></li>
+<li>lineární kombinace → <a href="#d1j">lineární zobrazení</a> → <a href="#d1k">jeho matice</a> (pomocí souřadnic), <a href="#d1l">nulový prostor</a>, <a href="#d1m">obor hodnot</a></li>
+<li><a href="#d1n">bilineární forma</a> → <a href="#d1o">symetrická a antisymetrická</a>, <a href="#d1p">matice BF</a> → <a href="#d1q">kvadratická forma</a> → <a href="#d1r">matice KF</a> → <a href="#d1s">definitnost</a> → <a href="#d1t">skalární součin</a> → <a href="#d1u">norma</a></li>
+</ul>
+<p>Značení jako na přednáškách: \(o\) nulový vektor, \(I\) jednotková matice, \(\mathcal A\) lineární zobrazení, \(A\) matice, \(h(A)\) hodnost, \(\langle v_1,\dots,v_n\rangle\) lineární obal, \([u]_E\) souřadnice v bázi \(E\), \(N\) nulový prostor, \(H\) obor hodnot, \(B\) bilineární a \(Q\) kvadratická forma.</p>
+
+<h3 id="vp">Předpoklad: vektorový prostor</h3>
+<div class="idea">
+<p>Vektorový prostor je jakákoli množina věcí, které umíš sčítat a násobit číslem tak, aby platila stejná pravidla jako u šipek v rovině. Vektory mohou být n-tice čísel, matice, polynomy i funkce.</p>
+<p>Programátorsky je to rozhraní se dvěma metodami <code>add(u, v)</code> a <code>scale(α, u)</code> a se zákony, které musí splňovat každá implementace. \(\mathbb R^n\), matice daného typu i polynomy \(P_n\) jsou různé implementace téhož rozhraní.</p>
+<p class="warn"><b>Kde analogie selhává:</b> kompilátor zákony jako asociativitu nekontroluje. V matematice jsou součástí definice: když neplatí, vektorový prostor to není.</p>
+</div>
+<div class="df"><b>Vektorový prostor.</b> Množina \(V\) se sčítáním \(V\times V\to V\) a násobením skalárem \(\mathbb R\times V\to V\), přičemž pro všechna \(u,v,w\in V\) a \(\alpha,\beta\in\mathbb R\) platí: \(u+(v+w)=(u+v)+w\); existuje \(o\) s \(u+o=u\); ke každému \(u\) existuje \(-u\) s \(u+(-u)=o\); \(u+v=v+u\); \(\alpha(u+v)=\alpha u+\alpha v\); \((\alpha+\beta)u=\alpha u+\beta u\); \(\alpha(\beta u)=(\alpha\beta)u\); \(1\cdot u=u\).</div>
+
+<h3>Definice</h3>
+
+<h4 id="d1a">1a. Inverzní matice</h4>
+<div class="idea"><p>Matice je transformace vektoru, inverzní matice ji vrátí zpět. Jako <code>decode(encode(x)) == x</code> a zároveň <code>encode(decode(y)) == y</code>. Když <code>encode</code> ztratí informaci, <code>decode</code> neexistuje.</p><p class="warn"><b>Kde analogie selhává:</b> inverze se definuje jen pro čtvercové matice.</p></div>
+<div class="df"><b>Definice.</b> Nechť \(A\) je čtvercová matice. Jestliže existuje matice \(B\) taková, že \[AB=BA=I,\] nazývá se <b>inverzní k \(A\)</b> a značí se \(A^{-1}\). Čtvercová matice, ke které inverze existuje, je <b>regulární</b>, jinak <b>singulární</b>. K regulární matici existuje právě jedna inverze.</div>
+<details><summary>Příklad</summary><div><p>\(A=\begin{pmatrix}2&1\\1&1\end{pmatrix}\), \(ad-bc=1\), takže \(A^{-1}=\begin{pmatrix}1&-1\\-1&2\end{pmatrix}\).</p><p>Zkouška: \(\begin{pmatrix}2&1\\1&1\end{pmatrix}\begin{pmatrix}1&-1\\-1&2\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix}\). Obecně Gaussovou-Jordanovou metodou \((A\,|\,I)\to(I\,|\,A^{-1})\).</p></div></details>
+<p><b>U zkoušky:</b> řekni obě rovnosti, \(AB=I\) i \(BA=I\), a že \(A\) je čtvercová. Podrobně v kapitole <a href="/predmet/linearna-algebra/inverzna-matica-lu">Inverzní matice a LU rozklad</a>.</p>
+
+<h4 id="d1b">1b. Vektorový podprostor</h4>
+<div class="idea"><p>Podmnožina, ze které se sčítáním a násobením číslem nedá vypadnout. V \(\mathbb R^3\) jsou to přímky a roviny procházející počátkem, samotný počátek \(\{o\}\) a celé \(\mathbb R^3\). Programátorsky podtyp uzavřený na operace: sudá čísla jsou uzavřená na sčítání, lichá ne (\(1+1=2\)).</p></div>
+<div class="df"><b>Definice.</b> Neprázdná množina \(U\subseteq V\) je <b>podprostorem</b> prostoru \(V\), jestliže je sama vektorovým prostorem vzhledem ke sčítání a násobení skalárem z \(V\). Podle věty to nastane právě tehdy, když pro všechna \(u,v\in U\) a každý skalár \(\alpha\) platí \[u+v\in U\quad\text{a}\quad \alpha u\in U.\]</div>
+<p>Rychlý test: když \(o\notin U\), podprostor to není, protože \(0\cdot u=o\) musí ležet v \(U\).</p>
+<details><summary>Příklad</summary><div><p>\(U_1=\{(x,y): y=2x\}\): \((x_1,2x_1)+(x_2,2x_2)=(x_1+x_2,\,2(x_1+x_2))\in U_1\) a \(\alpha(x,2x)=(\alpha x,2\alpha x)\in U_1\), tedy je podprostor.</p><p>\(U_2=\{(x,y): y=2x+1\}\): \((0,0)\notin U_2\), tedy podprostor není.</p></div></details>
+<p>Podrobně v kapitole <a href="/predmet/linearna-algebra/vektorove-priestory">Vektorové prostory a podprostory</a>.</p>
+
+<h4 id="d1e">1e. Lineární kombinace</h4>
+<p>Uvedena před 1c a 1d, protože obě z ní vycházejí.</p>
+<div class="idea"><p>Recept: vezmi vektory, každý natáhni nějakým číslem a sečti. Programátorsky vážený součet <code>sum(a[i] * v[i])</code>. Celá lineární algebra zkoumá, co se dá takto vyrobit.</p></div>
+<div class="df"><b>Definice.</b> Vektor \(v\in V\) je <b>lineární kombinací</b> vektorů \(v_1,\dots,v_k\in V\), jestliže existují skaláry \(\alpha_1,\dots,\alpha_k\) tak, že \[v=\alpha_1v_1+\dots+\alpha_kv_k.\]</div>
+<p>Příklad: \(2\,(1,0)+3\,(0,1)=(2,3)\). Kombinace se všemi koeficienty nulovými je <b>triviální</b> a dává vždy \(o\).</p>
+
+<h4 id="d1c">1c. Lineární obal</h4>
+<div class="idea"><p>Všechno, kam se dostaneš lineárními kombinacemi daných vektorů. Jeden nenulový vektor dá přímku, dva nerovnoběžné rovinu. Programátorsky množina všech hodnot, které se dají vyrobit z daných stavebních bloků.</p></div>
+<div class="df"><b>Definice.</b> Lineární obal množiny \(S=\{v_1,\dots,v_k\}\) je množina všech jejich lineárních kombinací: \[\langle v_1,\dots,v_k\rangle=\{\alpha_1v_1+\dots+\alpha_kv_k:\ \alpha_i\in\mathbb R\}.\] Je to vždy podprostor, nejmenší, který obsahuje \(v_1,\dots,v_k\). Je-li \(\langle v_1,\dots,v_k\rangle=V\), vektory <b>generují</b> \(V\).</div>
+<p>Příklad: \(\langle(1,0,0),(0,1,0)\rangle=\{(a,b,0)\}\), rovina \(xy\) v \(\mathbb R^3\). Podrobně v kapitole <a href="/predmet/linearna-algebra/nezavislost-baza">Lineární nezávislost, báze, souřadnice</a>.</p>
+
+<h4 id="d1d">1d. Lineární nezávislost</h4>
+<div class="idea"><p>Žádný z vektorů se nedá poskládat z ostatních, nikdo není navíc. Jako tabulka bez odvozených sloupců.</p><p class="warn"><b>Kde analogie selhává:</b> závislost se týká jen lineárních vztahů. Sloupec <code>total = price * qty</code> je součin, ne lineární kombinace, takže ty sloupce mohou být nezávislé.</p></div>
+<div class="df"><b>Definice.</b> Neprázdná konečná množina \(\{v_1,\dots,v_k\}\) je <b>lineárně nezávislá</b>, jestliže rovnice \[\alpha_1v_1+\dots+\alpha_kv_k=o\] má jediné řešení \(\alpha_1=\dots=\alpha_k=0\). Jinak je <b>lineárně závislá</b>: nějaká netriviální kombinace dá \(o\), tedy aspoň jeden vektor je lineární kombinací ostatních.</div>
+<details><summary>Příklad</summary><div><p>\(v_1=(1,0,1),\ v_2=(0,1,1),\ v_3=(1,1,2)\). Z \(\alpha_1v_1+\alpha_2v_2+\alpha_3v_3=o\): \(\alpha_1+\alpha_3=0\), \(\alpha_2+\alpha_3=0\), \(\alpha_1+\alpha_2+2\alpha_3=0\).</p><p>Z prvních dvou \(\alpha_1=\alpha_2=-\alpha_3\), třetí pak platí pro každé \(\alpha_3\). Pro \(\alpha_3=1\): \(-v_1-v_2+v_3=o\).</p><p class="res">Závislé, opravdu \(v_3=v_1+v_2\).</p></div></details>
+<p><b>U zkoušky:</b> pozor na směr. Ne „když jsou koeficienty nulové, vyjde \(o\)“ (to platí vždy), ale „když vyjde \(o\), koeficienty musí být nulové“.</p>
+
+<h4 id="d1f">1f. Báze vektorového prostoru</h4>
+<div class="idea"><p>Nejmenší sada stavebních bloků, ze které se dá poskládat celý prostor, a každý vektor právě jedním způsobem. Programátorsky schéma datového typu: úplné (každá hodnota se dá zapsat) a bez nadbytečných polí.</p></div>
+<div class="df"><b>Definice.</b> Konečná množina \(E\) vektorů prostoru \(V\) je <b>báze</b> \(V\), jestliže (1) \(E\) je lineárně nezávislá a (2) každý vektor \(v\in V\) lze vyjádřit jako lineární kombinaci vektorů z \(E\). U souřadnic záleží na pořadí, proto se pracuje s uspořádanou bází \(E=(e_1,\dots,e_n)\).</div>
+<p>Příklad: standardní báze \(\mathbb R^3\) je \(e_1=(1,0,0),\ e_2=(0,1,0),\ e_3=(0,0,1)\); jiná báze \(\mathbb R^2\) je \(((1,1),(1,-1))\).</p>
+
+<h4 id="d1g">1g. Souřadnice vektoru vzhledem k bázi</h4>
+<div class="idea"><p>Kolikrát je potřeba každý bázový vektor, aby se poskládal daný vektor. Programátorsky serializace objektu podle schématu: v jiném schématu je zápis jiný, objekt tentýž.</p></div>
+<div class="df"><b>Definice.</b> Nechť \(E=(e_1,\dots,e_n)\) je uspořádaná báze \(V\) a \(v\in V\). Čísla \(v_1,\dots,v_n\), pro která \[v=v_1e_1+\dots+v_ne_n,\] nazýváme <b>souřadnice</b> vektoru \(v\) v bázi \(E\), píšeme \([v]_E=(v_1,\dots,v_n)^T\). Podle věty jsou určena jednoznačně.</div>
+<details><summary>Příklad a proč jednoznačně</summary><div><p>\(E=((1,1),(1,-1))\), \(v=(3,1)\). Z \(\alpha(1,1)+\beta(1,-1)=(3,1)\): \(\alpha+\beta=3\), \(\alpha-\beta=1\), tedy \(\alpha=2,\ \beta=1\).</p><p class="res">\([v]_E=(2,1)^T\). Zkouška: \(2(1,1)+(1,-1)=(3,1)\).</p><p>Jednoznačnost: je-li \(v=\sum x_ie_i=\sum y_ie_i\), odečtením \(\sum(x_i-y_i)e_i=o\) a z nezávislosti \(x_i=y_i\).</p></div></details>
+
+<h4 id="d1h">1h. Dimenze vektorového prostoru</h4>
+<div class="idea"><p>Počet stupňů volnosti, kolik nezávislých směrů prostor má. Jako počet polí ve schématu: ať vybereš kteroukoli bázi, počet je stejný.</p></div>
+<div class="df"><b>Definice.</b> Maximální počet nezávislých vektorů prostoru \(V\) nazýváme <b>dimenzí</b> \(\dim V\). Má-li \(V\) bázi, je dimenze rovna počtu jejích vektorů. Platí \(\dim\{o\}=0\).</div>
+<p>Příklady: \(\dim\mathbb R^n=n\); \(P_3\) (polynomy stupně menšího než 3) má bázi \((1,x,x^2)\), tedy \(\dim P_3=3\); matice \(2\times2\) mají dimenzi 4. Podrobně v kapitole <a href="/predmet/linearna-algebra/dimenzia-hodnost">Dimenze, hodnost matice a řešení soustav</a>.</p>
+
+<h4 id="d1i">1i. Hodnost matice</h4>
+<div class="idea"><p>Kolik řádků matice nese opravdu novou informaci. Gaussova eliminace je algoritmus, který lineární duplikáty vynuluje a nezávislé řádky nechá.</p></div>
+<div class="df"><b>Definice.</b> <b>Hodnost</b> \(h(A)\) je dimenze řádkového prostoru \(R(A)\), tedy lineárního obalu řádků \(A\) (maximální počet nezávislých řádků). Rovná se dimenzi sloupcového prostoru \(S(A)\), proto stačí mluvit o hodnosti. Počítá se jako počet nenulových řádků ve schodovém tvaru.</div>
+<details><summary>Příklad</summary><div><p>\[\begin{pmatrix}1&2&3\\2&4&6\\1&0&1\end{pmatrix}\ \xrightarrow{r_2-2r_1,\ r_3-r_1}\ \begin{pmatrix}1&2&3\\0&0&0\\0&-2&-2\end{pmatrix}\]</p><p class="res">Dva nenulové řádky, \(h(A)=2\).</p></div></details>
+<p>Pozor: ve škole \(R(A)\) znamená řádkový prostor, ne obor hodnot.</p>
+
+<h4 id="d1j">1j. Lineární zobrazení</h4>
+<div class="idea"><p>Transformace, u které nezáleží, jestli nejdřív sečteš a pak zobrazíš, nebo naopak. Rovné čáry zůstanou rovné a počátek zůstane na místě: rotace, zrcadlení, natažení, projekce, ale ne posun. Programátorsky funkce, která komutuje s operacemi, proto se dá počítat po kouscích a výsledky sečíst.</p><p class="warn"><b>Kde analogie selhává:</b> „lineární funkce“ \(f(x)=kx+q\) ze střední školy není lineární zobrazení, pokud \(q\neq0\), protože \(f(0)\neq0\).</p></div>
+<div class="df"><b>Definice.</b> Nechť \(U,V\) jsou vektorové prostory. Zobrazení \(\mathcal A:U\to V\) je <b>lineární</b>, jestliže pro všechna \(u,v\in U\) a každý skalár \(\alpha\) platí \[\mathcal A(u+v)=\mathcal A(u)+\mathcal A(v),\qquad \mathcal A(\alpha u)=\alpha\,\mathcal A(u).\]</div>
+<p>Příklady: derivace polynomů \(p\mapsto p'\) je lineární, \(x\mapsto x+1\) není. Podrobně v kapitole <a href="/predmet/linearna-algebra/linearne-zobrazenia">Lineární zobrazení</a>.</p>
+
+<h4 id="d1k">1k. Matice lineárního zobrazení</h4>
+<div class="idea"><p>Zobrazení je celé určené tím, kam pošle bázové vektory. Jejich obrazy zapíšeš do sloupců a máš matici. Programátorsky tabulka hodnot jen pro bázi, zbytek se dopočítá z linearity.</p></div>
+<div class="df"><b>Definice.</b> Nechť \(E=(e_1,\dots,e_m)\) je báze \(U\), \(F=(f_1,\dots,f_n)\) báze \(V\) a \(\mathcal A(e_j)=a_{1j}f_1+\dots+a_{nj}f_n\). Matice \[[\mathcal A]_{E,F}=\big([\mathcal A(e_1)]_F\ \big|\ \cdots\ \big|\ [\mathcal A(e_m)]_F\big)=(a_{ij})\] je <b>matice zobrazení</b> \(\mathcal A\) vzhledem k bázím \(E,F\): \(j\)-tý sloupec jsou souřadnice obrazu \(j\)-tého bázového vektoru. Pro standardní báze jsou sloupce přímo \(\mathcal A(e_j)\).</div>
+<details><summary>Příklad</summary><div><p>\(\mathcal A(x,y)=(x+2y,\ 3x,\ y)\), \(\mathbb R^2\to\mathbb R^3\). \(\mathcal A(1,0)=(1,3,0)\), \(\mathcal A(0,1)=(2,0,1)\).</p><p class="res">\(A=\begin{pmatrix}1&2\\3&0\\0&1\end{pmatrix}\)</p><p>Zkouška: \(A(1,1)^T=(3,3,1)^T=\mathcal A(1,1)\).</p></div></details>
+
+<h4 id="d1l">1l. Nulový prostor</h4>
+<div class="idea"><p>Všechny vstupy, které zobrazení pošle na nulu, míra ztráty informace. Když je jádro větší než \(\{o\}\), zobrazení není prosté: \(\mathcal A(u)=\mathcal A(u+n)\) pro každé \(n\) z jádra, jako kolize při hashování.</p></div>
+<div class="df"><b>Definice.</b> Nulový prostor (jádro) zobrazení \(\mathcal A:U\to V\) je množina vzorů nulového vektoru: \[N(\mathcal A)=\{u\in U:\ \mathcal A(u)=o\}.\] Pro matici \(N(A)=\{x: Ax=o\}\), řešení homogenní soustavy. Je to podprostor \(U\), jeho dimenze je <b>defekt</b> \(d(\mathcal A)\).</div>
+<p>Příklad: \(A=\begin{pmatrix}1&2\\2&4\end{pmatrix}\), \(Ax=o\iff x_1+2x_2=0\), tedy \(N(A)=\langle(-2,1)\rangle\), \(d(A)=1\).</p>
+
+<h4 id="d1m">1m. Obor hodnot</h4>
+<div class="idea"><p>Všechno, co zobrazení dokáže vyrobit. Programátorsky množina hodnot, které funkce opravdu vrátí, ne deklarovaný návratový typ.</p></div>
+<div class="df"><b>Definice.</b> Obor hodnot zobrazení \(\mathcal A:U\to V\) je množina všech obrazů: \[H(\mathcal A)=\{v\in V:\ \exists u\in U,\ \mathcal A(u)=v\}.\] Je to podprostor \(V\), pro matici obal jejích sloupců. Jeho dimenze je <b>hodnost</b> \(h(\mathcal A)\).</div>
+<p>Příklad (pokračování 1l): sloupce \((1,2)\) a \((2,4)\) jsou násobky, \(H(A)=\langle(1,2)\rangle\). Věta o dimenzi \(h(\mathcal A)+d(\mathcal A)=\dim U\): zde \(1+1=2\). Co se ztratí plus co přežije je to, co přišlo.</p>
+
+<h4 id="d1n">1n. Bilineární forma</h4>
+<div class="idea"><p>Funkce dvou vektorů, která vrací číslo a je lineární v každém argumentu zvlášť, když druhý držíš pevně. Vzorem je skalární součin. Programátorsky obě částečné funkce <code>v =&gt; B(u0, v)</code> i <code>u =&gt; B(u, v0)</code> jsou lineární.</p><p class="warn"><b>Kde analogie selhává:</b> bilineární neznamená lineární na dvojici: \(B(2u,2v)=4B(u,v)\), ne \(2B(u,v)\).</p></div>
+<div class="df"><b>Definice.</b> Nechť \(V\) je reálný vektorový prostor. Zobrazení \(B:V\times V\to\mathbb R\) se nazývá <b>bilineární forma</b>, jestliže pro libovolná \(u,v,w\in V\) a \(\alpha\in\mathbb R\): \[B(u+v,w)=B(u,w)+B(v,w),\quad B(\alpha u,v)=\alpha B(u,v),\] \[B(u,v+w)=B(u,v)+B(u,w),\quad B(u,\alpha v)=\alpha B(u,v).\]</div>
+<p>Příklad na \(\mathbb R^2\): \(B(u,v)=u_1v_1+2u_1v_2+4u_2v_1+3u_2v_2\). Každý člen má právě jednu složku \(u\) a jednu složku \(v\). Podrobně v kapitole <a href="/predmet/linearna-algebra/bilinearne-formy">Bilineární a kvadratické formy</a>.</p>
+
+<h4 id="d1o">1o. Symetrická a antisymetrická bilineární forma</h4>
+<div class="idea"><p>U symetrické na pořadí argumentů nezáleží, u antisymetrické prohození otočí znaménko, jako orientovaná plocha.</p></div>
+<div class="df"><b>Definice.</b> Bilineární forma \(B\) se nazývá <b>symetrická</b>, jestliže \(B(u,v)=B(v,u)\) pro všechna \(u,v\), a <b>antisymetrická</b>, jestliže \(B(u,v)=-B(v,u)\) pro všechna \(u,v\).</div>
+<p>Antisymetrickou ekvivalentně charakterizuje \(B(u,u)=0\) pro všechna \(u\). V maticích: symetrická \(\iff [B]_E=[B]_E^T\), antisymetrická \(\iff [B]_E=-[B]_E^T\).</p>
+
+<h4 id="d1p">1p. Matice bilineární formy</h4>
+<div class="df"><b>Definice.</b> Nechť \(E=(e_1,\dots,e_n)\) je báze \(V\). Maticí bilineární formy \(B\) v bázi \(E\) rozumíme matici \[[B]_E=\big(B(e_i,e_j)\big),\] na místě \((i,j)\) je hodnota formy na \(i\)-tém a \(j\)-tém bázovém vektoru.</div>
+<p>Příklad: pro \(B\) z 1n ve standardní bázi je \(a_{ij}\) koeficient u \(u_iv_j\), tedy \([B]=\begin{pmatrix}1&2\\4&3\end{pmatrix}\), například \(B(e_2,e_1)=4\).</p>
+
+<h4 id="d1q">1q. Kvadratická forma</h4>
+<div class="idea"><p>Bilineární formě dáš dvakrát tentýž vektor. Vyjde polynom, ve kterém má každý člen stupeň 2 (\(x^2\), \(xy\), \(y^2\)), zobecnění \(y=ax^2\).</p></div>
+<div class="df"><b>Definice.</b> Nechť \(B\) je bilineární forma na \(V\). Zobrazení \[Q_B(x)=B(x,x)\] se nazývá <b>kvadratická forma</b> příslušná bilineární formě \(B\). Kvadratickou formou stručně nazýváme každé \(Q\), ke kterému existuje bilineární \(B\) s \(Q=Q_B\).</div>
+<p>Příklad: pro \(B\) z 1n je \(Q(u)=u_1^2+2u_1u_2+4u_2u_1+3u_2^2=u_1^2+6u_1u_2+3u_2^2\).</p>
+
+<h4 id="d1r">1r. Matice kvadratické formy</h4>
+<div class="idea"><p>Různé bilineární formy mohou dát tutéž kvadratickou formu, důležitý je jen součet \(a_{12}+a_{21}\). Aby byla matice jednoznačná, bere se symetrická.</p></div>
+<div class="df"><b>Definice.</b> Matice kvadratické formy \(Q\) v bázi \(E\) je matice té <b>symetrické</b> bilineární formy \(B_S\), pro kterou \(Q(x)=B_S(x,x)\). Je-li \(Q=Q_B\) a \(A=[B]_E\), je to \(\tfrac12(A+A^T)\).</div>
+<details><summary>Příklad</summary><div><p>\(Q=u_1^2+6u_1u_2+3u_2^2\): na diagonálu koeficienty u čtverců, mimo diagonálu polovinu koeficientu u \(u_1u_2\).</p><p class="res">\([Q]=\begin{pmatrix}1&3\\3&3\end{pmatrix}=\tfrac12\left(\begin{pmatrix}1&2\\4&3\end{pmatrix}+\begin{pmatrix}1&4\\2&3\end{pmatrix}\right)\)</p></div></details>
+<p class="warn">Častá chyba: dát mimo diagonálu 6 místo 3.</p>
+
+<h4 id="d1s">1s. Pozitivně definitní, negativně definitní a indefinitní kvadratická forma</h4>
+<div class="idea"><p>Graf \(Q\) nad rovinou: pozitivně definitní je miska s minimem v počátku, negativně definitní kopec, indefinitní sedlo. Programátorsky invariant <code>Q(x) &gt; 0</code> pro <b>všechna</b> \(x\neq o\), ne jen pro ta, která sis vyzkoušel.</p></div>
+<div class="df"><b>Definice.</b> Kvadratická forma \(Q\) na \(V\) je
+<ul>
+<li><b>pozitivně definitní</b>, jestliže \(Q(x)>0\) pro každé \(x\neq o\);</li>
+<li><b>negativně definitní</b>, jestliže \(Q(x)<0\) pro každé \(x\neq o\);</li>
+<li><b>indefinitní</b>, jestliže existují \(x,y\) s \(Q(x)>0\) a \(Q(y)<0\).</li>
+</ul>
+Při \(Q(x)\ge0\) pro všechna \(x\) je pozitivně semidefinitní, při \(\le0\) negativně semidefinitní.</div>
+<p>Jak rozhodnout: školní postup jsou elementární kongruence, matici upravíš stejnou úpravou řádků a hned sloupců na diagonální a čteš znaménka diagonály. Rychlá kontrola pro symetrickou matici je Sylvestrovo kritérium (všechny rohové minory \(D_k>0\) znamená PD, střídání \(D_1<0,\ D_2>0,\dots\) ND) nebo znaménka vlastních čísel.</p>
+<details><summary>Příklady</summary><div><p>\(Q=u_1^2+6u_1u_2+3u_2^2\), \([Q]=\begin{pmatrix}1&3\\3&3\end{pmatrix}\). Kongruence \(r_2-3r_1\), \(s_2-3s_1\) dá diagonálu \((1,\,-6)\).</p><p class="res">Indefinitní. Ověření: \(Q(1,0)=1>0\), \(Q(1,-1)=1-6+3=-2<0\).</p><p>\(Q=2u_1^2+2u_1u_2+2u_2^2\), \([Q]=\begin{pmatrix}2&1\\1&2\end{pmatrix}\): \(D_1=2>0\), \(D_2=4-1=3>0\).</p><p class="res">Pozitivně definitní.</p></div></details>
+<p>Kde to použiješ: v MA2 rozhoduje definitnost Hessovy matice, zda je stacionární bod minimum, maximum nebo sedlo. Podrobně v kapitole <a href="/predmet/linearna-algebra/klasifikacia-foriem">Klasifikace kvadratických forem</a>.</p>
+
+<h4 id="d1t">1t. Skalární součin</h4>
+<div class="idea"><p>Zobecnění \(u\cdot v=|u||v|\cos\varphi\): z něj dostaneš délku, úhel a kolmost v libovolném prostoru, i v prostoru funkcí. Pěkně to spojuje předchozí pojmy.</p></div>
+<div class="df"><b>Definice.</b> Skalární součin na reálném vektorovém prostoru \(V\) je <b>symetrická bilineární forma, jejíž odpovídající kvadratická forma je pozitivně definitní</b>. Pro \((u,v)\) tedy platí pro všechna \(u,v,w\) a \(\alpha\in\mathbb R\):
+<ul>
+<li>\((u+v,w)=(u,w)+(v,w)\)</li>
+<li>\((\alpha u,v)=\alpha(u,v)\)</li>
+<li>\((u,v)=(v,u)\)</li>
+<li>\((u,u)>0\) pro \(u\neq o\)</li>
+</ul></div>
+<p>Příklady: standardní \((u,v)=u_1v_1+\dots+u_nv_n\); v \(\mathbb R^2\) také \((u,v)=2u_1v_1+u_2v_2\), protože \(2u_1^2+u_2^2>0\). Naopak \(u_1v_1-u_2v_2\) skalární součin není: \((e_2,e_2)=-1\). Kolmost: \(u\perp v\iff(u,v)=0\). Podrobně v kapitole <a href="/predmet/linearna-algebra/ortogonalita">Skalární součin a ortogonalita</a>.</p>
+
+<h4 id="d1u">1u. Norma</h4>
+<div class="df"><b>Definice.</b> Zobrazení, které každému \(v\in V\) přiřazuje nezáporné reálné číslo \(\|v\|\), se nazývá <b>norma</b>, jestliže pro každé \(u,v\in V\) a libovolný skalár \(\alpha\):
+<ul>
+<li>\(\|u+v\|\le\|u\|+\|v\|\) (trojúhelníková nerovnost)</li>
+<li>\(\|\alpha u\|=|\alpha|\,\|u\|\)</li>
+<li>\(\|u\|=0\) právě když \(u=o\)</li>
+</ul></div>
+<p>Norma odvozená ze skalárního součinu: \(\|u\|=\sqrt{(u,u)}\). Příklad \(u=(3,4)\): eukleidovská \(\|u\|_2=5\), součtová \(\|u\|_1=7\), maximová \(\|u\|_\infty=4\). Programátorsky se výsledky numerických výpočtů porovnávají přes <code>norm(x - x_ok) &lt; eps</code>.</p>
+
+<h4 id="d1v">1v. Determinant</h4>
+<div class="idea"><p>Kolikrát matice jako zobrazení zvětší objem, se znaménkem podle toho, zda převrátí orientaci. \(\det A=0\) znamená, že se prostor splaskne do nižší dimenze, informace se ztratí a inverze neexistuje.</p></div>
+<div class="df"><b>Definice.</b> Nechť \(A=(a_{ij})\) je čtvercová matice řádu \(n\) a \(M_{ij}\) matice, která vznikne vyškrtnutím \(i\)-tého řádku a \(j\)-tého sloupce. Determinant se definuje induktivně:
+<ul>
+<li>pro \(n=1\): \(\det(a_{11})=a_{11}\);</li>
+<li>pro \(n>1\): \(\det A=a_{11}\det M_{11}-a_{12}\det M_{12}+\dots+(-1)^{1+n}a_{1n}\det M_{1n}\).</li>
+</ul></div>
+<p>Ekvivalentně je to součet \(n!\) součinů, z každého řádku jeden prvek a každý z jiného sloupce, se znaménkem permutace. V praxi se počítá eliminací, determinant trojúhelníkové matice je součin diagonály. Vlastnosti: \(\det(AB)=\det A\det B\), \(\det A^T=\det A\), výměna dvou řádků mění znaménko, \(A\) je regulární \(\iff\det A\neq0\).</p>
+<details><summary>Příklad</summary><div><p>\(A=\begin{pmatrix}1&2&0\\0&1&3\\2&0&1\end{pmatrix}\), rozvoj podle 1. řádku:</p><p>\(\det A=1\cdot(1\cdot1-3\cdot0)-2\cdot(0\cdot1-3\cdot2)+0=1+12\)</p><p class="res">\(\det A=13\), stejně vyjde Sarrusovo pravidlo.</p></div></details>
+<p>Podrobně v kapitole <a href="/predmet/linearna-algebra/determinanty">Determinanty</a>.</p>
+
+<h4 id="d1w">1w. Vlastní číslo a vlastní vektor</h4>
+<div class="idea"><p>Většinu vektorů matice otočí i natáhne. Vlastní vektory jsou směry, které neotočí, jen je natáhne \(\lambda\)-krát. Když \(A\) aplikuješ opakovaně, dominantní vlastní vektor vyhraje, na tom stojí mocninná metoda.</p><p class="warn"><b>Kde analogie selhává:</b> vlastní čísla reálné matice mohou být komplexní. Otočení roviny nemá žádný reálný směr, který by zůstal.</p></div>
+<div class="df"><b>Definice.</b> Nechť \(A\) je čtvercová matice. Číslo \(\lambda\in\mathbb C\) je <b>vlastní číslo</b> \(A\), jestliže existuje <b>nenulový</b> vektor \(x\) takový, že \[Ax=\lambda x.\] Takový vektor \(x\neq o\) je <b>vlastní vektor</b> příslušný k \(\lambda\). Množina vlastních čísel je spektrum \(\sigma(A)\).</div>
+<p>Výpočet: \(Ax=\lambda x\iff(A-\lambda I)x=o\) má nenulové řešení \(\iff\det(A-\lambda I)=0\).</p>
+<details><summary>Příklad</summary><div><p>\(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\): \((2-\lambda)^2-1=0\), tedy \(\lambda_1=1,\ \lambda_2=3\).</p><p>\(\lambda=3\): \(-x_1+x_2=0\), \(x=(1,1)\). \(\lambda=1\): \(x_1+x_2=0\), \(x=(1,-1)\).</p><p class="res">Zkouška: \(A(1,1)^T=(3,3)^T=3(1,1)^T\). Obě čísla jsou kladná, takže forma z 1s je PD, sedí to.</p></div></details>
+<p><b>U zkoušky:</b> vlastní vektor musí být nenulový, jinak by \(Ao=\lambda o\) platilo pro každé \(\lambda\). Podrobně v kapitole <a href="/predmet/linearna-algebra/vlastne-cisla">Vlastní čísla a vlastní vektory</a>.</p>
+
+<h3>Věty</h3>
+
+<h4 id="v2a">2a. Věta o existenci LU rozkladu</h4>
+<div class="idea"><p>Gaussova eliminace je vlastně rozklad matice na dvě trojúhelníkové: \(U\) je výsledek eliminace, \(L\) záznam kroků. Programátorsky předpočítání: rozklad jednou, potom každou novou pravou stranu vyřešíš levně.</p></div>
+<div class="thm"><h4>Znění</h4><p>Nechť \(A\) je regulární čtvercová matice. Pak existuje dolní trojúhelníková matice \(L\), horní trojúhelníková matice \(U\) a permutační matice \(P\) tak, že \[AP=LU.\] Matice \(L\) a \(U\) jsou regulární.</p></div>
+<p>\(P\) zaznamenává výměny <b>sloupců</b>, když na místě pivota vyjde nula. Když eliminace proběhne bez výměn, \(P=I\) a \(A=LU\). Soustava \(Ax=b\) se pak řeší \(Lz=b\), \(Uy=z\), \(x=Py\).</p>
+<details><summary>Příklad</summary><div><p>\(A=\begin{pmatrix}2&1\\4&5\end{pmatrix}\), krok \(r_2-2r_1\), multiplikátor 2.</p><p class="res">\(U=\begin{pmatrix}2&1\\0&3\end{pmatrix}\), \(L=\begin{pmatrix}1&0\\2&1\end{pmatrix}\), \(P=I\). Zkouška: \(LU=\begin{pmatrix}2&1\\4&5\end{pmatrix}\).</p><p>U \(A=\begin{pmatrix}0&1\\1&0\end{pmatrix}\) je pivot nula. Výměna sloupců dá \(AP=I\), tedy \(L=U=I\).</p></div></details>
+<p>Podrobně v kapitole <a href="/predmet/linearna-algebra/inverzna-matica-lu">Inverzní matice a LU rozklad</a>.</p>
+
+<h4 id="v2b">2b. Frobeniova věta</h4>
+<div class="idea"><p>Soustava má řešení právě tehdy, když pravá strana nepřidá novou informaci, tedy \(b\) leží v obalu sloupců \(A\).</p></div>
+<div class="thm"><h4>Znění</h4><p>Nechť \(A\) je matice typu \((m,n)\) a \(b\) sloupcový vektor. Soustava \(Ax=b\) má řešení, právě když \[h(A)=h(A\,|\,b).\] Má-li řešení, pak při \(h(A)=n\) je jediné a při \(h(A)<n\) jich je nekonečně mnoho s \(n-h(A)\) parametry.</p></div>
+<details><summary>Příklady</summary><div><p>\(x+y=1,\ 2x+2y=3\): \(\left(\begin{smallmatrix}1&1&|&1\\2&2&|&3\end{smallmatrix}\right)\to\left(\begin{smallmatrix}1&1&|&1\\0&0&|&1\end{smallmatrix}\right)\), \(h(A)=1\neq h(A|b)=2\).</p><p class="res">Nemá řešení, poslední řádek říká \(0=1\).</p><p>\(x+y=1,\ 2x+2y=2\): \(h(A)=h(A|b)=1<2\).</p><p class="res">Nekonečně mnoho řešení s jedním parametrem: \(x=1-t,\ y=t\).</p></div></details>
+<p><b>U zkoušky:</b> nezapomeň na doplněk o počtu řešení, často se na něj ptají. Podrobně v kapitolách <a href="/predmet/linearna-algebra/sustavy">Soustavy lineárních rovnic</a> a <a href="/predmet/linearna-algebra/dimenzia-hodnost">Dimenze a hodnost</a>.</p>
+
+<h4 id="v2c">2c. Lineární zobrazení zachovává lineární kombinaci</h4>
+<div class="thm"><h4>Znění</h4><p>Je-li \(\mathcal A\) lineární zobrazení \(U\to V\), pak pro libovolné skaláry \(\alpha_1,\dots,\alpha_n\) a vektory \(v_1,\dots,v_n\in U\) platí \[\mathcal A(\alpha_1v_1+\dots+\alpha_nv_n)=\alpha_1\mathcal A(v_1)+\dots+\alpha_n\mathcal A(v_n).\]</p></div>
+<p>Obraz kombinace je kombinace obrazů, proto stačí znát obrazy báze (<a href="#d1k">1k</a>).</p>
+<details><summary>Důkaz (indukcí podle \(n\))</summary><div><p>Pro \(n=1\) je to druhá podmínka linearity: \(\mathcal A(\alpha_1v_1)=\alpha_1\mathcal A(v_1)\).</p><p>Krok: nechť tvrzení platí pro \(n-1\) vektorů. Pak \[\mathcal A\big(\alpha_1v_1+(\alpha_2v_2+\dots+\alpha_nv_n)\big)=\mathcal A(\alpha_1v_1)+\mathcal A(\alpha_2v_2+\dots+\alpha_nv_n)=\alpha_1\mathcal A(v_1)+\alpha_2\mathcal A(v_2)+\dots+\alpha_n\mathcal A(v_n),\] nejdřív aditivita, potom homogenita a indukční předpoklad. ∎</p></div></details>
+
+<h4 id="v2d">2d. Výpočet obrazu lineárního zobrazení pomocí matice</h4>
+<div class="thm"><h4>Znění</h4><p>Nechť \(\mathcal A:U\to V\) je lineární zobrazení, \(E\) báze \(U\) a \(F\) báze \(V\). Pro libovolné \(x\in U\) platí \[[\mathcal A(x)]_F=[\mathcal A]_{E,F}\,[x]_E.\] Pro standardní báze v \(\mathbb R^n\) jednoduše \(\mathcal A(x)=Ax\).</p></div>
+<details><summary>Důkaz</summary><div><p>Nechť \([x]_E=(x_1,\dots,x_m)^T\), tedy \(x=x_1e_1+\dots+x_me_m\). Podle 2c a protože se souřadnice chovají lineárně:</p><p>\[[\mathcal A(x)]_F=[x_1\mathcal A(e_1)+\dots+x_m\mathcal A(e_m)]_F=x_1[\mathcal A(e_1)]_F+\dots+x_m[\mathcal A(e_m)]_F.\]</p><p>To je lineární kombinace sloupců \([\mathcal A]_{E,F}\) s koeficienty \(x_j\), tedy \([\mathcal A]_{E,F}[x]_E\). ∎</p></div></details>
+<p>Příklad: v <a href="#d1k">1k</a> je \(A(1,1)^T=(3,3,1)^T\).</p>
+
+<h4 id="v2e">2e. Rozklad bilineární formy na symetrickou a antisymetrickou část</h4>
+<div class="idea"><p>Tak jako se funkce rozloží na sudou a lichou část, rozloží se každá bilineární forma na symetrickou a antisymetrickou.</p></div>
+<div class="thm"><h4>Znění</h4><p>Každou bilineární formu \(B\) můžeme vyjádřit jako součet symetrické a antisymetrické formy, \(B=B_S+B_A\), kde \[B_S(u,v)=\tfrac12\big(B(u,v)+B(v,u)\big),\qquad B_A(u,v)=\tfrac12\big(B(u,v)-B(v,u)\big).\] V maticích \(A=\tfrac12(A+A^T)+\tfrac12(A-A^T)\).</p></div>
+<details><summary>Důkaz</summary><div><p>Součet: \(B_S+B_A=\tfrac12\big(B(u,v)+B(v,u)+B(u,v)-B(v,u)\big)=B(u,v)\).</p><p>Symetrie: \(B_S(v,u)=\tfrac12\big(B(v,u)+B(u,v)\big)=B_S(u,v)\). Antisymetrie: \(B_A(v,u)=\tfrac12\big(B(v,u)-B(u,v)\big)=-B_A(u,v)\). Bilinearita \(B_S\) a \(B_A\) plyne z bilinearity \(B\). ∎</p></div></details>
+<p>Příklad: \(A=\begin{pmatrix}1&2\\4&3\end{pmatrix}\), \(A_S=\begin{pmatrix}1&3\\3&3\end{pmatrix}\), \(A_A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\), součet je \(A\).</p>
+
+<h4 id="v2f">2f. Výpočet obrazu bilineární formy pomocí matice</h4>
+<div class="thm"><h4>Znění</h4><p>Nechť \([B]_E\) je matice bilineární formy \(B\) v bázi \(E\). Pro libovolné \(x,y\in V\) platí \[B(x,y)=[x]_E^T\,[B]_E\,[y]_E.\]</p></div>
+<details><summary>Důkaz</summary><div><p>Nechť \([x]_E=(x_i)\), \([y]_E=(y_j)\). Z bilinearity v obou argumentech \[B(x,y)=B\Big(\sum_i x_ie_i,\sum_j y_je_j\Big)=\sum_i\sum_j x_iy_j\,B(e_i,e_j)=\sum_{i,j}x_i\,a_{ij}\,y_j=[x]_E^T[B]_E[y]_E.\ ∎\]</p></div></details>
+<details><summary>Příklad</summary><div><p>\(B\) z <a href="#d1n">1n</a>, \(u=(1,2)\), \(v=(3,1)\): \[(1\ \ 2)\begin{pmatrix}1&2\\4&3\end{pmatrix}\begin{pmatrix}3\\1\end{pmatrix}=(1\ \ 2)\begin{pmatrix}5\\15\end{pmatrix}=35.\]</p><p class="res">Přímo: \(3+2+24+6=35\).</p></div></details>
+
+<h4 id="v2g">2g. Vztah mezi bilineární formou a příslušnou kvadratickou formou</h4>
+<div class="thm"><h4>Znění</h4><ol><li>Je-li \(Q(x)=B(x,x)\), pak i \(Q(x)=B_S(x,x)\): kvadratickou formu určuje jen symetrická část \(B\).</li><li>Ke každé kvadratické formě \(Q\) existuje právě jedna symetrická bilineární forma \(B_S\) s \(Q(x)=B_S(x,x)\) a platí \[B_S(u,v)=\tfrac12\big(Q(u+v)-Q(u)-Q(v)\big).\]</li></ol></div>
+<details><summary>Důkaz</summary><div><p>(1) \(B(x,x)=B_S(x,x)+B_A(x,x)\) a \(B_A(x,x)=-B_A(x,x)\), tedy \(B_A(x,x)=0\).</p><p>(2) \(Q(u+v)=B_S(u+v,u+v)=Q(u)+B_S(u,v)+B_S(v,u)+Q(v)=Q(u)+2B_S(u,v)+Q(v)\), odtud vyjádříš \(B_S(u,v)\). Je vyjádřena jen pomocí \(Q\), proto je jediná. ∎</p></div></details>
+<p>Proto se matice kvadratické formy (<a href="#d1r">1r</a>) bere symetrická: tak je jednoznačná.</p>
+
+<h4 id="v2h">2h. Výpočet obrazu kvadratické formy pomocí matice</h4>
+<div class="thm"><h4>Znění</h4><p>Nechť \(A\) je symetrická matice kvadratické formy \(Q\) v bázi \(E\). Pak \[Q(x)=[x]_E^T\,A\,[x]_E=\sum_{i,j}a_{ij}x_ix_j.\]</p></div>
+<p>Důkaz: je to 2f pro \(y=x\) a symetrickou formu \(B_S\). ∎</p>
+<details><summary>Příklad</summary><div><p>\(A=\begin{pmatrix}1&3\\3&3\end{pmatrix}\), \(x=(1,-1)\): \[(1\ \ {-1})\begin{pmatrix}1&3\\3&3\end{pmatrix}\begin{pmatrix}1\\-1\end{pmatrix}=(1\ \ {-1})\begin{pmatrix}-2\\0\end{pmatrix}=-2.\]</p><p class="res">Sedí s \(Q(1,-1)=-2\) z <a href="#d1s">1s</a>.</p></div></details>
+
+<h4 id="v2i">2i. Geršgorinova věta</h4>
+<div class="idea"><p>Bez charakteristického polynomu umíš říct, kde zhruba leží vlastní čísla: blízko diagonálních prvků, s rozptylem daným velikostí zbytku řádku. Levný odhad mezí před drahým výpočtem.</p></div>
+<div class="thm"><h4>Znění</h4><p>Nechť \(A=(a_{ij})\) je čtvercová komplexní matice řádu \(n\), \(r_i=\sum_{j\neq i}|a_{ij}|\) (součet absolutních hodnot v \(i\)-tém řádku bez diagonály) a \[S_i=\{x\in\mathbb C:\ |x-a_{ii}|\le r_i\}.\] Pak \[\sigma(A)\subseteq S_1\cup\dots\cup S_n,\] každé vlastní číslo leží v některém Geršgorinově kruhu.</p></div>
+<details><summary>Příklad</summary><div><p>\(A=\begin{pmatrix}5&1&0\\1&-4&1\\0&1&3\end{pmatrix}\): \(S_1\) střed 5, poloměr 1; \(S_2\) střed \(-4\), poloměr 2; \(S_3\) střed 3, poloměr 1.</p><p class="res">Nula neleží v žádném kruhu, tedy \(0\notin\sigma(A)\), \(\det A\neq0\) a \(A\) je regulární. To je typické použití.</p></div></details>
+<details><summary>Důkaz</summary><div><p>Nechť \(Ax=\lambda x\), \(x\neq o\), a \(|x_i|\) je největší složka, \(|x_i|>0\). Z \(i\)-tého řádku \((\lambda-a_{ii})x_i=\sum_{j\neq i}a_{ij}x_j\), tedy \[|\lambda-a_{ii}|\le\sum_{j\neq i}|a_{ij}|\frac{|x_j|}{|x_i|}\le\sum_{j\neq i}|a_{ij}|=r_i,\] protože \(|x_j|/|x_i|\le1\). Tedy \(\lambda\in S_i\). ∎</p></div></details>
+
+<h3>Drobné důkazy</h3>
+<p>Strategie: u vektorů v \(\mathbb R^n\) a matic dokazuj po složkách, pravidlo se přenese z reálných čísel. U lineárních zobrazení používej jen dvě podmínky linearity a axiomy prostoru.</p>
+<p class="warn">V abstraktním vektorovém prostoru jsou 3a až 3c axiomy, nedokazují se. U zkoušky je dokazuješ v \(\mathbb R^n\), kde \(u=(u_1,\dots,u_n)\) a operace jsou po složkách. Když nevíš, který případ zkoušející chce, zeptej se, ukážeš tím, že rozdílu rozumíš.</p>
+<details><summary>3a. \(u+o=u\)</summary><div><p>\(u+o=(u_1+0,\dots,u_n+0)=(u_1,\dots,u_n)=u.\) ∎</p></div></details>
+<details><summary>3b. \(\alpha(u+v)=\alpha u+\alpha v\)</summary><div><p>\[\alpha(u+v)=\big(\alpha(u_1+v_1),\dots,\alpha(u_n+v_n)\big)=(\alpha u_1+\alpha v_1,\dots,\alpha u_n+\alpha v_n)=\alpha u+\alpha v.\]</p><p>Použita distributivita v \(\mathbb R\). ∎</p></div></details>
+<details><summary>3c. \(\alpha(\beta u)=(\alpha\beta)u\)</summary><div><p>\(\alpha(\beta u)=\big(\alpha(\beta u_1),\dots,\alpha(\beta u_n)\big)=\big((\alpha\beta)u_1,\dots,(\alpha\beta)u_n\big)=(\alpha\beta)u\), asociativita násobení v \(\mathbb R\). ∎</p></div></details>
+<details><summary>3d. \(\alpha(A+B)=\alpha A+\alpha B\)</summary><div><p>Pro prvek na místě \((i,j)\): \([\alpha(A+B)]_{ij}=\alpha(a_{ij}+b_{ij})=\alpha a_{ij}+\alpha b_{ij}=[\alpha A+\alpha B]_{ij}\). Matice se rovnají, protože se rovnají všechny prvky. ∎</p></div></details>
+<details><summary>3e. \(A(B+C)=AB+AC\)</summary><div><p>\(A\) typu \(m\times p\), \(B,C\) typu \(p\times n\): \[[A(B+C)]_{ij}=\sum_{k=1}^{p}a_{ik}(b_{kj}+c_{kj})=\sum_k a_{ik}b_{kj}+\sum_k a_{ik}c_{kj}=[AB]_{ij}+[AC]_{ij}.\ ∎\]</p></div></details>
+<details><summary>3f. \((AB)^{-1}=B^{-1}A^{-1}\)</summary><div><p>\(A,B\) regulární stejného řádu. Stačí ověřit, že \(B^{-1}A^{-1}\) splňuje definici inverze k \(AB\) (<a href="#d1a">1a</a>):</p><p>\[(AB)(B^{-1}A^{-1})=A(BB^{-1})A^{-1}=AA^{-1}=I,\qquad (B^{-1}A^{-1})(AB)=B^{-1}(A^{-1}A)B=B^{-1}B=I.\]</p><p>Inverze je jediná, proto \((AB)^{-1}=B^{-1}A^{-1}\). ∎ Pomůcka: nejdřív ponožky, potom boty, zouváš se v opačném pořadí.</p></div></details>
+<details><summary>3g. \(\mathcal A(o)=o\)</summary><div><p>\(\mathcal A(o)=\mathcal A(0\cdot o)=0\cdot\mathcal A(o)=o\) (takto na přednášce). ∎</p><p>Jiná cesta: \(\mathcal A(o)=\mathcal A(o+o)=\mathcal A(o)+\mathcal A(o)\) a po přičtení \(-\mathcal A(o)\) vyjde \(o=\mathcal A(o)\).</p></div></details>
+<details><summary>3h. \(\mathcal A(-v)=-\mathcal A(v)\)</summary><div><p>\(\mathcal A(-v)=\mathcal A\big((-1)\cdot v\big)=(-1)\cdot\mathcal A(v)=-\mathcal A(v)\). ∎</p><p>Jiná cesta: \(\mathcal A(v)+\mathcal A(-v)=\mathcal A(v+(-v))=\mathcal A(o)=o\) podle 3g, tedy \(\mathcal A(-v)\) je opačný vektor k \(\mathcal A(v)\).</p></div></details>
+<details><summary>3i. \(\mathcal A(\alpha_1v_1+\alpha_2v_2)=\alpha_1\mathcal A(v_1)+\alpha_2\mathcal A(v_2)\)</summary><div><p>\(\mathcal A(\alpha_1v_1+\alpha_2v_2)=\mathcal A(\alpha_1v_1)+\mathcal A(\alpha_2v_2)=\alpha_1\mathcal A(v_1)+\alpha_2\mathcal A(v_2)\), nejdřív aditivita, potom homogenita. Je to věta <a href="#v2c">2c</a> pro \(n=2\). ∎</p></div></details>
+
+<h3>Časté chyby</h3>
+<table>
+<tr><th>Chyba</th><th>Správně</th></tr>
+<tr><td>Inverze: jen \(AA^{-1}=I\)</td><td>Obě rovnosti \(AA^{-1}=A^{-1}A=I\), \(A\) čtvercová</td></tr>
+<tr><td>Podprostor bez kontroly \(o\)</td><td>\(o\notin U\), tedy podprostor to není</td></tr>
+<tr><td>Nezávislost: „když \(\alpha_i=0\), součet je \(o\)“</td><td>Obráceně: součet \(=o\) vynutí všechna \(\alpha_i=0\)</td></tr>
+<tr><td>Báze jsou vektory, které generují</td><td>Generují <b>a</b> jsou nezávislé</td></tr>
+<tr><td>Vlastní vektor může být \(o\)</td><td>Musí být nenulový</td></tr>
+<tr><td>Matice KF: mimo diagonálu celý koeficient u \(xy\)</td><td>Polovina koeficientu, matice je symetrická</td></tr>
+<tr><td>\(x\mapsto kx+q\) je lineární zobrazení</td><td>Jen při \(q=0\)</td></tr>
+<tr><td>Frobeniova věta bez počtu řešení</td><td>\(h=n\) jedno, \(h<n\) nekonečně mnoho s \(n-h\) parametry</td></tr>
+<tr><td>Obor hodnot označený \(R(A)\)</td><td>Ve škole \(H(A)\), \(R(A)\) je řádkový prostor</td></tr>
+<tr><td>LU rozklad vždy jako \(A=LU\)</td><td>Obecně \(AP=LU\) s výměnami sloupců, \(A\) regulární</td></tr>
+<tr><td>Geršgorin: poloměry ze sloupců bez upozornění</td><td>Standardně řádkové součty bez diagonály; sloupcová verze platí přes \(A^T\)</td></tr>
+</table>
+
+<h3>Kartičky</h3>
+<p>Přečti pojem, řekni definici nahlas a teprve potom rozbal. Je to zároveň tahák na poslední chvíli.</p>
+<h4>Definice</h4>
+<details><summary>Inverzní matice</summary><div><p>Čtvercová \(A\); matice \(A^{-1}\) s \(AA^{-1}=A^{-1}A=I\). Existuje právě pro regulární \(A\), tedy \(\det A\neq0\).</p></div></details>
+<details><summary>Vektorový podprostor</summary><div><p>Neprázdná \(U\subseteq V\), která je sama vektorovým prostorem s týmiž operacemi; ekvivalentně \(u,v\in U\Rightarrow u+v\in U,\ \alpha u\in U\).</p></div></details>
+<details><summary>Lineární kombinace</summary><div><p>\(v=\alpha_1v_1+\dots+\alpha_kv_k\) pro nějaké skaláry \(\alpha_i\).</p></div></details>
+<details><summary>Lineární obal</summary><div><p>\(\langle v_1,\dots,v_k\rangle\), množina všech lineárních kombinací \(v_1,\dots,v_k\).</p></div></details>
+<details><summary>Lineární nezávislost</summary><div><p>\(\alpha_1v_1+\dots+\alpha_kv_k=o\) má jediné řešení \(\alpha_1=\dots=\alpha_k=0\).</p></div></details>
+<details><summary>Báze vektorového prostoru</summary><div><p>Konečná nezávislá množina \(E\), ze které lze každý vektor \(V\) vyjádřit jako lineární kombinaci.</p></div></details>
+<details><summary>Souřadnice vektoru vzhledem k bázi</summary><div><p>\([v]_E=(v_1,\dots,v_n)^T\), kde \(v=v_1e_1+\dots+v_ne_n\); jsou jednoznačné.</p></div></details>
+<details><summary>Dimenze vektorového prostoru</summary><div><p>Maximální počet nezávislých vektorů, rovná se počtu vektorů báze; \(\dim\{o\}=0\).</p></div></details>
+<details><summary>Hodnost matice</summary><div><p>\(h(A)=\dim R(A)\), maximální počet nezávislých řádků (i sloupců), počet nenulových řádků po eliminaci.</p></div></details>
+<details><summary>Lineární zobrazení</summary><div><p>\(\mathcal A(u+v)=\mathcal A(u)+\mathcal A(v)\) a \(\mathcal A(\alpha u)=\alpha\mathcal A(u)\).</p></div></details>
+<details><summary>Matice lineárního zobrazení</summary><div><p>\([\mathcal A]_{E,F}\): \(j\)-tý sloupec je \([\mathcal A(e_j)]_F\).</p></div></details>
+<details><summary>Nulový prostor</summary><div><p>\(N(\mathcal A)=\{u\in U:\ \mathcal A(u)=o\}\); pro matici řešení \(Ax=o\).</p></div></details>
+<details><summary>Obor hodnot</summary><div><p>\(H(\mathcal A)=\{v\in V:\ \exists u,\ \mathcal A(u)=v\}\); pro matici obal sloupců.</p></div></details>
+<details><summary>Bilineární forma</summary><div><p>\(B:V\times V\to\mathbb R\), lineární v každém argumentu zvlášť.</p></div></details>
+<details><summary>Symetrická a antisymetrická bilineární forma</summary><div><p>Symetrická \(B(u,v)=B(v,u)\), antisymetrická \(B(u,v)=-B(v,u)\).</p></div></details>
+<details><summary>Matice bilineární formy</summary><div><p>\([B]_E=\big(B(e_i,e_j)\big)\).</p></div></details>
+<details><summary>Kvadratická forma</summary><div><p>\(Q_B(x)=B(x,x)\) pro bilineární formu \(B\).</p></div></details>
+<details><summary>Matice kvadratické formy</summary><div><p>Matice symetrické formy \(B_S\) s \(Q(x)=B_S(x,x)\), tedy \(\tfrac12(A+A^T)\).</p></div></details>
+<details><summary>Pozitivně definitní kvadratická forma</summary><div><p>\(Q(x)>0\) pro každé \(x\neq o\).</p></div></details>
+<details><summary>Negativně definitní kvadratická forma</summary><div><p>\(Q(x)<0\) pro každé \(x\neq o\).</p></div></details>
+<details><summary>Indefinitní kvadratická forma</summary><div><p>Existují \(x,y\) s \(Q(x)>0\) a \(Q(y)<0\).</p></div></details>
+<details><summary>Skalární součin</summary><div><p>Symetrická bilineární forma s pozitivně definitní kvadratickou formou: lineární v 1. argumentu, \((u,v)=(v,u)\), \((u,u)>0\) pro \(u\neq o\).</p></div></details>
+<details><summary>Norma</summary><div><p>\(\|u+v\|\le\|u\|+\|v\|\), \(\|\alpha u\|=|\alpha|\|u\|\), \(\|u\|=0\iff u=o\). Ze skalárního součinu \(\sqrt{(u,u)}\).</p></div></details>
+<details><summary>Determinant</summary><div><p>Induktivně: \(\det(a_{11})=a_{11}\), \(\det A=\sum_{j}(-1)^{1+j}a_{1j}\det M_{1j}\).</p></div></details>
+<details><summary>Vlastní číslo a vlastní vektor</summary><div><p>\(Ax=\lambda x\) pro \(x\neq o\); počítá se z \(\det(A-\lambda I)=0\).</p></div></details>
+<h4>Věty</h4>
+<details><summary>Věta o existenci LU rozkladu</summary><div><p>\(A\) regulární \(\Rightarrow\) existují \(L\) dolní, \(U\) horní trojúhelníková a \(P\) permutační s \(AP=LU\).</p></div></details>
+<details><summary>Frobeniova věta</summary><div><p>\(Ax=b\) má řešení \(\iff h(A)=h(A|b)\); \(h=n\) jedno, \(h<n\) nekonečně mnoho s \(n-h\) parametry.</p></div></details>
+<details><summary>Lineární zobrazení zachovává lineární kombinaci</summary><div><p>\(\mathcal A(\sum\alpha_iv_i)=\sum\alpha_i\mathcal A(v_i)\), indukcí.</p></div></details>
+<details><summary>Obraz lineárního zobrazení pomocí matice</summary><div><p>\([\mathcal A(x)]_F=[\mathcal A]_{E,F}[x]_E\).</p></div></details>
+<details><summary>Rozklad bilineární formy</summary><div><p>\(B=B_S+B_A\), \(B_S=\tfrac12(B(u,v)+B(v,u))\), \(B_A=\tfrac12(B(u,v)-B(v,u))\).</p></div></details>
+<details><summary>Obraz bilineární formy pomocí matice</summary><div><p>\(B(x,y)=[x]_E^T[B]_E[y]_E\).</p></div></details>
+<details><summary>Bilineární a kvadratická forma</summary><div><p>\(Q(x)=B_S(x,x)\); \(B_S(u,v)=\tfrac12(Q(u+v)-Q(u)-Q(v))\) je jediná.</p></div></details>
+<details><summary>Obraz kvadratické formy pomocí matice</summary><div><p>\(Q(x)=[x]_E^TA[x]_E\), \(A\) symetrická.</p></div></details>
+<details><summary>Geršgorinova věta</summary><div><p>\(\sigma(A)\subseteq\bigcup_i\{x\in\mathbb C:\ |x-a_{ii}|\le r_i\}\), \(r_i\) součet \(|a_{ij}|\) v řádku bez diagonály.</p></div></details>
+<h4>Drobné důkazy, klíčový trik</h4>
+<ul>
+<li>\(u+o=u\), \(\alpha(u+v)=\alpha u+\alpha v\), \(\alpha(\beta u)=(\alpha\beta)u\): po složkách v \(\mathbb R^n\).</li>
+<li>\(\alpha(A+B)\), \(A(B+C)\): po prvcích \((i,j)\), u součinu se sumou \(\sum_k\).</li>
+<li>\((AB)^{-1}=B^{-1}A^{-1}\): vynásob z obou stran, vyjde \(I\), inverze je jediná.</li>
+<li>\(\mathcal A(o)=o\): \(\mathcal A(0\cdot o)=0\cdot\mathcal A(o)\).</li>
+<li>\(\mathcal A(-v)=-\mathcal A(v)\): \(\mathcal A((-1)v)=(-1)\mathcal A(v)\).</li>
+<li>\(\mathcal A(\alpha_1v_1+\alpha_2v_2)\): aditivita, potom homogenita.</li>
+</ul>
+
+<h3>Mini-test</h3>
+<div class="quiz" data-mode="batch">
+<div class="q" data-id="u1" data-a="b"><p class="qt">Inverzní matice ke čtvercové matici \(A\) je matice \(B\), pro kterou</p><label><input type="radio" value="a">\(AB=I\)</label><label><input type="radio" value="b">\(AB=BA=I\)</label><label><input type="radio" value="c">\(\det B=1/\det A\)</label><p class="why">Definice žádá obě rovnosti. Třetí možnost je jen důsledek.</p></div>
+<div class="q" data-id="u2" data-a="b"><p class="qt">Vektory \(v_1,\dots,v_k\) jsou lineárně nezávislé, jestliže</p><label><input type="radio" value="a">z \(\alpha_1=\dots=\alpha_k=0\) plyne \(\sum\alpha_iv_i=o\)</label><label><input type="radio" value="b">rovnice \(\sum\alpha_iv_i=o\) má jediné řešení \(\alpha_1=\dots=\alpha_k=0\)</label><label><input type="radio" value="c">žádný z nich není nulový</label><p class="why">První možnost platí vždy, je to opačný směr. Třetí nestačí: \((1,0)\) a \((2,0)\) jsou nenulové, ale závislé.</p></div>
+<div class="q" data-id="u3" data-a="a"><p class="qt">Báze prostoru \(V\) je</p><label><input type="radio" value="a">nezávislá množina, ze které lze každý vektor \(V\) vyjádřit jako lineární kombinaci</label><label><input type="radio" value="b">libovolná množina, která generuje \(V\)</label><label><input type="radio" value="c">množina navzájem kolmých vektorů</label><p class="why">Jsou potřeba obě podmínky: generuje a je nezávislá.</p></div>
+<div class="q" data-id="u4" data-a="b"><p class="qt">Vlastní vektor matice \(A\) k číslu \(\lambda\) je</p><label><input type="radio" value="a">každé \(x\) s \(Ax=\lambda x\)</label><label><input type="radio" value="b">každé \(x\neq o\) s \(Ax=\lambda x\)</label><label><input type="radio" value="c">řešení \(\det(A-\lambda I)=0\)</label><p class="why">\(Ao=\lambda o\) platí pro každé \(\lambda\), proto musí být nenulový. Z \(\det(A-\lambda I)=0\) se počítá \(\lambda\), ne vektor.</p></div>
+<div class="q" data-id="u5" data-a="b"><p class="qt">Matice kvadratické formy \(Q(x)=x_1^2+6x_1x_2+3x_2^2\) je</p><label><input type="radio" value="a">\(\begin{pmatrix}1&6\\6&3\end{pmatrix}\)</label><label><input type="radio" value="b">\(\begin{pmatrix}1&3\\3&3\end{pmatrix}\)</label><label><input type="radio" value="c">\(\begin{pmatrix}1&6\\0&3\end{pmatrix}\)</label><p class="why">Matice KF je symetrická, mimo diagonálu je polovina koeficientu u \(x_1x_2\). Třetí dá tutéž formu, ale není symetrická.</p></div>
+<div class="q" data-id="u6" data-a="b"><p class="qt">Zobrazení \(\mathcal A(x)=2x+1\) na \(\mathbb R\)</p><label><input type="radio" value="a">je lineární, jeho graf je přímka</label><label><input type="radio" value="b">není lineární, protože \(\mathcal A(0)\neq0\)</label><label><input type="radio" value="c">je lineární, protože \(\mathcal A(u+v)=\mathcal A(u)+\mathcal A(v)\)</label><p class="why">Lineární zobrazení splňuje \(\mathcal A(o)=o\). Zde \(\mathcal A(0)=1\) a \(\mathcal A(1+1)=5\neq\mathcal A(1)+\mathcal A(1)=6\).</p></div>
+<div class="q" data-id="u7" data-a="c"><p class="qt">Soustava se 4 neznámými má \(h(A)=h(A|b)=2\). Podle Frobeniovy věty má</p><label><input type="radio" value="a">jediné řešení</label><label><input type="radio" value="b">žádné řešení</label><label><input type="radio" value="c">nekonečně mnoho řešení se 2 parametry</label><p class="why">Hodnosti se rovnají, takže řešení existuje, a \(4-2=2\) parametry.</p></div>
+<div class="q" data-id="u8" data-a="b"><p class="qt">Obor hodnot \(H(\mathcal A)\) zobrazení \(\mathcal A:U\to V\) je</p><label><input type="radio" value="a">\(\{u\in U:\ \mathcal A(u)=o\}\)</label><label><input type="radio" value="b">\(\{v\in V:\ \exists u\in U,\ \mathcal A(u)=v\}\)</label><label><input type="radio" value="c">vždy celé \(V\)</label><p class="why">První množina je nulový prostor. Celé \(V\) to je jen u zobrazení na \(V\).</p></div>
+<div class="q" data-id="u9" data-a="b"><p class="qt">Skalární součin je</p><label><input type="radio" value="a">libovolná bilineární forma</label><label><input type="radio" value="b">symetrická bilineární forma s pozitivně definitní kvadratickou formou</label><label><input type="radio" value="c">bilineární forma s \((u,u)\ge0\)</label><p class="why">Je potřeba symetrie a \((u,u)>0\) pro \(u\neq o\). Například \(u_1v_1-u_2v_2\) je symetrická, ale \((e_2,e_2)=-1\).</p></div>
+<div class="q" data-id="u10" data-a="c"><p class="qt">Pro \(A=\begin{pmatrix}5&1&0\\1&-4&1\\0&1&3\end{pmatrix}\) z Geršgorinovy věty plyne</p><label><input type="radio" value="a">všechna vlastní čísla leží v \([4,6]\)</label><label><input type="radio" value="b">nula může být vlastní číslo</label><label><input type="radio" value="c">\(A\) je regulární</label><p class="why">Kruhy se středy 5, \(-4\), 3 a poloměry 1, 2, 1 nulu neobsahují, takže \(0\notin\sigma(A)\) a \(\det A\neq0\).</p></div>
+</div>
